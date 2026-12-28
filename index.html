@@ -368,11 +368,11 @@ html[dir=rtl] .opt-icon{float:right}
 .reserve-field label{font-weight:800;display:block;margin-bottom:6px}
 .reserve-field input,.reserve-field select{width:100%;padding:13px 15px;border:2px solid var(--line);border-radius:14px;font-size:16px;background:#fff;color:var(--ink)}
 .plan-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 4px}
-.plan-choice{border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;background:#fff;transition:border-color .25s,transform .25s,box-shadow .25s}
+.plan-choice{color:#16283a;border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;background:#fff;transition:border-color .25s,transform .25s,box-shadow .25s}
 .plan-choice:hover{transform:translateY(-2px)}
 .plan-choice:has(input:checked){border-color:var(--amber);box-shadow:0 12px 28px rgba(242,169,0,.25);background:var(--soft)}
 .plan-choice strong{display:block;font-size:17px}
-.plan-choice span{color:var(--muted);font-size:14px}
+.plan-choice span{color:#3d5265;font-size:14px}
 .reserve-check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:2px dashed var(--amber);border-radius:16px;padding:16px;margin:18px 0;font-weight:700}
 .reserve-check input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
 .reserve-note{color:var(--muted);font-size:14px;margin:12px 0 0}
@@ -1227,7 +1227,7 @@ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var ar=document.documentElement.lang==="ar";
       btn.disabled=true;btn.textContent=ar?"جارٍ الإرسال…":"Sending…";
       var data={};new FormData(form).forEach(function(v,k){data[k]=v;});
-      fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+      fetch(endpoint,{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined,method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||j.success===false||j.success==="false")throw new Error(j.message||"failed");return j;});})
       .then(function(){form.reset();btn.textContent=ar?"تم الاستلام ✓":"Received ✓";if(note)note.textContent=ar?okAr:okEn;})
       .catch(function(){btn.disabled=false;btn.textContent=ar?"حاول مرة أخرى":"Try again";if(note)note.textContent=ar?"حدث خطأ ولم يُرسل طلبك. حاول مرة أخرى بعد قليل.":"Something went wrong and your request was not sent. Please try again in a moment.";});
