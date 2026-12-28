@@ -28,8 +28,8 @@ window.FADEPROOF_CONFIG = {
   polarCheckoutStarter: "",   /* Polar checkout link: Starter $19/month */
   polarCheckoutPro: "",       /* Polar checkout link: Pro $29/month */
   polarCheckoutFounding: "",  /* Polar checkout link: Founding Lifetime $149 */
-  emailCaptureEndpoint: "https://formsubmit.co/ajax/4fda8616d8f945546a1752eacac8378e",   /* Email form POST endpoint (e.g. Kit form action URL) */
-  reservationEndpoint: "https://formsubmit.co/ajax/4fda8616d8f945546a1752eacac8378e",    /* Founding reservation form POST endpoint (e.g. Kit/Tally/Formspree) */
+  emailCaptureEndpoint: "https://api.web3forms.com/submit",   /* Email form POST endpoint (e.g. Kit form action URL) */
+  reservationEndpoint: "https://api.web3forms.com/submit",    /* Founding reservation form POST endpoint (e.g. Kit/Tally/Formspree) */
   supportEmail: "",           /* e.g. support@yourdomain.com */
   analyticsSnippet: ""        /* Paste analytics snippet here only after privacy review */
 };
@@ -1227,7 +1227,7 @@ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var ar=document.documentElement.lang==="ar";
       btn.disabled=true;btn.textContent=ar?"جارٍ الإرسال…":"Sending…";
       var data={};new FormData(form).forEach(function(v,k){data[k]=v;});
-      fetch(endpoint,{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined,method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+      data.access_key="e400e19d-d6ce-4823-a716-94412963683e";fetch(endpoint,{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined,method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||j.success===false||j.success==="false")throw new Error(j.message||"failed");return j;});})
       .then(function(){form.reset();btn.textContent=ar?"تم الاستلام ✓":"Received ✓";if(note)note.textContent=ar?okAr:okEn;})
       .catch(function(){window.location.href="mailto:bodaalaa1712011@gmail.com?subject=FadeProof%20reservation&body="+encodeURIComponent(JSON.stringify(data));btn.disabled=false;btn.textContent=ar?"حاول مرة أخرى":"Try again";if(note)note.textContent=ar?"حدث خطأ ولم يُرسل طلبك. حاول مرة أخرى بعد قليل.":"Something went wrong and your request was not sent. Please try again in a moment.";});
