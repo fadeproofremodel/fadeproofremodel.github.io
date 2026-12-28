@@ -35,13 +35,14 @@ window.FADEPROOF_CONFIG = {
 };
 /* ================= END FADEPROOF CONFIG ================= */
 </script>
+<script>document.documentElement.classList.add("js");setTimeout(function(){document.querySelectorAll(".reveal").forEach(function(e){e.classList.add("in")})},2500);</script>
 <style>
 :root{--navy:#0e2a3f;--navy2:#123650;--deep:#081c2b;--amber:#f2a900;--amber2:#ffbf2e;--cream:#f6f1e7;--warm:#fffaf0;--card:#fff;--ink:#16283a;--muted:#5a6b7a;--line:#e0d7c4;--green:#067647;--red:#b42318;--soft:#fff6dd;--radius:22px;--shadow:0 24px 60px rgba(14,42,63,.16)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
 a{color:inherit}.wrap{max-width:1200px;margin:auto;padding:0 24px}
 ::selection{background:var(--amber);color:var(--deep)}
 /* scroll reveal */
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.22,.61,.21,1),transform .8s cubic-bezier(.22,.61,.21,1);transition-delay:var(--d,0s)}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.22,.61,.21,1),transform .8s cubic-bezier(.22,.61,.21,1);transition-delay:var(--d,0s)}
 .reveal.in{opacity:1;transform:none}
 /* nav — minimal, not fixed */
 .topbar{background:var(--cream);color:var(--navy)}
@@ -307,8 +308,8 @@ html[dir=rtl] .step-icon{float:left;margin:0 16px 10px 0}
 .step.active-step{border-color:var(--amber);box-shadow:0 34px 80px rgba(242,169,0,.35)}
 .step .s-num{transition:color .5s}
 .step.active-step .s-num{color:var(--amber);-webkit-text-stroke:2.5px var(--navy)}
-.step.reveal{transform:translateX(-72px)}
-.step:nth-child(even).reveal{transform:translateX(72px)}
+.js .step.reveal{transform:translateX(-72px)}
+.js .step:nth-child(even).reveal{transform:translateX(72px)}
 .step.reveal.in{transform:none}
 .step.reveal.in:hover{transform:translateY(-6px) rotate(-.4deg)}
 .step:nth-child(even).reveal.in:hover{transform:translateY(-6px) rotate(.4deg)}
@@ -376,11 +377,31 @@ html[dir=rtl] .opt-icon{float:right}
 .reserve-check input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
 .reserve-note{color:var(--muted);font-size:14px;margin:12px 0 0}
 @media(max-width:760px){.reserve-grid,.plan-choices{grid-template-columns:1fr}}
+
+/* mobile fixes 2026-12-28 */
+img,svg{max-width:100%}html,body{max-width:100%;overflow-x:hidden}
+.table-wrap{-webkit-overflow-scrolling:touch;max-width:100%}
+input,select,textarea{font-size:16px}
+@media(max-width:640px){
+ .wrap{padding:0 16px}
+ .topbar .wrap{min-height:68px;gap:10px}
+ .brand{font-size:16px;gap:8px}.logo{width:38px;height:38px}.logo img{width:38px!important;height:38px!important}
+ .nav{margin-left:auto;gap:8px}
+ .hero{padding-top:28px!important}.hero h1{font-size:clamp(42px,13vw,56px);line-height:1}
+ .hero p.lead{font-size:17px}.hero-actions .btn{flex:1 1 100%;min-height:50px}
+ .section-head h2{font-size:clamp(32px,10vw,42px)}
+ section{padding:56px 0}.card,.panel-card,.ba-card,.preview{padding:22px 18px}
+ .mock-bar{grid-template-columns:82px 1fr 58px;gap:8px}
+ .footer-brand{font-size:clamp(38px,12vw,56px);white-space:normal;word-break:break-word}
+ .reserve-card{padding:22px 16px}.btn{min-height:48px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.tab{flex:0 0 auto}
+ .result-row{flex-wrap:wrap}.big-result{font-size:26px}
+}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="wrap">
-<a class="brand" href="#top" aria-label="FadeProof Remodel home"><span class="logo" aria-hidden="true"><img src="logo.png?v=shield" alt="" width="46" height="46" style="width:46px;height:46px;border-radius:13px;display:block"></span><span>FadeProof<small>REMODEL</small></span></a>
+<a class="brand" href="#top" aria-label="FadeProof Remodel home"><span class="logo" aria-hidden="true"><img src="logo.png?v=shield-transparent-2" alt="" width="46" height="46" style="width:46px;height:46px;object-fit:contain;display:block"></span><span>FadeProof<small>REMODEL</small></span></a>
 <nav class="nav" aria-label="Main navigation"><a href="#fade">Where it fades</a><a href="#calculators">Free calculators</a><a href="#how">How it works</a><a href="#details">Features</a><a href="#pricing">Pricing</a><span class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" id="langAr">عربي</button><button type="button" id="langEn" class="active">EN</button></span><a class="btn btn-navy" href="#app">Try the demo</a></nav>
 </div></header>
 
@@ -665,18 +686,18 @@ html[dir=rtl] .opt-icon{float:right}
 </div></section>
 <section id="early-access"><div class="wrap">
 <div class="section-head reveal"><div class="eyebrow">Early access</div><h2>Get the free calculators<br>by email</h2><p>Join the launch list for the free margin calculators, the margin-fade checklist, and first access when accounts open. No spam, unsubscribe anytime.</p></div>
-<form id="emailCaptureForm" class="card reveal" method="post" action="" style="max-width:640px;margin:auto;padding:28px">
+<form id="emailCaptureForm" class="card reveal" method="post" action="https://formsubmit.co/4fda8616d8f945546a1752eacac8378e" style="max-width:640px;margin:auto;padding:28px">
 <label for="emailCaptureInput" style="font-weight:800">Email address</label>
 <input id="emailCaptureInput" name="email" type="email" required placeholder="you@company.com" autocomplete="email" style="width:100%;padding:14px 16px;margin:10px 0;border:2px solid var(--line);border-radius:14px;font-size:16px">
 <input type="hidden" name="_subject" value="FadeProof launch list signup"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
-<button id="emailCaptureBtn" class="btn btn-amber" type="submit" disabled style="width:100%">Join the launch list — coming soon</button>
-<p id="emailCaptureNote" style="color:var(--muted);font-size:14px;margin:12px 0 0">Email signup is not active yet. This form will only send your email after signup opens — nothing is collected right now.</p>
+<button id="emailCaptureBtn" class="btn btn-amber" type="submit" style="width:100%">Join the launch list</button>
+<p id="emailCaptureNote" style="color:var(--muted);font-size:14px;margin:12px 0 0">No spam. Unsubscribe anytime.</p>
 </form>
 </div></section>
 
 <section class="reserve-sec" id="reserve"><div class="wrap">
 <div class="section-head reveal"><div class="eyebrow">Founding access</div><h2>Reserve your<br>founding spot</h2><p>Tell us which plan you would buy. No payment is taken today — when checkout opens, we email your payment link first.</p></div>
-<form id="reservationForm" class="card reserve-card reveal" method="post" action="">
+<form id="reservationForm" class="card reserve-card reveal" method="post" action="https://formsubmit.co/4fda8616d8f945546a1752eacac8378e"
 <div class="reserve-grid">
 <div class="reserve-field"><label for="resName">Your name</label><input id="resName" name="name" type="text" required autocomplete="name" placeholder="Alex Morgan"></div>
 <div class="reserve-field"><label for="resEmail">Work email</label><input id="resEmail" name="email" type="email" required autocomplete="email" placeholder="you@company.com"></div>
@@ -694,8 +715,8 @@ html[dir=rtl] .opt-icon{float:right}
 <label class="reserve-check"><input type="checkbox" name="would_pay" value="yes" required><span>I would pay for the plan above when checkout opens. Email me the payment link.</span></label>
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
 <input type="hidden" name="_subject" value="FadeProof founding reservation"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
-<button id="reservationBtn" class="btn btn-amber" type="submit" disabled style="width:100%">Reserve my founding spot — form opening soon</button>
-<p id="reservationNote" class="reserve-note">Reservation form is not active yet — nothing is collected right now. No payment is taken today, and reserving never obligates you to buy.</p>
+<button id="reservationBtn" class="btn btn-amber" type="submit" style="width:100%">Reserve my founding spot</button>
+<p id="reservationNote" class="reserve-note">No payment is taken today, and reserving never obligates you to buy. We will email your payment link when checkout opens.</p>
 </form>
 </div></section>
 <section id="pricing"><div class="wrap">
@@ -1029,7 +1050,7 @@ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       });
     });
   }
-  const EXTRA_AR={"Main navigation":"التنقل الرئيسي","FadeProof Remodel home":"الصفحة الرئيسية FadeProof Remodel","Demo project snapshot":"لقطة من المشروع التجريبي","Margin fade causes":"أسباب تآكل الهامش","Project workspace":"مساحة عمل المشروع","Language / اللغة":"اللغة / Language","Loaded labor":"العمالة المحمّلة","EARLY ACCESS":"وصول مبكر","Pricing":"الأسعار","Start free with calculators. Founding Lifetime early access opens first; Starter and Pro subscriptions open when accounts launch.":"ابدأ مجانًا بالحاسبات. وصول المؤسسين مدى الحياة يفتح أولًا، واشتراكات Starter وPro تفتح عند إطلاق الحسابات.","Start Starter — coming soon":"ابدأ Starter — قريبًا","Start Pro — coming soon":"ابدأ Pro — قريبًا","Get Founding Lifetime — coming soon":"احصل على وصول المؤسسين — قريبًا","Start Starter":"ابدأ Starter","Start Pro":"ابدأ Pro","Get Founding Lifetime":"احصل على وصول المؤسسين","Early access":"الوصول المبكر","Get the free calculators":"احصل على الحاسبات المجانية","by email":"بالبريد الإلكتروني","Join the launch list for the free margin calculators, the margin-fade checklist, and first access when accounts open. No spam, unsubscribe anytime.":"انضم لقائمة الإطلاق للحصول على حاسبات الهامش المجانية وقائمة فحص تآكل الهامش وأولوية الوصول عند فتح الحسابات. بدون إزعاج، ويمكنك إلغاء الاشتراك في أي وقت.","Email address":"البريد الإلكتروني","Join the launch list — coming soon":"انضم لقائمة الإطلاق — قريبًا","Join the launch list":"انضم لقائمة الإطلاق","Email signup is not active yet. This form will only send your email after signup opens — nothing is collected right now.":"التسجيل بالبريد غير مفعّل بعد. هذا النموذج سيرسل بريدك فقط بعد فتح التسجيل — لا يتم جمع أي شيء الآن.","Thanks — you are on the list.":"شكرًا — تمت إضافتك للقائمة.","Early access · Demo data stays in your browser":"وصول مبكر · بيانات التجربة تبقى في متصفحك","Privacy":"الخصوصية","Terms":"الشروط","Refund policy":"سياسة الاسترداد","Support email coming soon":"بريد الدعم قريبًا","Support:":"الدعم:","Founding access":"وصول المؤسسين","Reserve your":"احجز مكانك","founding spot":"كمؤسس","Tell us which plan you would buy. No payment is taken today — when checkout opens, we email your payment link first.":"قل لنا أي خطة ستشتريها. لا يتم أخذ أي دفع اليوم — عندما يفتح الدفع، سنرسل لك لينك الدفع أولًا بالبريد.","Your name":"اسمك","Work email":"بريد العمل","Company":"الشركة","City and state":"المدينة والولاية","Kitchen/bath projects per year":"مشاريع المطابخ/الحمامات سنويًا","Choose a range":"اختر نطاقًا","1–5 projects":"1–5 مشاريع","6–12 projects":"6–12 مشروعًا","13–25 projects":"13–25 مشروعًا","26+ projects":"26+ مشروعًا","Team size":"حجم الفريق","Choose team size":"اختر حجم الفريق","Just me":"أنا فقط","2–5 people":"2–5 أشخاص","6–10 people":"6–10 أشخاص","11+ people":"11+ شخصًا","Which plan would you buy?":"أي خطة ستشتري؟","Founding Lifetime — $149":"التأسيسية مدى الحياة — 149 دولارًا","One-time early access, Pro features for life":"وصول مبكر بدفعة واحدة، مميزات Pro مدى الحياة","Pro — $29/month":"Pro — 29 دولارًا/شهر","Unlimited projects and fade alerts":"مشاريع غير محدودة وتنبيهات تآكل الهامش","Starter — $19/month":"Starter — 19 دولارًا/شهر","Up to 5 active projects":"حتى 5 مشاريع نشطة","I would pay for the plan above when checkout opens. Email me the payment link.":"سأدفع مقابل الخطة أعلاه عندما يفتح الدفع. أرسلوا لي لينك الدفع بالبريد.","Reserve my founding spot — form opening soon":"احجز مكاني كمؤسس — النموذج يفتح قريبًا","Reserve my founding spot":"احجز مكاني كمؤسس","Reservation form is not active yet — nothing is collected right now. No payment is taken today, and reserving never obligates you to buy.":"نموذج الحجز غير مفعّل بعد — لا يتم جمع أي شيء الآن. لا يتم أخذ أي دفع اليوم، والحجز لا يلزمك بالشراء أبدًا.","No payment is taken today. We will email your payment link when checkout opens.":"لا يتم أخذ أي دفع اليوم. سنرسل لينك الدفع بالبريد عندما يفتح الدفع.","Alex Morgan":"مثال: أحمد محمد","Morgan Kitchen & Bath":"مثال: شركة مطابخ وحمامات","Austin, TX":"مثال: أوستن، تكساس"};
+  const EXTRA_AR={"Main navigation":"التنقل الرئيسي","FadeProof Remodel home":"الصفحة الرئيسية FadeProof Remodel","Demo project snapshot":"لقطة من المشروع التجريبي","Margin fade causes":"أسباب تآكل الهامش","Project workspace":"مساحة عمل المشروع","Language / اللغة":"اللغة / Language","Loaded labor":"العمالة المحمّلة","EARLY ACCESS":"وصول مبكر","Pricing":"الأسعار","Start free with calculators. Founding Lifetime early access opens first; Starter and Pro subscriptions open when accounts launch.":"ابدأ مجانًا بالحاسبات. وصول المؤسسين مدى الحياة يفتح أولًا، واشتراكات Starter وPro تفتح عند إطلاق الحسابات.","Start Starter — coming soon":"ابدأ Starter — قريبًا","Start Pro — coming soon":"ابدأ Pro — قريبًا","Get Founding Lifetime — coming soon":"احصل على وصول المؤسسين — قريبًا","Start Starter":"ابدأ Starter","Start Pro":"ابدأ Pro","Get Founding Lifetime":"احصل على وصول المؤسسين","Early access":"الوصول المبكر","Get the free calculators":"احصل على الحاسبات المجانية","by email":"بالبريد الإلكتروني","Join the launch list for the free margin calculators, the margin-fade checklist, and first access when accounts open. No spam, unsubscribe anytime.":"انضم لقائمة الإطلاق للحصول على حاسبات الهامش المجانية وقائمة فحص تآكل الهامش وأولوية الوصول عند فتح الحسابات. بدون إزعاج، ويمكنك إلغاء الاشتراك في أي وقت.","Email address":"البريد الإلكتروني","Join the launch list — coming soon":"انضم لقائمة الإطلاق — قريبًا","Join the launch list":"انضم لقائمة الإطلاق","No spam. Unsubscribe anytime.":"التسجيل بالبريد غير مفعّل بعد. هذا النموذج سيرسل بريدك فقط بعد فتح التسجيل — لا يتم جمع أي شيء الآن.","Thanks — you are on the list.":"شكرًا — تمت إضافتك للقائمة.","Early access · Demo data stays in your browser":"وصول مبكر · بيانات التجربة تبقى في متصفحك","Privacy":"الخصوصية","Terms":"الشروط","Refund policy":"سياسة الاسترداد","Support email coming soon":"بريد الدعم قريبًا","Support:":"الدعم:","Founding access":"وصول المؤسسين","Reserve your":"احجز مكانك","founding spot":"كمؤسس","Tell us which plan you would buy. No payment is taken today — when checkout opens, we email your payment link first.":"قل لنا أي خطة ستشتريها. لا يتم أخذ أي دفع اليوم — عندما يفتح الدفع، سنرسل لك لينك الدفع أولًا بالبريد.","Your name":"اسمك","Work email":"بريد العمل","Company":"الشركة","City and state":"المدينة والولاية","Kitchen/bath projects per year":"مشاريع المطابخ/الحمامات سنويًا","Choose a range":"اختر نطاقًا","1–5 projects":"1–5 مشاريع","6–12 projects":"6–12 مشروعًا","13–25 projects":"13–25 مشروعًا","26+ projects":"26+ مشروعًا","Team size":"حجم الفريق","Choose team size":"اختر حجم الفريق","Just me":"أنا فقط","2–5 people":"2–5 أشخاص","6–10 people":"6–10 أشخاص","11+ people":"11+ شخصًا","Which plan would you buy?":"أي خطة ستشتري؟","Founding Lifetime — $149":"التأسيسية مدى الحياة — 149 دولارًا","One-time early access, Pro features for life":"وصول مبكر بدفعة واحدة، مميزات Pro مدى الحياة","Pro — $29/month":"Pro — 29 دولارًا/شهر","Unlimited projects and fade alerts":"مشاريع غير محدودة وتنبيهات تآكل الهامش","Starter — $19/month":"Starter — 19 دولارًا/شهر","Up to 5 active projects":"حتى 5 مشاريع نشطة","I would pay for the plan above when checkout opens. Email me the payment link.":"سأدفع مقابل الخطة أعلاه عندما يفتح الدفع. أرسلوا لي لينك الدفع بالبريد.","Reserve my founding spot — form opening soon":"احجز مكاني كمؤسس — النموذج يفتح قريبًا","Reserve my founding spot":"احجز مكاني كمؤسس","No payment is taken today, and reserving never obligates you to buy. We will email your payment link when checkout opens.":"نموذج الحجز غير مفعّل بعد — لا يتم جمع أي شيء الآن. لا يتم أخذ أي دفع اليوم، والحجز لا يلزمك بالشراء أبدًا.","No payment is taken today. We will email your payment link when checkout opens.":"لا يتم أخذ أي دفع اليوم. سنرسل لينك الدفع بالبريد عندما يفتح الدفع.","Alex Morgan":"مثال: أحمد محمد","Morgan Kitchen & Bath":"مثال: شركة مطابخ وحمامات","Austin, TX":"مثال: أوستن، تكساس"};
   Object.assign(DEMO_AR,EXTRA_AR);
   function applyLang(lang){
     LANG=lang;
