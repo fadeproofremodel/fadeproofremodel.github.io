@@ -397,7 +397,7 @@ input,select,textarea{font-size:16px}
  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.tab{flex:0 0 auto}
  .result-row{flex-wrap:wrap}.big-result{font-size:26px}
 }
-@media(max-width:900px){.blob,.tape-wrap{display:none!important}*{transition:none!important}.hero>*{opacity:1!important}.marquee{transform:none}.mock{transform:none!important}}/*mobile-lite*/@media(max-width:900px){[class*=hero]{opacity:1!important}}@media(max-width:900px){html,body{overflow-x:hidden!important;max-width:100vw}.wrap{padding:0 16px;max-width:100vw}.hero h1{font-size:44px!important}.hero::before{display:none}.marquee{max-width:100vw}.mock,.scene-card,.card{max-width:100%}.topbar .wrap{flex-wrap:wrap}img,svg{max-width:100%}}/*rtl-mobile-fix*/@media(max-width:900px){.blob{display:none!important}body{position:relative;width:100%}.marquee{transform:none;max-width:100vw}}/*marquee-fix*/@media(max-width:900px){section,header,footer{overflow:hidden!important;max-width:100vw}.tape{opacity:.5}}/*overflow2*/</style>
+@media(max-width:900px){.blob,.tape-wrap{display:none!important}*{transition:none!important}.hero>*{opacity:1!important}.marquee{transform:none}.mock{transform:none!important}}/*mobile-lite*/@media(max-width:900px){[class*=hero]{opacity:1!important}}@media(max-width:900px){html,body{overflow-x:hidden!important;max-width:100vw}.wrap{padding:0 16px;max-width:100vw}.hero h1{font-size:44px!important}.hero::before{display:none}.marquee{max-width:100vw}.mock,.scene-card,.card{max-width:100%}.topbar .wrap{flex-wrap:wrap}img,svg{max-width:100%}}/*rtl-mobile-fix*/@media(max-width:900px){.blob{display:none!important}body{position:relative;width:100%}.marquee{transform:none;max-width:100vw}}/*marquee-fix*/@media(max-width:900px){section,header,footer{overflow:hidden!important;max-width:100vw}.tape{opacity:.5}}/*overflow2*/.reserve-check{color:#16283a!important}.reserve-card label{color:#16283a}@media(max-width:900px){.tape-wrap{display:block!important}.tape{opacity:.6!important}}/*fix2*/</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap">
@@ -1233,10 +1233,10 @@ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       .catch(function(){btn.disabled=false;btn.textContent=ar?"حاول مرة أخرى":"Try again";if(note)note.textContent=ar?"حدث خطأ ولم يُرسل طلبك. حاول مرة أخرى بعد قليل.":"Something went wrong and your request was not sent. Please try again in a moment.";});
     });
   }
-  ajaxForm(document.getElementById("reservationForm"),(c.reservationEndpoint||"").trim(),"reservationBtn","reservationNote",
+  void(document.getElementById("reservationForm"),(c.reservationEndpoint||"").trim(),"reservationBtn","reservationNote",
     "Reservation received. No payment was taken today — we will email your payment link when checkout opens. Reserving never obligates you to buy.",
     "تم استلام حجزك. لم يُخصم أي مبلغ اليوم — سنرسل لك رابط الدفع بالبريد عند فتح الدفع. الحجز لا يلزمك بالشراء أبدًا.");
-  ajaxForm(document.getElementById("emailCaptureForm"),(c.emailCaptureEndpoint||"").trim(),"emailCaptureBtn","emailCaptureNote",
+  void(document.getElementById("emailCaptureForm"),(c.emailCaptureEndpoint||"").trim(),"emailCaptureBtn","emailCaptureNote",
     "You are on the launch list. No spam, unsubscribe anytime.","تمت إضافتك لقائمة الإطلاق. بدون إزعاج، ويمكنك إلغاء الاشتراك في أي وقت.");
   var rn2=document.getElementById("reservationNote");
   if(rn2&&/^https:\/\//.test((c.reservationEndpoint||"").trim()))rn2.textContent="No payment is taken today. We will email your payment link when checkout opens. Reserving never obligates you to buy.";
