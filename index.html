@@ -1,0 +1,1220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FadeProof Remodel — Founding access reservation</title>
+<meta name="description" content="Reserve founding access to FadeProof Remodel, margin-fade control for US kitchen and bath remodelers. No payment taken today.">
+<link rel="canonical" href="https://YOUR-DOMAIN.example/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FadeProof Remodel">
+<meta property="og:title" content="FadeProof Remodel — Bid the margin. Keep the margin.">
+<meta property="og:description" content="Margin-fade control for US kitchen and bath remodelers: estimates, allowances, change orders, loaded labor and budget vs actual.">
+<meta property="og:url" content="https://YOUR-DOMAIN.example/">
+<meta property="og:image" content="https://YOUR-DOMAIN.example/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FadeProof Remodel — Bid the margin. Keep the margin.">
+<meta name="twitter:description" content="See margin fade before it eats the job. Free calculators for kitchen and bath remodelers.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN.example/favicon.png">
+<script>
+/* ============================================================
+   FADEPROOF CONFIG — EDIT ONLY THIS SECTION BEFORE LAUNCH
+   Fill a value to activate that feature. Empty = stays disabled.
+   Never paste passwords or secret API keys here (public page).
+   ============================================================ */
+window.FADEPROOF_CONFIG = {
+  polarCheckoutStarter: "",   /* Polar checkout link: Starter $19/month */
+  polarCheckoutPro: "",       /* Polar checkout link: Pro $29/month */
+  polarCheckoutFounding: "",  /* Polar checkout link: Founding Lifetime $149 */
+  emailCaptureEndpoint: "",   /* Email form POST endpoint (e.g. Kit form action URL) */
+  reservationEndpoint: "",    /* Founding reservation form POST endpoint (e.g. Kit/Tally/Formspree) */
+  supportEmail: "",           /* e.g. support@yourdomain.com */
+  analyticsSnippet: ""        /* Paste analytics snippet here only after privacy review */
+};
+/* ================= END FADEPROOF CONFIG ================= */
+</script>
+<style>
+:root{--navy:#0e2a3f;--navy2:#123650;--deep:#081c2b;--amber:#f2a900;--amber2:#ffbf2e;--cream:#f6f1e7;--warm:#fffaf0;--card:#fff;--ink:#16283a;--muted:#5a6b7a;--line:#e0d7c4;--green:#067647;--red:#b42318;--soft:#fff6dd;--radius:22px;--shadow:0 24px 60px rgba(14,42,63,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
+a{color:inherit}.wrap{max-width:1200px;margin:auto;padding:0 24px}
+::selection{background:var(--amber);color:var(--deep)}
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.22,.61,.21,1),transform .8s cubic-bezier(.22,.61,.21,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+/* nav — minimal, not fixed */
+.topbar{background:var(--cream);color:var(--navy)}
+.topbar .wrap{display:flex;align-items:center;gap:22px;min-height:84px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.02em;text-decoration:none;font-size:20px}
+.brand small{display:block;font-size:10px;letter-spacing:.42em;color:var(--muted);font-weight:800}
+.logo{width:46px;height:46px;border-radius:13px;background:var(--navy);display:grid;place-items:center;flex:0 0 auto;transition:transform .35s}
+.brand:hover .logo{transform:rotate(-6deg) scale(1.05)}
+.nav{margin-left:auto;display:flex;gap:26px;align-items:center;font-size:15px;font-weight:650}
+.nav a{text-decoration:none;color:var(--navy);position:relative}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-5px;height:3px;width:0;background:var(--amber);border-radius:3px;transition:width .3s}
+.nav a:not(.btn):hover::after{width:100%}
+.btn{border:0;border-radius:999px;padding:13px 24px;font-weight:850;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;transition:transform .25s,background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-amber{background:var(--amber);color:#241a00;box-shadow:0 12px 28px rgba(242,169,0,.35)}
+.btn-amber:hover{background:var(--amber2)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2)}
+.btn-outline{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn-light{background:#eef3f7;color:var(--navy)}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+/* hero — cinematic scene */
+.hero{background:var(--cream);padding:56px 0 0;position:relative;overflow:hidden}
+.hero::before{content:"35%";position:absolute;right:-30px;top:-70px;font-size:clamp(200px,30vw,420px);font-weight:950;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(14,42,63,.10);pointer-events:none;line-height:1}
+.eyebrow{color:#b57d00;font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+.hero h1{font-size:clamp(56px,10.5vw,138px);line-height:.94;letter-spacing:-.05em;margin:18px 0 26px;color:var(--navy);font-weight:950;position:relative;z-index:2}
+.hero h1 .hl{color:var(--amber);position:relative;white-space:nowrap}
+.hero h1 .hl svg{position:absolute;left:0;bottom:-.08em;width:100%;height:.16em}
+.hero h1 .hl path{stroke:var(--navy);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.2s .7s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero p.lead{font-size:clamp(18px,2.4vw,23px);color:#3d5265;max-width:680px;margin:0 0 32px;position:relative;z-index:2}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:2}
+.hero-note{color:var(--muted);font-size:14px;margin-top:18px;position:relative;z-index:2}
+.draft{display:inline-block;background:#ffe9b0;color:#7a5600;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:900;letter-spacing:.06em}
+/* dashboard mock */
+.mock{margin:64px auto -10px;max-width:1040px;background:var(--navy);border-radius:28px 28px 0 0;padding:26px 28px 34px;color:#fff;box-shadow:var(--shadow);position:relative;z-index:2;will-change:transform}
+.mock-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:18px;margin-bottom:20px}
+.mock-top h2{margin:0;font-size:clamp(20px,3vw,28px);letter-spacing:-.02em}
+.mock-top p{margin:2px 0 0;color:#a9bfd1;font-size:14px}
+.live-dot{display:inline-flex;align-items:center;gap:8px;background:rgba(242,169,0,.16);color:var(--amber2);border:1px solid rgba(242,169,0,.45);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:850}
+.live-dot i{width:9px;height:9px;border-radius:50%;background:var(--amber);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mini{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;transition:transform .3s,background .3s}
+.mini:hover{transform:translateY(-4px);background:rgba(255,255,255,.12)}
+.mini span{display:block;color:#a9bfd1;font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.07em}
+.mini strong{font-size:clamp(22px,3.4vw,32px);letter-spacing:-.03em}
+.mock-bars{margin-top:20px;display:grid;gap:12px}
+.mock-bar{display:grid;grid-template-columns:130px 1fr 76px;gap:14px;align-items:center;font-size:13px;color:#c8d6e2}
+.track{height:12px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--amber),var(--amber2));transition:width 1.4s cubic-bezier(.22,.61,.21,1)}
+.mock.in .track i{width:var(--w)}
+.track i.red{background:linear-gradient(90deg,#e4572e,#f2a900)}
+.alert{margin-top:20px;background:#fff3d6;color:#6b4a00;border-radius:14px;padding:14px 18px;font-weight:750}
+/* marquee */
+.marquee{background:var(--navy);color:var(--cream);overflow:hidden;padding:20px 0;transform:rotate(-1.1deg) scale(1.02);margin:36px 0 8px}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 26s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{font-size:clamp(20px,3vw,30px);font-weight:900;letter-spacing:-.02em;padding:0 22px;white-space:nowrap}
+.marquee b{color:var(--amber);font-weight:900}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:96px 0}
+.section-head{max-width:820px;margin-bottom:44px}
+.section-head h2{font-size:clamp(38px,6vw,68px);letter-spacing:-.045em;line-height:1.02;margin:12px 0 16px;color:var(--navy);font-weight:950}
+.section-head p{color:var(--muted);margin:0;font-size:18px}
+/* selector */
+.selector-sec{background:var(--warm)}
+.selector{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.fade-opt{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:2px solid var(--line);padding:24px 6px;cursor:pointer;font:inherit;color:#93a5b4;transition:color .3s,padding-left .3s}
+.fade-opt strong{display:block;font-size:clamp(26px,4vw,42px);letter-spacing:-.035em;font-weight:950;line-height:1.05}
+.fade-opt small{font-size:15px;font-weight:650}
+.fade-opt:hover{color:var(--navy);padding-left:16px}
+.fade-opt.active{color:var(--navy);padding-left:16px}
+.fade-opt.active strong{color:var(--amber);-webkit-text-stroke:0}
+.fade-opt .num{font-size:14px;font-weight:900;color:#b57d00;letter-spacing:.14em}
+.preview{background:var(--navy);color:#fff;border-radius:26px;padding:34px;box-shadow:var(--shadow);position:sticky;top:28px;transition:opacity .28s,transform .28s;min-height:420px}
+.preview.swap{opacity:0;transform:translateY(14px)}
+.preview .pv-num{font-size:84px;font-weight:950;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px var(--amber);line-height:1}
+.preview h3{font-size:30px;letter-spacing:-.03em;margin:14px 0 10px}
+.preview p{color:#c8d6e2;margin:0 0 20px}
+.preview .pv-fix{background:rgba(242,169,0,.14);border:1px solid rgba(242,169,0,.4);border-radius:16px;padding:16px 18px}
+.preview .pv-fix b{color:var(--amber2)}
+.pv-meter{height:14px;background:rgba(255,255,255,.13);border-radius:999px;overflow:hidden;margin:22px 0 8px}
+.pv-meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e4572e,var(--amber));transition:width .7s cubic-bezier(.22,.61,.21,1)}
+.pv-label{display:flex;justify-content:space-between;font-size:13px;color:#a9bfd1;font-weight:750}
+/* calculators */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:0 10px 34px rgba(14,42,63,.07);transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:24px;letter-spacing:-.025em;color:var(--navy)}.card p{color:var(--muted)}
+.field{margin:16px 0}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px;color:var(--navy)}
+.input,select.input{width:100%;border:1.5px solid #d5cdb8;border-radius:13px;padding:12px 14px;font:inherit;background:#fff;color:var(--ink);transition:border-color .25s,box-shadow .25s}
+.input:focus{outline:none;border-color:var(--amber);box-shadow:0 0 0 4px rgba(242,169,0,.28)}
+.result{background:var(--soft);border:1px solid #f0d48a;border-radius:16px;padding:18px;margin-top:18px}
+.result-row{display:flex;justify-content:space-between;gap:16px;padding:6px 0;align-items:baseline}
+.result-row strong{white-space:nowrap;color:var(--navy)}.big-result{font-size:32px;font-weight:950;letter-spacing:-.035em}
+/* dark how-it-works with descending tape strip */
+.how{background:var(--deep);color:#fff;position:relative;overflow:hidden;padding:110px 0 120px}
+.how .section-head h2{color:#fff}.how .section-head p{color:#a9bfd1}
+.how .eyebrow{color:var(--amber2)}
+.tape-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.tape{position:absolute;left:50%;top:-6%;width:min(1100px,130vw);height:112%;transform:translateX(-50%);will-change:transform}
+.steps{position:relative;z-index:2;display:grid;gap:72px}
+.step{background:rgba(255,255,255,.97);color:var(--ink);border-radius:26px;padding:34px 38px;width:min(560px,88%);box-shadow:0 30px 70px rgba(0,0,0,.4);position:relative;transition:transform .35s}
+.step:hover{transform:translateY(-6px) rotate(-.4deg)}
+.step:nth-child(even){margin-left:auto}
+.step:nth-child(even):hover{transform:translateY(-6px) rotate(.4deg)}
+.step .s-num{font-size:clamp(64px,9vw,104px);font-weight:950;letter-spacing:-.05em;line-height:.9;color:transparent;-webkit-text-stroke:2.5px var(--amber)}
+.step h3{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.03em;margin:10px 0 10px;color:var(--navy)}
+.step p{color:var(--muted);margin:0;font-size:17px}
+.step .s-tag{display:inline-block;margin-top:18px;background:var(--soft);border:1px solid #f0d48a;color:#7a5600;font-weight:850;font-size:13px;border-radius:999px;padding:5px 14px}
+/* app demo */
+.app-shell{background:#eef2f5;border-top:1px solid var(--line)}
+.app-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:26px 0}
+.kpi{background:var(--navy);color:#fff;border-radius:20px;padding:22px;transition:transform .3s}
+.kpi:hover{transform:translateY(-4px)}
+.kpi:nth-child(2),.kpi:nth-child(3){background:#fff;color:var(--ink);border:1px solid var(--line)}
+.kpi:nth-child(4){background:#fff3d6;color:#5f4300;border:1px solid #f0d48a}
+.kpi span{font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.kpi strong{display:block;font-size:32px;letter-spacing:-.04em;margin:6px 0}.kpi small{opacity:.8}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.tab{border:1.5px solid #cbd5df;background:#fff;border-radius:999px;padding:10px 18px;font-weight:850;cursor:pointer;font:inherit;transition:all .25s}
+.tab:hover{border-color:var(--navy);transform:translateY(-2px)}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{display:none}.panel.active{display:block;animation:panelIn .45s cubic-bezier(.22,.61,.21,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.panel-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.panel-head h3{margin:0;font-size:26px;letter-spacing:-.03em;color:var(--navy)}
+.panel-head p{margin:6px 0 0;color:var(--muted);max-width:720px}
+.table-wrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:820px;background:#fff}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;background:#f8fafc}
+th,td{padding:10px;border-bottom:1px solid #edf1f5;vertical-align:middle}
+tbody tr{transition:background .2s}tbody tr:hover{background:#fffaf0}
+td.num,th.num{text-align:right}
+.cell-input{width:100%;min-width:92px;border:1px solid transparent;border-radius:9px;padding:7px 8px;font:inherit;background:#fffdf4;transition:border-color .2s,background .2s}
+.cell-input:hover,.cell-input:focus{border-color:var(--amber);outline:none;background:#fff}
+.cell-input[type=number]{text-align:right}
+.remove{border:0;background:#fff1f0;color:var(--red);width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:900;transition:transform .2s}
+.remove:hover{transform:scale(1.15) rotate(90deg)}
+.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.total-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px}
+.total-box span{display:block;color:var(--muted);font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.06em}
+.total-box strong{font-size:22px;color:var(--navy)}
+.settings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.status{display:inline-flex;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:850}
+.status.ok{background:#e6f4ea;color:var(--green)}.status.warn{background:#fff1f0;color:var(--red)}.status.wait{background:#fff3d6;color:#7a5600}
+.bar{height:9px;background:#e8edf2;border-radius:999px;overflow:hidden;min-width:110px}
+.bar i{display:block;height:100%;background:var(--amber);border-radius:999px;transition:width .6s}
+.bar.over i{background:var(--red)}
+/* pricing */
+.price-card{position:relative}
+.price-card.featured{border:2.5px solid var(--amber);box-shadow:var(--shadow);background:var(--warm)}
+.badge{position:absolute;top:-14px;left:24px;background:var(--amber);color:#241a00;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:950;letter-spacing:.05em}
+.price{font-size:54px;font-weight:950;letter-spacing:-.05em;color:var(--navy)}
+.price small{font-size:16px;color:var(--muted);letter-spacing:0}
+.checklist{list-style:none;padding:0;margin:18px 0}
+.checklist li{padding:7px 0 7px 28px;position:relative}
+.checklist li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:950}
+.math-note{background:#eef3f7;border-radius:16px;padding:20px;color:#33475b;margin-top:24px}
+/* faq */
+.faq-sec{background:var(--warm)}
+.faq{max-width:860px}
+.faq details{border-bottom:2px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;font-size:clamp(19px,2.6vw,25px);font-weight:900;letter-spacing:-.02em;color:var(--navy);padding:20px 40px 20px 4px;position:relative;list-style:none;transition:color .25s,padding-left .25s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:30px;color:var(--amber);transition:transform .35s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq summary:hover{color:#b57d00;padding-left:12px}
+.faq details p{color:var(--muted);margin:0 4px 22px;font-size:17px;max-width:720px;animation:panelIn .4s}
+/* footer */
+.footer{background:var(--deep);color:#a9bfd1;padding:80px 0 40px;overflow:hidden}
+.footer-brand{font-size:clamp(52px,11vw,150px);font-weight:950;letter-spacing:-.05em;line-height:.95;color:#fff;white-space:nowrap}
+.footer-brand b{color:var(--amber)}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:36px;border-top:1px solid rgba(255,255,255,.14);padding-top:26px;font-size:14px}
+@media(max-width:900px){
+  .grid2,.grid3,.selector{grid-template-columns:1fr}
+  .preview{position:static}
+  .kpis{grid-template-columns:1fr 1fr}.totals{grid-template-columns:1fr 1fr}.settings-grid{grid-template-columns:1fr}
+  .mini-grid{grid-template-columns:1fr 1fr}
+  .nav a:not(.btn){display:none}
+  section{padding:64px 0}
+  .step{width:calc(100% - 34px);margin-left:34px}
+  .step:nth-child(even){margin-left:34px}
+  .tape{left:26px;transform:none;width:150px;opacity:.85}
+  .mock-bar{grid-template-columns:96px 1fr 64px}
+}
+@media(max-width:560px){.kpis,.totals{grid-template-columns:1fr}.brand{font-size:17px}.btn{padding:11px 18px}.mock{padding:20px 16px 26px}.step{padding:26px 22px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+  .hero h1 .hl path{stroke-dashoffset:0}
+}
+@media print{
+  .topbar,.hero,.marquee,.selector-sec,.how,.faq-sec,.footer,.toolbar,.tabs,.no-print{display:none!important}
+  body{background:#fff}section{padding:18px 0}
+  .panel{display:block!important;margin-bottom:22px}.panel-card{box-shadow:none}
+  .app-shell{background:#fff;border:0}.reveal{opacity:1;transform:none}
+}
+
+/* language toggle + RTL */
+.lang-toggle{display:inline-flex;background:var(--navy);border-radius:999px;padding:4px;gap:2px;box-shadow:0 10px 24px rgba(14,42,63,.25)}
+.lang-toggle button{border:0;background:transparent;color:#c8d6e2;font:inherit;font-weight:900;padding:8px 16px;border-radius:999px;cursor:pointer;transition:all .25s}
+.lang-toggle button.active{background:var(--amber);color:#241a00}
+.lang-toggle button:hover{color:#fff}.lang-toggle button.active:hover{color:#241a00}
+html[dir=rtl] body{font-family:"Segoe UI",Tahoma,Arial,ui-sans-serif,system-ui,sans-serif}
+html[dir=rtl] body *:not(.brand):not(.brand *):not(.footer-brand):not(.footer-brand *){letter-spacing:normal!important}
+html[dir=rtl] .nav{margin-left:0;margin-right:auto}
+html[dir=rtl] .fade-opt{text-align:right}
+html[dir=rtl] .fade-opt:hover,html[dir=rtl] .fade-opt.active{padding-left:6px;padding-right:16px}
+html[dir=rtl] .step:nth-child(even){margin-left:0;margin-right:auto}
+html[dir=rtl] .checklist li{padding:7px 28px 7px 0}
+html[dir=rtl] .checklist li:before{left:auto;right:0}
+html[dir=rtl] .badge{left:auto;right:24px}
+html[dir=rtl] .faq summary{padding:20px 4px 20px 40px}
+html[dir=rtl] .faq summary::after{right:auto;left:8px}
+html[dir=rtl] .faq summary:hover{padding-left:4px;padding-right:12px}
+html[dir=rtl] th,html[dir=rtl] td{text-align:right}
+html[dir=rtl] td.num,html[dir=rtl] th.num{text-align:left}
+html[dir=rtl] .cell-input[type=number]{text-align:left}
+html[dir=rtl] .marquee{direction:ltr}
+html[dir=rtl] .hero::before{right:auto;left:-30px}
+html[dir=rtl] .price,.big-result,.kpi strong,.mini strong,.total-box strong{unicode-bidi:plaintext}
+@media(max-width:900px){html[dir=rtl] .step,html[dir=rtl] .step:nth-child(even){margin-left:0;margin-right:34px}html[dir=rtl] .tape{left:auto;right:26px}}
+/* icons + scenes */
+.icon-badge{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:17px;background:var(--soft);border:1px solid #f0d48a;margin-bottom:16px;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.icon-badge .ic{width:36px;height:36px}
+.card:hover .icon-badge,.step:hover .icon-badge{transform:translateY(-4px) rotate(-5deg) scale(1.07)}
+.step-icon{float:right;margin:0 0 10px 16px}
+html[dir=rtl] .step-icon{float:left;margin:0 16px 10px 0}
+.opt-icon{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff;border:1.5px solid var(--line);vertical-align:middle;margin-inline-end:14px;transition:all .3s}
+.opt-icon .ic{width:30px;height:30px}
+.fade-opt.active .opt-icon{background:var(--amber);border-color:var(--amber);transform:rotate(-6deg) scale(1.08)}
+.hero-scenes{display:grid;grid-template-columns:1.25fr .95fr;gap:18px;margin:44px auto 0;max-width:1040px;position:relative;z-index:2}
+.scene-card{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);position:relative;background:#fff;transition:transform .4s}
+.scene-card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.scene-card:nth-child(2):hover{transform:translateY(-6px) rotate(.5deg)}
+.scene-svg{display:block;width:100%;height:auto}
+.scene-label{position:absolute;bottom:14px;inset-inline-start:14px;background:var(--navy);color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:6px 16px}
+.pendant{transform-origin:170px 8px;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.steam path{animation:steam 2.6s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1.1s}
+@keyframes steam{0%,100%{opacity:.25;transform:translateY(3px)}50%{opacity:1;transform:translateY(-4px)}}
+.drops path{animation:drop 1.5s ease-in infinite}
+.drops path:nth-child(2){animation-delay:.3s}.drops path:nth-child(3){animation-delay:.6s}.drops path:nth-child(4){animation-delay:.45s}.drops path:nth-child(5){animation-delay:.8s}
+@keyframes drop{0%{opacity:0;transform:translateY(-7px)}45%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+@media(max-width:900px){.hero-scenes{grid-template-columns:1fr}}
+/* strip scroll-draw */
+#tapeMain,#tapeEdge{stroke-dasharray:9999;stroke-dashoffset:9999}
+.tape-head{position:absolute;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9b0,var(--amber) 55%,#c98500);box-shadow:0 0 0 7px rgba(242,169,0,.28),0 0 34px 12px rgba(242,169,0,.65);transform:translate(-50%,-50%);opacity:0;pointer-events:none;z-index:1}
+.tape-head::after{content:"";position:absolute;inset:-13px;border-radius:50%;border:2px solid rgba(242,169,0,.55);animation:headPulse 1.7s ease-out infinite}
+@keyframes headPulse{from{transform:scale(.55);opacity:1}to{transform:scale(1.25);opacity:0}}
+.tape-frame{opacity:0;transition:opacity .5s}
+.tape-frame .frame-inner{transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+.tape-frame.on{opacity:1}.tape-frame.on .frame-inner{transform:scale(1)}
+.tape-tick{opacity:0;transition:opacity .35s}
+.tape-tick.on{opacity:.5}
+.step{border:3px solid transparent}
+.step.active-step{border-color:var(--amber);box-shadow:0 34px 80px rgba(242,169,0,.35)}
+.step .s-num{transition:color .5s}
+.step.active-step .s-num{color:var(--amber);-webkit-text-stroke:2.5px var(--navy)}
+.step.reveal{transform:translateX(-72px)}
+.step:nth-child(even).reveal{transform:translateX(72px)}
+.step.reveal.in{transform:none}
+.step.reveal.in:hover{transform:translateY(-6px) rotate(-.4deg)}
+.step:nth-child(even).reveal.in:hover{transform:translateY(-6px) rotate(.4deg)}
+@media(max-width:900px){.tape-frames,.tape-ticks{display:none}}
+/* more motion */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .55s ease;pointer-events:none}
+.btn:hover::after{left:120%}
+.hero .eyebrow{animation:heroRise .8s .05s both}
+.hero h1{animation:heroRise .9s .16s both}
+.hero p.lead{animation:heroRise .9s .3s both}
+.hero-actions{animation:heroRise .9s .44s both}
+.hero-note{animation:heroRise .9s .56s both}
+.hero-scenes{animation:heroRise 1s .68s both}
+@keyframes heroRise{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none;opacity:.5;will-change:transform}
+.blob-a{width:340px;height:340px;background:radial-gradient(circle,rgba(242,169,0,.4),transparent 68%);top:-90px;inset-inline-end:6%}
+.blob-b{width:260px;height:260px;background:radial-gradient(circle,rgba(18,54,80,.28),transparent 68%);bottom:6%;inset-inline-start:-70px}
+section{transition:background-color .8s}
+.tilt{transform-style:preserve-3d;will-change:transform}
+/* details sections */
+.features-sec{background:var(--warm)}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ba-sec{background:var(--navy);color:#fff}
+.ba-sec .section-head h2{color:#fff}.ba-sec .section-head p{color:#a9bfd1}.ba-sec .eyebrow{color:var(--amber2)}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.ba-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:30px}
+.ba-card.win{background:rgba(242,169,0,.13);border:2px solid var(--amber)}
+.ba-card h3{margin:0 0 6px;font-size:24px}
+.ba-amount{font-size:clamp(38px,5vw,56px);font-weight:950;letter-spacing:-.04em;margin:10px 0}
+.ba-bar{height:18px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;margin:16px 0}
+.ba-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#e4572e,#f2a900);transition:width 1.6s cubic-bezier(.22,.61,.21,1)}
+.ba-card.win .ba-bar i{background:linear-gradient(90deg,var(--amber),#7bc47f)}
+.ba-card.in .ba-bar i{width:var(--w)}
+.ba-diff{grid-column:1/-1;text-align:center;font-size:clamp(20px,3vw,28px);font-weight:900}
+.ba-diff b{color:var(--amber2);font-size:1.35em}
+.compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.compare-card ul{list-style:none;padding:0;margin:16px 0 0}
+.compare-card li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.compare-card li:last-child{border-bottom:0}
+.compare-card .yes{color:var(--green);font-weight:950}
+.compare-card .no{color:var(--red);font-weight:950}
+@media(max-width:900px){.feature-grid,.ba-grid,.compare-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pendant,.steam path,.drops path,.tape-head::after{animation:none}.ba-bar i{transition:none}.ba-card .ba-bar i{width:var(--w)}}
+@media print{.features-sec,.ba-sec{display:none!important}}
+
+.opt-icon{float:left}
+html[dir=rtl] .opt-icon{float:right}
+@media(max-width:640px){.nav .btn{display:none}.lang-toggle button{padding:7px 12px}.topbar .wrap{gap:12px}}
+
+/* founding reservation */
+.reserve-sec{background:var(--navy);color:#fff}
+.reserve-sec .section-head p{color:#cfe0ee}
+.reserve-card{background:var(--warm);color:var(--ink);max-width:860px;margin:auto;padding:30px}
+.reserve-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.reserve-field label{font-weight:800;display:block;margin-bottom:6px}
+.reserve-field input,.reserve-field select{width:100%;padding:13px 15px;border:2px solid var(--line);border-radius:14px;font-size:16px;background:#fff;color:var(--ink)}
+.plan-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 4px}
+.plan-choice{border:2px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;background:#fff;transition:border-color .25s,transform .25s,box-shadow .25s}
+.plan-choice:hover{transform:translateY(-2px)}
+.plan-choice:has(input:checked){border-color:var(--amber);box-shadow:0 12px 28px rgba(242,169,0,.25);background:var(--soft)}
+.plan-choice strong{display:block;font-size:17px}
+.plan-choice span{color:var(--muted);font-size:14px}
+.reserve-check{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:2px dashed var(--amber);border-radius:16px;padding:16px;margin:18px 0;font-weight:700}
+.reserve-check input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+.reserve-note{color:var(--muted);font-size:14px;margin:12px 0 0}
+@media(max-width:760px){.reserve-grid,.plan-choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+<a class="brand" href="#top" aria-label="FadeProof Remodel home"><span class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 48 48" fill="none"><path d="M8 22 24 9l16 13" stroke="#f2a900" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 32h20" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="37" cy="32" r="4" fill="#f2a900"/><path d="M11 40h26" stroke="#7d93a6" stroke-width="3" stroke-linecap="round"/></svg></span><span>FadeProof<small>REMODEL</small></span></a>
+<nav class="nav" aria-label="Main navigation"><a href="#fade">Where it fades</a><a href="#calculators">Free calculators</a><a href="#how">How it works</a><a href="#details">Features</a><a href="#pricing">Pricing</a><span class="lang-toggle" role="group" aria-label="Language / اللغة"><button type="button" id="langAr">عربي</button><button type="button" id="langEn" class="active">EN</button></span><a class="btn btn-navy" href="#app">Try the demo</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding-top:40px"><div class="blob blob-a" data-blob="0.05" aria-hidden="true"></div><div class="blob blob-b" data-blob="-0.04" aria-hidden="true"></div><div class="wrap">
+<div class="eyebrow reveal">For kitchen &amp; bath remodelers</div>
+<h1 class="reveal" style="--d:.08s">Bid the <span class="hl">margin.<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 80 6, 210 6, 296 13"/></svg></span><br>Keep the margin.</h1>
+<p class="lead reveal" style="--d:.16s">FadeProof shows where a remodel job is leaking profit — allowances, change orders, loaded labor and budget overruns — while you can still fix it. No spreadsheet wrestling.</p>
+<div class="hero-actions reveal" style="--d:.24s"><a class="btn btn-amber" href="#app">Open the live demo</a><a class="btn btn-outline" href="#calculators">Use free calculators</a></div>
+<p class="hero-note reveal" style="--d:.3s">Demo project included. Edit any number and watch the margin move. <span class="draft">EARLY ACCESS</span></p>
+
+<div class="hero-scenes">
+<div class="scene-card"><svg class="scene-svg" viewBox="0 0 560 300" fill="none" aria-hidden="true">
+<rect x="8" y="8" width="544" height="284" rx="22" fill="#fffaf0"/>
+<path d="M8 238h544" stroke="#e0d7c4" stroke-width="4"/>
+<g stroke="#d9e2ea" stroke-width="2"><path d="M36 96v84"/><path d="M78 96v84"/><path d="M120 96v84"/><path d="M162 96v84"/><path d="M204 96v84"/><path d="M246 96v84"/><path d="M288 96v84"/><path d="M330 96v84"/><path d="M372 96v84"/><path d="M414 96v84"/><path d="M456 96v84"/><path d="M498 96v84"/><path d="M20 124h520M20 152h520"/></g>
+<rect x="330" y="34" width="150" height="104" rx="10" fill="#dcecf5" stroke="#0e2a3f" stroke-width="5"/>
+<path d="M405 34v104M330 86h150" stroke="#0e2a3f" stroke-width="4"/>
+<circle cx="368" cy="62" r="14" fill="#f2a900"/>
+<g class="pendant"><path d="M120 8v44M220 8v44" stroke="#0e2a3f" stroke-width="4"/><path d="M98 78l22-26 22 26Z" fill="#f2a900"/><path d="M198 78l22-26 22 26Z" fill="#f2a900"/><circle cx="120" cy="84" r="6" fill="#ffe9b0"/><circle cx="220" cy="84" r="6" fill="#ffe9b0"/></g>
+<g fill="#0e2a3f"><rect x="28" y="52" width="76" height="86" rx="6"/><rect x="112" y="52" width="76" height="86" rx="6"/></g>
+<g stroke="#f6f1e7" stroke-width="3"><path d="M66 52v86M150 52v86"/></g>
+<g fill="#f2a900"><circle cx="58" cy="95" r="4"/><circle cx="74" cy="95" r="4"/><circle cx="142" cy="95" r="4"/><circle cx="158" cy="95" r="4"/></g>
+<rect x="20" y="178" width="520" height="16" rx="6" fill="#f2a900"/>
+<g fill="#0e2a3f"><rect x="28" y="194" width="92" height="86" rx="6"/><rect x="128" y="194" width="92" height="86" rx="6"/><rect x="420" y="194" width="112" height="86" rx="6"/></g>
+<g stroke="#f6f1e7" stroke-width="3"><path d="M74 194v86M174 194v86M476 194v86"/></g>
+<g fill="#f2a900"><rect x="58" y="206" width="32" height="6" rx="3"/><rect x="158" y="206" width="32" height="6" rx="3"/><rect x="460" y="206" width="32" height="6" rx="3"/></g>
+<rect x="232" y="194" width="120" height="86" rx="8" fill="#22384c"/>
+<rect x="246" y="222" width="92" height="44" rx="6" fill="#0a1c2b" stroke="#7d93a6" stroke-width="3"/>
+<g fill="#0a1c2b"><circle cx="258" cy="186" r="11"/><circle cx="292" cy="186" r="13"/><circle cx="326" cy="186" r="11"/></g>
+<g fill="#f2a900"><circle cx="252" cy="206" r="4"/><circle cx="272" cy="206" r="4"/><circle cx="292" cy="206" r="4"/><circle cx="312" cy="206" r="4"/><circle cx="332" cy="206" r="4"/></g>
+<path d="M452 178v-34a20 20 0 0 1 40 0v8" stroke="#0e2a3f" stroke-width="8" stroke-linecap="round"/>
+<path d="M492 158v10" stroke="#f2a900" stroke-width="8" stroke-linecap="round"/>
+<ellipse cx="472" cy="184" rx="42" ry="7" fill="#c9d6e1"/>
+<g class="steam" stroke="#9db4c6" stroke-width="4" stroke-linecap="round"><path d="M282 158c-6-10 6-14 0-24"/><path d="M306 158c-6-10 6-14 0-24"/></g>
+<rect x="150" y="252" width="260" height="14" rx="7" fill="#e8dcc4"/>
+</svg><span class="scene-label">Kitchens</span></div>
+<div class="scene-card"><svg class="scene-svg" viewBox="0 0 560 300" fill="none" aria-hidden="true">
+<rect x="8" y="8" width="544" height="284" rx="22" fill="#eef5f8"/>
+<g stroke="#cfe0ea" stroke-width="2"><path d="M50 20v220"/><path d="M100 20v220"/><path d="M150 20v220"/><path d="M200 20v220"/><path d="M250 20v220"/><path d="M300 20v220"/><path d="M350 20v220"/><path d="M400 20v220"/><path d="M450 20v220"/><path d="M500 20v220"/><path d="M20 60h520"/><path d="M20 104h520"/><path d="M20 148h520"/><path d="M20 192h520"/><path d="M20 236h520"/></g>
+<path d="M8 246h544" stroke="#d7e4ec" stroke-width="5"/>
+<circle cx="150" cy="96" r="54" fill="#dcecf5" stroke="#f2a900" stroke-width="8"/>
+<path d="M122 122 178 66" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+<rect x="66" y="168" width="168" height="16" rx="6" fill="#f2a900"/>
+<rect x="78" y="184" width="144" height="78" rx="8" fill="#0e2a3f"/>
+<path d="M150 184v78" stroke="#f6f1e7" stroke-width="3"/>
+<g fill="#f2a900"><rect x="116" y="198" width="26" height="6" rx="3"/><rect x="158" y="198" width="26" height="6" rx="3"/></g>
+<ellipse cx="150" cy="170" rx="42" ry="8" fill="#c9d6e1"/>
+<path d="M150 164v-26a16 16 0 0 1 32 0v6" stroke="#0e2a3f" stroke-width="7" stroke-linecap="round"/>
+<path d="M330 246V84a34 34 0 0 1 68 0" stroke="#0e2a3f" stroke-width="8" stroke-linecap="round"/>
+<path d="M372 86h58l-8 22h-42Z" fill="#f2a900"/>
+<g class="drops" stroke="#5b93b8" stroke-width="5" stroke-linecap="round"><path d="M388 124v14M406 124v20M422 124v14M396 162v14M414 162v18"/></g>
+<path d="M300 246h232l-16 34H322Z" fill="#ffffff" stroke="#0e2a3f" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="416" cy="246" rx="116" ry="12" fill="#dcecf5" stroke="#0e2a3f" stroke-width="4"/>
+<g fill="#ffffff"><circle cx="356" cy="238" r="13"/><circle cx="390" cy="232" r="16"/><circle cx="428" cy="238" r="12"/><circle cx="462" cy="233" r="14"/></g>
+<rect x="492" y="120" width="34" height="86" rx="8" fill="#f2a900"/>
+<path d="M492 142h34M492 182h34" stroke="#c98500" stroke-width="4"/>
+<path d="M486 112h46" stroke="#0e2a3f" stroke-width="6" stroke-linecap="round"/>
+</svg><span class="scene-label">Bathrooms</span></div>
+</div>
+<aside class="mock reveal" id="heroMock" data-parallax="14" aria-label="Demo project snapshot">
+<div class="mock-top"><div><h2>Maple Street Kitchen</h2><p>Mid-range kitchen remodel · demo data</p></div><span class="live-dot"><i></i>Margin guard live</span></div>
+<div class="mini-grid">
+<div class="mini"><span>Revised contract</span><strong id="heroContract">—</strong></div>
+<div class="mini"><span>Projected margin</span><strong id="heroMargin">—</strong></div>
+<div class="mini"><span>Direct cost budget</span><strong id="heroDirect">—</strong></div>
+<div class="mini"><span>Target margin</span><strong id="heroTarget">—</strong></div>
+</div>
+<div class="mock-bars" aria-hidden="true">
+<div class="mock-bar"><span>Cabinets</span><div class="track"><i style="--w:88%"></i></div><span>88% spent</span></div>
+<div class="mock-bar"><span>Labor</span><div class="track"><i style="--w:74%"></i></div><span>74% spent</span></div>
+<div class="mock-bar"><span>Fixtures</span><div class="track"><i class="red" style="--w:109%"></i></div><span>over</span></div>
+</div>
+<div class="alert" id="heroAlert">Checking margin…</div>
+</aside>
+</div></section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<section class="selector-sec" id="fade"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">The leaks</div><h2>Where does your<br>margin fade?</h2><p>Every remodeler loses profit in the same four places. Pick one — see the leak, and the tool that plugs it.</p></div>
+<div class="selector">
+<div class="reveal" role="tablist" aria-label="Margin fade causes">
+<button class="fade-opt active" data-fade="0" role="tab" aria-selected="true"><span class="num">01</span><span class="opt-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M14 42a18 18 0 0 1 12-17v-6h12v6a18 18 0 0 1 12 17Z" fill="#f2a900"/><path d="M8 48h48" stroke="#0e2a3f" stroke-width="6" stroke-linecap="round"/><path d="M32 19v23" stroke="#0e2a3f" stroke-width="3" opacity=".35"/></svg></span><strong>Underpriced labor</strong><small>The wage is not the cost.</small></button>
+<button class="fade-opt" data-fade="1" role="tab" aria-selected="false"><span class="num">02</span><span class="opt-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 10h24l20 20-24 24-20-20Z" stroke="#0e2a3f" stroke-width="4" stroke-linejoin="round"/><circle cx="22" cy="22" r="4" fill="#f2a900"/><path d="M28 38l8 8" stroke="#f2a900" stroke-width="4" stroke-linecap="round"/></svg></span><strong>Allowance overages</strong><small>Client picks marble, you eat the difference.</small></button>
+<button class="fade-opt" data-fade="2" role="tab" aria-selected="false"><span class="num">03</span><span class="opt-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M16 6h24l10 10v42H16Z" stroke="#0e2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M40 6v10h10" stroke="#0e2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M24 30h18M24 40h12" stroke="#5a6b7a" stroke-width="3.5" stroke-linecap="round"/><path d="M38 50l8-8M46 50l-8-8" stroke="#f2a900" stroke-width="4" stroke-linecap="round"/></svg></span><strong>Unbilled change orders</strong><small>"While you're here…" — for free.</small></button>
+<button class="fade-opt" data-fade="3" role="tab" aria-selected="false"><span class="num">04</span><span class="opt-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 54h46" stroke="#0e2a3f" stroke-width="4" stroke-linecap="round"/><rect x="16" y="34" width="9" height="20" rx="2" fill="#5a6b7a"/><rect x="29" y="24" width="9" height="30" rx="2" fill="#f2a900"/><rect x="42" y="14" width="9" height="40" rx="2" fill="#0e2a3f"/><path d="m14 28 14-8 12-4 12-8" stroke="#f2a900" stroke-width="3.5" stroke-linecap="round"/></svg></span><strong>Budget drift</strong><small>You find out at the end. Too late.</small></button>
+</div>
+<div class="preview reveal" style="--d:.12s" id="fadePreview" aria-live="polite">
+<div class="pv-num" id="pvNum">01</div>
+<h3 id="pvTitle">Underpriced labor</h3>
+<p id="pvText"></p>
+<div class="pv-meter"><i id="pvMeter"></i></div>
+<div class="pv-label"><span>Margin you bid</span><span id="pvLoss"></span></div>
+<div class="pv-fix" style="margin-top:20px"><b>The FadeProof fix:</b> <span id="pvFix"></span></div>
+</div>
+</div>
+</div></section>
+
+<section id="calculators"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Free tools</div><h2>Two calculations that<br>protect every bid</h2><p>Use them before you sign. Margin is calculated on price; markup is calculated on cost. Mixing them up quietly gives profit away.</p></div>
+<div class="grid2">
+<article class="card reveal">
+<span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="16" y="6" width="32" height="52" rx="6" stroke="#0e2a3f" stroke-width="4"/><rect x="23" y="14" width="18" height="10" rx="2" fill="#f2a900"/><circle cx="25" cy="34" r="2.6" fill="#0e2a3f"/><circle cx="32" cy="34" r="2.6" fill="#0e2a3f"/><circle cx="39" cy="34" r="2.6" fill="#0e2a3f"/><circle cx="25" cy="44" r="2.6" fill="#0e2a3f"/><circle cx="32" cy="44" r="2.6" fill="#f2a900"/><circle cx="39" cy="44" r="2.6" fill="#0e2a3f"/></svg></span><h3>Markup vs. Margin</h3><p>See the price you need for your target margin — and what a markup really leaves you.</p>
+<div class="field"><label for="calcCost">Total job cost ($)</label><input class="input" id="calcCost" type="number" min="0" step="100" value="42000"></div>
+<div class="grid2">
+<div class="field"><label for="calcMargin">Target margin (%)</label><input class="input" id="calcMargin" type="number" min="0" max="95" step="1" value="30"></div>
+<div class="field"><label for="calcMarkup">Markup you were going to add (%)</label><input class="input" id="calcMarkup" type="number" min="0" step="1" value="30"></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="result-row"><span>Price at target margin</span><strong class="big-result" id="marginPrice">—</strong></div>
+<div class="result-row"><span>Price with markup</span><strong id="markupPrice">—</strong></div>
+<div class="result-row"><span>Profit left on the table</span><strong id="marginGap">—</strong></div>
+<div class="result-row"><span>Markup needed for target margin</span><strong id="markupNeeded">—</strong></div>
+</div>
+</article>
+<article class="card reveal" style="--d:.12s">
+<span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 10h24l20 20-24 24-20-20Z" stroke="#0e2a3f" stroke-width="4" stroke-linejoin="round"/><circle cx="22" cy="22" r="4" fill="#f2a900"/><path d="M28 38l8 8" stroke="#f2a900" stroke-width="4" stroke-linecap="round"/></svg></span><h3>Allowance Overage</h3><p>When the client selects above the allowance, bill the overage at your margin — not at cost.</p>
+<div class="field"><label for="allowBudget">Allowance in contract ($)</label><input class="input" id="allowBudget" type="number" min="0" step="100" value="14500"></div>
+<div class="grid2">
+<div class="field"><label for="allowSelected">Selected item cost ($)</label><input class="input" id="allowSelected" type="number" min="0" step="100" value="16800"></div>
+<div class="field"><label for="allowMargin">Target margin (%)</label><input class="input" id="allowMargin" type="number" min="0" max="95" step="1" value="30"></div>
+</div>
+<div class="result" aria-live="polite">
+<div class="result-row"><span>Overage at cost</span><strong id="allowOverage">—</strong></div>
+<div class="result-row"><span>Bill client to protect margin</span><strong class="big-result" id="allowBill">—</strong></div>
+<div class="result-row"><span>Margin protected</span><strong id="allowProtected">—</strong></div>
+</div>
+<p style="font-size:13px">Get the selection approved in writing before ordering.</p>
+</article>
+</div>
+</div></section>
+
+<section class="how" id="how">
+<div class="tape-wrap" aria-hidden="true">
+<svg class="tape" id="tapeSvg" viewBox="0 0 1000 1700" preserveAspectRatio="none">
+<path id="tapeEdge" d="M500,-40 C 880,180 120,420 500,660 C 880,900 120,1140 500,1380 C 720,1520 640,1640 500,1760" fill="none" stroke="#f6f1e7" stroke-width="88" stroke-linecap="round" opacity=".14"/>
+<path id="tapeMain" d="M500,-40 C 880,180 120,420 500,660 C 880,900 120,1140 500,1380 C 720,1520 640,1640 500,1760" fill="none" stroke="#f2a900" stroke-width="74" stroke-linecap="round"/>
+<g class="tape-ticks" id="tapeTicks" fill="#081c2b"></g>
+<g class="tape-frames" id="tapeFrames" font-family="Inter,system-ui,sans-serif" font-weight="900" fill="#081c2b">
+<g class="tape-frame" data-at="0.16"><g class="frame-inner"><circle r="36" fill="#fff6dd" stroke="#081c2b" stroke-width="4"/><text y="12" font-size="30" text-anchor="middle">01</text></g></g>
+<g class="tape-frame" data-at="0.40"><g class="frame-inner"><circle r="36" fill="#fff6dd" stroke="#081c2b" stroke-width="4"/><text y="12" font-size="30" text-anchor="middle">02</text></g></g>
+<g class="tape-frame" data-at="0.64"><g class="frame-inner"><circle r="36" fill="#fff6dd" stroke="#081c2b" stroke-width="4"/><text y="12" font-size="30" text-anchor="middle">03</text></g></g>
+<g class="tape-frame" data-at="0.88"><g class="frame-inner"><circle r="36" fill="#fff6dd" stroke="#081c2b" stroke-width="4"/><text y="12" font-size="30" text-anchor="middle">04</text></g></g>
+</g>
+</svg><div class="tape-head" id="tapeHead" aria-hidden="true"></div>
+</div>
+<div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">How it works</div><h2>One tape measure,<br>from bid to final bill</h2><p>Follow the tape down the job. Four steps, one thread: the margin you bid is the margin you keep.</p></div>
+<div class="steps">
+<article class="step reveal"><div class="s-num">01</div><span class="icon-badge step-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="14" y="10" width="36" height="46" rx="5" stroke="#0e2a3f" stroke-width="4"/><rect x="24" y="5" width="16" height="10" rx="3" fill="#f2a900"/><path d="M22 28h20M22 38h14" stroke="#5a6b7a" stroke-width="3.5" stroke-linecap="round"/><path d="m22 48 4 4 8-9" stroke="#f2a900" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Price the job</h3><p>Build the estimate from true cost — loaded labor, contingency and overhead first, then your target margin on top. The price protects profit by construction, not by hope.</p><span class="s-tag">Estimate builder · Loaded labor</span></article>
+<article class="step reveal"><div class="s-num">02</div><span class="icon-badge step-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="8" width="44" height="48" rx="4" stroke="#0e2a3f" stroke-width="4"/><path d="M32 8v48M10 32h44" stroke="#0e2a3f" stroke-width="3"/><circle cx="27" cy="20" r="2.6" fill="#f2a900"/><circle cx="37" cy="20" r="2.6" fill="#f2a900"/><circle cx="27" cy="44" r="2.6" fill="#f2a900"/><circle cx="37" cy="44" r="2.6" fill="#f2a900"/></svg></span><h3>Track selections</h3><p>Every allowance sits next to what the client actually picked. Overages bill at your margin the moment they are approved — never absorbed quietly at the end.</p><span class="s-tag">Allowances &amp; selections</span></article>
+<article class="step reveal"><div class="s-num">03</div><span class="icon-badge step-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M16 6h24l10 10v42H16Z" stroke="#0e2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M40 6v10h10" stroke="#0e2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M24 30h18M24 40h12" stroke="#5a6b7a" stroke-width="3.5" stroke-linecap="round"/><path d="M38 50l8-8M46 50l-8-8" stroke="#f2a900" stroke-width="4" stroke-linecap="round"/></svg></span><h3>Bill every change</h3><p>"While you're here" becomes a priced, signed change order in minutes. Pending work never inflates the contract, and approved work always lands on the bill.</p><span class="s-tag">Change order log</span></article>
+<article class="step reveal"><div class="s-num">04</div><span class="icon-badge step-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 54h46" stroke="#0e2a3f" stroke-width="4" stroke-linecap="round"/><rect x="16" y="34" width="9" height="20" rx="2" fill="#5a6b7a"/><rect x="29" y="24" width="9" height="30" rx="2" fill="#f2a900"/><rect x="42" y="14" width="9" height="40" rx="2" fill="#0e2a3f"/><path d="m14 28 14-8 12-4 12-8" stroke="#f2a900" stroke-width="3.5" stroke-linecap="round"/></svg></span><h3>Watch actuals</h3><p>Enter actual costs weekly and the margin guard flags fade while a change order or a cost cut can still save the job — not after the final walkthrough.</p><span class="s-tag">Budget vs actual · Fade alerts</span></article>
+</div>
+</div></section>
+
+<section class="app-shell" id="app"><div class="wrap">
+<div class="app-head reveal">
+<div class="section-head" style="margin:0"><div class="eyebrow">Live product demo</div><h2>Maple Street Kitchen</h2><p>One project, every margin leak in view. Edit the amber cells — totals, alerts and contract value update instantly. Demo data saves in this browser.</p></div>
+<div class="toolbar no-print">
+<button class="btn btn-light" id="exportCsv" type="button">Download CSV summary</button>
+<button class="btn btn-light" id="printSummary" type="button">Print summary</button>
+<button class="btn btn-navy" id="resetDemo" type="button">Reset demo</button>
+</div>
+</div>
+
+<div class="kpis reveal" aria-live="polite">
+<div class="kpi"><span>Revised contract</span><strong id="kpiContract">—</strong><small>Estimate + approved allowances + approved change orders</small></div>
+<div class="kpi"><span>Direct cost budget</span><strong id="kpiDirect">—</strong><small id="kpiActual">Actuals entered: —</small></div>
+<div class="kpi"><span>Projected margin</span><strong id="kpiMargin">—</strong><small id="kpiProfit">Projected gross profit: —</small></div>
+<div class="kpi"><span>Margin guard</span><strong id="kpiGuard" style="font-size:22px">—</strong><small id="kpiGuardNote">—</small></div>
+</div>
+
+<div class="settings-grid reveal">
+<div class="field"><label for="setMargin">Target gross margin (%)</label><input class="input setting" id="setMargin" data-setting="margin" type="number" min="0" max="95" step="0.5"></div>
+<div class="field"><label for="setContingency">Contingency (% of direct cost)</label><input class="input setting" id="setContingency" data-setting="contingency" type="number" min="0" max="50" step="0.5"></div>
+<div class="field"><label for="setOverhead">Overhead recovery (% of direct cost)</label><input class="input setting" id="setOverhead" data-setting="overhead" type="number" min="0" max="80" step="0.5"></div>
+</div>
+
+<div class="tabs no-print reveal" role="tablist" aria-label="Project workspace">
+<button class="tab active" data-tab="estimate" role="tab" aria-selected="true">Estimate</button>
+<button class="tab" data-tab="allowances" role="tab" aria-selected="false">Allowances</button>
+<button class="tab" data-tab="changes" role="tab" aria-selected="false">Change Orders</button>
+<button class="tab" data-tab="budget" role="tab" aria-selected="false">Budget vs Actual</button>
+<button class="tab" data-tab="labor" role="tab" aria-selected="false">Loaded Labor</button>
+</div>
+
+<div class="panel active" id="panel-estimate"><div class="panel-card">
+<div class="panel-head"><div><h3>Estimate builder</h3><p>Price from true cost, not gut feel. Contingency and overhead are added before margin, so surprises do not come out of profit.</p></div><button class="btn btn-navy add-row" data-add="estimate" type="button">+ Add line item</button></div>
+<div class="table-wrap"><table><thead><tr><th>Division</th><th>Type</th><th>Item</th><th class="num">Qty</th><th>Unit</th><th class="num">Unit cost</th><th class="num">Extended</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody id="estimateBody"></tbody></table></div>
+<div class="totals">
+<div class="total-box"><span>Direct cost</span><strong id="estDirect">—</strong></div>
+<div class="total-box"><span>Contingency + overhead</span><strong id="estReserve">—</strong></div>
+<div class="total-box"><span>Total cost</span><strong id="estTotalCost">—</strong></div>
+<div class="total-box"><span>Price at target margin</span><strong id="estPrice">—</strong></div>
+</div>
+</div></div>
+
+<div class="panel" id="panel-allowances"><div class="panel-card">
+<div class="panel-head"><div><h3>Allowances &amp; selections</h3><p>Only approved overages bill and approved underages credit. Pending selections stay out of the contract until the client signs.</p></div><button class="btn btn-navy add-row" data-add="allowances" type="button">+ Add allowance</button></div>
+<div class="table-wrap"><table><thead><tr><th>Allowance item</th><th class="num">Allowance</th><th>Selected item</th><th class="num">Actual cost</th><th class="num">Over / (under)</th><th>Client approval</th><th class="num">Bill / (credit)</th><th></th></tr></thead><tbody id="allowanceBody"></tbody></table></div>
+<div class="totals">
+<div class="total-box"><span>Total allowances</span><strong id="allowTotal">—</strong></div>
+<div class="total-box"><span>Selected actuals</span><strong id="allowActual">—</strong></div>
+<div class="total-box"><span>Pending exposure</span><strong id="allowPending">—</strong></div>
+<div class="total-box"><span>Approved contract adjustment</span><strong id="allowApproved">—</strong></div>
+</div>
+</div></div>
+
+<div class="panel" id="panel-changes"><div class="panel-card">
+<div class="panel-head"><div><h3>Change orders</h3><p>Every extra is priced at target margin. Pending and rejected work never inflates the contract — and never starts without a signature.</p></div><button class="btn btn-navy add-row" data-add="changes" type="button">+ Add change order</button></div>
+<div class="table-wrap"><table><thead><tr><th>CO #</th><th>Description</th><th class="num">Direct cost</th><th class="num">Priced at margin</th><th class="num">Gross profit</th><th>Status</th><th class="num">In contract</th><th></th></tr></thead><tbody id="changeBody"></tbody></table></div>
+<div class="totals">
+<div class="total-box"><span>Original estimate price</span><strong id="coOriginal">—</strong></div>
+<div class="total-box"><span>Approved allowances</span><strong id="coAllowances">—</strong></div>
+<div class="total-box"><span>Approved change orders</span><strong id="coApproved">—</strong></div>
+<div class="total-box"><span>Revised contract</span><strong id="coRevised">—</strong></div>
+</div>
+</div></div>
+
+<div class="panel" id="panel-budget"><div class="panel-card">
+<div class="panel-head"><div><h3>Budget vs actual</h3><p>Enter actual direct costs weekly. Variance turns red before the job is finished — while a change order or cost cut can still save the margin.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Cost code</th><th class="num">Budget</th><th class="num">Actual</th><th class="num">Variance</th><th>% spent</th><th>Status</th></tr></thead><tbody id="budgetBody"></tbody></table></div>
+<div class="totals">
+<div class="total-box"><span>Budget direct</span><strong id="budBudget">—</strong></div>
+<div class="total-box"><span>Actual direct</span><strong id="budActual">—</strong></div>
+<div class="total-box"><span>Variance</span><strong id="budVariance">—</strong></div>
+<div class="total-box"><span>Projected final margin</span><strong id="budMargin">—</strong></div>
+</div>
+</div></div>
+
+<div class="panel" id="panel-labor"><div class="panel-card">
+<div class="panel-head"><div><h3>Loaded labor calculator</h3><p>A $38/hour carpenter does not cost $38 an hour. Payroll taxes, workers' comp, benefits and non-billable time belong in the bid.</p></div><button class="btn btn-navy add-row" data-add="labor" type="button">+ Add role</button></div>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th class="num">Wage/hr</th><th class="num">Payroll %</th><th class="num">Comp %</th><th class="num">Benefits %</th><th class="num">Non-billable %</th><th class="num">Loaded rate/hr</th><th></th></tr></thead><tbody id="laborBody"></tbody></table></div>
+<p style="color:var(--muted);font-size:14px">Formula: wage × (1 + payroll + comp + benefits) ÷ (1 − non-billable %). Price your own owner hours too — unpaid owner time is hidden margin fade.</p>
+</div></div>
+</div></section>
+
+
+<section class="features-sec" id="details"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Inside FadeProof</div><h2>Everything that guards<br>the margin, in one place</h2><p>Built for kitchen and bath jobs: cabinets, countertops, tile, fixtures, labor and subs — each with its own leak, each plugged.</p></div>
+<div class="feature-grid"><article class="card tilt reveal" style="--d:0.00s"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="14" y="10" width="36" height="46" rx="5" stroke="#0e2a3f" stroke-width="4"/><rect x="24" y="5" width="16" height="10" rx="3" fill="#f2a900"/><path d="M22 28h20M22 38h14" stroke="#5a6b7a" stroke-width="3.5" stroke-linecap="round"/><path d="m22 48 4 4 8-9" stroke="#f2a900" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Estimate builder</h3><p>Divisions, types, quantities and unit costs — priced at your target margin, with contingency and overhead protected first.</p></article><article class="card tilt reveal" style="--d:0.07s"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="8" width="44" height="48" rx="4" stroke="#0e2a3f" stroke-width="4"/><path d="M32 8v48M10 32h44" stroke="#0e2a3f" stroke-width="3"/><circle cx="27" cy="20" r="2.6" fill="#f2a900"/><circle cx="37" cy="20" r="2.6" fill="#f2a900"/><circle cx="27" cy="44" r="2.6" fill="#f2a900"/><circle cx="37" cy="44" r="2.6" fill="#f2a900"/></svg></span><h3>Allowances & selections</h3><p>Cabinets, countertops, tile and fixtures: allowance vs selected cost, with approved overages billed at margin.</p></article><article class="card tilt reveal" style="--d:0.14s"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M16 6h24l10 10v42H16Z" stroke="#0e2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M40 6v10h10" stroke="#0e2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M24 30h18M24 40h12" stroke="#5a6b7a" stroke-width="3.5" stroke-linecap="round"/><path d="M38 50l8-8M46 50l-8-8" stroke="#f2a900" stroke-width="4" stroke-linecap="round"/></svg></span><h3>Change order log</h3><p>Every extra priced, tracked as pending, approved or rejected — only signed work enters the contract.</p></article><article class="card tilt reveal" style="--d:0.21s"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M14 42a18 18 0 0 1 12-17v-6h12v6a18 18 0 0 1 12 17Z" fill="#f2a900"/><path d="M8 48h48" stroke="#0e2a3f" stroke-width="6" stroke-linecap="round"/><path d="M32 19v23" stroke="#0e2a3f" stroke-width="3" opacity=".35"/></svg></span><h3>Loaded labor</h3><p>Wage plus payroll taxes, workers' comp, benefits and non-billable time. The true hourly cost, in the bid.</p></article><article class="card tilt reveal" style="--d:0.28s"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 54h46" stroke="#0e2a3f" stroke-width="4" stroke-linecap="round"/><rect x="16" y="34" width="9" height="20" rx="2" fill="#5a6b7a"/><rect x="29" y="24" width="9" height="30" rx="2" fill="#f2a900"/><rect x="42" y="14" width="9" height="40" rx="2" fill="#0e2a3f"/><path d="m14 28 14-8 12-4 12-8" stroke="#f2a900" stroke-width="3.5" stroke-linecap="round"/></svg></span><h3>Budget vs actual</h3><p>Weekly actuals by cost code with variance bars, so overruns show up while they can still be fixed.</p></article><article class="card tilt reveal" style="--d:0.35s"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 8a16 16 0 0 1 16 16c0 12 4 16 6 18H10c2-2 6-6 6-18A16 16 0 0 1 32 8Z" stroke="#0e2a3f" stroke-width="4" stroke-linejoin="round"/><path d="M26 50a6 6 0 0 0 12 0" stroke="#f2a900" stroke-width="4" stroke-linecap="round"/></svg></span><h3>Margin guard alerts</h3><p>A live warning the moment projected margin drops below target — with the size of the gap, in points.</p></article></div>
+</div></section>
+
+<section class="ba-sec"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Markup is not margin</div><h2>Same job. Same 30%.<br>Very different money.</h2><p>A job that costs $42,000 to deliver, priced two ways. This one mix-up quietly costs remodelers thousands per job.</p></div>
+<div class="ba-grid">
+<article class="ba-card reveal"><h3>Priced with 30% markup</h3><p>Cost + 30% — feels right, leaves money behind.</p><div class="ba-amount" data-count="54600" data-format="money">$0</div><div class="ba-bar"><i style="--w:72%"></i></div><p>Real margin: only 23.1%. Profit: $12,600.</p></article>
+<article class="ba-card win reveal" style="--d:.14s"><h3>Priced at 30% margin</h3><p>FadeProof prices from the margin you actually want to keep.</p><div class="ba-amount" data-count="60000" data-format="money">$0</div><div class="ba-bar"><i style="--w:100%"></i></div><p>Real margin: 30%. Profit: $18,000.</p></article>
+<div class="ba-diff reveal">Difference on one job: <b data-count="5400" data-format="money">$0</b> — kept, not donated.</div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Why not a spreadsheet?</div><h2>FadeProof vs. the old way</h2><p>Spreadsheets break, get copied wrong, and never warn you. Memory warns you even less.</p></div>
+<div class="compare-grid">
+<article class="card compare-card tilt reveal"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 6 52 13v16c0 14-8 23-20 29C20 52 12 43 12 29V13Z" stroke="#0e2a3f" stroke-width="4" stroke-linejoin="round"/><path d="m22 32 7 7 14-15" stroke="#f2a900" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>FadeProof</h3><ul>
+<li><span class="yes">✓</span> Totals and alerts update instantly</li>
+<li><span class="yes">✓</span> Margin guard flags fade early</li>
+<li><span class="yes">✓</span> Change orders priced at margin</li>
+<li><span class="yes">✓</span> Works on phone, tablet and desktop</li>
+<li><span class="yes">✓</span> CSV and print summaries in one click</li></ul></article>
+<article class="card compare-card tilt reveal" style="--d:.1s"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="m32 8 24 12-24 12L8 20Z" fill="#f2a900"/><path d="m10 32 22 11 22-11M10 44l22 11 22-11" stroke="#0e2a3f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Spreadsheet</h3><ul>
+<li><span class="no">✕</span> Formulas break silently</li>
+<li><span class="no">✕</span> No warning when margin fades</li>
+<li><span class="no">✕</span> Versions multiply across devices</li>
+<li><span class="no">✕</span> Painful to edit on site</li>
+<li><span class="yes">✓</span> Familiar — until it is not</li></ul></article>
+<article class="card compare-card tilt reveal" style="--d:.2s"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="26" cy="34" r="20" stroke="#0e2a3f" stroke-width="4"/><circle cx="26" cy="34" r="7" fill="#f2a900"/><path d="M42 24h16v12H44" stroke="#f2a900" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Memory &amp; paper</h3><ul>
+<li><span class="no">✕</span> Extras done on a handshake</li>
+<li><span class="no">✕</span> Overages found at the end</li>
+<li><span class="no">✕</span> Labor priced at wage, not cost</li>
+<li><span class="no">✕</span> No record when disputes start</li>
+<li><span class="yes">✓</span> Free — and priced accordingly</li></ul></article>
+</div>
+<div class="grid3" style="margin-top:22px">
+<article class="card tilt reveal"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 8v30M20 27l12 12 12-12" stroke="#f2a900" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 48v8h40v-8" stroke="#0e2a3f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Export &amp; print</h3><p>Download a CSV summary or print a clean project report for the client file, the bank, or your accountant.</p></article>
+<article class="card tilt reveal" style="--d:.1s"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="14" y="28" width="36" height="28" rx="6" stroke="#0e2a3f" stroke-width="4"/><path d="M22 28v-6a10 10 0 0 1 20 0v6" stroke="#0e2a3f" stroke-width="4"/><circle cx="32" cy="42" r="4" fill="#f2a900"/></svg></span><h3>Your numbers stay yours</h3><p>In this demo, project data saves only in your own browser. No account, no tracking, nothing sent anywhere.</p></article>
+<article class="card tilt reveal" style="--d:.2s"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M18 54V30a14 14 0 0 1 28 0v4" stroke="#0e2a3f" stroke-width="5" stroke-linecap="round"/><path d="M46 38v6M12 54h14" stroke="#f2a900" stroke-width="5" stroke-linecap="round"/><path d="M46 50c3 4 3 7 0 9-3-2-3-5 0-9Z" fill="#f2a900"/></svg></span><h3>Made for wet rooms</h3><p>Kitchens and bathrooms have the most selections, allowances and change orders. That is exactly where FadeProof focuses.</p></article>
+</div>
+</div></section>
+<section id="early-access"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Early access</div><h2>Get the free calculators<br>by email</h2><p>Join the launch list for the free margin calculators, the margin-fade checklist, and first access when accounts open. No spam, unsubscribe anytime.</p></div>
+<form id="emailCaptureForm" class="card reveal" method="post" action="" style="max-width:640px;margin:auto;padding:28px">
+<label for="emailCaptureInput" style="font-weight:800">Email address</label>
+<input id="emailCaptureInput" name="email" type="email" required placeholder="you@company.com" autocomplete="email" style="width:100%;padding:14px 16px;margin:10px 0;border:2px solid var(--line);border-radius:14px;font-size:16px">
+<button id="emailCaptureBtn" class="btn btn-amber" type="submit" disabled style="width:100%">Join the launch list — coming soon</button>
+<p id="emailCaptureNote" style="color:var(--muted);font-size:14px;margin:12px 0 0">Email signup is not active yet. This form will only send your email after signup opens — nothing is collected right now.</p>
+</form>
+</div></section>
+
+<section class="reserve-sec" id="reserve"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Founding access</div><h2>Reserve your<br>founding spot</h2><p>Tell us which plan you would buy. No payment is taken today — when checkout opens, we email your payment link first.</p></div>
+<form id="reservationForm" class="card reserve-card reveal" method="post" action="">
+<div class="reserve-grid">
+<div class="reserve-field"><label for="resName">Your name</label><input id="resName" name="name" type="text" required autocomplete="name" placeholder="Alex Morgan"></div>
+<div class="reserve-field"><label for="resEmail">Work email</label><input id="resEmail" name="email" type="email" required autocomplete="email" placeholder="you@company.com"></div>
+<div class="reserve-field"><label for="resCompany">Company</label><input id="resCompany" name="company" type="text" required autocomplete="organization" placeholder="Morgan Kitchen &amp; Bath"></div>
+<div class="reserve-field"><label for="resCity">City and state</label><input id="resCity" name="city_state" type="text" required placeholder="Austin, TX"></div>
+<div class="reserve-field"><label for="resProjects">Kitchen/bath projects per year</label><select id="resProjects" name="projects_per_year" required><option value="">Choose a range</option><option value="1-5">1–5 projects</option><option value="6-12">6–12 projects</option><option value="13-25">13–25 projects</option><option value="26+">26+ projects</option></select></div>
+<div class="reserve-field"><label for="resTeam">Team size</label><select id="resTeam" name="team_size"><option value="">Choose team size</option><option value="solo">Just me</option><option value="2-5">2–5 people</option><option value="6-10">6–10 people</option><option value="11+">11+ people</option></select></div>
+</div>
+<p style="font-weight:800;margin:22px 0 4px">Which plan would you buy?</p>
+<div class="plan-choices">
+<label class="plan-choice"><input type="radio" name="plan" value="founding-lifetime-149" required> <strong>Founding Lifetime — $149</strong><span>One-time early access, Pro features for life</span></label>
+<label class="plan-choice"><input type="radio" name="plan" value="pro-29-monthly"> <strong>Pro — $29/month</strong><span>Unlimited projects and fade alerts</span></label>
+<label class="plan-choice"><input type="radio" name="plan" value="starter-19-monthly"> <strong>Starter — $19/month</strong><span>Up to 5 active projects</span></label>
+</div>
+<label class="reserve-check"><input type="checkbox" name="would_pay" value="yes" required><span>I would pay for the plan above when checkout opens. Email me the payment link.</span></label>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+<button id="reservationBtn" class="btn btn-amber" type="submit" disabled style="width:100%">Reserve my founding spot — form opening soon</button>
+<p id="reservationNote" class="reserve-note">Reservation form is not active yet — nothing is collected right now. No payment is taken today, and reserving never obligates you to buy.</p>
+</form>
+</div></section>
+<section id="pricing"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Pricing</div><h2>Simple pricing for<br>small remodelers</h2><p>Start free with calculators. Founding Lifetime early access opens first; Starter and Pro subscriptions open when accounts launch.</p></div>
+<div class="grid3">
+<article class="card price-card reveal"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="26" cy="34" r="20" stroke="#0e2a3f" stroke-width="4"/><circle cx="26" cy="34" r="7" fill="#f2a900"/><path d="M42 24h16v12H44" stroke="#f2a900" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Starter</h3><div class="price">$19<small>/month</small></div><p>For owner-operators running a few jobs at a time.</p><ul class="checklist"><li>Up to 5 active projects</li><li>Estimate + margin guard</li><li>Allowances &amp; change orders</li><li>Loaded labor calculator</li></ul><button class="btn btn-light" type="button" data-checkout="starter" disabled>Start Starter — coming soon</button></article>
+<article class="card price-card featured reveal" style="--d:.12s"><span class="badge">RECOMMENDED</span><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 6 52 13v16c0 14-8 23-20 29C20 52 12 43 12 29V13Z" stroke="#0e2a3f" stroke-width="4" stroke-linejoin="round"/><path d="m22 32 7 7 14-15" stroke="#f2a900" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Pro</h3><div class="price">$29<small>/month</small></div><p>For remodelers who want every live job margin-guarded.</p><ul class="checklist"><li>Unlimited projects</li><li>Budget vs actual + fade alerts</li><li>CSV / print summaries</li><li>Priority support</li></ul><button class="btn btn-amber" type="button" data-checkout="pro" disabled>Start Pro — coming soon</button></article>
+<article class="card price-card reveal" style="--d:.24s"><span class="icon-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="m32 6 7 16 17 2-12 12 3 17-15-8-15 8 3-17L8 24l17-2Z" fill="#f2a900" stroke="#0e2a3f" stroke-width="3" stroke-linejoin="round"/></svg></span><h3>Founding Lifetime</h3><div class="price">$149<small> one-time</small></div><p>Founding offer to fund launch and reward early believers.</p><ul class="checklist"><li>Pro features for life</li><li>Founding member badge</li><li>Input on roadmap</li><li>Early-access pricing</li></ul><button class="btn btn-light" type="button" data-checkout="founding" disabled>Get Founding Lifetime — coming soon</button></article>
+</div>
+</div></section>
+
+<section class="faq-sec" id="faq"><div class="wrap">
+<div class="section-head reveal"><div class="eyebrow">Before you ask</div><h2>Questions, answered<br>straight</h2></div>
+<div class="faq reveal">
+<details><summary>Is this another spreadsheet?</summary><p>No. FadeProof is a web app: open it, edit the numbers, and totals, alerts and contract value update instantly. Nothing to install, no formulas to break.</p></details>
+<details><summary>Who is it built for?</summary><p>Small US residential kitchen and bath remodelers — roughly 1 to 10 people — who price jobs themselves and feel margin slip between the bid and the final bill.</p></details>
+<details><summary>How does the margin guard work?</summary><p>You set a target gross margin. FadeProof prices estimates, allowance overages and change orders at that margin, then compares projected margin against target as actual costs come in — and flags fade early.</p></details>
+<details><summary>Can I try it before paying?</summary><p>Yes. The free calculators and the live demo project on this page need no account. Paid plans add saved projects and alerts on live jobs.</p></details>
+<details><summary>What if it is not for me?</summary><p>14-day refund, no questions. Cancel anytime; your exported CSV summaries stay yours.</p></details>
+<details><summary>Where does my project data live?</summary><p>In this demo, only in your browser — refresh and it is still here, clear site data and it is gone. Paid plans will save projects to your account with export anytime.</p></details>
+<details><summary>Can I export or print a summary?</summary><p>Yes. One click downloads a CSV summary, and the print view produces a clean report of contract, budget, actuals and projected margin.</p></details>
+<details><summary>Does it work on my phone on site?</summary><p>Yes. The layout adapts to phones and tablets, so you can price a change order in the client's kitchen before you leave.</p></details>
+</div>
+</div></section>
+</main>
+
+<footer class="footer"><div class="wrap">
+<div class="footer-brand reveal">FadeProof<b>.</b></div>
+<div class="footer-row"><div><strong style="color:#fff">FadeProof Remodel</strong><br>Bid the margin. Keep the margin.</div><div>Early access · Demo data stays in your browser<br><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund.html">Refund policy</a><br><span data-support-email>Support email coming soon</span></div></div>
+</div></footer>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(Number.isFinite(n)?n:0);
+const money2=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:2}).format(Number.isFinite(n)?n:0);
+const pct=n=>(Number.isFinite(n)?(n*100).toFixed(1):"0.0")+"%";
+const num=v=>{const n=parseFloat(v);return Number.isFinite(n)?n:0};
+
+let LANG=(function(){try{return localStorage.getItem("fadeproof-lang")||"en"}catch(e){return "en"}})();
+const L=(en,ar)=>LANG==="ar"?ar:en;
+const DEMO_AR={"FadeProof Remodel — Bid the margin. Keep the margin.": "FadeProof Remodel — سعّر الهامش. واحتفظ بالهامش.", "Where it fades": "أين يضيع الربح", "Free calculators": "حاسبات مجانية", "How it works": "كيف يعمل", "Features": "المميزات", "Pricing": "الأسعار", "Try the demo": "جرّب النسخة التجريبية", "For kitchen & bath remodelers": "لشركات تجديد المطابخ والحمامات", "Bid the": "سعّر", "margin.": "الهامش.", "Keep the margin.": "واحتفظ بالهامش.", "FadeProof shows where a remodel job is leaking profit — allowances, change orders, loaded labor and budget overruns — while you can still fix it. No spreadsheet wrestling.": "يُريك FadeProof أين يتسرّب ربح مشروع التجديد — بدلات الخامات، أوامر التغيير، تكلفة العمالة الحقيقية وتجاوزات الميزانية — وأنت ما زلت قادرًا على الإصلاح. بدون صراع مع جداول البيانات.", "Open the live demo": "افتح النسخة التجريبية", "Use free calculators": "استخدم الحاسبات المجانية", "Demo project included. Edit any number and watch the margin move.": "يشمل مشروعًا تجريبيًا. عدّل أي رقم وشاهد الهامش يتحرك.", "Kitchens": "المطابخ", "Bathrooms": "الحمامات", "Maple Street Kitchen": "مطبخ شارع ميبل", "Mid-range kitchen remodel · demo data": "تجديد مطبخ متوسط · بيانات تجريبية", "Margin guard live": "حارس الهامش يعمل", "Revised contract": "قيمة العقد المعدّلة", "Projected margin": "الهامش المتوقع", "Direct cost budget": "ميزانية التكلفة المباشرة", "Target margin": "الهامش المستهدف", "Cabinets": "الخزائن", "88% spent": "تم صرف 88%", "Labor": "العمالة", "74% spent": "تم صرف 74%", "Fixtures": "التجهيزات الصحية", "over": "تجاوز", "Checking margin…": "جارٍ فحص الهامش…", "The leaks": "أماكن التسرّب", "Where does your": "أين يضيع", "margin fade?": "هامش ربحك؟", "Every remodeler loses profit in the same four places. Pick one — see the leak, and the tool that plugs it.": "كل شركة تجديد تخسر الربح في الأماكن الأربعة نفسها. اختر واحدًا — شاهد التسرّب، والأداة التي تسدّه.", "Underpriced labor": "عمالة مسعّرة بأقل من تكلفتها", "The wage is not the cost.": "الأجر ليس هو التكلفة.", "Allowance overages": "تجاوز بدلات الخامات", "Client picks marble, you eat the difference.": "العميل يختار الرخام، وأنت تتحمّل الفرق.", "Unbilled change orders": "أوامر تغيير غير مفوترة", "\"While you're here…\" — for free.": "«بالمرة وأنت هنا…» — مجانًا.", "Budget drift": "انحراف الميزانية", "You find out at the end. Too late.": "تكتشف في النهاية. بعد فوات الأوان.", "Margin you bid": "الهامش الذي سعّرت به", "The FadeProof fix:": "حل FadeProof:", "Free tools": "أدوات مجانية", "Two calculations that": "حسابان يحميان", "protect every bid": "كل عرض سعر", "Use them before you sign. Margin is calculated on price; markup is calculated on cost. Mixing them up quietly gives profit away.": "استخدمهما قبل التوقيع. الهامش يُحسب من السعر، والزيادة (Markup) تُحسب من التكلفة. الخلط بينهما يهدي ربحك بهدوء.", "Markup vs. Margin": "الزيادة مقابل الهامش", "See the price you need for your target margin — and what a markup really leaves you.": "شاهد السعر الذي تحتاجه لهامشك المستهدف — وماذا تترك لك الزيادة فعلًا.", "Total job cost ($)": "إجمالي تكلفة المشروع ($)", "Target margin (%)": "الهامش المستهدف (%)", "Markup you were going to add (%)": "الزيادة التي كنت ستضيفها (%)", "Price at target margin": "السعر بالهامش المستهدف", "Price with markup": "السعر بالزيادة", "Profit left on the table": "ربح متروك على الطاولة", "Markup needed for target margin": "الزيادة اللازمة للهامش المستهدف", "Allowance Overage": "تجاوز بدل الخامات", "When the client selects above the allowance, bill the overage at your margin — not at cost.": "عندما يختار العميل أعلى من البدل، فوتر التجاوز بهامشك — لا بالتكلفة.", "Allowance in contract ($)": "البدل في العقد ($)", "Selected item cost ($)": "تكلفة العنصر المختار ($)", "Overage at cost": "التجاوز بالتكلفة", "Bill client to protect margin": "فوتر العميل لحماية الهامش", "Margin protected": "الهامش المحمي", "Get the selection approved in writing before ordering.": "احصل على موافقة مكتوبة على الاختيار قبل الطلب.", "One tape measure,": "شريط قياس واحد،", "from bid to final bill": "من عرض السعر إلى الفاتورة الأخيرة", "Follow the tape down the job. Four steps, one thread: the margin you bid is the margin you keep.": "تابع الشريط وهو ينزل مع المشروع. أربع خطوات وخيط واحد: الهامش الذي سعّرت به هو الهامش الذي تحتفظ به.", "Price the job": "سعّر المشروع", "Build the estimate from true cost — loaded labor, contingency and overhead first, then your target margin on top. The price protects profit by construction, not by hope.": "ابنِ التقدير من التكلفة الحقيقية — العمالة المحمّلة والاحتياطي والمصاريف العامة أولًا، ثم هامشك المستهدف فوقها. السعر يحمي الربح بالتصميم، لا بالأمل.", "Estimate builder · Loaded labor": "باني التقدير · العمالة المحمّلة", "Track selections": "تابع الاختيارات", "Every allowance sits next to what the client actually picked. Overages bill at your margin the moment they are approved — never absorbed quietly at the end.": "كل بدل بجانب ما اختاره العميل فعلًا. التجاوزات تُفوتر بهامشك لحظة اعتمادها — ولا تُبتلع بهدوء في النهاية.", "Allowances & selections": "البدلات والاختيارات", "Bill every change": "فوتر كل تغيير", "\"While you're here\" becomes a priced, signed change order in minutes. Pending work never inflates the contract, and approved work always lands on the bill.": "«بالمرة وأنت هنا» تصبح أمر تغيير مسعّرًا وموقّعًا في دقائق. العمل المعلّق لا يضخّم العقد أبدًا، والعمل المعتمد يصل دائمًا إلى الفاتورة.", "Change order log": "سجل أوامر التغيير", "Watch actuals": "راقب التكاليف الفعلية", "Enter actual costs weekly and the margin guard flags fade while a change order or a cost cut can still save the job — not after the final walkthrough.": "أدخل التكاليف الفعلية أسبوعيًا، وحارس الهامش ينبّهك لتآكل الربح بينما ما زال أمر تغيير أو خفض تكلفة قادرًا على إنقاذ المشروع — لا بعد التسليم النهائي.", "Budget vs actual · Fade alerts": "الميزانية مقابل الفعلي · تنبيهات التآكل", "Live product demo": "نسخة تجريبية حية", "One project, every margin leak in view. Edit the amber cells — totals, alerts and contract value update instantly. Demo data saves in this browser.": "مشروع واحد، وكل تسرّب للهامش أمام عينيك. عدّل الخلايا الصفراء — الإجماليات والتنبيهات وقيمة العقد تتحدّث فورًا. بيانات التجربة تُحفظ في هذا المتصفح.", "Download CSV summary": "تنزيل ملخص CSV", "Print summary": "طباعة الملخص", "Reset demo": "إعادة تعيين التجربة", "Estimate + approved allowances + approved change orders": "التقدير + البدلات المعتمدة + أوامر التغيير المعتمدة", "Actuals entered: —": "الفعلي المُدخل: —", "Projected gross profit: —": "إجمالي الربح المتوقع: —", "Margin guard": "حارس الهامش", "Target gross margin (%)": "إجمالي الهامش المستهدف (%)", "Contingency (% of direct cost)": "احتياطي الطوارئ (% من التكلفة المباشرة)", "Overhead recovery (% of direct cost)": "استرداد المصاريف العامة (% من التكلفة المباشرة)", "Estimate": "التقدير", "Allowances": "البدلات", "Change Orders": "أوامر التغيير", "Budget vs Actual": "الميزانية مقابل الفعلي", "Loaded Labor": "العمالة المحمّلة", "Estimate builder": "باني التقدير", "Price from true cost, not gut feel. Contingency and overhead are added before margin, so surprises do not come out of profit.": "سعّر من التكلفة الحقيقية، لا بالإحساس. الاحتياطي والمصاريف العامة يُضافان قبل الهامش، فلا تخرج المفاجآت من الربح.", "+ Add line item": "+ إضافة بند", "Division": "القسم", "Type": "النوع", "Item": "البند", "Qty": "الكمية", "Unit": "الوحدة", "Unit cost": "تكلفة الوحدة", "Extended": "الإجمالي", "Remove": "حذف", "Direct cost": "التكلفة المباشرة", "Contingency + overhead": "الاحتياطي + المصاريف العامة", "Total cost": "إجمالي التكلفة", "Only approved overages bill and approved underages credit. Pending selections stay out of the contract until the client signs.": "التجاوزات المعتمدة فقط تُفوتر، والوفورات المعتمدة تُخصم. الاختيارات المعلّقة تبقى خارج العقد حتى يوقّع العميل.", "+ Add allowance": "+ إضافة بدل", "Allowance item": "بند البدل", "Allowance": "البدل", "Selected item": "العنصر المختار", "Actual cost": "التكلفة الفعلية", "Over / (under)": "تجاوز / (وفورات)", "Client approval": "موافقة العميل", "Bill / (credit)": "فاتورة / (خصم)", "Total allowances": "إجمالي البدلات", "Selected actuals": "الفعلي للاختيارات", "Pending exposure": "التعرّض المعلّق", "Approved contract adjustment": "تعديل العقد المعتمد", "Change orders": "أوامر التغيير", "Every extra is priced at target margin. Pending and rejected work never inflates the contract — and never starts without a signature.": "كل عمل إضافي يُسعّر بالهامش المستهدف. العمل المعلّق والمرفوض لا يضخّم العقد أبدًا — ولا يبدأ أبدًا بدون توقيع.", "+ Add change order": "+ إضافة أمر تغيير", "CO #": "رقم الأمر", "Description": "الوصف", "Priced at margin": "مسعّر بالهامش", "Gross profit": "إجمالي الربح", "Status": "الحالة", "In contract": "داخل العقد", "Original estimate price": "سعر التقدير الأصلي", "Approved allowances": "البدلات المعتمدة", "Approved change orders": "أوامر التغيير المعتمدة", "Budget vs actual": "الميزانية مقابل الفعلي", "Enter actual direct costs weekly. Variance turns red before the job is finished — while a change order or cost cut can still save the margin.": "أدخل التكاليف المباشرة الفعلية أسبوعيًا. الانحراف يتحوّل للأحمر قبل انتهاء المشروع — بينما ما زال أمر تغيير أو خفض تكلفة قادرًا على إنقاذ الهامش.", "Cost code": "كود التكلفة", "Budget": "الميزانية", "Actual": "الفعلي", "Variance": "الانحراف", "% spent": "% تم صرفه", "Budget direct": "المباشر بالميزانية", "Actual direct": "المباشر الفعلي", "Projected final margin": "الهامش النهائي المتوقع", "Loaded labor calculator": "حاسبة العمالة المحمّلة", "A $38/hour carpenter does not cost $38 an hour. Payroll taxes, workers' comp, benefits and non-billable time belong in the bid.": "نجّار بأجر 38 دولارًا في الساعة لا يكلّف 38 دولارًا في الساعة. ضرائب الرواتب وتأمين العمال والمزايا والوقت غير القابل للفوترة يجب أن تكون داخل عرض السعر.", "+ Add role": "+ إضافة وظيفة", "Role": "الوظيفة", "Wage/hr": "الأجر/ساعة", "Payroll %": "ضرائب الرواتب %", "Comp %": "تأمين العمال %", "Benefits %": "المزايا %", "Non-billable %": "غير قابل للفوترة %", "Loaded rate/hr": "السعر المحمّل/ساعة", "Formula: wage × (1 + payroll + comp + benefits) ÷ (1 − non-billable %). Price your own owner hours too — unpaid owner time is hidden margin fade.": "المعادلة: الأجر × (1 + ضرائب الرواتب + التأمين + المزايا) ÷ (1 − % غير القابل للفوترة). سعّر ساعاتك كمالك أيضًا — وقت المالك غير المدفوع تآكل خفي للهامش.", "Inside FadeProof": "داخل FadeProof", "Everything that guards": "كل ما يحمي", "the margin, in one place": "الهامش، في مكان واحد", "Built for kitchen and bath jobs: cabinets, countertops, tile, fixtures, labor and subs — each with its own leak, each plugged.": "مصمم لمشاريع المطابخ والحمامات: خزائن، أسطح عمل، بلاط، تجهيزات، عمالة ومقاولون من الباطن — لكلٍّ تسرّبه، وكلها مسدودة.", "Divisions, types, quantities and unit costs — priced at your target margin, with contingency and overhead protected first.": "أقسام وأنواع وكميات وتكاليف وحدات — مسعّرة بهامشك المستهدف، مع حماية الاحتياطي والمصاريف العامة أولًا.", "Cabinets, countertops, tile and fixtures: allowance vs selected cost, with approved overages billed at margin.": "خزائن وأسطح عمل وبلاط وتجهيزات: البدل مقابل تكلفة الاختيار، والتجاوزات المعتمدة تُفوتر بالهامش.", "Every extra priced, tracked as pending, approved or rejected — only signed work enters the contract.": "كل عمل إضافي مسعّر ومتابَع كمعلّق أو معتمد أو مرفوض — العمل الموقّع فقط يدخل العقد.", "Wage plus payroll taxes, workers' comp, benefits and non-billable time. The true hourly cost, in the bid.": "الأجر زائد ضرائب الرواتب وتأمين العمال والمزايا والوقت غير القابل للفوترة. التكلفة الحقيقية للساعة، داخل عرض السعر.", "Weekly actuals by cost code with variance bars, so overruns show up while they can still be fixed.": "تكاليف فعلية أسبوعية حسب كود التكلفة مع أشرطة انحراف، فتظهر التجاوزات بينما ما زال إصلاحها ممكنًا.", "Margin guard alerts": "تنبيهات حارس الهامش", "A live warning the moment projected margin drops below target — with the size of the gap, in points.": "تحذير حي لحظة نزول الهامش المتوقع تحت المستهدف — مع حجم الفجوة بالنقاط.", "Markup is not margin": "الزيادة ليست هامشًا", "Same job. Same 30%.": "نفس المشروع. نفس 30%.", "Very different money.": "مال مختلف تمامًا.", "A job that costs $42,000 to deliver, priced two ways. This one mix-up quietly costs remodelers thousands per job.": "مشروع تكلفة تنفيذه 42,000 دولار، مسعّر بطريقتين. هذا الخلط الواحد يكلّف شركات التجديد آلافًا في كل مشروع بهدوء.", "Priced with 30% markup": "مسعّر بزيادة 30%", "Cost + 30% — feels right, leaves money behind.": "التكلفة + 30% — يبدو صحيحًا، ويترك مالًا خلفه.", "Real margin: only 23.1%. Profit: $12,600.": "الهامش الحقيقي: 23.1% فقط. الربح: 12,600 دولار.", "Priced at 30% margin": "مسعّر بهامش 30%", "FadeProof prices from the margin you actually want to keep.": "FadeProof يسعّر من الهامش الذي تريد الاحتفاظ به فعلًا.", "Real margin: 30%. Profit: $18,000.": "الهامش الحقيقي: 30%. الربح: 18,000 دولار.", "Difference on one job:": "الفرق في مشروع واحد:", "— kept, not donated.": "— محفوظ، لا مُتبرَّع به.", "Why not a spreadsheet?": "لماذا ليس جدول بيانات؟", "FadeProof vs. the old way": "FadeProof مقابل الطريقة القديمة", "Spreadsheets break, get copied wrong, and never warn you. Memory warns you even less.": "جداول البيانات تنكسر وتُنسخ خطأ ولا تحذّرك أبدًا. والذاكرة تحذّرك أقل.", "Totals and alerts update instantly": "الإجماليات والتنبيهات تتحدّث فورًا", "Margin guard flags fade early": "حارس الهامش ينبّه للتآكل مبكرًا", "Change orders priced at margin": "أوامر التغيير مسعّرة بالهامش", "Works on phone, tablet and desktop": "يعمل على الهاتف والتابلت والكمبيوتر", "CSV and print summaries in one click": "ملخصات CSV وطباعة بنقرة واحدة", "Spreadsheet": "جدول بيانات", "Formulas break silently": "المعادلات تنكسر بصمت", "No warning when margin fades": "لا تحذير عند تآكل الهامش", "Versions multiply across devices": "النسخ تتكاثر عبر الأجهزة", "Painful to edit on site": "مؤلم التعديل في الموقع", "Familiar — until it is not": "مألوف — حتى لا يعود كذلك", "Memory & paper": "الذاكرة والورق", "Extras done on a handshake": "أعمال إضافية بالمصافحة", "Overages found at the end": "التجاوزات تُكتشف في النهاية", "Labor priced at wage, not cost": "العمالة مسعّرة بالأجر لا بالتكلفة", "No record when disputes start": "لا سجل عند بدء النزاعات", "Free — and priced accordingly": "مجاني — ومسعّر على هذا الأساس", "Export & print": "التصدير والطباعة", "Download a CSV summary or print a clean project report for the client file, the bank, or your accountant.": "نزّل ملخص CSV أو اطبع تقرير مشروع نظيفًا لملف العميل أو البنك أو المحاسب.", "Your numbers stay yours": "أرقامك تبقى لك", "In this demo, project data saves only in your own browser. No account, no tracking, nothing sent anywhere.": "في هذه النسخة التجريبية، بيانات المشروع تُحفظ في متصفحك فقط. لا حساب، لا تتبّع، لا شيء يُرسل لأي مكان.", "Made for wet rooms": "مصمم للغرف الرطبة", "Kitchens and bathrooms have the most selections, allowances and change orders. That is exactly where FadeProof focuses.": "المطابخ والحمامات فيها أكثر الاختيارات والبدلات وأوامر التغيير. وهذا بالضبط تركيز FadeProof.", "Simple pricing for": "أسعار بسيطة لـ", "small remodelers": "شركات التجديد الصغيرة", "Starter": "الأساسية", "/month": "/شهر", "For owner-operators running a few jobs at a time.": "للمالكين المشغّلين الذين يديرون مشاريع قليلة في وقت واحد.", "Up to 5 active projects": "حتى 5 مشاريع نشطة", "Estimate + margin guard": "التقدير + حارس الهامش", "Allowances & change orders": "البدلات وأوامر التغيير", "RECOMMENDED": "موصى بها", "Pro": "الاحترافية", "For remodelers who want every live job margin-guarded.": "لشركات التجديد التي تريد كل مشروع حي محمي الهامش.", "Unlimited projects": "مشاريع غير محدودة", "Budget vs actual + fade alerts": "الميزانية مقابل الفعلي + تنبيهات التآكل", "CSV / print summaries": "ملخصات CSV / طباعة", "Priority support": "دعم ذو أولوية", "Founding Lifetime": "التأسيسية مدى الحياة", "one-time": "مرة واحدة", "Founding offer to fund launch and reward early believers.": "عرض تأسيسي لتمويل الإطلاق ومكافأة المؤمنين الأوائل.", "Pro features for life": "مميزات الاحترافية مدى الحياة", "Founding member badge": "شارة العضو المؤسس", "Input on roadmap": "رأي في خطة التطوير", "Early-access pricing": "سعر الوصول المبكر", "Before you ask": "قبل أن تسأل", "Questions, answered": "أسئلة، بإجابات", "straight": "مباشرة", "Is this another spreadsheet?": "هل هذا جدول بيانات آخر؟", "No. FadeProof is a web app: open it, edit the numbers, and totals, alerts and contract value update instantly. Nothing to install, no formulas to break.": "لا. FadeProof تطبيق ويب: افتحه وعدّل الأرقام، والإجماليات والتنبيهات وقيمة العقد تتحدّث فورًا. لا شيء لتثبيته، ولا معادلات تنكسر.", "Who is it built for?": "لمن صُمم؟", "Small US residential kitchen and bath remodelers — roughly 1 to 10 people — who price jobs themselves and feel margin slip between the bid and the final bill.": "شركات تجديد مطابخ وحمامات سكنية أمريكية صغيرة — من شخص إلى 10 تقريبًا — تسعّر المشاريع بنفسها وتشعر بانزلاق الهامش بين عرض السعر والفاتورة الأخيرة.", "How does the margin guard work?": "كيف يعمل حارس الهامش؟", "You set a target gross margin. FadeProof prices estimates, allowance overages and change orders at that margin, then compares projected margin against target as actual costs come in — and flags fade early.": "تحدّد هامشًا إجماليًا مستهدفًا. FadeProof يسعّر التقديرات وتجاوزات البدلات وأوامر التغيير بهذا الهامش، ثم يقارن الهامش المتوقع بالمستهدف مع دخول التكاليف الفعلية — وينبّه للتآكل مبكرًا.", "Can I try it before paying?": "هل يمكنني التجربة قبل الدفع؟", "Yes. The free calculators and the live demo project on this page need no account. Paid plans add saved projects and alerts on live jobs.": "نعم. الحاسبات المجانية والمشروع التجريبي الحي في هذه الصفحة لا يحتاجان حسابًا. الخطط المدفوعة تضيف مشاريع محفوظة وتنبيهات على المشاريع الحية.", "What if it is not for me?": "ماذا لو لم يناسبني؟", "14-day refund, no questions. Cancel anytime; your exported CSV summaries stay yours.": "استرداد خلال 14 يومًا، بدون أسئلة. ألغِ في أي وقت؛ وملخصات CSV المصدّرة تبقى لك.", "Where does my project data live?": "أين تعيش بيانات مشروعي؟", "In this demo, only in your browser — refresh and it is still here, clear site data and it is gone. Paid plans will save projects to your account with export anytime.": "في هذه النسخة التجريبية، في متصفحك فقط — حدّث الصفحة وستبقى، امسح بيانات الموقع وستختفي. الخطط المدفوعة ستحفظ المشاريع في حسابك مع تصدير في أي وقت.", "Can I export or print a summary?": "هل يمكنني تصدير أو طباعة ملخص؟", "Yes. One click downloads a CSV summary, and the print view produces a clean report of contract, budget, actuals and projected margin.": "نعم. نقرة واحدة تنزّل ملخص CSV، وعرض الطباعة ينتج تقريرًا نظيفًا بالعقد والميزانية والفعلي والهامش المتوقع.", "Does it work on my phone on site?": "هل يعمل على هاتفي في الموقع؟", "Yes. The layout adapts to phones and tablets, so you can price a change order in the client's kitchen before you leave.": "نعم. التخطيط يتكيّف مع الهواتف والتابلت، فيمكنك تسعير أمر تغيير في مطبخ العميل قبل أن تغادر.", "Bid the margin. Keep the margin.": "سعّر الهامش. واحتفظ بالهامش.", "Material": "خامات", "Subcontractor": "مقاول من الباطن", "Equipment / fees": "معدات / رسوم", "Approved": "معتمد", "Pending": "معلّق", "Rejected": "مرفوض", "Demo": "الهدم", "Framing": "الهيكل", "Plumbing": "السباكة", "Electrical": "الكهرباء", "Countertops": "أسطح العمل", "Tile": "البلاط", "Subs": "مقاولون من الباطن", "Permits/Dumpster": "تصاريح/حاوية", "lot": "مقطوعية", "hr": "ساعة", "Protection, demo consumables & disposal prep": "حماية ومستهلكات هدم وتجهيز التخلص", "Lumber, blocking & minor framing changes": "أخشاب وتدعيم وتعديلات هيكل بسيطة", "Rough + finish plumbing materials (excl. fixtures)": "خامات سباكة تأسيس وتشطيب (بدون التجهيزات)", "Electrical materials (wire, devices, lighting rough-in)": "خامات كهرباء (أسلاك وأجهزة وتأسيس إضاءة)", "Cabinets (allowance-backed)": "خزائن (مدعومة ببدل)", "Quartz countertops (allowance-backed)": "أسطح كوارتز (مدعومة ببدل)", "Backsplash tile & setting materials (allowance-backed)": "بلاط جداري وخامات تركيب (مدعومة ببدل)", "Faucet, sink & lighting fixtures (allowance-backed)": "خلاط وحوض وتجهيزات إضاءة (مدعومة ببدل)", "Lead Carpenter": "نجّار رئيسي", "Carpenter": "نجّار", "Tile Setter / Finisher": "مركّب بلاط / مشطّب", "Project Manager / Owner": "مدير مشروع / مالك", "Laborer (Demo)": "عامل (هدم)", "Plumber (rough + finish)": "سبّاك (تأسيس + تشطيب)", "Electrician (rough + finish)": "كهربائي (تأسيس + تشطيب)", "HVAC tweak (venting / register move)": "تعديل تكييف (تهوية / نقل فتحة)", "Building / trade permits": "تصاريح بناء / مهن", "Dumpster & disposal fees": "رسوم حاوية وتخلص", "Shaker cabinets, painted finish": "خزائن شيكر بتشطيب مدهون", "Quartz, mid-tier color": "كوارتز بلون متوسط", "Faucet, sink & lighting package": "حزمة خلاط وحوض وإضاءة", "Backsplash tile & setting materials": "بلاط جداري وخامات تركيب", "Add under-cabinet lighting + 2 extra outlets": "إضافة إضاءة تحت الخزائن + مخرجين إضافيين", "Relocate island plumbing for larger island": "نقل سباكة الجزيرة لجزيرة أكبر", "Upgrade to heated tile floor": "ترقية لأرضية بلاط مدفأة", "New division": "قسم جديد", "New line item": "بند جديد", "New allowance": "بدل جديد", "Not selected yet": "لم يُختر بعد", "Describe the extra work": "صف العمل الإضافي", "New role": "وظيفة جديدة", "Not started": "لم يبدأ", "Over budget": "فوق الميزانية", "Within budget": "داخل الميزانية", "spent": "تم صرفه"};
+const DEMO_EN={};Object.entries(DEMO_AR).forEach(([k,v])=>{if(!(v in DEMO_EN))DEMO_EN[v]=k});
+const disp=v=>LANG==="ar"&&(v in DEMO_AR)?DEMO_AR[v]:v;
+const undisp=v=>(v in DEMO_EN)?DEMO_EN[v]:v;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Core formulas — mirrored in automated tests */
+const F={
+  priceAtMargin:(cost,margin)=>margin>=1?0:cost/(1-margin),
+  priceAtMarkup:(cost,markup)=>cost*(1+markup),
+  marginAtMarkup:markup=>markup/(1+markup),
+  markupForMargin:margin=>margin>=1?0:margin/(1-margin),
+  allowanceOverage:(allowance,selected)=>selected-allowance,
+  allowanceBill:(allowance,selected,margin)=>{const o=selected-allowance;return o>0?F.priceAtMargin(o,margin):o},
+  changeOrderPrice:(directCost,margin)=>F.priceAtMargin(directCost,margin),
+  variance:(budget,actual)=>budget-actual,
+  loadedRate:(wage,payroll,comp,benefits,nonBillable)=>nonBillable>=1?0:wage*(1+payroll+comp+benefits)/(1-nonBillable),
+  polarNet:(price)=>price-(price*0.05+0.50)
+};
+
+const DEFAULT_STATE={
+  settings:{margin:35,contingency:5,overhead:10},
+  estimate:[
+    ["Demo","Material","Protection, demo consumables & disposal prep",1,"lot",650],
+    ["Framing","Material","Lumber, blocking & minor framing changes",1,"lot",1800],
+    ["Plumbing","Material","Rough + finish plumbing materials (excl. fixtures)",1,"lot",2400],
+    ["Electrical","Material","Electrical materials (wire, devices, lighting rough-in)",1,"lot",1600],
+    ["Cabinets","Material","Cabinets (allowance-backed)",1,"lot",14500],
+    ["Countertops","Material","Quartz countertops (allowance-backed)",1,"lot",5800],
+    ["Tile","Material","Backsplash tile & setting materials (allowance-backed)",1,"lot",3200],
+    ["Fixtures","Material","Faucet, sink & lighting fixtures (allowance-backed)",1,"lot",2800],
+    ["Labor","Labor","Lead Carpenter",80,"hr",54.26],
+    ["Labor","Labor","Carpenter",100,"hr",35.94],
+    ["Labor","Labor","Tile Setter / Finisher",40,"hr",43.25],
+    ["Labor","Labor","Project Manager / Owner",20,"hr",67.87],
+    ["Labor","Labor","Laborer (Demo)",30,"hr",27.03],
+    ["Subs","Subcontractor","Plumber (rough + finish)",1,"lot",4500],
+    ["Subs","Subcontractor","Electrician (rough + finish)",1,"lot",3800],
+    ["Subs","Subcontractor","HVAC tweak (venting / register move)",1,"lot",900],
+    ["Permits/Dumpster","Equipment / fees","Building / trade permits",1,"lot",850],
+    ["Permits/Dumpster","Equipment / fees","Dumpster & disposal fees",1,"lot",650]
+  ].map(a=>({division:a[0],type:a[1],item:a[2],qty:a[3],unit:a[4],unitCost:a[5]})),
+  allowances:[
+    {item:"Cabinets",allowance:14500,selected:"Shaker cabinets, painted finish",actual:15200,approval:"Approved"},
+    {item:"Countertops",allowance:5800,selected:"Quartz, mid-tier color",actual:5450,approval:"Approved"},
+    {item:"Fixtures",allowance:2800,selected:"Faucet, sink & lighting package",actual:3050,approval:"Pending"},
+    {item:"Tile",allowance:3200,selected:"Backsplash tile & setting materials",actual:3200,approval:"Approved"}
+  ],
+  changes:[
+    {id:"CO-001",description:"Add under-cabinet lighting + 2 extra outlets",directCost:1400,status:"Approved"},
+    {id:"CO-002",description:"Relocate island plumbing for larger island",directCost:2200,status:"Pending"},
+    {id:"CO-003",description:"Upgrade to heated tile floor",directCost:800,status:"Rejected"}
+  ],
+  actuals:{Demo:720,Framing:1750,Plumbing:2550,Electrical:1650,Cabinets:15200,Countertops:5450,Tile:3350,Fixtures:3050,Labor:12400,Subs:9450,"Permits/Dumpster":1500},
+  labor:[
+    {role:"Lead Carpenter",wage:38,payroll:7.65,comp:8,benefits:10,nonBillable:12},
+    {role:"Carpenter",wage:26,payroll:7.65,comp:8,benefits:6,nonBillable:12},
+    {role:"Tile Setter / Finisher",wage:32,payroll:7.65,comp:6,benefits:8,nonBillable:10},
+    {role:"Project Manager / Owner",wage:45,payroll:7.65,comp:3,benefits:10,nonBillable:20},
+    {role:"Laborer (Demo)",wage:20,payroll:7.65,comp:10,benefits:4,nonBillable:10}
+  ]
+};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let state;
+try{state=JSON.parse(localStorage.getItem("fadeproof-demo-v1"))||clone(DEFAULT_STATE)}catch(e){state=clone(DEFAULT_STATE)}
+if(!state.settings||!Array.isArray(state.estimate))state=clone(DEFAULT_STATE);
+
+function save(){try{localStorage.setItem("fadeproof-demo-v1",JSON.stringify(state))}catch(e){}}
+function loadedMap(){const m={};state.labor.forEach(r=>m[r.role]=F.loadedRate(num(r.wage),num(r.payroll)/100,num(r.comp)/100,num(r.benefits)/100,num(r.nonBillable)/100));return m}
+function calc(){
+  const margin=num(state.settings.margin)/100, cont=num(state.settings.contingency)/100, over=num(state.settings.overhead)/100;
+  const rates=loadedMap();
+  const lines=state.estimate.map(r=>{const unitCost=(r.type==="Labor"&&rates[r.item]!=null)?rates[r.item]:num(r.unitCost);return{...r,unitCost,extended:num(r.qty)*unitCost}});
+  const direct=lines.reduce((s,r)=>s+r.extended,0);
+  const contingency=direct*cont, overhead=direct*over, totalCost=direct+contingency+overhead;
+  const price=F.priceAtMargin(totalCost,margin);
+  const allowanceAdj=state.allowances.reduce((s,r)=>s+(r.approval==="Approved"?F.allowanceOverage(num(r.allowance),num(r.actual)):0),0);
+  const allowancePending=state.allowances.reduce((s,r)=>s+(r.approval==="Pending"?Math.max(0,F.allowanceOverage(num(r.allowance),num(r.actual))):0),0);
+  const coApproved=state.changes.reduce((s,r)=>s+(r.status==="Approved"?F.changeOrderPrice(num(r.directCost),margin):0),0);
+  const revised=price+allowanceAdj+coApproved;
+  const budgetByCat={};lines.forEach(r=>budgetByCat[r.division]=(budgetByCat[r.division]||0)+r.extended);
+  const actualTotal=Object.keys(budgetByCat).reduce((s,c)=>s+num(state.actuals[c]),0);
+  const projectedCost=actualTotal+contingency+overhead;
+  const projectedProfit=revised-projectedCost;
+  const projectedMargin=revised?projectedProfit/revised:0;
+  return{margin,cont,over,rates,lines,direct,contingency,overhead,totalCost,price,allowanceAdj,allowancePending,coApproved,revised,budgetByCat,actualTotal,projectedCost,projectedProfit,projectedMargin};
+}
+function inputCell(kind,i,field,value,type="text",step="any",label=""){
+  return `<input class="cell-input" data-kind="${kind}" data-i="${i}" data-field="${field}" type="${type}" step="${step}" value="${esc(disp(value))}" aria-label="${esc(disp(label||field))}">`;
+}
+function selectCell(kind,i,field,value,options){
+  return `<select class="cell-input" data-kind="${kind}" data-i="${i}" data-field="${field}" aria-label="${esc(disp(field))}">${options.map(o=>`<option value="${esc(o)}" ${o===value?"selected":""}>${esc(disp(o))}</option>`).join("")}</select>`;
+}
+function render(){
+  const c=calc();
+  $("#setMargin").value=state.settings.margin;$("#setContingency").value=state.settings.contingency;$("#setOverhead").value=state.settings.overhead;
+  $("#estimateBody").innerHTML=c.lines.map((r,i)=>`<tr>
+    <td>${inputCell("estimate",i,"division",r.division)}</td>
+    <td>${selectCell("estimate",i,"type",r.type,["Material","Labor","Subcontractor","Equipment / fees"])}</td>
+    <td>${inputCell("estimate",i,"item",r.item)}</td>
+    <td>${inputCell("estimate",i,"qty",r.qty,"number","any","Quantity")}</td>
+    <td>${inputCell("estimate",i,"unit",r.unit)}</td>
+    <td>${inputCell("estimate",i,"unitCost",r.unitCost.toFixed(2),"number","any","Unit cost")}</td>
+    <td class="num"><strong>${money(r.extended)}</strong></td>
+    <td><button class="remove" data-remove="estimate" data-i="${i}" aria-label="${L("Remove estimate row","حذف بند التقدير")}">×</button></td></tr>`).join("");
+  $("#allowanceBody").innerHTML=state.allowances.map((r,i)=>{const o=F.allowanceOverage(num(r.allowance),num(r.actual));const bill=r.approval==="Approved"?o:0;return `<tr>
+    <td>${inputCell("allowances",i,"item",r.item)}</td><td>${inputCell("allowances",i,"allowance",r.allowance,"number")}</td>
+    <td>${inputCell("allowances",i,"selected",r.selected)}</td><td>${inputCell("allowances",i,"actual",r.actual,"number")}</td>
+    <td class="num" style="color:${o>0?"var(--red)":"var(--green)"}"><strong>${money(o)}</strong></td>
+    <td>${selectCell("allowances",i,"approval",r.approval,["Approved","Pending","Rejected"])}</td>
+    <td class="num"><strong>${money(bill)}</strong></td>
+    <td><button class="remove" data-remove="allowances" data-i="${i}" aria-label="${L("Remove allowance row","حذف بند البدل")}">×</button></td></tr>`}).join("");
+  $("#changeBody").innerHTML=state.changes.map((r,i)=>{const priced=F.changeOrderPrice(num(r.directCost),c.margin);return `<tr>
+    <td>${inputCell("changes",i,"id",r.id)}</td><td>${inputCell("changes",i,"description",r.description)}</td>
+    <td>${inputCell("changes",i,"directCost",r.directCost,"number")}</td><td class="num">${money(priced)}</td>
+    <td class="num">${money(priced-num(r.directCost))}</td>
+    <td>${selectCell("changes",i,"status",r.status,["Approved","Pending","Rejected"])}</td>
+    <td class="num"><strong>${money(r.status==="Approved"?priced:0)}</strong></td>
+    <td><button class="remove" data-remove="changes" data-i="${i}" aria-label="${L("Remove change order row","حذف أمر التغيير")}">×</button></td></tr>`}).join("");
+  $("#budgetBody").innerHTML=Object.entries(c.budgetByCat).map(([cat,budget])=>{const actual=num(state.actuals[cat]);const variance=F.variance(budget,actual);const spent=budget?actual/budget:0;const status=actual===0?[L("Not started","لم يبدأ"),"wait"]:variance<0?[L("Over budget","فوق الميزانية"),"warn"]:[L("Within budget","داخل الميزانية"),"ok"];return `<tr>
+    <td><strong>${esc(disp(cat))}</strong></td><td class="num">${money(budget)}</td>
+    <td><input class="cell-input" data-actual="${esc(cat)}" type="number" step="any" value="${actual}" aria-label="${L("Actual cost for","التكلفة الفعلية لـ")} ${esc(disp(cat))}"></td>
+    <td class="num" style="color:${variance<0?"var(--red)":"var(--green)"}"><strong>${money(variance)}</strong></td>
+    <td><div class="bar ${spent>1?"over":""}"><i style="width:${Math.min(100,spent*100)}%"></i></div><small>${pct(spent)} ${L("spent","تم صرفه")}</small></td>
+    <td><span class="status ${status[1]}">${status[0]}</span></td></tr>`}).join("");
+  $("#laborBody").innerHTML=state.labor.map((r,i)=>`<tr>
+    <td>${inputCell("labor",i,"role",r.role)}</td><td>${inputCell("labor",i,"wage",r.wage,"number")}</td>
+    <td>${inputCell("labor",i,"payroll",r.payroll,"number")}</td><td>${inputCell("labor",i,"comp",r.comp,"number")}</td>
+    <td>${inputCell("labor",i,"benefits",r.benefits,"number")}</td><td>${inputCell("labor",i,"nonBillable",r.nonBillable,"number")}</td>
+    <td class="num"><strong>${money2(c.rates[r.role]||0)}</strong></td>
+    <td><button class="remove" data-remove="labor" data-i="${i}" aria-label="${L("Remove labor role","حذف الوظيفة")}">×</button></td></tr>`).join("");
+
+  const fade=c.projectedMargin<c.margin-0.0001;
+  $("#heroContract").textContent=money(c.revised);$("#heroMargin").textContent=pct(c.projectedMargin);$("#heroDirect").textContent=money(c.direct);$("#heroTarget").textContent=pct(c.margin);
+  $("#heroAlert").textContent=fade?L(`⚠ Margin fade: projected ${pct(c.projectedMargin)} vs target ${pct(c.margin)}. Find the overrun now.`,`⚠ تآكل الهامش: المتوقع ${pct(c.projectedMargin)} مقابل المستهدف ${pct(c.margin)}. اعثر على التجاوز الآن.`):L(`✓ Projected margin is at or above target.`,`✓ الهامش المتوقع عند المستهدف أو أعلى منه.`);
+  $("#kpiContract").textContent=money(c.revised);$("#kpiDirect").textContent=money(c.direct);$("#kpiActual").textContent=L("Actuals entered: ","الفعلي المُدخل: ")+money(c.actualTotal);
+  $("#kpiMargin").textContent=pct(c.projectedMargin);$("#kpiProfit").textContent=L("Projected gross profit: ","إجمالي الربح المتوقع: ")+money(c.projectedProfit);
+  $("#kpiGuard").textContent=fade?L("⚠ Margin fading","⚠ الهامش يتآكل"):L("✓ Margin protected","✓ الهامش محمي");
+  $("#kpiGuardNote").textContent=fade?L(`${pct(c.margin-c.projectedMargin)} below target — price a CO or cut cost.`,`${pct(c.margin-c.projectedMargin)} تحت المستهدف — سعّر أمر تغيير أو اخفض التكلفة.`):L(`At or above the ${pct(c.margin)} target.`,`عند مستهدف ${pct(c.margin)} أو أعلى منه.`);
+  $("#estDirect").textContent=money(c.direct);$("#estReserve").textContent=money(c.contingency+c.overhead);$("#estTotalCost").textContent=money(c.totalCost);$("#estPrice").textContent=money(c.price);
+  $("#allowTotal").textContent=money(state.allowances.reduce((s,r)=>s+num(r.allowance),0));
+  $("#allowActual").textContent=money(state.allowances.reduce((s,r)=>s+num(r.actual),0));
+  $("#allowPending").textContent=money(c.allowancePending);$("#allowApproved").textContent=money(c.allowanceAdj);
+  $("#coOriginal").textContent=money(c.price);$("#coAllowances").textContent=money(c.allowanceAdj);$("#coApproved").textContent=money(c.coApproved);$("#coRevised").textContent=money(c.revised);
+  $("#budBudget").textContent=money(c.direct);$("#budActual").textContent=money(c.actualTotal);$("#budVariance").textContent=money(c.direct-c.actualTotal);$("#budMargin").textContent=pct(c.projectedMargin);
+  save();
+}
+function renderCalculators(){
+  const cost=num($("#calcCost").value),margin=num($("#calcMargin").value)/100,markup=num($("#calcMarkup").value)/100;
+  const mp=F.priceAtMargin(cost,margin),kp=F.priceAtMarkup(cost,markup);
+  $("#marginPrice").textContent=money(mp);$("#markupPrice").textContent=money(kp);$("#marginGap").textContent=money(mp-kp);$("#markupNeeded").textContent=pct(F.markupForMargin(margin));
+  const allow=num($("#allowBudget").value),sel=num($("#allowSelected").value),am=num($("#allowMargin").value)/100;
+  const over=F.allowanceOverage(allow,sel),bill=F.allowanceBill(allow,sel,am);
+  $("#allowOverage").textContent=money(over);$("#allowBill").textContent=money(bill);$("#allowProtected").textContent=money(bill-over);
+}
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(["calcCost","calcMargin","calcMarkup","allowBudget","allowSelected","allowMargin"].includes(t.id)){renderCalculators();return}
+  if(t.classList.contains("setting")){state.settings[t.dataset.setting]=num(t.value);render();return}
+  if(t.dataset.actual){state.actuals[t.dataset.actual]=num(t.value);render();return}
+  if(t.dataset.kind){const row=state[t.dataset.kind][Number(t.dataset.i)];if(row){row[t.dataset.field]=t.type==="number"?num(t.value):undisp(t.value);render()}}
+});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.kind){const row=state[t.dataset.kind][Number(t.dataset.i)];if(row){row[t.dataset.field]=t.value;render()}}});
+document.addEventListener("click",e=>{
+  const tab=e.target.closest(".tab");
+  if(tab){$$(".tab").forEach(b=>{b.classList.toggle("active",b===tab);b.setAttribute("aria-selected",b===tab)});$$(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+tab.dataset.tab));return}
+  const add=e.target.closest("[data-add]");
+  if(add){const k=add.dataset.add;
+    if(k==="estimate")state.estimate.push({division:L("New division","قسم جديد"),type:"Material",item:L("New line item","بند جديد"),qty:1,unit:"lot",unitCost:0});
+    if(k==="allowances")state.allowances.push({item:L("New allowance","بدل جديد"),allowance:0,selected:L("Not selected yet","لم يُختر بعد"),actual:0,approval:"Pending"});
+    if(k==="changes")state.changes.push({id:"CO-"+String(state.changes.length+1).padStart(3,"0"),description:L("Describe the extra work","صف العمل الإضافي"),directCost:0,status:"Pending"});
+    if(k==="labor")state.labor.push({role:L("New role","وظيفة جديدة"),wage:25,payroll:7.65,comp:8,benefits:6,nonBillable:12});
+    render();return}
+  const rem=e.target.closest("[data-remove]");
+  if(rem){state[rem.dataset.remove].splice(Number(rem.dataset.i),1);render()}
+});
+$("#resetDemo").addEventListener("click",()=>{state=clone(DEFAULT_STATE);try{localStorage.removeItem("fadeproof-demo-v1")}catch(e){}render()});
+$("#printSummary").addEventListener("click",()=>window.print());
+$("#exportCsv").addEventListener("click",()=>{
+  const c=calc();const rows=[[L("FadeProof Remodel demo summary","ملخص FadeProof Remodel التجريبي")],[L("Revised contract","قيمة العقد المعدّلة"),c.revised.toFixed(2)],[L("Direct cost budget","ميزانية التكلفة المباشرة"),c.direct.toFixed(2)],[L("Actual direct costs","التكاليف المباشرة الفعلية"),c.actualTotal.toFixed(2)],[L("Projected gross profit","إجمالي الربح المتوقع"),c.projectedProfit.toFixed(2)],[L("Projected margin %","الهامش المتوقع %"),(c.projectedMargin*100).toFixed(2)],[L("Target margin %","الهامش المستهدف %"),state.settings.margin],[],[L("Cost code","كود التكلفة"),L("Budget","الميزانية"),L("Actual","الفعلي"),L("Variance","الانحراف")]];
+  Object.entries(c.budgetByCat).forEach(([cat,b])=>rows.push([disp(cat),b.toFixed(2),num(state.actuals[cat]).toFixed(2),(b-num(state.actuals[cat])).toFixed(2)]));
+  const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="fadeproof-demo-summary.csv";a.click();URL.revokeObjectURL(a.href);
+});
+render();renderCalculators();
+</script>
+<script>
+"use strict";
+/* Motion layer — inspiration only, original implementation */
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* marquee content (duplicated for seamless loop) */
+(function(){
+  window.__buildMarquee=function(){
+    const terms=LANG==="ar"?["التقديرات","بدلات الخامات","أوامر التغيير","العمالة المحمّلة","حارس الهامش","الميزانية مقابل الفعلي","الاختيارات","إجمالي الربح"]:["Estimates","Allowances","Change Orders","Loaded Labor","Margin Guard","Budget vs Actual","Selections","Gross Profit"];
+    const seq=terms.map(t=>`<span>${t}</span><b>✦</b>`).join("");
+    document.getElementById("marqueeTrack").innerHTML=seq+seq;
+  };
+  window.__buildMarquee();
+})();
+/* scroll reveal */
+(function(){
+  const els=document.querySelectorAll(".reveal");
+  if(reduced||!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.14,rootMargin:"0px 0px -6% 0px"});
+  els.forEach(e=>io.observe(e));
+})();
+/* margin-fade selector */
+(function(){
+  const data=[
+    {num:"01",title:"Underpriced labor",titleAr:"عمالة مسعّرة بأقل من تكلفتها",textAr:"نجّار بأجر 38 دولارًا في الساعة يكلّف فعليًا حوالي 54 دولارًا محمّلًا — ضرائب رواتب وتأمين عمال ومزايا وساعات غير قابلة للفوترة. سعّر بالأجر وستتبرّع بالفرق في كل ساعة من المشروع.",lossAr:"≈ 8 نقاط هامش ضائعة",fixAr:"حاسبة العمالة المحمّلة تسعّر كل وظيفة بتكلفتها الحقيقية، والتقدير يسحب هذه الأسعار تلقائيًا.",text:"A $38/hour carpenter really costs about $54 loaded — payroll taxes, workers' comp, benefits and non-billable hours. Bid the wage and you donate the difference on every hour of the job.",meter:62,loss:"≈ 8 pts of margin gone",fix:"Loaded Labor calculator prices every role at true cost, and the estimate pulls those rates in automatically."},
+    {num:"02",title:"Allowance overages",titleAr:"تجاوز بدلات الخامات",textAr:"العقد يسمح بـ14,500 دولار للخزائن. العميل يعشق مجموعة بـ16,800 دولار. فوتر الـ2,300 بالتكلفة — أو انسَ فوترتها — وهامشك يدفع ثمن ترقيته.",lossAr:"2,300+ دولار لكل اختيار",fixAr:"متتبّع البدلات يفوتر التجاوزات المعتمدة بهامشك المستهدف (3,286 دولارًا على ترقية الخزائن عند 30%)، قبل أن تطلب.",text:"The contract allows $14,500 for cabinets. The client falls in love with a $16,800 set. Bill the $2,300 at cost — or forget to bill it — and your margin pays for their upgrade.",meter:48,loss:"$2,300+ per selection",fix:"Allowances tracker bills approved overages at your target margin ($3,286 on that cabinet upgrade at 30%), before you order."},
+    {num:"03",title:"Unbilled change orders",titleAr:"أوامر تغيير غير مفوترة",textAr:"مخارج إضافية، جزيرة منقولة، أرضيات مدفأة. كل عمل «صغير» إضافي بالمصافحة هو عمالة وخامات بلا فاتورة. ثلاثة منها قد تمحو ربح المشروع.",lossAr:"آلاف الدولارات لكل مشروع",fixAr:"سجل أوامر التغيير يسعّر كل عمل إضافي بالهامش المستهدف ولا يحسبه في العقد إلا بعد الاعتماد والتوقيع.",text:"Extra outlets, a moved island, heated floors. Each \"small\" extra done on a handshake is labor and material with no invoice attached. Three of them can erase a job's profit.",meter:55,loss:"$1,000s per job",fix:"Change Orders log prices every extra at target margin and only counts it in the contract once approved and signed."},
+    {num:"04",title:"Budget drift",titleAr:"انحراف الميزانية",textAr:"البلاط يتجاوز. المقاولون يتجاوزون. لا أحد يلاحظ حتى الأرقام النهائية، حين يكون الحل الوحيد المتبقي أن يغطي المشروع القادم هذا المشروع. الأمل ليس استراتيجية هامش.",lossAr:"الاكتشاف متأخرًا = خسارة",fixAr:"الميزانية مقابل الفعلي مع حارس هامش حي ينبّه للتآكل أسبوعيًا، بينما ما زال أمر تغيير أو خفض تكلفة قادرًا على إنقاذ المشروع.",text:"Tile runs over. Subs run over. Nobody notices until the final numbers, when the only fix left is hoping the next job covers this one. Hope is not a margin strategy.",meter:70,loss:"Found too late = lost",fix:"Budget vs Actual with a live margin guard flags fade weekly, while a change order or cost cut can still save the job."}
+  ];
+  const preview=document.getElementById("fadePreview");
+  function show(i){
+    const d=data[i];
+    document.getElementById("pvNum").textContent=d.num;
+    document.getElementById("pvTitle").textContent=LANG==="ar"?d.titleAr:d.title;
+    document.getElementById("pvText").textContent=LANG==="ar"?d.textAr:d.text;
+    document.getElementById("pvFix").textContent=LANG==="ar"?d.fixAr:d.fix;
+    document.getElementById("pvLoss").textContent=LANG==="ar"?d.lossAr:d.loss;
+    document.getElementById("pvMeter").style.width=d.meter+"%";
+  }
+  show(0);window.__fadeShow=show;window.__fadeIndex=0;
+  document.querySelectorAll(".fade-opt").forEach(btn=>{
+    const activate=()=>{window.__fadeIndex=Number(btn.dataset.fade);
+      document.querySelectorAll(".fade-opt").forEach(b=>{b.classList.toggle("active",b===btn);b.setAttribute("aria-selected",b===btn)});
+      if(reduced){show(Number(btn.dataset.fade));return}
+      preview.classList.add("swap");
+      setTimeout(()=>{show(Number(btn.dataset.fade));preview.classList.remove("swap")},240);
+    };
+    btn.addEventListener("click",activate);
+    btn.addEventListener("mouseenter",()=>{if(window.matchMedia("(hover:hover)").matches&&!btn.classList.contains("active"))activate()});
+  });
+})();
+/* parallax + tape scroll-scrub */
+(function(){
+  if(reduced)return;
+  const mock=document.querySelector("[data-parallax]");
+  let ticking=false;
+  function update(){
+    ticking=false;
+    const vh=window.innerHeight;
+    if(mock){
+      const r=mock.getBoundingClientRect();
+      if(r.bottom>0&&r.top<vh){
+        const p=(vh-r.top)/(vh+r.height);
+        mock.style.transform=`translateY(${(p-.5)*Number(mock.dataset.parallax)}px)`;
+      }
+    }
+
+  }
+  window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+  window.addEventListener("resize",update);
+  update();
+})();
+</script>
+
+<script>
+"use strict";
+/* Language toggle + scroll-drawn strip + extra motion */
+(function(){
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const originals=new Map();
+  const ATTRS=["aria-label","title","placeholder"];
+  function translateStatic(){
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+      const tag=n.parentElement&&n.parentElement.tagName;
+      return (tag==="SCRIPT"||tag==="STYLE")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;
+    }});
+    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(n=>{
+      if(!originals.has(n))originals.set(n,n.nodeValue);
+      const orig=originals.get(n);
+      if(LANG==="en"){n.nodeValue=orig;return}
+      const key=orig.trim().replace(/\s+/g," ");
+      if(key in DEMO_AR){
+        const lead=orig.match(/^\s*/)[0],tail=orig.match(/\s*$/)[0];
+        n.nodeValue=lead+DEMO_AR[key]+tail;
+      }
+    });
+    document.querySelectorAll("[aria-label],[title],[placeholder]").forEach(el=>{
+      ATTRS.forEach(a=>{
+        if(!el.hasAttribute(a))return;
+        const store="orig_"+a.replace("-","_");
+        if(!el.dataset[store])el.dataset[store]=el.getAttribute(a);
+        const orig=el.dataset[store];
+        el.setAttribute(a,LANG==="ar"&&(orig in DEMO_AR)?DEMO_AR[orig]:orig);
+      });
+    });
+  }
+  const EXTRA_AR={"Main navigation":"التنقل الرئيسي","FadeProof Remodel home":"الصفحة الرئيسية FadeProof Remodel","Demo project snapshot":"لقطة من المشروع التجريبي","Margin fade causes":"أسباب تآكل الهامش","Project workspace":"مساحة عمل المشروع","Language / اللغة":"اللغة / Language","Loaded labor":"العمالة المحمّلة","EARLY ACCESS":"وصول مبكر","Pricing":"الأسعار","Start free with calculators. Founding Lifetime early access opens first; Starter and Pro subscriptions open when accounts launch.":"ابدأ مجانًا بالحاسبات. وصول المؤسسين مدى الحياة يفتح أولًا، واشتراكات Starter وPro تفتح عند إطلاق الحسابات.","Start Starter — coming soon":"ابدأ Starter — قريبًا","Start Pro — coming soon":"ابدأ Pro — قريبًا","Get Founding Lifetime — coming soon":"احصل على وصول المؤسسين — قريبًا","Start Starter":"ابدأ Starter","Start Pro":"ابدأ Pro","Get Founding Lifetime":"احصل على وصول المؤسسين","Early access":"الوصول المبكر","Get the free calculators":"احصل على الحاسبات المجانية","by email":"بالبريد الإلكتروني","Join the launch list for the free margin calculators, the margin-fade checklist, and first access when accounts open. No spam, unsubscribe anytime.":"انضم لقائمة الإطلاق للحصول على حاسبات الهامش المجانية وقائمة فحص تآكل الهامش وأولوية الوصول عند فتح الحسابات. بدون إزعاج، ويمكنك إلغاء الاشتراك في أي وقت.","Email address":"البريد الإلكتروني","Join the launch list — coming soon":"انضم لقائمة الإطلاق — قريبًا","Join the launch list":"انضم لقائمة الإطلاق","Email signup is not active yet. This form will only send your email after signup opens — nothing is collected right now.":"التسجيل بالبريد غير مفعّل بعد. هذا النموذج سيرسل بريدك فقط بعد فتح التسجيل — لا يتم جمع أي شيء الآن.","Thanks — you are on the list.":"شكرًا — تمت إضافتك للقائمة.","Early access · Demo data stays in your browser":"وصول مبكر · بيانات التجربة تبقى في متصفحك","Privacy":"الخصوصية","Terms":"الشروط","Refund policy":"سياسة الاسترداد","Support email coming soon":"بريد الدعم قريبًا","Support:":"الدعم:","Founding access":"وصول المؤسسين","Reserve your":"احجز مكانك","founding spot":"كمؤسس","Tell us which plan you would buy. No payment is taken today — when checkout opens, we email your payment link first.":"قل لنا أي خطة ستشتريها. لا يتم أخذ أي دفع اليوم — عندما يفتح الدفع، سنرسل لك لينك الدفع أولًا بالبريد.","Your name":"اسمك","Work email":"بريد العمل","Company":"الشركة","City and state":"المدينة والولاية","Kitchen/bath projects per year":"مشاريع المطابخ/الحمامات سنويًا","Choose a range":"اختر نطاقًا","1–5 projects":"1–5 مشاريع","6–12 projects":"6–12 مشروعًا","13–25 projects":"13–25 مشروعًا","26+ projects":"26+ مشروعًا","Team size":"حجم الفريق","Choose team size":"اختر حجم الفريق","Just me":"أنا فقط","2–5 people":"2–5 أشخاص","6–10 people":"6–10 أشخاص","11+ people":"11+ شخصًا","Which plan would you buy?":"أي خطة ستشتري؟","Founding Lifetime — $149":"التأسيسية مدى الحياة — 149 دولارًا","One-time early access, Pro features for life":"وصول مبكر بدفعة واحدة، مميزات Pro مدى الحياة","Pro — $29/month":"Pro — 29 دولارًا/شهر","Unlimited projects and fade alerts":"مشاريع غير محدودة وتنبيهات تآكل الهامش","Starter — $19/month":"Starter — 19 دولارًا/شهر","Up to 5 active projects":"حتى 5 مشاريع نشطة","I would pay for the plan above when checkout opens. Email me the payment link.":"سأدفع مقابل الخطة أعلاه عندما يفتح الدفع. أرسلوا لي لينك الدفع بالبريد.","Reserve my founding spot — form opening soon":"احجز مكاني كمؤسس — النموذج يفتح قريبًا","Reserve my founding spot":"احجز مكاني كمؤسس","Reservation form is not active yet — nothing is collected right now. No payment is taken today, and reserving never obligates you to buy.":"نموذج الحجز غير مفعّل بعد — لا يتم جمع أي شيء الآن. لا يتم أخذ أي دفع اليوم، والحجز لا يلزمك بالشراء أبدًا.","No payment is taken today. We will email your payment link when checkout opens.":"لا يتم أخذ أي دفع اليوم. سنرسل لينك الدفع بالبريد عندما يفتح الدفع.","Alex Morgan":"مثال: أحمد محمد","Morgan Kitchen & Bath":"مثال: شركة مطابخ وحمامات","Austin, TX":"مثال: أوستن، تكساس"};
+  Object.assign(DEMO_AR,EXTRA_AR);
+  function applyLang(lang){
+    LANG=lang;
+    try{localStorage.setItem("fadeproof-lang",lang)}catch(e){}
+    document.documentElement.lang=lang;
+    document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+    document.title=lang==="ar"?DEMO_AR["FadeProof Remodel — Bid the margin. Keep the margin."]:"FadeProof Remodel — Bid the margin. Keep the margin.";
+    document.getElementById("langAr").classList.toggle("active",lang==="ar");
+    document.getElementById("langEn").classList.toggle("active",lang==="en");
+    translateStatic();
+    if(window.__buildMarquee)window.__buildMarquee();
+    if(window.__fadeShow)window.__fadeShow(window.__fadeIndex||0);
+    render();renderCalculators();
+    translateStatic();
+  }
+  document.getElementById("langAr").addEventListener("click",()=>applyLang("ar"));
+  document.getElementById("langEn").addEventListener("click",()=>applyLang("en"));
+  if(LANG==="ar")applyLang("ar");else{document.documentElement.lang="en";document.documentElement.dir="ltr"}
+
+  /* --- scroll-drawn tape strip --- */
+  const how=document.getElementById("how"),svg=document.getElementById("tapeSvg"),
+        main=document.getElementById("tapeMain"),edge=document.getElementById("tapeEdge"),
+        head=document.getElementById("tapeHead"),wrapEl=how.querySelector(".tape-wrap"),
+        frames=[...document.querySelectorAll(".tape-frame")],
+        steps=[...document.querySelectorAll(".step")];
+  const LEN=main.getTotalLength();
+  [main,edge].forEach(pth=>{pth.style.strokeDasharray=LEN;pth.style.strokeDashoffset=LEN});
+  const ticksG=document.getElementById("tapeTicks"),ticks=[];
+  for(let i=1;i<64;i++){
+    const f=i/64,pt=main.getPointAtLength(f*LEN);
+    const c=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    c.setAttribute("cx",pt.x);c.setAttribute("cy",pt.y);c.setAttribute("r",6);
+    c.setAttribute("class","tape-tick");c.dataset.at=f;
+    ticksG.appendChild(c);ticks.push(c);
+  }
+  frames.forEach(fr=>{
+    const f=Number(fr.dataset.at),pt=main.getPointAtLength(f*LEN);
+    fr.setAttribute("transform",`translate(${pt.x} ${pt.y})`);
+  });
+  const stepAt=[0.18,0.42,0.66,0.88];
+  function stripProgress(rectTop,rectHeight,vh){
+    const start=vh*0.82,denom=Math.max(1,rectHeight-vh*0.25);
+    return Math.min(1,Math.max(0,(start-rectTop)/denom));
+  }
+  window.__stripProgress=stripProgress;
+  function applyStrip(p){
+    const off=LEN*(1-p);
+    main.style.strokeDashoffset=off;edge.style.strokeDashoffset=off;
+    ticks.forEach(t=>t.classList.toggle("on",p>=Number(t.dataset.at)));
+    frames.forEach(fr=>fr.classList.toggle("on",p>=Number(fr.dataset.at)));
+    steps.forEach((st,i)=>st.classList.toggle("active-step",p>=stepAt[i]));
+    if(p<=0.005||reducedMotion){head.style.opacity=0;return}
+    const pt=main.getPointAtLength(Math.min(0.999,p)*LEN);
+    const sr=svg.getBoundingClientRect(),wr=wrapEl.getBoundingClientRect();
+    head.style.left=(sr.left-wr.left+pt.x/1000*sr.width)+"px";
+    head.style.top=(sr.top-wr.top+pt.y/1700*sr.height)+"px";
+    head.style.opacity=1;
+  }
+  if(reducedMotion){applyStrip(1)}
+  else{
+    let current=0,target=0,raf=null;
+    function frame(){
+      current+=(target-current)*0.12;
+      if(Math.abs(target-current)<0.0006){current=target;applyStrip(current);raf=null;return}
+      applyStrip(current);
+      raf=requestAnimationFrame(frame);
+    }
+    function onScroll(){
+      const r=how.getBoundingClientRect();
+      target=stripProgress(r.top,r.height,window.innerHeight);
+      if(!raf)raf=requestAnimationFrame(frame);
+    }
+    window.addEventListener("scroll",onScroll,{passive:true});
+    window.addEventListener("resize",()=>{onScroll();applyStrip(current)});
+    applyStrip(0);onScroll();
+  }
+
+  /* --- count-up numbers --- */
+  const counters=document.querySelectorAll("[data-count]");
+  function countUp(el){
+    const end=Number(el.dataset.count),fmt=el.dataset.format;
+    if(reducedMotion){el.textContent=fmt==="money"?money(end):end;return}
+    const t0=performance.now(),dur=1500;
+    (function tick(t){
+      const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3),v=Math.round(end*e);
+      el.textContent=fmt==="money"?money(v):v;
+      if(p<1)requestAnimationFrame(tick);
+    })(t0);
+  }
+  if("IntersectionObserver" in window&&!reducedMotion){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){countUp(e.target);io.unobserve(e.target)}}),{threshold:.4});
+    counters.forEach(c=>io.observe(c));
+  }else counters.forEach(countUp);
+
+  /* --- tilt + magnetic + blobs --- */
+  if(!reducedMotion&&window.matchMedia("(hover:hover)").matches){
+    document.querySelectorAll(".tilt,.step,.price-card").forEach(el=>{
+      el.addEventListener("pointermove",e=>{
+        const r=el.getBoundingClientRect();
+        const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        el.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-4px)`;
+      });
+      el.addEventListener("pointerleave",()=>{el.style.transform=""});
+    });
+    document.querySelectorAll(".btn:not([disabled])").forEach(el=>{
+      el.addEventListener("pointermove",e=>{
+        const r=el.getBoundingClientRect();
+        const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+        el.style.transform=`translate(${x*0.14}px,${y*0.22-2}px)`;
+      });
+      el.addEventListener("pointerleave",()=>{el.style.transform=""});
+    });
+  }
+  const blobs=document.querySelectorAll("[data-blob]");
+  if(blobs.length&&!reducedMotion){
+    let ticking=false;
+    window.addEventListener("scroll",()=>{
+      if(ticking)return;ticking=true;
+      requestAnimationFrame(()=>{
+        blobs.forEach(b=>{b.style.transform=`translateY(${window.scrollY*Number(b.dataset.blob)}px)`});
+        ticking=false;
+      });
+    },{passive:true});
+  }
+})();
+</script>
+<script>
+/* Activates checkout / email capture / support email ONLY when CONFIG values are filled. */
+(function(){
+  var c=window.FADEPROOF_CONFIG||{};
+  var links={starter:c.polarCheckoutStarter,pro:c.polarCheckoutPro,founding:c.polarCheckoutFounding};
+  var labels={starter:"Start Starter",pro:"Start Pro",founding:"Get Founding Lifetime"};
+  var labelsAr={starter:"ابدأ Starter",pro:"ابدأ Pro",founding:"احصل على وصول المؤسسين"};
+  function refreshLabels(){
+    var ar=document.documentElement.lang==="ar";
+    document.querySelectorAll("[data-checkout]").forEach(function(btn){
+      var url=(links[btn.dataset.checkout]||"").trim();
+      if(/^https:\/\//.test(url)&&url.indexOf("YOUR-")===-1){
+        btn.disabled=false;
+        btn.textContent=ar?labelsAr[btn.dataset.checkout]:labels[btn.dataset.checkout];
+      }
+    });
+    var rb=document.getElementById("reservationBtn");
+    if(rb&&!rb.disabled)rb.textContent=ar?"احجز مكاني كمؤسس":"Reserve my founding spot";
+    var b=document.getElementById("emailCaptureBtn");
+    if(b&&endpointOk)b.textContent=ar?"انضم لقائمة الإطلاق":"Join the launch list";
+  }
+  document.querySelectorAll("[data-checkout]").forEach(function(btn){
+    var url=(links[btn.dataset.checkout]||"").trim();
+    if(/^https:\/\//.test(url)&&url.indexOf("YOUR-")===-1){
+      btn.addEventListener("click",function(){window.location.href=url;});
+    }
+  });
+  var form=document.getElementById("emailCaptureForm");
+  var endpoint=(c.emailCaptureEndpoint||"").trim();
+  var endpointOk=/^https:\/\//.test(endpoint);
+  if(form&&endpointOk){
+    form.action=endpoint;
+    document.getElementById("emailCaptureBtn").disabled=false;
+    var n=document.getElementById("emailCaptureNote");
+    if(n)n.textContent="No spam, unsubscribe anytime.";
+  } else if(form){
+    form.addEventListener("submit",function(e){e.preventDefault();});
+  }
+  refreshLabels();
+  ["langAr","langEn"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.addEventListener("click",function(){setTimeout(refreshLabels,60);});
+  });
+
+  var rform=document.getElementById("reservationForm");
+  var rendpoint=(c.reservationEndpoint||"").trim();
+  if(rform&&/^https:\/\//.test(rendpoint)){
+    rform.action=rendpoint;
+    document.getElementById("reservationBtn").disabled=false;
+    var rn=document.getElementById("reservationNote");
+    if(rn)rn.textContent="No payment is taken today. We will email your payment link when checkout opens.";
+  } else if(rform){
+    rform.addEventListener("submit",function(e){e.preventDefault();});
+  }
+  var se=(c.supportEmail||"").trim();
+  if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(se)){
+    document.querySelectorAll("[data-support-email]").forEach(function(el){
+      el.innerHTML='Support: <a href="mailto:'+se+'">'+se+'</a>';
+    });
+  }
+})();
+</script>
+</body>
+</html>
