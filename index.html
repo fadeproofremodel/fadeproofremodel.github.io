@@ -692,7 +692,7 @@ input,select,textarea{font-size:16px}
 <input type="hidden" name="_subject" value="FadeProof launch list signup"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
 <button id="emailCaptureBtn" class="btn btn-amber" type="submit" style="width:100%">Join the launch list</button>
 <p id="emailCaptureNote" style="color:var(--muted);font-size:14px;margin:12px 0 0">No spam. Unsubscribe anytime.</p>
-<p style="text-align:center;margin-top:14px"><a class="btn btn-navy" href="https://wa.me/201042249255?text=I%20want%20to%20reserve%20a%20FadeProof%20founding%20spot" target="_blank" rel="noopener">Reserve on WhatsApp</a></p></form>
+</form>
 </div></section>
 
 <section class="reserve-sec" id="reserve"><div class="wrap">
@@ -1230,7 +1230,7 @@ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       fetch(endpoint,{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined,method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
       .then(function(r){return r.json().then(function(j){if(!r.ok||j.success===false||j.success==="false")throw new Error(j.message||"failed");return j;});})
       .then(function(){form.reset();btn.textContent=ar?"تم الاستلام ✓":"Received ✓";if(note)note.textContent=ar?okAr:okEn;})
-      .catch(function(){btn.disabled=false;btn.textContent=ar?"حاول مرة أخرى":"Try again";if(note)note.textContent=ar?"حدث خطأ ولم يُرسل طلبك. حاول مرة أخرى بعد قليل.":"Something went wrong and your request was not sent. Please try again in a moment.";});
+      .catch(function(){window.location.href="mailto:bodaalaa1712011@gmail.com?subject=FadeProof%20reservation&body="+encodeURIComponent(JSON.stringify(data));btn.disabled=false;btn.textContent=ar?"حاول مرة أخرى":"Try again";if(note)note.textContent=ar?"حدث خطأ ولم يُرسل طلبك. حاول مرة أخرى بعد قليل.":"Something went wrong and your request was not sent. Please try again in a moment.";});
     });
   }
   ajaxForm(document.getElementById("reservationForm"),(c.reservationEndpoint||"").trim(),"reservationBtn","reservationNote",
