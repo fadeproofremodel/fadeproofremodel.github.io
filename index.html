@@ -28,8 +28,8 @@ window.FADEPROOF_CONFIG = {
   polarCheckoutStarter: "",   /* Polar checkout link: Starter $19/month */
   polarCheckoutPro: "",       /* Polar checkout link: Pro $29/month */
   polarCheckoutFounding: "",  /* Polar checkout link: Founding Lifetime $149 */
-  emailCaptureEndpoint: "",   /* Email form POST endpoint (e.g. Kit form action URL) */
-  reservationEndpoint: "",    /* Founding reservation form POST endpoint (e.g. Kit/Tally/Formspree) */
+  emailCaptureEndpoint: "https://formsubmit.co/ajax/4fda8616d8f945546a1752eacac8378e",   /* Email form POST endpoint (e.g. Kit form action URL) */
+  reservationEndpoint: "https://formsubmit.co/ajax/4fda8616d8f945546a1752eacac8378e",    /* Founding reservation form POST endpoint (e.g. Kit/Tally/Formspree) */
   supportEmail: "",           /* e.g. support@yourdomain.com */
   analyticsSnippet: ""        /* Paste analytics snippet here only after privacy review */
 };
@@ -668,6 +668,7 @@ html[dir=rtl] .opt-icon{float:right}
 <form id="emailCaptureForm" class="card reveal" method="post" action="" style="max-width:640px;margin:auto;padding:28px">
 <label for="emailCaptureInput" style="font-weight:800">Email address</label>
 <input id="emailCaptureInput" name="email" type="email" required placeholder="you@company.com" autocomplete="email" style="width:100%;padding:14px 16px;margin:10px 0;border:2px solid var(--line);border-radius:14px;font-size:16px">
+<input type="hidden" name="_subject" value="FadeProof launch list signup"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
 <button id="emailCaptureBtn" class="btn btn-amber" type="submit" disabled style="width:100%">Join the launch list — coming soon</button>
 <p id="emailCaptureNote" style="color:var(--muted);font-size:14px;margin:12px 0 0">Email signup is not active yet. This form will only send your email after signup opens — nothing is collected right now.</p>
 </form>
@@ -691,7 +692,8 @@ html[dir=rtl] .opt-icon{float:right}
 <label class="plan-choice"><input type="radio" name="plan" value="starter-19-monthly"> <strong>Starter — $19/month</strong><span>Up to 5 active projects</span></label>
 </div>
 <label class="reserve-check"><input type="checkbox" name="would_pay" value="yes" required><span>I would pay for the plan above when checkout opens. Email me the payment link.</span></label>
-<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+<input type="hidden" name="_subject" value="FadeProof founding reservation"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">
 <button id="reservationBtn" class="btn btn-amber" type="submit" disabled style="width:100%">Reserve my founding spot — form opening soon</button>
 <p id="reservationNote" class="reserve-note">Reservation form is not active yet — nothing is collected right now. No payment is taken today, and reserving never obligates you to buy.</p>
 </form>
@@ -1185,12 +1187,8 @@ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var endpoint=(c.emailCaptureEndpoint||"").trim();
   var endpointOk=/^https:\/\//.test(endpoint);
   if(form&&endpointOk){
-    form.action=endpoint;
-    document.getElementById("emailCaptureBtn").disabled=false;
     var n=document.getElementById("emailCaptureNote");
     if(n)n.textContent="No spam, unsubscribe anytime.";
-  } else if(form){
-    form.addEventListener("submit",function(e){e.preventDefault();});
   }
   refreshLabels();
   ["langAr","langEn"].forEach(function(id){
@@ -1198,16 +1196,29 @@ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if(el)el.addEventListener("click",function(){setTimeout(refreshLabels,60);});
   });
 
-  var rform=document.getElementById("reservationForm");
-  var rendpoint=(c.reservationEndpoint||"").trim();
-  if(rform&&/^https:\/\//.test(rendpoint)){
-    rform.action=rendpoint;
-    document.getElementById("reservationBtn").disabled=false;
-    var rn=document.getElementById("reservationNote");
-    if(rn)rn.textContent="No payment is taken today. We will email your payment link when checkout opens.";
-  } else if(rform){
-    rform.addEventListener("submit",function(e){e.preventDefault();});
+  function ajaxForm(form,endpoint,btnId,noteId,okEn,okAr){
+    if(!form)return;
+    if(!/^https:\/\//.test(endpoint)){form.addEventListener("submit",function(e){e.preventDefault();});return;}
+    var btn=document.getElementById(btnId),note=document.getElementById(noteId);
+    btn.disabled=false;
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var ar=document.documentElement.lang==="ar";
+      btn.disabled=true;btn.textContent=ar?"جارٍ الإرسال…":"Sending…";
+      var data={};new FormData(form).forEach(function(v,k){data[k]=v;});
+      fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||j.success===false||j.success==="false")throw new Error(j.message||"failed");return j;});})
+      .then(function(){form.reset();btn.textContent=ar?"تم الاستلام ✓":"Received ✓";if(note)note.textContent=ar?okAr:okEn;})
+      .catch(function(){btn.disabled=false;btn.textContent=ar?"حاول مرة أخرى":"Try again";if(note)note.textContent=ar?"حدث خطأ ولم يُرسل طلبك. حاول مرة أخرى بعد قليل.":"Something went wrong and your request was not sent. Please try again in a moment.";});
+    });
   }
+  ajaxForm(document.getElementById("reservationForm"),(c.reservationEndpoint||"").trim(),"reservationBtn","reservationNote",
+    "Reservation received. No payment was taken today — we will email your payment link when checkout opens. Reserving never obligates you to buy.",
+    "تم استلام حجزك. لم يُخصم أي مبلغ اليوم — سنرسل لك رابط الدفع بالبريد عند فتح الدفع. الحجز لا يلزمك بالشراء أبدًا.");
+  ajaxForm(document.getElementById("emailCaptureForm"),(c.emailCaptureEndpoint||"").trim(),"emailCaptureBtn","emailCaptureNote",
+    "You are on the launch list. No spam, unsubscribe anytime.","تمت إضافتك لقائمة الإطلاق. بدون إزعاج، ويمكنك إلغاء الاشتراك في أي وقت.");
+  var rn2=document.getElementById("reservationNote");
+  if(rn2&&/^https:\/\//.test((c.reservationEndpoint||"").trim()))rn2.textContent="No payment is taken today. We will email your payment link when checkout opens. Reserving never obligates you to buy.";
   var se=(c.supportEmail||"").trim();
   if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(se)){
     document.querySelectorAll("[data-support-email]").forEach(function(el){
