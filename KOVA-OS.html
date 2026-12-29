@@ -15,7 +15,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:18p
 html[dir=rtl] .logo{text-align:right}
 .langbtn{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;
   padding:9px 18px;cursor:pointer;font-family:var(--font);min-height:44px}
-.hero{padding:6vh 4vw 4vh;text-align:center;max-width:1240px;margin:auto}
+.hero{padding:clamp(36px,6vh,72px) 4vw clamp(28px,4vh,48px);text-align:center;max-width:1240px;margin:auto}
 .eyebrow{color:var(--accent);letter-spacing:.3em;font-size:12px;margin-bottom:18px}
 h1{font-size:clamp(40px,5.6vw,82px);line-height:1.18;text-wrap:balance}
 h1 em{color:var(--accent);font-style:normal}
@@ -43,7 +43,9 @@ h1 em{color:var(--accent);font-style:normal}
   border-top-color:var(--accent);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .building p{font-size:19px;line-height:1.9}.building small{color:var(--muted)}
-.result{display:none;padding:2vh 4vw 6vh}
+.result{display:none;padding:2vh 0 6vh}
+.result>*{margin-inline:4vw}
+.result>.frame-wrap{margin-inline:0;border:none;border-radius:0;overflow:hidden;background:#000;margin-block:8px 0}
 .result.show{display:block}
 .result-head{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-bottom:18px}
 .identity{display:flex;gap:16px;align-items:center}
@@ -51,8 +53,8 @@ h1 em{color:var(--accent);font-style:normal}
 .identity .mark svg{width:100%;height:100%;display:block}
 .identity h2{font-size:24px}.identity p{color:var(--muted);font-size:13.5px;line-height:1.8}
 .palette{display:flex;gap:6px;margin-top:8px}.palette i{width:34px;height:20px;border-radius:6px;display:block}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:18px}
-.app-card{border:1px solid var(--line);border-radius:20px;padding:20px;min-height:170px;position:relative;overflow:hidden}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:26px}
+.app-card{border:1px solid var(--line);border-radius:20px;padding:16px;position:relative;overflow:hidden;background:var(--panel)}
 .app-card small{display:block;color:var(--muted);margin-bottom:14px;font-size:12px;letter-spacing:.08em}
 .app-profile{display:flex;align-items:center;gap:14px}.app-profile .avatar{width:64px;height:64px;border-radius:50%;overflow:hidden;flex:none}
 .app-profile .avatar svg{width:100%;height:100%}
@@ -60,17 +62,34 @@ h1 em{color:var(--accent);font-style:normal}
 .app-social b{font-size:24px}.app-social span{opacity:.85;font-size:13.5px}
 .app-biz{border-radius:14px;padding:20px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between}
 .app-biz .row{display:flex;justify-content:space-between;align-items:center}
-.frame-wrap{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#000}
-iframe#output{width:100%;height:82svh;border:0;display:block;background:#0a0a0c}
-.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 18px;align-items:start}
-.kit-card{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--panel)}
-.kit-card small{display:block;color:var(--muted);margin-bottom:12px;font-size:12.5px;letter-spacing:.06em}
-.kit-card canvas,.kit-card .logo-prev{width:100%;height:auto;border-radius:14px;display:block;background:#111}
-.kit-card[data-asset=story] canvas,.kit-card[data-asset=social] canvas{width:auto;max-width:100%;height:min(430px,72vw);margin-inline:auto;object-fit:contain}
-.kit-card[data-asset=profile] canvas,.kit-card[data-asset^=logo] .logo-prev{max-height:430px;object-fit:contain}
-.kit-card .logo-prev svg{width:100%;height:auto;display:block;border-radius:14px}
-.kit-card button{margin-top:12px;width:100%;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font-weight:700;cursor:pointer;font-family:var(--font);min-height:46px}
+.frame-wrap{border:none;border-radius:0;overflow:hidden;background:#000;margin-block:8px 0}
+iframe#output{width:100%;height:90svh;border:0;display:block;background:#0a0a0c}
+/* Identity board: one designed brand sheet, not a row of equal cards.
+   Assets fill their cells edge to edge; label + download float over them. */
+.kit{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(64px,8.6vw,116px);
+  grid-auto-flow:dense;gap:14px;margin:0 0 22px}
+.kit-card{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#111;min-height:0}
+.kit-card[data-asset=banner]{grid-column:span 12;grid-row:span 4}
+.kit-card[data-asset=profile]{grid-column:span 4;grid-row:span 4}
+.kit-card[data-asset=social]{grid-column:span 4;grid-row:span 5}
+.kit-card[data-asset=story]{grid-column:span 4;grid-row:span 6}
+.kit-card[data-asset=card]{grid-column:span 8;grid-row:span 3}
+.kit-card[data-asset^=logo]{grid-column:span 4;grid-row:span 3}
+.kit-card canvas,.kit-card .logo-prev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.kit-card .logo-prev svg{width:100%;height:100%;display:block}
+.kit-card small{position:absolute;top:12px;inset-inline-start:12px;z-index:2;color:#fff;font-size:12px;
+  letter-spacing:.06em;background:rgba(8,8,10,.62);border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;padding:6px 12px;backdrop-filter:blur(8px)}
+.kit-card button{position:absolute;bottom:12px;inset-inline-end:12px;z-index:2;width:auto;
+  background:rgba(8,8,10,.72);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;
+  padding:10px 18px;font-weight:700;cursor:pointer;font-family:var(--font);min-height:44px;backdrop-filter:blur(8px)}
 .kit-card button:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:760px){.kit{grid-auto-rows:clamp(54px,15vw,84px);gap:10px}
+.kit-card[data-asset=banner]{grid-row:span 3}
+.kit-card[data-asset=profile],.kit-card[data-asset=social]{grid-column:span 6}
+.kit-card[data-asset=story]{grid-column:span 6;grid-row:span 5}
+.kit-card[data-asset=card]{grid-column:span 12}
+.kit-card[data-asset^=logo]{grid-column:span 4;grid-row:span 2}}
 .kit-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 16px}
 .kit-head h3{font-size:22px}.kit-head p{color:var(--muted);font-size:13.5px;line-height:1.8}
 .gate{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
@@ -83,7 +102,7 @@ iframe#output{width:100%;height:82svh;border:0;display:block;background:#0a0a0c}
 .feedback button{background:var(--accent);color:#141005;border:none;border-radius:14px;padding:15px 26px;
   font-weight:800;cursor:pointer;font-family:var(--font);min-height:52px}
 .ghost{background:transparent!important;border:1px solid var(--line)!important;color:var(--text)!important;font-weight:600!important}
-.pricing{padding:10vh 6vw;text-align:center}
+.pricing{padding:clamp(52px,8vh,92px) 6vw;text-align:center}
 .pricing h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:12px}
 .pricing .sub{color:var(--muted);margin-bottom:42px;line-height:1.9}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:1080px;margin:auto;text-align:start}
@@ -105,11 +124,13 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb button{position:absolute;top:4px;inset-inline-end:4px;width:24px;height:24px;border-radius:50%;border:none;
   background:rgba(0,0,0,.72);color:#fff;cursor:pointer;font-size:14px;line-height:1}
-.journey{padding:9vh 6vw 2vh;text-align:center;max-width:1180px;margin:auto}
+.journey{padding:clamp(52px,8vh,92px) 6vw clamp(8px,2vh,24px);text-align:center;max-width:1240px;margin:auto}
 .journey h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:12px}
 .journey .sub{color:var(--muted);line-height:1.9;margin-bottom:40px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;text-align:start}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;text-align:start;position:relative}
+.steps::before{content:'';position:absolute;top:21px;inset-inline:8%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55}
+@media(max-width:900px){.steps{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.steps::before{display:none}}
+.step{position:relative;padding:0 2px}
 .step i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;
   background:var(--accent);color:#141005;font-weight:800;font-style:normal;margin-bottom:16px}
 .step h3{font-size:18px;margin-bottom:8px}.step p{color:var(--muted);line-height:1.85;font-size:14.5px}
@@ -125,7 +146,7 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 .publish h3{font-size:19px;margin-bottom:6px}.publish .sub{color:var(--muted);line-height:1.85;margin-bottom:16px}
 .publish ol{margin-inline-start:22px;line-height:2.15;color:var(--text)}
 .projects{display:none}.projects.show{display:block}
-@media(max-width:640px){.feedback .row{flex-direction:column}iframe#output{height:76svh}}
+@media(max-width:640px){.feedback .row{flex-direction:column}iframe#output{width:100%;height:90svh;border:0;display:block;background:#0a0a0c}}
 </style>
 </head>
 <body>
@@ -845,24 +866,24 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 function deepSections(spec, L, en, b, ICONS, p) {
   const T = en ? {
     voices: 'Voices', quotes: [
-      ['“The first thing people ask about. It carries the brand before a word is spoken.”', 'A. Rahman — collector'],
+      [`“The first thing people ask about. ${b} carries itself before a word is spoken.”`, 'A. Rahman — collector'],
       ['“Detail you can feel. Nothing here is decoration; everything earns its place.”', 'M. Chen — creative director'],
       ['“We came for the product and stayed for the craft behind it.”', 'S. Alvarez — repeat client']],
     faq: 'Questions, answered', items: [
       ['How long does it take?', 'Each piece is made in small batches. Reserve yours and we confirm your date within one business day.'],
       ['Is it guaranteed?', 'Yes — a written guarantee covers craft and materials, with service handled directly by our atelier.'],
       ['Can I see it first?', 'Book a private viewing or a live video session and we walk you through every detail.']],
-    craft: 'Made slowly, on purpose', craftP: 'Small batches, named makers, and a final inspection by hand. That is the whole secret — and why it cannot be rushed.' }
+    craft: `Made slowly, on purpose — the ${b} way`, craftP: `Small batches, named makers, and a final inspection by hand before anything carries the ${b} name. That is the whole secret — and why it cannot be rushed.` }
   : {
     voices: 'قالوا عنا', quotes: [
-      ['«أول ما يسأل عنه الناس. يحمل البراند قبل أن تُقال كلمة.»', 'أ. رحمن — مقتنٍ'],
+      [`«أول ما يسأل عنه الناس. ${b} يقدّم نفسه قبل أن تُقال كلمة.»`, 'أ. رحمن — مقتنٍ'],
       ['«تفاصيل تُحس. لا شيء هنا للزينة؛ كل عنصر له مكانه.»', 'م. تشين — مديرة إبداعية'],
       ['«جئنا للمنتج وبقينا للحرفة خلفه.»', 'س. ألفاريز — عميلة دائمة']],
     faq: 'أسئلة وإجابات', items: [
       ['كم يستغرق؟', 'كل قطعة تُصنع على دفعات صغيرة. احجز قطعتك ونؤكد موعدك خلال يوم عمل واحد.'],
       ['هل يوجد ضمان؟', 'نعم — ضمان مكتوب يشمل الحرفة والخامات، والصيانة مباشرة من ورشتنا.'],
       ['هل أستطيع رؤيته أولًا؟', 'احجز معاينة خاصة أو جلسة فيديو حية ونشرح لك كل تفصيلة.']],
-    craft: 'يُصنع على مهل، عن قصد', craftP: 'دفعات صغيرة، وصُنّاع بأسمائهم، وفحص أخير باليد. هذا هو السر كله — ولهذا لا يمكن استعجاله.' };
+    craft: `يُصنع على مهل، عن قصد — على طريقة ${b}`, craftP: `دفعات صغيرة، وصُنّاع بأسمائهم، وفحص أخير باليد قبل أن يحمل أي شيء اسم ${b}. هذا هو السر كله — ولهذا لا يمكن استعجاله.` };
   return `<section class="reveal"><div class="sec-eyebrow">${T.voices}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
     ${T.quotes.map(([q, who], i) => `<figure style="background:${p.surface};border-radius:20px;padding:28px">${ICONS[i % ICONS.length]}<blockquote style="font-size:19px;line-height:1.8">${q}</blockquote><figcaption style="color:${p.muted};margin-top:14px;font-size:14px">${who}</figcaption></figure>`).join('')}
@@ -920,7 +941,7 @@ function buildOutputHtml(spec, assets = {}) {
     .cta{display:inline-block;background:${p.accent};color:${p.bg};padding:15px 34px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .35s cubic-bezier(.16,1,.3,1),filter .35s}.cta:hover{transform:translateY(-3px);filter:brightness(1.07)}
     nav{display:flex;justify-content:space-between;align-items:center;padding:20px 6vw}.brand{font-weight:800;font-size:20px;letter-spacing:.04em}
     .reveal{opacity:0;transform:translateY(36px);transition:all .9s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:none}
-    section{padding:7.5vh 6vw}footer{padding:40px 6vw;color:${p.muted};border-top:1px solid ${p.surface}}
+    section{padding:clamp(52px,7.5vh,92px) 6vw}footer{padding:40px 6vw;color:${p.muted};border-top:1px solid ${p.surface}}
     .kova-photo{filter:contrast(1.07) saturate(1.1) brightness(1.02)}
     .photo-frame{position:relative;overflow:hidden;border-radius:22px;border:1px solid ${p.accent}55;box-shadow:0 34px 80px rgba(0,0,0,.35)}
     .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
@@ -944,10 +965,17 @@ function buildOutputHtml(spec, assets = {}) {
     const video = typeof assets.video === 'string' && assets.video.startsWith('data:video/') ? assets.video : '';
     const poster = frames[0] || '';
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{min-height:calc(100svh - 78px);display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:3vw;padding:1vh 6vw 3vh;position:relative}
-    @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:2vh;min-height:0}#stage{width:min(58svh,92vw)!important}}
-    #stage{position:relative;cursor:pointer;justify-self:center;width:min(68svh,92vw,660px);aspect-ratio:1;perspective:1400px}
-    #tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+    .hero{min-height:calc(100svh - 78px);position:relative;overflow:hidden;display:flex;align-items:center;padding:2vh 6vw 4vh;
+      background:radial-gradient(72% 90% at 72% 46%,${p.deep},transparent 68%)}
+    @media(max-width:860px){.hero{flex-direction:column;justify-content:center;min-height:0;padding-top:3vh}
+      #stage{position:relative!important;inset:auto!important;width:min(62svh,94vw)!important;margin-top:2vh}
+      .hero-copy{max-width:100%!important}}
+    /* The stage owns the full hero height on the inline-end side; the watch
+       is contained with breathing room so strap, dial top and labels are
+       never cropped at any scroll position. */
+    #stage{position:absolute;top:50%;inset-inline-end:2vw;transform:translateY(-50%);cursor:pointer;
+      width:min(84svh,60vw,760px);aspect-ratio:1;perspective:1400px}
+    #tilt{position:absolute;inset:3.5%;transform-style:preserve-3d;will-change:transform}
     #watchVideo,#frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:36px;
       -webkit-mask-image:radial-gradient(98% 98% at 50% 50%,#000 82%,transparent 100%);mask-image:radial-gradient(98% 98% at 50% 50%,#000 82%,transparent 100%)}
     .shine{position:absolute;inset:0;border-radius:36px;pointer-events:none;overflow:hidden;
@@ -972,9 +1000,9 @@ function buildOutputHtml(spec, assets = {}) {
       background:rgba(8,10,12,.52);border:1px solid ${p.accent}55;backdrop-filter:blur(8px)}
     .live-chip i{width:8px;height:8px;border-radius:50%;background:${p.accent};animation:pulse 1.6s infinite}
     @keyframes pulse{0%{box-shadow:0 0 0 0 ${p.accent}88}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-    .hero-copy{position:relative;z-index:2}.eyebrow{display:block;color:${p.accent};letter-spacing:.35em;font-size:12px;margin-bottom:14px}
-    h1{font-size:clamp(38px,5.6vw,76px);max-width:12ch;margin-top:6px}.sub{color:${p.muted};font-size:clamp(16px,2vw,21px);line-height:1.9;max-width:44ch;margin:18px 0 28px}
-    .hint{position:absolute;bottom:6%;inset-inline-end:6%;color:${p.muted};font-size:13px;z-index:2;letter-spacing:.06em}
+    .hero-copy{position:relative;z-index:2;max-width:min(46vw,600px)}.eyebrow{display:block;color:${p.accent};letter-spacing:.35em;font-size:12px;margin-bottom:14px}
+    h1{font-size:clamp(40px,5.8vw,84px);max-width:11ch;margin-top:6px;text-shadow:0 18px 60px rgba(0,0,0,.5)}.sub{color:${p.muted};font-size:clamp(16px,2vw,21px);line-height:1.9;max-width:44ch;margin:18px 0 28px}
+    .hint{position:absolute;bottom:7%;inset-inline-end:9%;color:${p.muted};font-size:13px;z-index:2;letter-spacing:.06em}
     .labels{position:absolute;inset:0;pointer-events:none}
     .labels span{position:absolute;display:flex;align-items:center;gap:10px;color:${p.ink};font-size:12.5px;
       letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(10px);
@@ -995,8 +1023,8 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="shine"></div><div class="dial-brand" id="dialBrand">${b}</div><div class="dial-date" id="dialDate">--</div><div class="live-seconds" id="liveSeconds"></div>
       <div class="live-chip"><i></i><span id="liveClock">--:--:--</span></div>
       <div class="labels" id="labels" data-stage="0">
-      <span style="top:14%;inset-inline-start:6%">${L.watchLabels[0]}</span><span style="top:34%;inset-inline-end:4%">${L.watchLabels[1]}</span>
-      <span style="bottom:36%;inset-inline-start:4%">${L.watchLabels[2]}</span><span style="bottom:24%;inset-inline-end:8%">${L.watchLabels[3]}</span></div>
+      <span style="top:16%;inset-inline-start:8%">${L.watchLabels[0]}</span><span style="top:36%;inset-inline-end:7%">${L.watchLabels[1]}</span>
+      <span style="bottom:34%;inset-inline-start:7%">${L.watchLabels[2]}</span><span style="bottom:22%;inset-inline-end:10%">${L.watchLabels[3]}</span></div>
       </div><div class="hint" id="watchHint">${L.watchHint}</div></div></header>
     <section class="reveal"><p class="story">${L.watchStory}</p></section>
     <section class="reveal"><div class="specs">
@@ -1077,7 +1105,7 @@ function buildOutputHtml(spec, assets = {}) {
       if(!reduced){
         const floatY=Math.sin(t*1.75)*16;
         const breathe=Math.sin(t*1.1)*0.02;
-        tilt.style.transform='translateY('+floatY.toFixed(1)+'px) rotateY('+(mouseX*8+Math.sin(t*0.9)*5.5).toFixed(2)+'deg) rotateX('+(-mouseY*7+Math.cos(t*0.75)*3.5).toFixed(2)+'deg) scale('+(0.985+breathe).toFixed(4)+')';
+        tilt.style.transform='translateY('+floatY.toFixed(1)+'px) rotateY('+(mouseX*8+Math.sin(t*0.9)*5.5).toFixed(2)+'deg) rotateX('+(-mouseY*7+Math.cos(t*0.75)*3.5).toFixed(2)+'deg) scale('+(0.965+breathe).toFixed(4)+')';
         if(secHand)secHand.style.transform='rotate('+(((d.getSeconds()+d.getMilliseconds()/1000)/60)*360).toFixed(1)+'deg)';
       }else if(secHand){
         /* Reduced motion: no float/tilt, but the seconds hand still ticks
@@ -1211,18 +1239,18 @@ function buildOutputHtml(spec, assets = {}) {
         sizes: '٥٠مل · ١٠٠مل · خلاصة عطر مركزة', orderSub: 'دفعات صغيرة. زجاجات مرقمة. تُشحن في علبة تليق بالعطر.',
         scroll: 'مرّر داخل الضباب' };
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{min-height:94svh;position:relative;display:grid;grid-template-columns:1fr .92fr;gap:4.5vw;align-items:center;
-      overflow:hidden;padding:4vh 6vw 7vh}
-    @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}}
-    .hero-media{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:4/5;
-      width:min(100%,65.6svh);margin-inline:auto;
-      box-shadow:0 50px 110px rgba(0,0,0,.55);border:1px solid ${p.accent}44}
+    .hero{min-height:96svh;position:relative;display:flex;align-items:center;overflow:hidden;padding:6vh 6vw 9vh}
+    @media(max-width:860px){.hero{min-height:92svh;align-items:flex-end;padding-bottom:12vh}}
+    /* One scene: the bottle photograph fills the whole hero, type sits in
+       its negative space — no boxed column, no site-inside-a-site. */
+    .hero-media{position:absolute;inset:0;overflow:hidden}
     /* Bottle base sits at ~92% of the frame: anchor to the bottom and
        breathe around it, so the base is never cropped by parallax. */
-    .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 96%;
+    .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 96%;
       transform-origin:50% 92%;animation:heroBreath 9s ease-in-out infinite alternate;will-change:transform}
     @keyframes heroBreath{from{transform:scale(1)}to{transform:scale(1.045)}}
-    .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,${p.bg}b8 100%)}
+    .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,${p.bg}e6 0%,${p.bg}99 38%,transparent 68%),linear-gradient(180deg,transparent 58%,${p.bg}d9 100%)}
+    [dir=rtl] .hero-shade{background:linear-gradient(-90deg,${p.bg}e6 0%,${p.bg}99 38%,transparent 68%),linear-gradient(180deg,transparent 58%,${p.bg}d9 100%)}
     .mist{position:absolute;width:70vw;height:34vh;border-radius:50%;filter:blur(46px);pointer-events:none;
       background:radial-gradient(closest-side,${p.accent}3d,transparent);animation:drift 11s ease-in-out infinite alternate}
     .mist.m1{bottom:6%;inset-inline-start:-14vw}.mist.m2{bottom:20%;inset-inline-end:-18vw;animation-delay:-5s}
@@ -1230,7 +1258,7 @@ function buildOutputHtml(spec, assets = {}) {
     .particles{position:absolute;inset:0;pointer-events:none}.particles i{position:absolute;width:4px;height:4px;border-radius:50%;
       background:${p.accent};opacity:0;box-shadow:0 0 12px ${p.accent};animation:rise linear infinite}
     @keyframes rise{0%{transform:translateY(26px);opacity:0}25%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
-    .hero-copy{position:relative;z-index:3;max-width:640px}
+    .hero-copy{position:relative;z-index:3;max-width:min(52vw,640px)}@media(max-width:860px){.hero-copy{max-width:100%}}
     .eyebrow{color:${p.accent};letter-spacing:.42em;font-size:12px;margin-bottom:18px}
     h1{font-size:clamp(42px,6.2vw,88px);max-width:12ch;text-shadow:0 18px 60px rgba(0,0,0,.55)}
     .sub{color:${p.ink};opacity:.88;font-size:clamp(17px,2.1vw,22px);line-height:1.95;max-width:46ch;margin:22px 0 32px}
@@ -1589,52 +1617,46 @@ async function drawIdentityAsset(spec, asset) {
     ctx.fillStyle = p.muted;
     fitText(ctx, `${kit.domain} · ${kit.handle}`, x, 522, 820, 40, sans, 400, 1, align);
   } else if (asset.id === 'banner' && img) {
-    /* A landscape banner cannot cover-crop a portrait bottle without
-       cutting its base or cap. Compose instead: blurred cover backdrop,
-       the full product contained on one side, text on the other. */
+    /* Full-bleed banner scene: the bottle is the hero, standing at full
+       banner height on the inline-end side over its own blurred backdrop;
+       type lives in the negative space. No panel, no small product. */
     ctx.save();
-    try { ctx.filter = 'blur(28px) brightness(.55)'; } catch { /* older canvas */ }
-    drawCover(ctx, img, asset.w, asset.h, 0.75);
+    try { ctx.filter = 'blur(30px) brightness(.5)'; } catch { /* older canvas */ }
+    drawCover(ctx, img, asset.w, asset.h, 0.78);
     ctx.restore();
-    const panelW = Math.round(asset.w * 0.64);
-    const px = rtl ? 0 : asset.w - panelW;
-    ctx.save();
-    ctx.beginPath(); ctx.rect(px, 0, panelW, asset.h); ctx.clip();
-    /* The perfume visual carries the bottle in its lower half; containing
-       the whole frame shrinks it. Focus-crop the bottle region so the
-       product itself fills the panel, raised to the top margin. */
     const focus = spec.archetype === 'perfume-atelier' && !state.photos[0];
     const sx = focus ? img.naturalWidth * 0.30 : 0, sy = focus ? img.naturalHeight * 0.405 : 0;
     const sw = focus ? img.naturalWidth * 0.60 : img.naturalWidth;
     const sh = focus ? img.naturalHeight * 0.545 : img.naturalHeight;
-    const scale = Math.min(panelW / sw, (asset.h * 0.99) / sh);
-    const dw = sw * scale, dh = sh * scale;
-    ctx.drawImage(img, sx, sy, sw, sh, px + (panelW - dw) / 2, asset.h - dh - asset.h * 0.005, dw, dh);
+    const heroH = asset.h * 1.04;
+    const heroW = sw * (heroH / sh);
+    const heroX = rtl ? asset.w * 0.04 : asset.w - heroW - asset.w * 0.04;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = 60;
+    ctx.drawImage(img, sx, sy, sw, sh, heroX, asset.h - heroH, heroW, heroH);
     ctx.restore();
-    const edgeX = rtl ? panelW : asset.w - panelW;
-    const fade = ctx.createLinearGradient(edgeX + (rtl ? 140 : -140), 0, edgeX + (rtl ? -40 : 40), 0);
-    fade.addColorStop(0, 'rgba(0,0,0,.55)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = fade;
-    ctx.fillRect(Math.min(edgeX - 140, edgeX + 40), 0, 180, asset.h);
+    const grad = ctx.createLinearGradient(rtl ? asset.w : 0, 0, rtl ? asset.w * 0.34 : asset.w * 0.66, 0);
+    grad.addColorStop(0, 'rgba(5,5,8,.88)'); grad.addColorStop(1, 'rgba(5,5,8,0)');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, asset.w, asset.h);
     ctx.strokeStyle = p.accent; ctx.lineWidth = Math.max(4, asset.w * 0.004);
     ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
-    const pad = Math.round(asset.w * 0.07);
+    const pad = Math.round(asset.w * 0.065);
     const x = rtl ? asset.w - pad : pad;
     const align = rtl ? 'right' : 'left';
-    const maxW = asset.w * 0.42;
+    const maxW = asset.w * 0.46;
     ctx.fillStyle = '#ffffff';
     ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 12;
     fitText(ctx, `${kit.handle} · ${kit.domain}`, x, asset.h - pad, maxW,
-      Math.round(asset.w * 0.033), sans, 700, 1, align);
+      Math.round(asset.w * 0.030), sans, 700, 1, align);
     ctx.shadowBlur = 0;
     ctx.fillStyle = '#ffffff';
-    const headH = fitText(ctx, spec.headline, x, asset.h - pad - asset.w * 0.07, maxW,
-      Math.round(asset.w * 0.056), serif, 700, 3, align);
+    const headH = fitText(ctx, spec.headline, x, asset.h - pad - asset.w * 0.065, maxW,
+      Math.round(asset.w * 0.062), serif, 700, 3, align);
     ctx.fillStyle = p.accent;
-    fitText(ctx, spec.brand.toUpperCase(), x, asset.h - pad - asset.w * 0.07 - headH - asset.w * 0.032,
-      maxW, Math.round(asset.w * 0.032), sans, 600, 1, align);
+    fitText(ctx, spec.brand.toUpperCase(), x, asset.h - pad - asset.w * 0.065 - headH - asset.w * 0.030,
+      maxW, Math.round(asset.w * 0.034), sans, 600, 1, align);
     const mark = await markImage(spec, '#ffffff', p.accent);
-    const ms = Math.round(asset.w * 0.13);
+    const ms = Math.round(asset.w * 0.11);
     if (mark) ctx.drawImage(mark, rtl ? asset.w - pad - ms : pad, pad, ms, ms);
   } else {
     if (img) {
@@ -1646,9 +1668,9 @@ async function drawIdentityAsset(spec, asset) {
       const sx = focus ? img.naturalWidth * 0.30 : 0, sy = focus ? img.naturalHeight * 0.405 : 0;
       const sw = focus ? img.naturalWidth * 0.60 : img.naturalWidth;
       const sh = focus ? img.naturalHeight * 0.545 : img.naturalHeight;
-      const scale = Math.min((asset.w * 0.96) / sw, (asset.h * 0.84) / sh);
+      const scale = Math.min((asset.w * 1.04) / sw, (asset.h * 0.94) / sh);
       const dw = sw * scale, dh = sh * scale;
-      ctx.drawImage(img, sx, sy, sw, sh, (asset.w - dw) / 2, asset.h * 0.03, dw, dh);
+      ctx.drawImage(img, sx, sy, sw, sh, (asset.w - dw) / 2, asset.h - dh, dw, dh);
     }
     const grad = ctx.createLinearGradient(0, asset.h * 0.30, 0, asset.h);
     grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(0,0,0,.86)');
@@ -1691,6 +1713,7 @@ async function renderIdentityKit(spec) {
     card.appendChild(label);
     const btn = document.createElement('button'); btn.type = 'button';
     btn.textContent = t().downloadImg;
+    btn.setAttribute('aria-label', `${t().downloadImg} — ${asset.label}`);
     if (asset.kind === 'svg') {
       const variant = asset.id.replace('logo-', '');
       const svg = logoVariantSvg(spec, variant);
@@ -1699,7 +1722,6 @@ async function renderIdentityKit(spec) {
       btn.onclick = () => downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), asset.file);
     } else {
       const canvas = await drawIdentityAsset(spec, asset);
-      canvas.style.aspectRatio = `${asset.w}/${asset.h}`;
       card.appendChild(canvas);
       btn.onclick = () => canvas.toBlob(b => downloadBlob(b, asset.file), 'image/png');
     }
