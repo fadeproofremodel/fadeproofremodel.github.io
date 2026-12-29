@@ -60,7 +60,17 @@ h1 em{color:var(--accent);font-style:normal}
 .app-biz{border-radius:14px;padding:20px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between}
 .app-biz .row{display:flex;justify-content:space-between;align-items:center}
 .frame-wrap{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#000}
-iframe#output{width:100%;height:82svh;border:0;display:block;background:#0a0a0c;color-scheme:dark}
+iframe#output{width:100%;height:82svh;border:0;display:block;background:#0a0a0c}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 18px}
+.kit-card{border:1px solid var(--line);border-radius:20px;padding:16px;background:var(--panel)}
+.kit-card small{display:block;color:var(--muted);margin-bottom:12px;font-size:12.5px;letter-spacing:.06em}
+.kit-card canvas,.kit-card .logo-prev{width:100%;border-radius:14px;display:block;background:#111}
+.kit-card .logo-prev svg{width:100%;height:auto;display:block;border-radius:14px}
+.kit-card button{margin-top:12px;width:100%;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font-weight:700;cursor:pointer;font-family:var(--font);min-height:46px}
+.kit-card button:hover{border-color:var(--accent);color:var(--accent)}
+.kit-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 16px}
+.kit-head h3{font-size:22px}.kit-head p{color:var(--muted);font-size:13.5px;line-height:1.8}
+.gate{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
 .feedback{max-width:860px;margin:26px auto 0;background:var(--panel);border:1px solid var(--line);
   border-radius:22px;padding:24px;text-align:center}
 .feedback p{font-size:18px;margin-bottom:14px}
@@ -163,6 +173,10 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
       </div>
       <button class="chip" id="downloadBtn" data-i18n="download">Download your website HTML</button>
     </div>
+    <div class="kit-head"><div><h3 data-i18n="kitH">Complete visual identity — A to Z</h3>
+      <p data-i18n="kitSub">Logo and variants, profile picture, banner, social post, story and business card — generated together, download each as an image.</p></div>
+      <span class="gate" id="gateBadge"></span></div>
+    <div class="kit" id="identityKit"></div>
     <div class="apps" id="identityApps"></div>
     <div class="frame-wrap"><iframe id="output" title="KOVA output"></iframe></div>
     <div class="feedback">
@@ -200,7 +214,7 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
   </section>
   <section class="pricing" id="pricing">
     <h2 data-i18n="pricingH">One subscription… a complete brand</h2>
-    <p class="sub" data-i18n="pricingSub">Pay monthly, activate with a VIP key, and build unlimited identities and websites, each made for its brand.</p>
+    <p class="sub" data-i18n="pricingSub">Pay monthly and activate with a VIP key. Starter covers one brand; Studio and Empire grow with you.</p>
     <div class="plans">
       <div class="plan"><h3>Starter</h3><div class="price">$149<small data-i18n="perMonth">/month</small></div>
         <ul><li data-i18n="feat1">Complete identity for one brand</li><li data-i18n="feat2">3D website with designed motion</li><li data-i18n="feat3">Rebuilds from your feedback</li></ul>
@@ -296,23 +310,28 @@ function inferIntent({ brand = '', sentence = '', taps = [], feedback = '', roun
   const wantsSimpler = /ابسط|أبسط|بسيط|simple|اهدي|أهدى/.test(fb);
   const wantsBolder = /اجرا|أجرأ|اقوي|أقوى|bold|اصرخ/.test(fb);
   const wantsLuxury = /افخم|أفخم|luxury|ارقي|أرقى/.test(fb);
+  const wantsSerif = /serif|elegant|كلاسيك|انيق|أنيق|رسمي/.test(fb);
+  const wantsSans = /sans|modern|عصري|حديث/.test(fb) && !wantsSerif;
   const colorHit = COLOR_WORDS.find(([, ws]) => ws.some(w => fb.includes(normalizeText(w)) || text.includes(normalizeText(w))));
   return { sector: sector.id, archetype, feeling: feeling.id, audience, goal,
     round, feedback: String(feedback || ''),
     adjust: { darker: wantsDarker, lighter: wantsLighter, simpler: wantsSimpler,
-      bolder: wantsBolder, luxury: wantsLuxury, color: colorHit ? colorHit[0] : null } };
+      bolder: wantsBolder, luxury: wantsLuxury, serif: wantsSerif, sans: wantsSans,
+      color: colorHit ? colorHit[0] : null } };
 }
 
 const PALETTES = {
+  /* matched to the embedded watch frames: deep green dial, gold case */
   'cinematic-product': [
-    { bg: '#0a0d0c', surface: '#121614', ink: '#f2ead9', muted: '#a79f8d', accent: '#c8a24a', deep: '#0e3b2e' },
-    { bg: '#0b0b10', surface: '#15151d', ink: '#eceaf4', muted: '#9d9bb0', accent: '#b8c4d8', deep: '#1d2440' },
-    { bg: '#120d0a', surface: '#1d1611', ink: '#f4e9dc', muted: '#b3a08c', accent: '#d08a4e', deep: '#4a2417' },
+    { bg: '#0c100e', surface: '#151b17', ink: '#f2ead9', muted: '#a9b3a4', accent: '#c8a24a', deep: '#173528' },
+    { bg: '#0a0f0d', surface: '#131a16', ink: '#eef3ea', muted: '#9db3a4', accent: '#d8b36a', deep: '#0e3b2e' },
+    { bg: '#101210', surface: '#191c18', ink: '#f4efe2', muted: '#aca894', accent: '#b98a3e', deep: '#24382c' },
   ],
+  /* matched to the embedded food photo: deep green, saffron, brass */
   'warm-editorial': [
-    { bg: '#f7efe3', surface: '#fffaf0', ink: '#2b1d12', muted: '#7a6552', accent: '#b3541e', deep: '#5c3317' },
-    { bg: '#f3ead9', surface: '#fbf5e8', ink: '#26301f', muted: '#6d7560', accent: '#5f7247', deep: '#33401f' },
-    { bg: '#f9f1ec', surface: '#fff8f4', ink: '#3a1f24', muted: '#8a6a70', accent: '#a63d50', deep: '#5e2233' },
+    { bg: '#f7efe3', surface: '#fffaf0', ink: '#26301f', muted: '#6d7560', accent: '#b3541e', deep: '#26301f' },
+    { bg: '#f3ead9', surface: '#fbf5e8', ink: '#26301f', muted: '#6d7560', accent: '#8a6d1f', deep: '#33401f' },
+    { bg: '#14211a', surface: '#1d2f24', ink: '#f7efe3', muted: '#b3bda6', accent: '#d8a84e', deep: '#0e3b2e' },
   ],
   'tech-grid': [
     { bg: '#f6f8fb', surface: '#ffffff', ink: '#0d1526', muted: '#5b6b82', accent: '#2563eb', deep: '#0d2a5c' },
@@ -323,11 +342,12 @@ const PALETTES = {
     { bg: '#f4f7f5', surface: '#ffffff', ink: '#17302a', muted: '#5f7a72', accent: '#1e7a66', deep: '#0e3b2e' },
     { bg: '#f7f5f0', surface: '#ffffff', ink: '#2a2620', muted: '#7d7668', accent: '#a67c37', deep: '#4d3a17' },
   ],
+  /* matched to the embedded amber bottle: warm black, gold, amber */
   'perfume-atelier': [
     { bg: '#120d08', surface: '#1e160d', ink: '#f5ead6', muted: '#b8a586', accent: '#d8a84e', deep: '#3a2410' },
-    { bg: '#f6efe4', surface: '#fffaf1', ink: '#241a10', muted: '#7d6c55', accent: '#a8742c', deep: '#4a3319' },
-    { bg: '#0b100e', surface: '#141c18', ink: '#eef3ea', muted: '#9db3a4', accent: '#c9a45c', deep: '#173528' },
-    { bg: '#100c16', surface: '#1a1424', ink: '#f1eaf7', muted: '#a99abd', accent: '#c8a2e0', deep: '#2e1d47' },
+    { bg: '#0f0b07', surface: '#1a130c', ink: '#f7ecd9', muted: '#bfae94', accent: '#c98f3d', deep: '#2e1c0d' },
+    { bg: '#140f0a', surface: '#211810', ink: '#f5ead6', muted: '#b8a586', accent: '#e0b45e', deep: '#453014' },
+    { bg: '#0d0a08', surface: '#181310', ink: '#f3ead9', muted: '#aa9c86', accent: '#c8a24a', deep: '#33220f' },
   ],
   'bold-poster': [
     { bg: '#101014', surface: '#1a1a20', ink: '#ffffff', muted: '#b9b9c4', accent: '#ff4d2e', deep: '#5c1508' },
@@ -583,7 +603,12 @@ function buildSpec(input = {}) {
   if (intent.adjust.luxury) palette.accent = '#c8a24a';
   const fonts = pick(r, FONT_PAIRS[intent.archetype]);
   const enPool = EN_FONT_POOL[intent.archetype] || [];
-  const enFont = enPool.length ? enPool[(seed + round * 7) % enPool.length] : fonts[1];
+  let enFont = enPool.length ? enPool[(seed + round * 7) % enPool.length] : fonts[1];
+  let arFont = fonts[0];
+  const SERIF_EN = ['Playfair Display', 'Cormorant Garamond', 'EB Garamond', 'Bodoni Moda', 'Fraunces', 'Marcellus'];
+  const SANS_EN = ['Manrope', 'Outfit', 'Inter', 'Sora', 'Space Grotesk', 'Archivo'];
+  if (intent.adjust.serif) { enFont = SERIF_EN[(seed + round) % SERIF_EN.length]; arFont = 'El Messiri'; }
+  if (intent.adjust.sans) { enFont = SANS_EN[(seed + round) % SANS_EN.length]; arFont = 'IBM Plex Sans Arabic'; }
   const layouts = LAYOUTS[intent.archetype];
   const layout = layouts[(seed + round * 2) % layouts.length];
   const lang = input.lang === 'en' ? 'en' : 'ar';
@@ -599,7 +624,9 @@ function buildSpec(input = {}) {
     'calm-trust': 'leaf-arc', 'perfume-atelier': 'droplet-ring', 'bold-poster': 'slash' };
   return {
     brand, seed, round, lang, intent, archetype: intent.archetype, layout,
-    palette, fonts: { ar: fonts[0], en: enFont },
+    palette, fonts: { ar: arFont, en: enFont,
+      display: (input.lang === 'en' ? enFont : arFont),
+      body: (input.lang === 'en' ? 'Manrope' : 'IBM Plex Sans Arabic') },
     logo: { shape: logoShapes[intent.archetype], initial: brand.replace(/^(ال)/, '').charAt(0).toUpperCase() },
     headline, sub, cta: copy.cta, sections: copy.sections,
     motion: intent.archetype === 'cinematic-product' ? 'frame-scrub-explode'
@@ -624,6 +651,87 @@ function logoSvg(spec, size = 200) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="${palette.deep}"/>${shapes[logo.shape] || shapes['bezel-ring']}<text x="100" y="122" text-anchor="middle" font-family="Georgia,serif" font-size="64" fill="${palette.ink}">${logo.initial}</text></svg>`;
 }
 
+
+
+/* ---- Complete visual identity, A to Z (pure spec; app renders PNGs) ---- */
+function brandSlug(brand) {
+  return String(brand || 'brand').trim().toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '').slice(0, 24) || 'brand';
+}
+function identityKit(spec) {
+  const slug = brandSlug(spec.brand);
+  const en = spec.lang === 'en';
+  return {
+    brand: spec.brand, slug,
+    handle: `@${slug}`,
+    domain: `${slug}.com`,
+    email: `hello@${slug}.com`,
+    tagline: spec.headline,
+    sector: spec.intent.sector,
+    palette: spec.palette,
+    fonts: spec.fonts,
+    logo: { shape: spec.logo.shape, initial: spec.logo.initial,
+      variants: ['primary', 'light', 'mono'] },
+    assets: [
+      { id: 'profile', kind: 'png', w: 1080, h: 1080, file: `${slug}-profile.png`,
+        label: en ? 'Profile picture' : 'صورة البروفايل' },
+      { id: 'banner', kind: 'png', w: 1600, h: 900, file: `${slug}-banner.png`,
+        label: en ? 'Banner / cover' : 'صورة البانر / الغلاف' },
+      { id: 'social', kind: 'png', w: 1080, h: 1350, file: `${slug}-social-post.png`,
+        label: en ? 'Social post' : 'منشور سوشيال' },
+      { id: 'story', kind: 'png', w: 1080, h: 1920, file: `${slug}-story.png`,
+        label: en ? 'Story' : 'ستوري' },
+      { id: 'card', kind: 'png', w: 1050, h: 600, file: `${slug}-business-card.png`,
+        label: en ? 'Business card' : 'بطاقة أعمال' },
+      { id: 'logo-primary', kind: 'svg', w: 800, h: 800, file: `${slug}-logo.svg`,
+        label: en ? 'Logo — primary' : 'الشعار الأساسي' },
+      { id: 'logo-light', kind: 'svg', w: 800, h: 800, file: `${slug}-logo-light.svg`,
+        label: en ? 'Logo — light' : 'الشعار الفاتح' },
+      { id: 'logo-mono', kind: 'svg', w: 800, h: 800, file: `${slug}-logo-mono.svg`,
+        label: en ? 'Logo — mono' : 'الشعار الأحادي' },
+    ],
+  };
+}
+function logoVariantSvg(spec, variant = 'primary', size = 800) {
+  const p = spec.palette;
+  const bg = variant === 'light' ? p.ink : variant === 'mono' ? '#111111' : p.deep;
+  const fg = variant === 'light' ? p.deep : variant === 'mono' ? '#ffffff' : p.ink;
+  const accent = variant === 'mono' ? '#ffffff' : p.accent;
+  const shapes = {
+    'bezel-ring': `<circle cx="100" cy="100" r="64" fill="none" stroke="${accent}" stroke-width="5"/><circle cx="156" cy="56" r="9" fill="${accent}"/>`,
+    'arch': `<path d="M45 160 V95 a55 55 0 0 1 110 0 V160" fill="none" stroke="${accent}" stroke-width="7"/>`,
+    'grid-mark': `<rect x="48" y="48" width="46" height="46" rx="10" fill="${accent}"/><rect x="106" y="48" width="46" height="46" rx="10" fill="none" stroke="${accent}" stroke-width="6"/><rect x="48" y="106" width="46" height="46" rx="10" fill="none" stroke="${accent}" stroke-width="6"/><rect x="106" y="106" width="46" height="46" rx="23" fill="${accent}"/>`,
+    'leaf-arc': `<path d="M100 38 C140 70 140 125 100 164 C60 125 60 70 100 38Z" fill="none" stroke="${accent}" stroke-width="6"/>`,
+    'droplet-ring': `<circle cx="100" cy="104" r="58" fill="none" stroke="${accent}" stroke-width="4"/><path d="M100 34 C116 62 128 78 128 96 a28 28 0 1 1 -56 0 C72 78 84 62 100 34Z" fill="${accent}" opacity=".9"/>`,
+    'slash': `<path d="M55 165 L125 35 h28 L83 165Z" fill="${accent}"/>`,
+  };
+  const initial = String(spec.logo.initial || '').replace(/[<>&"]/g, '');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="${bg}"/>${shapes[spec.logo.shape] || shapes['bezel-ring']}<text x="100" y="122" text-anchor="middle" font-family="Georgia,serif" font-size="64" fill="${fg}">${initial}</text></svg>`;
+}
+
+/* ---- laqta.pro quality gate: the literal floor, never below it ----
+   Structural audit of every generated website against the reference
+   qualities عبدالله named: crafted motion, scroll details, cohesive
+   identity, icons, premium feel. Below 85 = rejected, not presented
+   as done. (Live visual inspection remains the final proof.) */
+function laqtaGate(spec, html) {
+  const checks = [
+    ['crafted-motion', /@keyframes|animation:|data-parallax|FRAMES|marquee/.test(html), 18],
+    ['scroll-details', /reveal|IntersectionObserver|scroll-progress/.test(html), 14],
+    ['premium-imagery', /data:image\/|kova-photo|photo-frame|hero-img|arch/.test(html), 16],
+    ['cohesive-identity', html.includes(spec.palette.accent) && html.includes(spec.fonts.display), 14],
+    ['icons', /<svg|✦|●/.test(html), 8],
+    ['clear-cta', /class="cta"/.test(html), 10],
+    ['responsive', /clamp\(|@media|svh|vw/.test(html), 10],
+    ['depth', (html.match(/<section/g) || []).length >= 3, 10],
+  ];
+  const failed = checks.filter(([, ok]) => !ok).map(([id]) => id);
+  const score = checks.reduce((sum, [, ok, pts]) => sum + (ok ? pts : 0), 0);
+  const prose = html.replace(/data:image\/[^"')]+/g, 'data:image/…');
+  const leaks = /\$\{[A-Za-z]/.test(prose) || prose.includes('undefined') || prose.includes('NaN');
+  return { score: leaks ? Math.min(score, 60) : score, pass: score >= 85 && !leaks,
+    floor: 'laqta.pro', failed, leaks };
+}
 
 /* ---- Subscriber journey helpers (pure, testable) ---- */
 function downloadFilename(brand) {
@@ -684,7 +792,7 @@ function buildOutputHtml(spec, assets = {}) {
       reserveSub: 'A limited edition, reserved by name.', reserveNow: 'Reserve now',
       fresh: 'fresh every day', storyP: 'We began with one recipe and a small table, and grew because honest flavor needs no advertising.',
       since: 'since day one', hours: 'Daily from noon to midnight.', bookNow: 'Book now',
-      kpis: ['active clients', '% satisfaction', 'hours saved'],
+      kpis: ['active clients', 'client satisfaction', 'hours saved'],
       cards: [['Live reports', 'Your numbers speak every minute, not at month end.'], ['Smart automation', 'Repetitive tasks done and logged on their own.'], ['Safe permissions', 'Each team sees only what concerns it.']],
       perMonth: '/month', saasSub: 'Start today, cancel anytime.',
       genericCard: 'Details made to the measure of', genericOnly: 'alone, a copy of no one.',
@@ -696,17 +804,24 @@ function buildOutputHtml(spec, assets = {}) {
       reserveSub: 'إصدار محدود، يُحجز بالاسم.', reserveNow: 'احجز الآن',
       fresh: 'طازج كل يوم', storyP: 'بدأنا بوصفة واحدة ومائدة صغيرة، وكبرنا لأن الطعم الصادق لا يحتاج إعلانًا.',
       since: 'منذ اليوم الأول', hours: 'يوميًا من ١٢ ظهرًا حتى منتصف الليل.', bookNow: 'احجز الآن',
-      kpis: ['عميل نشط', '٪ رضا', 'ساعة موفرة'],
+      kpis: ['عميل نشط', 'رضا العملاء', 'ساعة موفرة'],
       cards: [['تقارير لحظية', 'أرقامك تتحدث كل دقيقة، لا آخر الشهر.'], ['أتمتة ذكية', 'مهام متكررة تُنجز وحدها وتُسجَّل.'], ['صلاحيات آمنة', 'كل فريق يرى ما يخصه فقط.']],
       perMonth: '/شهر', saasSub: 'ابدأ اليوم، وألغِ متى شئت.',
       genericCard: 'تفاصيل صُنعت على مقاس', genericOnly: 'وحده، لا نسخة من أحد.',
       startSub: 'خطوة واحدة وتبدأ.', start: 'ابدأ' };
-  const fontLink = `<link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(spec.fonts.ar)}:wght@400;600;800&family=${encodeURIComponent(spec.fonts.en)}:wght@500;700&display=swap" rel="stylesheet">`;
-  const base = `:root{color-scheme:${p.bg < '#888888' ? 'dark' : 'light'}}html{scrollbar-width:thin;scrollbar-color:${p.accent} ${p.bg}}::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:${p.bg}}::-webkit-scrollbar-thumb{background:${p.accent};border-radius:99px}*{box-sizing:border-box;margin:0}body{background:${p.bg};color:${p.ink};font-family:'${spec.fonts.ar}',system-ui,sans-serif;overflow-x:hidden}
-    h1{font-family:'${spec.fonts.ar}','${spec.fonts.en}',serif;line-height:1.15}.cta{display:inline-block;background:${p.accent};color:${p.bg};padding:15px 34px;border-radius:999px;font-weight:800;text-decoration:none}
+  const fontFams = [...new Set([spec.fonts.display, spec.fonts.body, spec.fonts.ar, spec.fonts.en])];
+  const fontLink = `<link href="https://fonts.googleapis.com/css2?${fontFams.map(f => `family=${encodeURIComponent(f)}:wght@400;600;800`).join('&')}&display=swap" rel="stylesheet">`;
+  const lum = hex => { const c = hex.replace('#', ''); const v = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const base = `:root{color-scheme:${lum(p.bg) < 0.35 ? 'dark' : 'light'}}html{scrollbar-width:thin;scrollbar-color:${p.muted} ${p.bg}}::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:${p.bg}}::-webkit-scrollbar-thumb{background:${p.muted};border-radius:99px;border:2px solid ${p.bg}}*{box-sizing:border-box;margin:0}body{background:${p.bg};color:${p.ink};font-family:'${spec.fonts.body}','${spec.fonts.ar}',system-ui,sans-serif;overflow-x:hidden}
+    h1,h2,h3{font-family:'${spec.fonts.display}','${spec.fonts.ar}',serif;line-height:1.15;font-weight:700}
+    .scroll-progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:${p.accent};z-index:50}
+    .sec-eyebrow{color:${p.accent};letter-spacing:.34em;font-size:12px;margin-bottom:14px;text-transform:uppercase}
+    .icon{width:30px;height:30px;color:${p.accent};margin-bottom:14px}
+    .cta{display:inline-block;background:${p.accent};color:${p.bg};padding:15px 34px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .35s cubic-bezier(.16,1,.3,1),filter .35s}.cta:hover{transform:translateY(-3px);filter:brightness(1.07)}
     nav{display:flex;justify-content:space-between;align-items:center;padding:20px 6vw}.brand{font-weight:800;font-size:20px;letter-spacing:.04em}
     .reveal{opacity:0;transform:translateY(36px);transition:all .9s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:none}
-    section{padding:12vh 6vw}footer{padding:40px 6vw;color:${p.muted};border-top:1px solid ${p.surface}}
+    section{padding:7.5vh 6vw}footer{padding:40px 6vw;color:${p.muted};border-top:1px solid ${p.surface}}
     .kova-photo{filter:contrast(1.07) saturate(1.1) brightness(1.02)}
     .photo-frame{position:relative;overflow:hidden;border-radius:22px;border:1px solid ${p.accent}55;box-shadow:0 34px 80px rgba(0,0,0,.35)}
     .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
@@ -714,34 +829,48 @@ function buildOutputHtml(spec, assets = {}) {
     .photo-frame::after{content:'';position:absolute;inset:0;pointer-events:none;
       background:linear-gradient(180deg,transparent 55%,${p.deep}66),radial-gradient(90% 70% at 50% 0%,${p.accent}22,transparent 60%)}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}`;
-  const revealJs = `<script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el));<\/script>`;
+  const revealJs = `<div class="scroll-progress" id="sp"></div><script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    addEventListener('scroll',()=>{const h=document.documentElement;const f=h.scrollTop/Math.max(1,h.scrollHeight-innerHeight);document.getElementById('sp').style.width=(f*100)+'%';},{passive:true});<\/script>`;
+  const ICONS = [
+    '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
+    '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg>',
+    '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V8m6 11V5m6 14v-8m4 8H2"/></svg>',
+    '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-4.6-9.5-9C1 8 3.5 4.5 7 4.5c2 0 3.8 1.1 5 2.8 1.2-1.7 3-2.8 5-2.8 3.5 0 6 3.5 4.5 7.5C19 16.4 12 21 12 21z"/></svg>',
+  ];
   const nav = `<nav><div class="brand">${b}</div><a class="cta" href="#go">${esc(spec.cta)}</a></nav>`;
   const foot = `<footer>${b} — ${L.foot}</footer>`;
 
   if (spec.archetype === 'cinematic-product') {
     const frames = assets.frames || [];
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 8vh;position:relative}
-    #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
-    #frame{max-height:92svh;max-width:96vw;object-fit:contain;filter:drop-shadow(0 40px 80px rgba(0,0,0,.6));-webkit-mask-image:radial-gradient(72% 72% at 50% 50%,#000 58%,transparent 98%);mask-image:radial-gradient(72% 72% at 50% 50%,#000 58%,transparent 98%)}
-    .hero-copy{position:relative;z-index:2;pointer-events:none;padding-top:16vh}.eyebrow{display:block}.eyebrow{color:${p.accent};letter-spacing:.35em;font-size:12px;margin-bottom:14px}
-    h1{font-size:clamp(40px,7vw,92px);max-width:11ch;margin-top:6px}.sub{color:${p.muted};font-size:clamp(16px,2vw,21px);line-height:1.9;max-width:44ch;margin:18px 0 28px}
+    .hero{min-height:96svh;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:3vw;padding:2vh 6vw 6vh;position:relative}
+    @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:4vh}}
+    #stage{position:relative;cursor:pointer;justify-self:center;width:min(88svh,92vw);aspect-ratio:1}
+    #frame{width:100%;height:100%;object-fit:cover;display:block;border-radius:36px;
+      -webkit-mask-image:radial-gradient(74% 74% at 50% 50%,#000 62%,transparent 99%);mask-image:radial-gradient(74% 74% at 50% 50%,#000 62%,transparent 99%)}
+    .dial-brand{position:absolute;left:41%;top:25.5%;width:37%;height:15%;transform:rotate(23deg);border-radius:50%;
+      display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;
+      background:radial-gradient(closest-side,rgba(18,38,29,.94),rgba(18,38,29,.82) 62%,transparent 100%);
+      color:#e9dcc0;font-family:'${spec.fonts.display}',serif;letter-spacing:.22em;font-size:clamp(10px,1.5vw,17px);
+      text-transform:uppercase;transition:opacity .5s}
+    .hero-copy{position:relative;z-index:2}.eyebrow{display:block;color:${p.accent};letter-spacing:.35em;font-size:12px;margin-bottom:14px}
+    h1{font-size:clamp(38px,5.6vw,76px);max-width:12ch;margin-top:6px}.sub{color:${p.muted};font-size:clamp(16px,2vw,21px);line-height:1.9;max-width:44ch;margin:18px 0 28px}
     .hint{position:absolute;bottom:26px;inset-inline-end:6vw;color:${p.muted};font-size:13px;z-index:2}
     .labels{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s}.labels.on{opacity:1}
     .labels span{position:absolute;background:rgba(10,12,11,.72);border:1px solid ${p.accent};color:${p.ink};padding:6px 14px;border-radius:999px;font-size:13px;backdrop-filter:blur(8px)}
     .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.spec{background:${p.surface};border-radius:20px;padding:28px}
     .spec b{font-size:34px;color:${p.accent};display:block}.story{font-size:clamp(24px,3.4vw,44px);line-height:1.7;max-width:22ch}
     </style></head><body>${nav}
-    <header class="hero"><div id="stage" title="انقر"><img id="frame" alt="${b}"><div class="labels" id="labels">
+    <header class="hero"><div class="hero-copy"><div class="eyebrow">${b.toUpperCase()} · GENÈVE</div><h1>${esc(spec.headline)}</h1>
+      <p class="sub">${esc(spec.sub)}</p><a class="cta" href="#go">${esc(spec.cta)}</a></div>
+      <div id="stage" title="${L.watchHint}"><img id="frame" alt="${b}"><div class="dial-brand" id="dialBrand">${b}</div><div class="labels" id="labels">
       <span style="top:16%;inset-inline-start:12%">${L.watchLabels[0]}</span><span style="top:38%;inset-inline-end:10%">${L.watchLabels[1]}</span>
-      <span style="bottom:30%;inset-inline-start:10%">${L.watchLabels[2]}</span><span style="bottom:18%;inset-inline-end:14%">${L.watchLabels[3]}</span></div></div>
-      <div class="hero-copy"><div class="eyebrow">${b.toUpperCase()} · GENÈVE</div><h1>${esc(spec.headline)}</h1>
-      <p class="sub">${esc(spec.sub)}</p><a class="cta" href="#go" style="pointer-events:auto">${esc(spec.cta)}</a></div>
-      <div class="hint">${L.watchHint}</div></header>
+      <span style="bottom:30%;inset-inline-start:10%">${L.watchLabels[2]}</span><span style="bottom:18%;inset-inline-end:14%">${L.watchLabels[3]}</span></div>
+      <div class="hint">${L.watchHint}</div></div></header>
     <section class="reveal"><p class="story">${L.watchStory}</p></section>
     <section class="reveal"><div class="specs">
-      <div class="spec"><b>28</b>${L.watchSpecs[0]}</div><div class="spec"><b>72h</b>${L.watchSpecs[1]}</div>
-      <div class="spec"><b>5 ATM</b>${L.watchSpecs[2]}</div><div class="spec"><b>41mm</b>${L.watchSpecs[3]}</div></div></section>
+      ${[['28',0],['72h',1],['5 ATM',2],['41mm',3]].map(([v,i]) =>
+        `<div class="spec">${ICONS[i % ICONS.length]}<b>${v}</b>${L.watchSpecs[i]}</div>`).join('')}</div></section>
     ${photos.length ? `<section class="reveal"><div class="specs">${photos.map((src, i) =>
       `<div class="photo-frame" style="aspect-ratio:4/5"><img class="kova-photo" src="${esc(src)}" alt="${b} ${i + 1}"></div>`).join('')}</div></section>` : ''}
     <section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${esc(spec.cta)}</h1>
@@ -749,8 +878,10 @@ function buildOutputHtml(spec, assets = {}) {
     ${foot}<script>
     const FRAMES=${JSON.stringify(frames)};const img=document.getElementById('frame'),labels=document.getElementById('labels');
     let cur=0,target=0,open=false;
+    const dial=document.getElementById('dialBrand');
     function show(i){cur=Math.max(0,Math.min(FRAMES.length-1,Math.round(i)));if(FRAMES[cur])img.src=FRAMES[cur];
-      labels.classList.toggle('on',cur>FRAMES.length*0.72);}
+      labels.classList.toggle('on',cur>FRAMES.length*0.72);
+      if(dial)dial.style.opacity=cur<FRAMES.length*0.3?1:0;}
     show(0);
     (function tick(){const d=target-cur;if(Math.abs(d)>0.01){show(cur+d*0.14);}requestAnimationFrame(tick);})();
     document.getElementById('stage').addEventListener('click',()=>{open=!open;target=open?FRAMES.length-1:0;});
@@ -769,7 +900,9 @@ function buildOutputHtml(spec, assets = {}) {
         : [['فتة موزة ضأن', '٤٨٠'], ['ملوخية بالأرانب', '٣٦٠'], ['حمام محشي فريك', '٤٢٠'], ['أم علي بالمكسرات', '١٨٠']]);
     const heroImg = photoAt(0, assets.food), storyImg = photoAt(1, assets.food);
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{padding:10vh 6vw 6vh;text-align:center}.arch{width:min(520px,86vw);aspect-ratio:4/5;margin:36px auto 0;border-radius:999px 999px 24px 24px;position:relative;overflow:hidden;
+    .hero{padding:5vh 6vw 6vh;display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center;text-align:start}
+    @media(max-width:820px){.hero{grid-template-columns:1fr;text-align:center}}
+    .arch{width:min(480px,86vw);aspect-ratio:4/4.6;margin:0 auto;border-radius:999px 999px 28px 28px;position:relative;overflow:hidden;
       background:radial-gradient(120% 90% at 50% 0%,${p.accent},${p.deep});box-shadow:0 40px 90px rgba(43,29,18,.35)}
     .arch img{width:100%;height:100%;object-fit:cover;display:block;animation:slowzoom 14s ease-in-out infinite alternate}
     @keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.09)}}
@@ -777,15 +910,17 @@ function buildOutputHtml(spec, assets = {}) {
     @keyframes steam{from{opacity:.25;transform:translateY(14px)}to{opacity:.75;transform:translateY(-16px)}}
     .arch .cap{position:absolute;bottom:0;inset-inline:0;padding:44px 26px 24px;color:#fff;font-size:22px;font-weight:700;
       background:linear-gradient(180deg,transparent,rgba(20,12,6,.78))}
-    h1{font-size:clamp(44px,8vw,104px)}.sub{color:${p.muted};font-size:20px;line-height:1.9;margin:20px auto 30px;max-width:46ch}
+    h1{font-size:clamp(40px,6vw,82px)}.sub{color:${p.muted};font-size:20px;line-height:1.9;margin:20px 0 30px;max-width:46ch}
+    @media(max-width:820px){.sub{margin-inline:auto}}
     .marquee{overflow:hidden;white-space:nowrap;border-block:1px solid ${p.accent};padding:14px 0;font-weight:800;color:${p.accent}}
     .marquee div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(50%)}}
     .menu{max-width:760px;margin:auto}.row{display:flex;justify-content:space-between;gap:20px;padding:22px 4px;border-bottom:1px dashed ${p.muted};font-size:21px}
     .row b{color:${p.accent}}.story{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}@media(max-width:760px){.story{grid-template-columns:1fr}}
     .story p{font-size:clamp(22px,3vw,36px);line-height:1.8}
     </style></head><body>${nav}
-    <header class="hero"><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
-      <a class="cta" href="#go">${esc(spec.cta)}</a><div class="arch">${heroImg ? `<img class="kova-photo" src="${esc(heroImg)}" alt="${b}">` : ''}<div class="steam"></div><div class="cap">${b}</div></div></header>
+    <header class="hero"><div><div class="sec-eyebrow">${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
+      <a class="cta" href="#go">${esc(spec.cta)}</a></div>
+      <div class="arch">${heroImg ? `<img class="kova-photo" src="${esc(heroImg)}" alt="${b}">` : ''}<div class="steam"></div><div class="cap">${b}</div></div></header>
     <div class="marquee"><div>${(b + ' ✦ ' + L.fresh + ' ✦ ').repeat(6)}</div></div>
     <section class="reveal"><div class="menu"><h1 style="font-size:44px;margin-bottom:16px">${esc(spec.sections[0])}</h1>
       ${menu.map(([n, pr]) => `<div class="row"><span>${n}</span><b>${pr}</b></div>`).join('')}</div></section>
@@ -824,13 +959,22 @@ function buildOutputHtml(spec, assets = {}) {
       <a class="cta" href="#go">${esc(spec.cta)}</a></div>
       <div class="dash"><div class="live"><i></i>${b} · Live</div>
       ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;margin-bottom:18px"><img class="kova-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}<div class="kpis"><div class="kpi"><b data-count="128">0</b>${L.kpis[0]}</div>
-      <div class="kpi"><b data-count="94">0</b>${L.kpis[1]}</div><div class="kpi"><b data-count="37">0</b>${L.kpis[2]}</div></div>
+      <div class="kpi"><b><span data-count="94">0</span>%</b>${L.kpis[1]}</div><div class="kpi"><b data-count="37">0</b>${L.kpis[2]}</div></div>
       <div class="bars">${[42, 58, 50, 72, 64, 86, 78, 96].map((h, i) => `<i style="height:${h}%;animation-delay:${i * 0.09}s"></i>`).join('')}</div>
       <svg class="chart" viewBox="0 0 320 92" preserveAspectRatio="none"><polyline points="0,78 45,62 90,68 135,44 180,52 225,28 270,34 320,10"/></svg>
       <div class="toast" style="top:-18px;inset-inline-end:22px">+${en ? 'New client' : 'عميل جديد'} ✓</div>
       <div class="toast" style="bottom:-16px;inset-inline-start:22px;animation-delay:1.2s">${en ? 'Report ready' : 'التقرير جاهز'} ✓</div></div></header>
     <section class="reveal"><div class="grid">
-      ${L.cards.map(([h, d]) => `<div class="card"><h3>${h}</h3><p>${d}</p></div>`).join('')}</div></section>
+      ${L.cards.map(([h, d], i) => `<div class="card">${ICONS[i % ICONS.length]}<h3>${h}</h3><p>${d}</p></div>`).join('')}</div></section>
+    <section class="reveal"><div class="sec-eyebrow">02 · ${b}</div>
+      <div class="grid">${(en
+        ? [['Connect', 'Plug in your tools in minutes — no migration project.'],
+           ['Automate', 'KOVA watches the numbers and acts before problems grow.'],
+           ['Grow', 'Weekly insight briefs your whole team actually reads.']]
+        : [['اربط', 'وصّل أدواتك في دقائق — بلا مشروع ترحيل.'],
+           ['أتمت', 'يراقب الأرقام ويتصرف قبل أن تكبر المشاكل.'],
+           ['انمُ', 'ملخصات أسبوعية يقرأها فريقك فعلًا.']])
+        .map(([h, d], i) => `<div class="card">${ICONS[(i + 1) % ICONS.length]}<h3>${h}</h3><p>${d}</p></div>`).join('')}</div></section>
     <section id="go" class="reveal" style="text-align:center"><div class="price">$49<span style="font-size:18px;color:${p.muted}">${L.perMonth}</span></div>
       <p class="sub">${L.saasSub}</p><a class="cta" href="#">${esc(spec.cta)}</a></section>
     ${foot}<script>document.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;let v=0;
@@ -865,9 +1009,13 @@ function buildOutputHtml(spec, assets = {}) {
         sizes: '٥٠مل · ١٠٠مل · خلاصة عطر مركزة', orderSub: 'دفعات صغيرة. زجاجات مرقمة. تُشحن في علبة تليق بالعطر.',
         scroll: 'مرّر داخل الضباب' };
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;overflow:hidden;padding:0 6vw 9vh}
-    .hero-img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;will-change:transform}
-    .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,${p.bg}55,transparent 34%,transparent 52%,${p.bg}f2 96%),linear-gradient(90deg,${p.bg}cc,transparent 55%)}
+    .hero{min-height:94svh;position:relative;display:grid;grid-template-columns:1fr .92fr;gap:4.5vw;align-items:center;
+      overflow:hidden;padding:4vh 6vw 7vh}
+    @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}}
+    .hero-media{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:4/5;max-height:82svh;width:100%;
+      box-shadow:0 50px 110px rgba(0,0,0,.55);border:1px solid ${p.accent}44}
+    .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;will-change:transform}
+    .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,${p.bg}b8 100%)}
     .mist{position:absolute;width:70vw;height:34vh;border-radius:50%;filter:blur(46px);pointer-events:none;
       background:radial-gradient(closest-side,${p.accent}3d,transparent);animation:drift 11s ease-in-out infinite alternate}
     .mist.m1{bottom:6%;inset-inline-start:-14vw}.mist.m2{bottom:20%;inset-inline-end:-18vw;animation-delay:-5s}
@@ -875,13 +1023,12 @@ function buildOutputHtml(spec, assets = {}) {
     .particles{position:absolute;inset:0;pointer-events:none}.particles i{position:absolute;width:4px;height:4px;border-radius:50%;
       background:${p.accent};opacity:0;box-shadow:0 0 12px ${p.accent};animation:rise linear infinite}
     @keyframes rise{0%{transform:translateY(26px);opacity:0}25%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
-    .hero-copy{position:relative;z-index:3;max-width:760px}
+    .hero-copy{position:relative;z-index:3;max-width:640px}
     .eyebrow{color:${p.accent};letter-spacing:.42em;font-size:12px;margin-bottom:18px}
-    h1{font-size:clamp(46px,8.4vw,118px);max-width:11ch;text-shadow:0 18px 60px rgba(0,0,0,.55)}
+    h1{font-size:clamp(42px,6.2vw,88px);max-width:12ch;text-shadow:0 18px 60px rgba(0,0,0,.55)}
     .sub{color:${p.ink};opacity:.88;font-size:clamp(17px,2.1vw,22px);line-height:1.95;max-width:46ch;margin:22px 0 32px}
-    .vertical{position:absolute;top:16vh;inset-inline-end:3.2vw;z-index:3;writing-mode:vertical-rl;letter-spacing:.5em;
-      font-size:13px;color:${p.accent};text-transform:uppercase}
-    .scroll-hint{position:absolute;bottom:26px;inset-inline-end:6vw;z-index:3;color:${p.muted};font-size:13px}
+    .vertical{display:none}
+    .scroll-hint{position:absolute;bottom:22px;inset-inline-start:6vw;z-index:3;color:${p.muted};font-size:13px}
     .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:36px}
     .note{background:linear-gradient(165deg,${p.surface},${p.bg});border:1px solid ${p.accent}44;border-radius:24px;padding:30px;position:relative;overflow:hidden}
     .note::before{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,transparent,${p.accent},transparent)}
@@ -900,18 +1047,18 @@ function buildOutputHtml(spec, assets = {}) {
     .marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
     </style></head><body>${nav}
     <header class="hero ${esc(spec.layout)}">
-      ${heroImg ? `<img class="hero-img kova-photo" data-parallax="0.16" src="${esc(heroImg)}" alt="${b}">` : ''}
-      <div class="hero-shade"></div><div class="mist m1"></div><div class="mist m2"></div>
+      <div class="mist m1"></div><div class="mist m2"></div>
       <div class="particles">${particles}</div>
-      <div class="vertical">${b} · ${T.eyebrow}</div>
-      <div class="hero-copy"><div class="eyebrow">${T.eyebrow}</div><h1>${esc(spec.headline)}</h1>
+      <div class="hero-copy"><div class="eyebrow">${b} · ${T.eyebrow}</div><h1>${esc(spec.headline)}</h1>
       <p class="sub">${esc(spec.sub)}</p><a class="cta" href="#go">${esc(spec.cta)}</a></div>
+      <div class="hero-media">${heroImg ? `<img class="hero-img kova-photo" data-parallax="0.05" src="${esc(heroImg)}" alt="${b}">` : ''}
+      <div class="hero-shade"></div></div>
       <div class="scroll-hint">${T.scroll} ↓</div></header>
     <div class="marquee"><div>${(b + ' ✦ ' + spec.sections.join(' ✦ ') + ' ✦ ').repeat(4)}</div></div>
-    <section class="reveal"><h2 class="sec">${T.notesH}</h2><div class="notes">
-      ${notes.map(([k, h, d]) => `<div class="note"><small>${k}</small><h3>${h}</h3><p>${d}</p></div>`).join('')}
+    <section class="reveal"><div class="sec-eyebrow">01 · ${b}</div><h2 class="sec">${T.notesH}</h2><div class="notes">
+      ${notes.map(([k, h, d], i) => `<div class="note">${ICONS[i % ICONS.length]}<small>${k}</small><h3>${h}</h3><p>${d}</p></div>`).join('')}
     </div></section>
-    <section class="reveal"><h2 class="sec">${T.collH}</h2><div class="rail">
+    <section class="reveal"><div class="sec-eyebrow">02 · ${b}</div><h2 class="sec">${T.collH}</h2><div class="rail">
       ${editions.map(([name, price], i) => `<article class="edition">
         <div class="photo-frame">${railImgs.length ? `<img class="kova-photo" src="${esc(railImgs[i % railImgs.length])}" alt="${esc(name)}">` : ''}</div>
         <div class="row"><span>${name}</span><b>${price}</b></div></article>`).join('')}
@@ -946,7 +1093,7 @@ function buildOutputHtml(spec, assets = {}) {
     <div><a class="cta" href="#go">${esc(spec.cta)}</a></div>
     ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;max-width:860px;margin-top:44px"><img class="kova-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}</header>
   <section class="reveal"><div class="grid">${spec.sections.slice(0, 3).map((sec, i) =>
-    `<div class="card">${photos.length ? `<div class="photo-frame" style="aspect-ratio:4/3;margin-bottom:18px"><img class="kova-photo" src="${esc(photos[i % photos.length])}" alt="${esc(sec)}"></div>` : ''}<h3>${esc(sec)}</h3><p>${L.genericCard} ${b} ${L.genericOnly}</p></div>`).join('')}</div></section>
+    `<div class="card">${photos.length ? `<div class="photo-frame" style="aspect-ratio:4/3;margin-bottom:18px"><img class="kova-photo" src="${esc(photos[i % photos.length])}" alt="${esc(sec)}"></div>` : ICONS[i % ICONS.length]}<h3>${esc(sec)}</h3><p>${L.genericCard} ${b} ${L.genericOnly}</p></div>`).join('')}</div></section>
   <section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${esc(spec.cta)}</h1>
     <p class="sub" style="margin:18px auto 28px">${L.startSub}</p><a class="cta" href="#">${L.start}</a></section>
   ${foot}${revealJs}</body></html>`;
@@ -993,7 +1140,7 @@ const I18N = {
     pricingSub: 'ادفع باشتراك شهري، فعّل بمفتاح VIP، وابنِ هويات ومواقع بصورك، عدّل بالكلام، وخد ملفك وانشره.',
     chips: ['فخم', 'جريء', 'هادي', 'دافي', 'تقني'],
     steps: ['بنفهم قصدك…', 'بنختار ألوانك وخطوطك…', 'بنرسم شعارك…', 'بنحط صورك وبنبني موقعك وحرّكته…', 'بنظبط اللمسات الأخيرة…'],
-    identity: s => `هوية ${s.brand} · خط ${s.fonts.ar} / ${s.fonts.en} · اتجاه ${s.layout}`,
+    identity: s => `هوية ${s.brand} · خط العناوين ${s.fonts.display} · اتجاه ${s.layout}`,
     exPerfume: 'جرّب: عطور ماء الذهب', exWatch: 'جرّب: ساعة سويسرية', exFood: 'جرّب: مطعم عربي', exSaas: 'جرّب: SaaS',
     hot: 'الأكثر اختيارًا', perMonth: '/شهر', subscribe: 'اشترك',
     feat1: 'هوية كاملة لبراند واحد', feat2: 'موقع 3D/حركة بصور منتجك', feat3: 'إعادة بناء بالتعديلات وإصدارات محفوظة',
@@ -1001,7 +1148,10 @@ const I18N = {
     feat7: 'براندات بلا حدود', feat8: 'اتجاهات إبداعية مخصصة', feat9: 'دعم مباشر VIP',
     footer: 'KOVA® OS — اكتب اسم براندك، جاوب بجملة، واستلم هوية وموقعًا ليك أنت بس.',
     appProfile: 'صورة البروفايل', appSocial: 'منشور سوشيال', appBiz: 'بطاقة أعمال',
-    appTag: 'هوية صُنعت ليك أنت بس', version: n => `إصدار ${n}` },
+    appTag: 'هوية صُنعت ليك أنت بس', version: n => `إصدار ${n}`,
+    kitH: 'هوية بصرية كاملة — من الألف للياء',
+    kitSub: 'شعار ونسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال — مولدة معًا، نزّل كل واحدة صورة.',
+    downloadImg: 'نزّل الصورة', gate: sc => `بوابة laqta.pro: ${sc}/100` },
   en: { tagline: 'An identity and website… only for you',
     h1: 'Write your brand name,<br>get an <em>identity and website</em> only for you',
     lead: 'One simple sentence is enough — drop your product photos if you have them. KOVA understands what you mean and builds a complete identity and a website with structure, motion and content made for you. No ready template, no complex settings. Dislike it? Tell us what to change and we rebuild from scratch.',
@@ -1025,7 +1175,7 @@ const I18N = {
     pricingSub: 'Pay monthly, activate with a VIP key, and build identities and websites with your photos, edit by talking, download and publish.',
     chips: ['Luxury', 'Bold', 'Calm', 'Warm', 'Tech'],
     steps: ['Understanding what you mean…', 'Choosing your colors and fonts…', 'Drawing your logo…', 'Placing your photos, building your website and motion…', 'Final touches…'],
-    identity: s => `${s.brand} identity · ${s.fonts.ar} / ${s.fonts.en} · ${s.layout} direction`,
+    identity: s => `${s.brand} identity · display font ${s.fonts.display} · ${s.layout} direction`,
     exPerfume: 'Try: ماء الذهب perfume', exWatch: 'Try: Swiss watch', exFood: 'Try: Arabic restaurant', exSaas: 'Try: SaaS',
     hot: 'Most chosen', perMonth: '/month', subscribe: 'Subscribe',
     feat1: 'Complete identity for one brand', feat2: '3D/motion website with your product photos', feat3: 'Rebuilds from feedback, saved versions',
@@ -1033,7 +1183,10 @@ const I18N = {
     feat7: 'Unlimited brands', feat8: 'Custom creative directions', feat9: 'Direct VIP support',
     footer: 'KOVA® OS — write your brand name, answer in one sentence, receive an identity and website only for you.',
     appProfile: 'Profile picture', appSocial: 'Social post', appBiz: 'Business card',
-    appTag: 'An identity made only for you', version: n => `Version ${n}` },
+    appTag: 'An identity made only for you', version: n => `Version ${n}`,
+    kitH: 'Complete visual identity — A to Z',
+    kitSub: 'Logo and variants, profile picture, banner, social post, story and business card — generated together, download each as an image.',
+    downloadImg: 'Download image', gate: sc => `laqta.pro gate: ${sc}/100` },
 };
 const t = () => I18N[state.lang];
 
@@ -1075,12 +1228,12 @@ function processPhoto(file) {
     const img = new Image();
     img.onload = () => {
       try {
-        const scale = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+        const scale = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight));
         const canvas = document.createElement('canvas');
         canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
         canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
         canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve({ name: file.name, dataUrl: canvas.toDataURL('image/jpeg', 0.85) });
+        resolve({ name: file.name, dataUrl: canvas.toDataURL('image/jpeg', 0.82) });
       } catch { resolve(null); }
       URL.revokeObjectURL(url);
     };
@@ -1090,10 +1243,8 @@ function processPhoto(file) {
 }
 async function addPhotos(fileList) {
   const files = [...fileList].filter(f => f.type.startsWith('image/')).slice(0, 8 - state.photos.length);
-  for (const file of files) {
-    const photo = await processPhoto(file);
-    if (photo) state.photos.push(photo);
-  }
+  const processed = await Promise.all(files.map(processPhoto));
+  for (const photo of processed) if (photo) state.photos.push(photo);
   renderThumbs();
 }
 const zone = $('#uploadZone'), photoInput = $('#photoInput');
@@ -1117,20 +1268,148 @@ function perfumeAssets() {
   return Array.isArray(window.__KOVA_PERFUME__) && window.__KOVA_PERFUME__.length
     ? window.__KOVA_PERFUME__ : ['perfume-hero.webp', 'perfume-detail.webp'];
 }
+function sectorImage(spec) {
+  if (state.photos[0]) return state.photos[0].dataUrl;
+  if (spec.archetype === 'perfume-atelier') return perfumeAssets()[0];
+  if (spec.archetype === 'warm-editorial') return foodAsset();
+  if (spec.archetype === 'cinematic-product' && Array.isArray(window.__KOVA_FRAMES__))
+    return window.__KOVA_FRAMES__[0];
+  return null;
+}
 function renderIdentityApps(spec) {
-  const p = spec.palette, logo = logoSvg(spec);
-  const photo = state.photos[0];
+  const p = spec.palette, logo = logoSvg(spec), kit = identityKit(spec);
+  const img = sectorImage(spec);
   $('#identityApps').innerHTML = `
     <div class="app-card"><small>${t().appProfile}</small>
       <div class="app-profile"><div class="avatar">${logo}</div>
-      <div><b>${spec.brand}</b><div style="color:var(--muted);font-size:13px">${t().appTag}</div></div></div></div>
+      <div><b>${spec.brand}</b><div style="color:var(--muted);font-size:13px">${kit.handle} · ${spec.headline}</div></div></div></div>
     <div class="app-card"><small>${t().appSocial}</small>
-      <div class="app-social" style="${photo ? `background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.72)),url(${photo.dataUrl});background-size:cover;background-position:center;color:#fff` : `background:linear-gradient(150deg,${p.deep},${p.bg});color:${p.ink}`}">
-      <b>${spec.brand}</b><span>${spec.headline}</span></div></div>
+      <div class="app-social" style="${img ? `background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.74)),url(${img});background-size:cover;background-position:center 70%;color:#fff` : `background:linear-gradient(150deg,${p.deep},${p.bg});color:${p.ink}`}">
+      <b>${spec.brand}</b><span>${spec.headline} — ${spec.cta}</span></div></div>
     <div class="app-card"><small>${t().appBiz}</small>
       <div class="app-biz" style="background:${p.surface};color:${p.ink};border:1px solid ${p.accent}55">
       <div class="row"><b>${spec.brand}</b><span style="color:${p.accent}">●</span></div>
-      <span style="color:${p.muted};font-size:13px">${spec.fonts.ar} · ${spec.fonts.en}</span></div></div>`;
+      <span style="color:${p.muted};font-size:13px">${kit.email}<br>${kit.domain} · ${kit.handle}</span></div></div>`;
+}
+
+/* ---- complete identity kit: real canvases, downloadable PNG/SVG ---- */
+function loadImg(src) {
+  return new Promise(resolve => {
+    if (!src) return resolve(null);
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+function drawCover(ctx, img, w, h, focusY = 0.68) {
+  const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+  const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+  ctx.drawImage(img, (w - dw) / 2, (h - dh) * focusY, dw, dh);
+}
+function wrapText(ctx, text, x, y, maxW, lineH, maxLines = 3) {
+  const words = String(text).split(/\s+/); let line = '', lines = 0;
+  for (const word of words) {
+    const test = line ? line + ' ' + word : word;
+    if (ctx.measureText(test).width > maxW && line) {
+      ctx.fillText(line, x, y); y += lineH; line = word;
+      if (++lines >= maxLines - 1) break;
+    } else line = test;
+  }
+  if (line) ctx.fillText(line, x, y);
+  return y;
+}
+async function drawIdentityAsset(spec, asset) {
+  const kit = identityKit(spec), p = spec.palette;
+  const canvas = document.createElement('canvas');
+  canvas.width = asset.w; canvas.height = asset.h;
+  const ctx = canvas.getContext('2d');
+  const img = await loadImg(sectorImage(spec));
+  const serif = `'${spec.fonts.display}', Georgia, serif`;
+  const sans = `'${spec.fonts.body}', system-ui, sans-serif`;
+  const rtl = spec.lang === 'ar';
+  ctx.fillStyle = p.bg; ctx.fillRect(0, 0, asset.w, asset.h);
+  if (asset.id === 'profile') {
+    const g = ctx.createRadialGradient(540, 420, 80, 540, 540, 760);
+    g.addColorStop(0, p.deep); g.addColorStop(1, p.bg);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1080);
+    ctx.strokeStyle = p.accent; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(540, 470, 300, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = p.ink; ctx.textAlign = 'center';
+    ctx.font = `700 340px ${serif}`;
+    ctx.fillText(spec.logo.initial, 540, 600);
+    ctx.fillStyle = p.accent; ctx.font = `600 54px ${sans}`;
+    ctx.fillText(spec.brand.toUpperCase(), 540, 920);
+  } else if (asset.id === 'card') {
+    ctx.fillStyle = p.surface; ctx.fillRect(0, 0, asset.w, asset.h);
+    ctx.fillStyle = p.accent; ctx.fillRect(0, 0, 18, asset.h);
+    ctx.textAlign = rtl ? 'right' : 'left';
+    const x = rtl ? asset.w - 80 : 80;
+    ctx.fillStyle = p.ink; ctx.font = `700 84px ${serif}`;
+    ctx.fillText(spec.brand, x, 170);
+    ctx.fillStyle = p.muted; ctx.font = `400 40px ${sans}`;
+    wrapText(ctx, spec.headline, x, 250, 820, 54, 2);
+    ctx.fillStyle = p.accent; ctx.font = `600 42px ${sans}`;
+    ctx.fillText(kit.email, x, 460);
+    ctx.fillStyle = p.muted;
+    ctx.fillText(`${kit.domain} · ${kit.handle}`, x, 525);
+    ctx.fillStyle = p.accent; ctx.beginPath();
+    ctx.arc(rtl ? 130 : asset.w - 130, 140, 54, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = p.bg; ctx.textAlign = 'center'; ctx.font = `700 64px ${serif}`;
+    ctx.fillText(spec.logo.initial, rtl ? 130 : asset.w - 130, 164);
+  } else {
+    if (img) drawCover(ctx, img, asset.w, asset.h, asset.id === 'banner' ? 0.72 : 0.66);
+    const grad = ctx.createLinearGradient(0, asset.h * 0.35, 0, asset.h);
+    grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(0,0,0,.82)');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, asset.w, asset.h);
+    ctx.strokeStyle = p.accent; ctx.lineWidth = Math.max(4, asset.w * 0.004);
+    ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
+    const pad = asset.w * 0.08;
+    ctx.textAlign = rtl ? 'right' : 'left';
+    const x = rtl ? asset.w - pad : pad;
+    ctx.fillStyle = p.accent; ctx.font = `600 ${Math.round(asset.w * 0.032)}px ${sans}`;
+    ctx.fillText(spec.brand.toUpperCase(), x, asset.h - asset.h * 0.24);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `700 ${Math.round(asset.w * (asset.id === 'banner' ? 0.062 : 0.082))}px ${serif}`;
+    wrapText(ctx, spec.headline, x, asset.h - asset.h * 0.155, asset.w - pad * 2,
+      asset.w * 0.095, 2);
+    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.font = `400 ${Math.round(asset.w * 0.03)}px ${sans}`;
+    ctx.fillText(`${kit.handle} · ${kit.domain}`, x, asset.h - pad * 0.75);
+  }
+  return canvas;
+}
+function downloadBlob(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function renderIdentityKit(spec) {
+  const box = $('#identityKit'); if (!box) return;
+  const kit = identityKit(spec);
+  box.innerHTML = '';
+  for (const asset of kit.assets) {
+    const card = document.createElement('div'); card.className = 'kit-card';
+    const label = document.createElement('small');
+    label.textContent = `${asset.label} · ${asset.w}×${asset.h}`;
+    card.appendChild(label);
+    const btn = document.createElement('button'); btn.type = 'button';
+    btn.textContent = t().downloadImg;
+    if (asset.kind === 'svg') {
+      const variant = asset.id.replace('logo-', '');
+      const svg = logoVariantSvg(spec, variant);
+      const prev = document.createElement('div'); prev.className = 'logo-prev';
+      prev.innerHTML = svg; card.appendChild(prev);
+      btn.onclick = () => downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), asset.file);
+    } else {
+      const canvas = await drawIdentityAsset(spec, asset);
+      canvas.style.aspectRatio = `${asset.w}/${asset.h}`;
+      card.appendChild(canvas);
+      btn.onclick = () => canvas.toBlob(b => downloadBlob(b, asset.file), 'image/png');
+    }
+    card.appendChild(btn);
+    box.appendChild(card);
+  }
 }
 async function renderOutput(spec) {
   const frames = spec.archetype === 'cinematic-product' ? await watchFrames() : [];
@@ -1142,7 +1421,12 @@ async function renderOutput(spec) {
   $('#palette').innerHTML = [spec.palette.bg, spec.palette.deep, spec.palette.accent, spec.palette.ink]
     .map(c => `<i style="background:${c}"></i>`).join('');
   renderIdentityApps(spec);
+  const gate = laqtaGate(spec, state.outputHtml);
+  const badge = $('#gateBadge');
+  if (badge) badge.textContent = t().gate(gate.score) + (gate.pass ? ' ✓' : ' — ' + gate.failed.join(', '));
   $('#output').srcdoc = state.outputHtml;
+  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 60));
+  idle(() => renderIdentityKit(spec));
 }
 
 /* ---- saved projects + versions (localStorage, on this device) ---- */
@@ -1172,7 +1456,8 @@ function recordVersion() {
   state.currentProjectId = project.id;
   state.currentVersionId = version.id;
   state.projects = upsertProject(state.projects, project);
-  saveProjects(); renderVersions(); renderProjects();
+  renderVersions(); renderProjects();
+  (window.requestIdleCallback || (fn => setTimeout(fn, 50)))(() => saveProjects());
 }
 function renderVersions() {
   const box = $('#versionList'); if (!box) return;
@@ -1229,7 +1514,7 @@ async function build(feedback = '') {
   const steps = t().steps;
   for (let i = 0; i < steps.length; i++) {
     $('#buildingStep').textContent = steps[i];
-    await new Promise(r => setTimeout(r, 520));
+    await new Promise(r => setTimeout(r, 175));
   }
   state.lastFeedback = feedback;
   if (!feedback) $('#feedbackInput').value = '';
