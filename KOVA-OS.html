@@ -43,7 +43,7 @@ h1 em{color:var(--accent);font-style:normal}
   border-top-color:var(--accent);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .building p{font-size:19px;line-height:1.9}.building small{color:var(--muted)}
-.result{display:none;padding:2vh 0 6vh}
+.result{display:none;padding:1vh 0 4vh}
 .result>*{margin-inline:4vw}
 .result>.frame-wrap{margin-inline:0;border:none;border-radius:0;overflow:hidden;background:#000;margin-block:8px 0}
 .result.show{display:block}
@@ -53,7 +53,7 @@ h1 em{color:var(--accent);font-style:normal}
 .identity .mark svg{width:100%;height:100%;display:block}
 .identity h2{font-size:24px}.identity p{color:var(--muted);font-size:13.5px;line-height:1.8}
 .palette{display:flex;gap:6px;margin-top:8px}.palette i{width:34px;height:20px;border-radius:6px;display:block}
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:26px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px}
 .app-card{border:1px solid var(--line);border-radius:20px;padding:16px;position:relative;overflow:hidden;background:var(--panel)}
 .app-card small{display:block;color:var(--muted);margin-bottom:14px;font-size:12px;letter-spacing:.08em}
 .app-profile{display:flex;align-items:center;gap:14px}.app-profile .avatar{width:64px;height:64px;border-radius:50%;overflow:hidden;flex:none}
@@ -66,17 +66,25 @@ h1 em{color:var(--accent);font-style:normal}
 iframe#output{width:100%;height:90svh;border:0;display:block;background:#0a0a0c}
 /* Identity board: one designed brand sheet, not a row of equal cards.
    Assets fill their cells edge to edge; label + download float over them. */
-.kit{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(64px,8.6vw,116px);
+.kit{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(56px,7.4vw,98px);
   grid-auto-flow:dense;gap:14px;margin:0 0 22px}
-.kit-card{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#111;min-height:0}
+/* Assets are shown COMPLETE inside their cells (contain, never cover-cropped)
+   over a designed backdrop painted per-brand in app.js. */
+.kit-card{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:0;
+  background:radial-gradient(90% 120% at 50% 0%,#2a2417,#111 70%)}
+.kit-card::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 56px),
+             repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 56px)}
 .kit-card[data-asset=banner]{grid-column:span 12;grid-row:span 4}
 .kit-card[data-asset=profile]{grid-column:span 4;grid-row:span 4}
 .kit-card[data-asset=social]{grid-column:span 4;grid-row:span 5}
 .kit-card[data-asset=story]{grid-column:span 4;grid-row:span 6}
 .kit-card[data-asset=card]{grid-column:span 8;grid-row:span 3}
 .kit-card[data-asset^=logo]{grid-column:span 4;grid-row:span 3}
-.kit-card canvas,.kit-card .logo-prev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.kit-card .logo-prev svg{width:100%;height:100%;display:block}
+.kit-card canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.kit-card .logo-prev{position:absolute;inset:0;display:grid;place-items:center}
+.kit-card .logo-prev svg{width:min(74%,360px);height:auto;aspect-ratio:1;display:block;
+  filter:drop-shadow(0 18px 44px rgba(0,0,0,.5))}
 .kit-card small{position:absolute;top:12px;inset-inline-start:12px;z-index:2;color:#fff;font-size:12px;
   letter-spacing:.06em;background:rgba(8,8,10,.62);border:1px solid rgba(255,255,255,.18);
   border-radius:999px;padding:6px 12px;backdrop-filter:blur(8px)}
@@ -93,7 +101,7 @@ iframe#output{width:100%;height:90svh;border:0;display:block;background:#0a0a0c}
 .kit-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 16px}
 .kit-head h3{font-size:22px}.kit-head p{color:var(--muted);font-size:13.5px;line-height:1.8}
 .gate{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
-.feedback{max-width:860px;margin:26px auto 0;background:var(--panel);border:1px solid var(--line);
+.feedback{margin:26px 4vw 0;background:var(--panel);border:1px solid var(--line);
   border-radius:22px;padding:24px;text-align:center}
 .feedback p{font-size:18px;margin-bottom:14px}
 .feedback .row{display:flex;gap:10px}
@@ -102,7 +110,7 @@ iframe#output{width:100%;height:90svh;border:0;display:block;background:#0a0a0c}
 .feedback button{background:var(--accent);color:#141005;border:none;border-radius:14px;padding:15px 26px;
   font-weight:800;cursor:pointer;font-family:var(--font);min-height:52px}
 .ghost{background:transparent!important;border:1px solid var(--line)!important;color:var(--text)!important;font-weight:600!important}
-.pricing{padding:clamp(52px,8vh,92px) 6vw;text-align:center}
+.pricing{padding:clamp(40px,6vh,72px) 6vw;text-align:center}
 .pricing h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:12px}
 .pricing .sub{color:var(--muted);margin-bottom:42px;line-height:1.9}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:1080px;margin:auto;text-align:start}
@@ -124,7 +132,7 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb button{position:absolute;top:4px;inset-inline-end:4px;width:24px;height:24px;border-radius:50%;border:none;
   background:rgba(0,0,0,.72);color:#fff;cursor:pointer;font-size:14px;line-height:1}
-.journey{padding:clamp(52px,8vh,92px) 6vw clamp(8px,2vh,24px);text-align:center;max-width:1240px;margin:auto}
+.journey{padding:clamp(40px,6vh,72px) 6vw clamp(8px,2vh,24px);text-align:center;max-width:1240px;margin:auto}
 .journey h2{font-size:clamp(30px,4.4vw,52px);margin-bottom:12px}
 .journey .sub{color:var(--muted);line-height:1.9;margin-bottom:40px}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;text-align:start;position:relative}
@@ -134,14 +142,14 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 .step i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;
   background:var(--accent);color:#141005;font-weight:800;font-style:normal;margin-bottom:16px}
 .step h3{font-size:18px;margin-bottom:8px}.step p{color:var(--muted);line-height:1.85;font-size:14.5px}
-.versions,.projects{max-width:860px;margin:22px auto 0;background:var(--panel);border:1px solid var(--line);
+.versions,.projects{margin:22px 4vw 0;background:var(--panel);border:1px solid var(--line);
   border-radius:22px;padding:22px}
 .versions h3,.projects h3{font-size:17px;margin-bottom:14px}
 .vlist,.plist{display:flex;gap:10px;flex-wrap:wrap}
 .vbtn,.pbtn{background:#0e0e12;border:1px solid var(--line);color:var(--text);border-radius:999px;
   padding:10px 18px;cursor:pointer;font-family:var(--font);min-height:44px;font-size:14px}
 .vbtn.on,.pbtn.on{border-color:var(--accent);color:var(--accent);font-weight:700}
-.publish{max-width:860px;margin:22px auto 0;background:var(--panel);border:1px solid var(--line);
+.publish{margin:22px 4vw 0;background:var(--panel);border:1px solid var(--line);
   border-radius:22px;padding:26px;text-align:start}
 .publish h3{font-size:19px;margin-bottom:6px}.publish .sub{color:var(--muted);line-height:1.85;margin-bottom:16px}
 .publish ol{margin-inline-start:22px;line-height:2.15;color:var(--text)}
@@ -941,7 +949,7 @@ function buildOutputHtml(spec, assets = {}) {
     .cta{display:inline-block;background:${p.accent};color:${p.bg};padding:15px 34px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .35s cubic-bezier(.16,1,.3,1),filter .35s}.cta:hover{transform:translateY(-3px);filter:brightness(1.07)}
     nav{display:flex;justify-content:space-between;align-items:center;padding:20px 6vw}.brand{font-weight:800;font-size:20px;letter-spacing:.04em}
     .reveal{opacity:0;transform:translateY(36px);transition:all .9s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:none}
-    section{padding:clamp(52px,7.5vh,92px) 6vw}footer{padding:40px 6vw;color:${p.muted};border-top:1px solid ${p.surface}}
+    section{padding:clamp(40px,6vh,72px) 6vw}footer{padding:40px 6vw;color:${p.muted};border-top:1px solid ${p.surface}}
     .kova-photo{filter:contrast(1.07) saturate(1.1) brightness(1.02)}
     .photo-frame{position:relative;overflow:hidden;border-radius:22px;border:1px solid ${p.accent}55;box-shadow:0 34px 80px rgba(0,0,0,.35)}
     .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
@@ -965,21 +973,43 @@ function buildOutputHtml(spec, assets = {}) {
     const video = typeof assets.video === 'string' && assets.video.startsWith('data:video/') ? assets.video : '';
     const poster = frames[0] || '';
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{min-height:calc(100svh - 78px);position:relative;overflow:hidden;display:flex;align-items:center;padding:2vh 6vw 4vh;
-      background:radial-gradient(72% 90% at 72% 46%,${p.deep},transparent 68%)}
-    @media(max-width:860px){.hero{flex-direction:column;justify-content:center;min-height:0;padding-top:3vh}
-      #stage{position:relative!important;inset:auto!important;width:min(62svh,94vw)!important;margin-top:2vh}
+    /* Full-bleed scene, like the perfume hero: the watch lives IN the hero,
+       edge to edge, type over its negative space — no rounded card, no
+       green void, no detached typography column. */
+    .hero{min-height:96svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:4vh 6vw 7vh;
+      background:radial-gradient(62% 92% at 76% 50%,#2e332e,transparent 74%),
+                 radial-gradient(38% 56% at 90% 14%,${p.accent}30,transparent 70%),
+                 linear-gradient(180deg,#1b1e1b,#101312 130%)}
+    [dir=rtl] .hero{background:radial-gradient(62% 92% at 24% 50%,#2e332e,transparent 74%),
+                 radial-gradient(38% 56% at 10% 14%,${p.accent}30,transparent 70%),
+                 linear-gradient(180deg,#1b1e1b,#101312 130%)}
+    .hero::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+      background:linear-gradient(90deg,${p.bg}e0 0%,${p.bg}8c 34%,transparent 58%)}
+    [dir=rtl] .hero::before{background:linear-gradient(-90deg,${p.bg}e0 0%,${p.bg}8c 34%,transparent 58%)}
+    @media(max-width:860px){.hero{flex-direction:column;justify-content:flex-start;min-height:0;padding:4vh 6vw 5vh}
+      #stage{position:relative!important;inset:auto!important;width:100%!important;height:64svh;margin-top:1vh}
+      .watch-wrap{inset-inline:0!important;margin-inline:auto;width:min(64svh,96vw)!important}
       .hero-copy{max-width:100%!important}}
-    /* The stage owns the full hero height on the inline-end side; the watch
-       is contained with breathing room so strap, dial top and labels are
-       never cropped at any scroll position. */
-    #stage{position:absolute;top:50%;inset-inline-end:2vw;transform:translateY(-50%);cursor:pointer;
-      width:min(84svh,60vw,760px);aspect-ratio:1;perspective:1400px}
-    #tilt{position:absolute;inset:3.5%;transform-style:preserve-3d;will-change:transform}
-    #watchVideo,#frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:36px;
-      -webkit-mask-image:radial-gradient(98% 98% at 50% 50%,#000 82%,transparent 100%);mask-image:radial-gradient(98% 98% at 50% 50%,#000 82%,transparent 100%)}
-    .shine{position:absolute;inset:0;border-radius:36px;pointer-events:none;overflow:hidden;
-      -webkit-mask-image:radial-gradient(98% 98% at 50% 50%,#000 82%,transparent 100%);mask-image:radial-gradient(98% 98% at 50% 50%,#000 82%,transparent 100%)}
+    #stage{position:absolute;inset:0;cursor:pointer;perspective:1400px}
+    /* The render's own backdrop, blurred, fills the scene so the masked
+       watch melts into it — no rectangle edge, no card. */
+    .watch-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;
+      filter:blur(26px) brightness(.58) saturate(1.1);transform:scale(1.12);pointer-events:none}
+    #tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+    /* CSS float runs independently of JS rAF (which can be throttled inside
+       a preview iframe): the watch visibly breathes even if JS idle stalls. */
+    .watch-wrap{position:absolute;top:50%;inset-inline-end:-2vw;width:min(104svh,66vw,980px);aspect-ratio:1;
+      transform:translateY(-50%);animation:watchFloat 3.6s ease-in-out infinite alternate;will-change:transform}
+    @keyframes watchFloat{from{transform:translateY(calc(-50% - 15px)) rotate(-1.15deg)}
+      to{transform:translateY(calc(-50% + 15px)) rotate(1.15deg)}}
+    .watch-glow{position:absolute;inset:14%;border-radius:50%;pointer-events:none;
+      background:radial-gradient(closest-side,${p.accent}40,transparent 72%);filter:blur(26px);
+      animation:glowPulse 3.6s ease-in-out infinite alternate}
+    @keyframes glowPulse{from{opacity:.45;transform:scale(.94)}to{opacity:.95;transform:scale(1.06)}}
+    #watchVideo,#frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+      -webkit-mask-image:radial-gradient(56% 76% at 53% 49%,#000 48%,transparent 94%);mask-image:radial-gradient(56% 76% at 53% 49%,#000 48%,transparent 94%)}
+    .shine{position:absolute;inset:0;pointer-events:none;overflow:hidden;
+      -webkit-mask-image:radial-gradient(56% 76% at 53% 49%,#000 48%,transparent 94%);mask-image:radial-gradient(56% 76% at 53% 49%,#000 48%,transparent 94%)}
     .shine::before{content:'';position:absolute;top:-30%;bottom:-30%;width:34%;left:-45%;
       background:linear-gradient(100deg,transparent,rgba(255,244,214,.42),transparent);transform:skewX(-18deg);
       animation:sweep 2.8s cubic-bezier(.6,0,.2,1) infinite}
@@ -992,17 +1022,18 @@ function buildOutputHtml(spec, assets = {}) {
       min-width:6.8%;padding:.35% 0;text-align:center;background:#efe8d8;color:#1c1a14;border-radius:3px;
       font:700 clamp(10px,1.5vw,17px)/1.25 system-ui,sans-serif;box-shadow:inset 0 0 0 1px rgba(120,90,30,.55);
       pointer-events:none;transition:opacity .45s}
-    .live-seconds{position:absolute;left:calc(40.5% - 2px);top:53.2%;width:4px;height:5.8%;z-index:3;pointer-events:none;
+    .live-seconds{position:absolute;left:calc(40.5% - 2.5px);top:52.6%;width:5px;height:6.4%;z-index:3;pointer-events:none;
       background:linear-gradient(180deg,#f3d98b,#c8a24a);border-radius:99px;box-shadow:0 0 8px rgba(216,168,78,.75);
       transform-origin:50% 100%;transition:opacity .45s}
-    .live-chip{position:absolute;top:4%;inset-inline-start:5%;z-index:4;display:flex;align-items:center;gap:8px;
+    .live-chip{position:absolute;bottom:5%;inset-inline-start:6vw;z-index:4;display:flex;align-items:center;gap:8px;
       color:${p.ink};font-size:12.5px;letter-spacing:.18em;padding:8px 14px;border-radius:999px;
       background:rgba(8,10,12,.52);border:1px solid ${p.accent}55;backdrop-filter:blur(8px)}
     .live-chip i{width:8px;height:8px;border-radius:50%;background:${p.accent};animation:pulse 1.6s infinite}
     @keyframes pulse{0%{box-shadow:0 0 0 0 ${p.accent}88}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-    .hero-copy{position:relative;z-index:2;max-width:min(46vw,600px)}.eyebrow{display:block;color:${p.accent};letter-spacing:.35em;font-size:12px;margin-bottom:14px}
+    .hero-copy{position:relative;z-index:2;max-width:min(42vw,560px)}.eyebrow{display:block;color:${p.accent};letter-spacing:.35em;font-size:12px;margin-bottom:14px}
     h1{font-size:clamp(40px,5.8vw,84px);max-width:11ch;margin-top:6px;text-shadow:0 18px 60px rgba(0,0,0,.5)}.sub{color:${p.muted};font-size:clamp(16px,2vw,21px);line-height:1.9;max-width:44ch;margin:18px 0 28px}
-    .hint{position:absolute;bottom:7%;inset-inline-end:9%;color:${p.muted};font-size:13px;z-index:2;letter-spacing:.06em}
+    .hint{position:absolute;bottom:5%;inset-inline-end:6vw;color:${p.ink};font-size:13px;z-index:4;letter-spacing:.06em;
+      padding:8px 16px;border-radius:999px;background:rgba(8,10,12,.52);border:1px solid ${p.accent}55;backdrop-filter:blur(8px)}
     .labels{position:absolute;inset:0;pointer-events:none}
     .labels span{position:absolute;display:flex;align-items:center;gap:10px;color:${p.ink};font-size:12.5px;
       letter-spacing:.14em;text-transform:uppercase;opacity:0;transform:translateY(10px);
@@ -1013,19 +1044,21 @@ function buildOutputHtml(spec, assets = {}) {
     .labels[data-stage="1"] span:nth-child(1),.labels[data-stage="2"] span:nth-child(-n+2),
     .labels[data-stage="3"] span:nth-child(-n+3),.labels[data-stage="4"] span{opacity:1;transform:none}
     .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.spec{background:${p.surface};border-radius:20px;padding:28px}
-    .spec b{font-size:34px;color:${p.accent};display:block}.story{font-size:clamp(24px,3.4vw,44px);line-height:1.7;max-width:22ch}
+    .spec b{font-size:34px;color:${p.accent};display:block}.story{font-size:clamp(24px,3.4vw,44px);line-height:1.65;max-width:30ch}
     </style></head><body>${nav}
     <header class="hero"><div class="hero-copy"><div class="eyebrow">${b.toUpperCase()} · GENÈVE</div><h1>${esc(spec.headline)}</h1>
       <p class="sub">${esc(spec.sub)}</p><a class="cta" href="#go">${esc(spec.cta)}</a></div>
-      <div id="stage" title="${L.watchHint}"><div id="tilt">
+      <div id="stage" title="${L.watchHint}">${poster ? `<img class="watch-bg" src="${poster}" alt="" aria-hidden="true">` : ''}<div id="tilt"><div class="watch-wrap">
+      <div class="watch-glow"></div>
       ${video ? `<video id="watchVideo" muted playsinline preload="auto" poster="${poster}" src="${video}"></video>`
               : `<img id="frame" alt="${b}" src="${poster}">`}
       <div class="shine"></div><div class="dial-brand" id="dialBrand">${b}</div><div class="dial-date" id="dialDate">--</div><div class="live-seconds" id="liveSeconds"></div>
-      <div class="live-chip"><i></i><span id="liveClock">--:--:--</span></div>
       <div class="labels" id="labels" data-stage="0">
-      <span style="top:16%;inset-inline-start:8%">${L.watchLabels[0]}</span><span style="top:36%;inset-inline-end:7%">${L.watchLabels[1]}</span>
-      <span style="bottom:34%;inset-inline-start:7%">${L.watchLabels[2]}</span><span style="bottom:22%;inset-inline-end:10%">${L.watchLabels[3]}</span></div>
-      </div><div class="hint" id="watchHint">${L.watchHint}</div></div></header>
+      <span style="top:15%;inset-inline-start:5%">${L.watchLabels[0]}</span><span style="top:34%;inset-inline-end:4%">${L.watchLabels[1]}</span>
+      <span style="bottom:33%;inset-inline-start:4%">${L.watchLabels[2]}</span><span style="bottom:20%;inset-inline-end:7%">${L.watchLabels[3]}</span></div>
+      </div></div>
+      <div class="live-chip"><i></i><span id="liveClock">--:--:--</span></div>
+      <div class="hint" id="watchHint">${L.watchHint}</div></div></header>
     <section class="reveal"><p class="story">${L.watchStory}</p></section>
     <section class="reveal"><div class="specs">
       ${[['28',0],['72h',1],['5 ATM',2],['41mm',3]].map(([v,i]) =>
@@ -1103,9 +1136,9 @@ function buildOutputHtml(spec, assets = {}) {
     (function idle(now){
       const t=now/1000,d=new Date();
       if(!reduced){
-        const floatY=Math.sin(t*1.75)*16;
-        const breathe=Math.sin(t*1.1)*0.02;
-        tilt.style.transform='translateY('+floatY.toFixed(1)+'px) rotateY('+(mouseX*8+Math.sin(t*0.9)*5.5).toFixed(2)+'deg) rotateX('+(-mouseY*7+Math.cos(t*0.75)*3.5).toFixed(2)+'deg) scale('+(0.965+breathe).toFixed(4)+')';
+        const floatY=Math.sin(t*1.75)*22;
+        const breathe=Math.sin(t*1.1)*0.015;
+        tilt.style.transform='translateY('+floatY.toFixed(1)+'px) rotateY('+(mouseX*9+Math.sin(t*0.9)*7).toFixed(2)+'deg) rotateX('+(-mouseY*8+Math.cos(t*0.75)*4.5).toFixed(2)+'deg) scale('+(1+breathe).toFixed(4)+')';
         if(secHand)secHand.style.transform='rotate('+(((d.getSeconds()+d.getMilliseconds()/1000)/60)*360).toFixed(1)+'deg)';
       }else if(secHand){
         /* Reduced motion: no float/tilt, but the seconds hand still ticks
@@ -1244,11 +1277,20 @@ function buildOutputHtml(spec, assets = {}) {
     /* One scene: the bottle photograph fills the whole hero, type sits in
        its negative space — no boxed column, no site-inside-a-site. */
     .hero-media{position:absolute;inset:0;overflow:hidden}
-    /* Bottle base sits at ~92% of the frame: anchor to the bottom and
-       breathe around it, so the base is never cropped by parallax. */
-    .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% 96%;
-      transform-origin:50% 92%;animation:heroBreath 9s ease-in-out infinite alternate;will-change:transform}
-    @keyframes heroBreath{from{transform:scale(1)}to{transform:scale(1.045)}}
+    /* Scene composition, never a zoom-crop: the photograph blurred fills the
+       hero, and the bottle itself stands contained at full hero height on
+       the inline-end side — cap and base always complete, at any width. */
+    .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 78%;
+      filter:blur(30px) brightness(.52) saturate(1.15);transform:scale(1.12)}
+    .hero-img{position:absolute;top:0;bottom:0;inset-inline-end:0;height:100%;width:min(60vw,800px);
+      object-fit:contain;object-position:50% 100%;
+      -webkit-mask-image:radial-gradient(62% 76% at 56% 58%,#000 50%,transparent 92%);
+      mask-image:radial-gradient(62% 76% at 56% 58%,#000 50%,transparent 92%);
+      transform-origin:56% 92%;animation:heroBreath 9s ease-in-out infinite alternate;will-change:transform}
+    @media(max-width:860px){.hero-img{width:100%;object-position:50% 0;
+      -webkit-mask-image:radial-gradient(88% 72% at 50% 42%,#000 55%,transparent 99%);
+      mask-image:radial-gradient(88% 72% at 50% 42%,#000 55%,transparent 99%)}}
+    @keyframes heroBreath{from{transform:scale(1)}to{transform:scale(1.03)}}
     .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,${p.bg}e6 0%,${p.bg}99 38%,transparent 68%),linear-gradient(180deg,transparent 58%,${p.bg}d9 100%)}
     [dir=rtl] .hero-shade{background:linear-gradient(-90deg,${p.bg}e6 0%,${p.bg}99 38%,transparent 68%),linear-gradient(180deg,transparent 58%,${p.bg}d9 100%)}
     .mist{position:absolute;width:70vw;height:34vh;border-radius:50%;filter:blur(46px);pointer-events:none;
@@ -1286,7 +1328,7 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="particles">${particles}</div>
       <div class="hero-copy"><div class="eyebrow">${b} · ${T.eyebrow}</div><h1>${esc(spec.headline)}</h1>
       <p class="sub">${esc(spec.sub)}</p><a class="cta" href="#go">${esc(spec.cta)}</a></div>
-      <div class="hero-media">${heroImg ? `<img class="hero-img kova-photo" src="${esc(heroImg)}" alt="${b}">` : ''}
+      <div class="hero-media">${heroImg ? `<img class="hero-bg" src="${esc(heroImg)}" alt="" aria-hidden="true"><img class="hero-img kova-photo" src="${esc(heroImg)}" alt="${b}">` : ''}
       <div class="hero-shade"></div></div>
       <div class="scroll-hint">${T.scroll} ↓</div></header>
     <div class="marquee"><div>${(b + ' ✦ ' + spec.sections.join(' ✦ ') + ' ✦ ').repeat(4)}</div></div>
@@ -1668,7 +1710,14 @@ async function drawIdentityAsset(spec, asset) {
       const sx = focus ? img.naturalWidth * 0.30 : 0, sy = focus ? img.naturalHeight * 0.405 : 0;
       const sw = focus ? img.naturalWidth * 0.60 : img.naturalWidth;
       const sh = focus ? img.naturalHeight * 0.545 : img.naturalHeight;
-      const scale = Math.min((asset.w * 1.04) / sw, (asset.h * 0.94) / sh);
+      /* Portrait assets (story/social) fill their frame: scale to cover the
+         height, cropping only scene sides — the bottle (centred in the focus
+         crop) stays complete, cap to base, with no black void above it.
+         Width is capped so a user photo is never butchered. */
+      const fill = asset.h > asset.w;
+      let scale = fill ? Math.max((asset.w * 1.02) / sw, (asset.h * 0.98) / sh)
+                       : Math.min((asset.w * 1.04) / sw, (asset.h * 0.94) / sh);
+      if (sw * scale > asset.w * 1.55) scale = (asset.w * 1.55) / sw;
       const dw = sw * scale, dh = sh * scale;
       ctx.drawImage(img, sx, sy, sw, sh, (asset.w - dw) / 2, asset.h - dh, dw, dh);
     }
@@ -1708,6 +1757,12 @@ async function renderIdentityKit(spec) {
   box.innerHTML = '';
   for (const asset of kit.assets) {
     const card = document.createElement('div'); card.className = 'kit-card'; card.dataset.asset = asset.id;
+    /* Designed backdrop in the brand's own palette: the complete asset sits
+       contained on it, never enlarged and cropped to fill the cell. */
+    const p = spec.palette;
+    card.style.background =
+      `radial-gradient(85% 120% at 50% 0%, ${p.accent}2e, transparent 62%),` +
+      `linear-gradient(155deg, ${p.deep}, ${p.bg} 78%)`;
     const label = document.createElement('small');
     label.textContent = `${asset.label} · ${asset.w}×${asset.h}`;
     card.appendChild(label);
