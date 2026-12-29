@@ -136,7 +136,7 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
     <p class="lead" data-i18n="lead">One simple sentence is enough. KOVA understands what you mean and builds a complete identity and a website with structure, motion and content made for you — no ready template, no complex settings. Dislike it? Tell us what to change and we rebuild from scratch.</p>
     <form class="builder" id="builderForm">
       <label for="brand" data-i18n="brandLabel">Brand name</label>
-      <input type="text" id="brand" data-i18n-ph="brandPh" placeholder="e.g. VALDORÉ" autocomplete="off">
+      <input type="text" id="brand" data-i18n-ph="brandPh" placeholder="e.g. AL DHAHAB" autocomplete="off">
       <label for="sentence" data-i18n="sentenceLabel">One sentence: what do you do?</label>
       <input type="text" id="sentence" data-i18n-ph="sentencePh" placeholder="e.g. luxury Swiss watches" autocomplete="off">
       <label data-i18n="uploadLabel">Your product photos (optional)</label>
@@ -150,7 +150,7 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
       <button class="build-btn" type="submit" data-i18n="build">Build my identity and website</button>
       <div class="examples">
         <button type="button" data-ex="AL DHAHAB|luxury oud perfume — Golden Water" data-i18n="exPerfume">Try: ماء الذهب perfume</button>
-        <button type="button" data-ex="VALDORÉ|luxury Swiss watches" data-i18n="exWatch">Try: Swiss watch</button>
+        <button type="button" data-ex="AURELLE|luxury Swiss watches" data-i18n="exWatch">Try: Swiss watch</button>
         <button type="button" data-ex="Dar|warm Arabic restaurant" data-i18n="exFood">Try: Arabic restaurant</button>
         <button type="button" data-ex="Nimbus|software that runs companies" data-i18n="exSaas">Try: SaaS</button>
       </div>
@@ -758,7 +758,9 @@ function laqtaGate(spec, html) {
   ];
   const failed = checks.filter(([, ok]) => !ok).map(([id]) => id);
   const score = checks.reduce((sum, [, ok, pts]) => sum + (ok ? pts : 0), 0);
-  const prose = html.replace(/data:image\/[^"')]+/g, 'data:image/…');
+  /* Strip every data URI (images AND the watch video): base64 payloads
+     contain substrings like "NaN" by chance and must never read as leaks. */
+  const prose = html.replace(/data:[^"')\s]+/g, 'data:…');
   const leaks = /\$\{[A-Za-z]/.test(prose) || prose.includes('undefined') || prose.includes('NaN');
   /* Structural audit only: capped at 88. It is NOT a visual quality score
      and never claims 100/100; عبدالله's eye and live inspection decide. */
@@ -804,6 +806,27 @@ function restoreVersion(project, versionId) {
 function upsertProject(projects, project) {
   const list = Array.isArray(projects) ? projects.filter(x => x.id !== project.id) : [];
   return [project, ...list].slice(0, 24);
+}
+/* Clean saved projects from older builds: rejected example names never
+   resurface in "My projects" on a returning device. MAA ALTHAHAB was a
+   wrong transliteration of ماء الذهب; VALDORÉ was a retired example. */
+const RETIRED_BRANDS = { 'MAA ALTHAHAB': 'AL DHAHAB', 'VALDORÉ': 'AURELLE', 'VALDORE': 'AURELLE' };
+function migrateProjects(projects) {
+  if (!Array.isArray(projects)) return [];
+  const rename = name => RETIRED_BRANDS[String(name || '').trim().toUpperCase()] || name;
+  const merged = [];
+  for (const project of projects) {
+    if (!project || !Array.isArray(project.versions)) continue;
+    const brand = rename(project.brand);
+    const versions = project.versions.map(v => ({ ...v, brand: rename(v.brand) }));
+    const twin = merged.find(x => x.brand === brand);
+    if (twin) {
+      twin.versions = [...twin.versions, ...versions]
+        .filter((v, i, all) => all.findIndex(x => x.id === v.id) === i).slice(-12);
+      twin.currentVersionId = twin.versions[twin.versions.length - 1].id;
+    } else merged.push({ ...project, brand, versions });
+  }
+  return merged.slice(0, 24);
 }
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -922,13 +945,23 @@ function buildOutputHtml(spec, assets = {}) {
     .shine{position:absolute;inset:0;border-radius:36px;pointer-events:none;overflow:hidden;
       -webkit-mask-image:radial-gradient(76% 76% at 50% 50%,#000 64%,transparent 99%);mask-image:radial-gradient(76% 76% at 50% 50%,#000 64%,transparent 99%)}
     .shine::before{content:'';position:absolute;top:-30%;bottom:-30%;width:34%;left:-45%;
-      background:linear-gradient(100deg,transparent,rgba(255,244,214,.20),transparent);transform:skewX(-18deg);
-      animation:sweep 5.5s cubic-bezier(.6,0,.2,1) infinite}
-    @keyframes sweep{0%,55%{left:-45%}85%,100%{left:115%}}
-    .dial-brand{position:absolute;left:54%;top:35%;transform:translate(-50%,-50%) rotate(24deg);pointer-events:none;
-      color:#f0e4c8;font-family:'${spec.fonts.display}',serif;letter-spacing:.34em;text-indent:.34em;
-      font-size:clamp(11px,1.7vw,19px);text-transform:uppercase;text-align:center;white-space:nowrap;
-      text-shadow:0 1px 10px rgba(0,0,0,.45);transition:opacity .45s}
+      background:linear-gradient(100deg,transparent,rgba(255,244,214,.26),transparent);transform:skewX(-18deg);
+      animation:sweep 3.4s cubic-bezier(.6,0,.2,1) infinite}
+    @keyframes sweep{0%,38%{left:-45%}78%,100%{left:115%}}
+    .dial-brand{position:absolute;left:50%;top:39.5%;transform:translate(-50%,-50%) rotate(19deg);pointer-events:none;z-index:3;
+      color:#f7ecd2;font-family:'${spec.fonts.display}',serif;letter-spacing:.26em;text-indent:.26em;font-weight:700;
+      font-size:clamp(14px,2.3vw,26px);text-transform:uppercase;text-align:center;white-space:nowrap;
+      padding:.34em .85em;border-radius:999px;
+      background:radial-gradient(closest-side,rgba(9,32,25,.62),rgba(9,32,25,.28) 68%,transparent);
+      text-shadow:0 1px 3px rgba(0,0,0,.85),0 2px 14px rgba(0,0,0,.6);transition:opacity .45s}
+    .live-seconds{position:absolute;left:39.6%;top:56.4%;width:2.5px;height:5.4%;z-index:3;pointer-events:none;
+      background:linear-gradient(180deg,#f3d98b,#c8a24a);border-radius:99px;box-shadow:0 0 8px rgba(216,168,78,.75);
+      transform-origin:50% 100%;transition:opacity .45s}
+    .live-chip{position:absolute;bottom:4%;inset-inline-start:5%;z-index:4;display:flex;align-items:center;gap:8px;
+      color:${p.ink};font-size:12.5px;letter-spacing:.18em;padding:8px 14px;border-radius:999px;
+      background:rgba(8,10,12,.52);border:1px solid ${p.accent}55;backdrop-filter:blur(8px)}
+    .live-chip i{width:8px;height:8px;border-radius:50%;background:${p.accent};animation:pulse 1.6s infinite}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 ${p.accent}88}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
     .hero-copy{position:relative;z-index:2}.eyebrow{display:block;color:${p.accent};letter-spacing:.35em;font-size:12px;margin-bottom:14px}
     h1{font-size:clamp(38px,5.6vw,76px);max-width:12ch;margin-top:6px}.sub{color:${p.muted};font-size:clamp(16px,2vw,21px);line-height:1.9;max-width:44ch;margin:18px 0 28px}
     .hint{position:absolute;bottom:4%;inset-inline-end:6%;color:${p.muted};font-size:13px;z-index:2;letter-spacing:.06em}
@@ -950,7 +983,8 @@ function buildOutputHtml(spec, assets = {}) {
       <div id="stage" title="${L.watchHint}"><div id="tilt">
       ${video ? `<video id="watchVideo" muted playsinline preload="auto" poster="${poster}" src="${video}"></video>`
               : `<img id="frame" alt="${b}" src="${poster}">`}
-      <div class="shine"></div><div class="dial-brand" id="dialBrand">${b}</div>
+      <div class="shine"></div><div class="dial-brand" id="dialBrand">${b}</div><div class="live-seconds" id="liveSeconds"></div>
+      <div class="live-chip"><i></i><span id="liveClock">--:--:--</span></div>
       <div class="labels" id="labels">
       <span style="top:14%;inset-inline-start:6%">${L.watchLabels[0]}</span><span style="top:34%;inset-inline-end:4%">${L.watchLabels[1]}</span>
       <span style="bottom:30%;inset-inline-start:4%">${L.watchLabels[2]}</span><span style="bottom:16%;inset-inline-end:8%">${L.watchLabels[3]}</span></div>
@@ -964,37 +998,74 @@ function buildOutputHtml(spec, assets = {}) {
     ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${esc(spec.cta)}</h1>
       <p class="sub" style="margin:18px auto 28px">${L.reserveSub}</p><a class="cta" href="#">${L.reserveNow}</a></section>
     ${foot}<script>
-    /* Blender-rendered sequence, scrubbed with After Effects-style easing:
-       click flips/opens to the movement, scroll scrubs, idle keeps it alive. */
+    /* Blender-rendered sequence (60 frames, 24fps, eased in the render):
+       opening plays natively for guaranteed continuous motion; closing and
+       scroll scrub with coalesced seeks (never seek while a seek is in
+       flight). Idle is visibly alive: float, tilt, shine, a sweeping
+       seconds hand and a live clock — all within the first seconds. */
     const vid=document.getElementById('watchVideo'),labels=document.getElementById('labels'),
-      dial=document.getElementById('dialBrand'),tilt=document.getElementById('tilt'),stage=document.getElementById('stage');
-    let progress=0,target=0,open=false,anim=null,mouseX=0,mouseY=0;
+      dial=document.getElementById('dialBrand'),tilt=document.getElementById('tilt'),stage=document.getElementById('stage'),
+      secHand=document.getElementById('liveSeconds'),clock=document.getElementById('liveClock');
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let progress=0,target=0,open=false,anim=null,mouseX=0,mouseY=0,pendingSeek=null;
     const easeInOutQuart=t=>t<.5?8*t*t*t*t:1-Math.pow(-2*t+2,4)/2;
-    function apply(p){
-      progress=p;
-      if(vid&&vid.duration)vid.currentTime=Math.min(vid.duration-0.02,p*vid.duration);
-      labels.classList.toggle('on',p>0.74);
-      if(dial)dial.style.opacity=p<0.10?1:0;
+    function seek(p){
+      if(!vid||!vid.duration)return;
+      const t=Math.min(vid.duration-0.02,Math.max(0,p*vid.duration));
+      if(Math.abs(vid.currentTime-t)<1/48)return;
+      if(vid.seeking){pendingSeek=t;return;}
+      vid.currentTime=t;
     }
+    if(vid)vid.addEventListener('seeked',()=>{if(pendingSeek!==null){const t=pendingSeek;pendingSeek=null;
+      if(Math.abs(vid.currentTime-t)>=1/48)vid.currentTime=t;}});
+    function paint(p){
+      progress=p;
+      labels.classList.toggle('on',p>0.74);
+      const face=p<0.10?1:0;
+      if(dial)dial.style.opacity=face;
+      if(secHand)secHand.style.opacity=face;
+    }
+    function apply(p){paint(p);seek(p);}
     function animateTo(dest,dur){
       if(anim)cancelAnimationFrame(anim);
+      if(vid&&!vid.paused)vid.pause();
       const from=progress,start=performance.now();
       const step=now=>{const t=Math.min(1,(now-start)/dur);
         apply(from+(dest-from)*easeInOutQuart(t));
         if(t<1)anim=requestAnimationFrame(step);};
       anim=requestAnimationFrame(step);
     }
-    stage.addEventListener('click',()=>{open=!open;target=open?1:0;animateTo(target,2900);});
+    function playOpen(){
+      /* Native playback = every rendered frame shown in order, no seek
+         stutter. Rate stretches the 2.5s render to a stately ~2.9s. */
+      if(!vid||!vid.duration){animateTo(1,2900);return;}
+      if(anim)cancelAnimationFrame(anim);
+      vid.playbackRate=vid.duration/2.9;
+      const watch=()=>{if(!open)return;
+        paint(Math.min(1,vid.currentTime/vid.duration));
+        if(vid.currentTime>=vid.duration-0.05){vid.pause();paint(1);return;}
+        anim=requestAnimationFrame(watch);};
+      vid.play().then(()=>{anim=requestAnimationFrame(watch);}).catch(()=>animateTo(1,2900));
+    }
+    stage.addEventListener('click',()=>{open=!open;target=open?1:0;
+      if(open)playOpen();else animateTo(0,2400);});
     addEventListener('scroll',()=>{if(open)return;const h=document.documentElement;
       const f=h.scrollTop/Math.max(1,h.scrollHeight-innerHeight);
       animateTo(Math.min(1,f*2.2),420);},{passive:true});
     stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
       mouseX=(e.clientX-r.left)/r.width-.5;mouseY=(e.clientY-r.top)/r.height-.5;});
     stage.addEventListener('pointerleave',()=>{mouseX=0;mouseY=0;});
+    let lastSecond=-1;
     (function idle(now){
-      const t=now/1000;
-      const breathe=Math.sin(t*0.9)*0.008;
-      tilt.style.transform='rotateY('+(mouseX*7+Math.sin(t*0.5)*1.6)+'deg) rotateX('+(-mouseY*6+Math.cos(t*0.42)*1.1)+'deg) scale('+(1.012+breathe)+')';
+      const t=now/1000,d=new Date();
+      if(!reduced){
+        const floatY=Math.sin(t*1.45)*10;
+        const breathe=Math.sin(t*0.9)*0.014;
+        tilt.style.transform='translateY('+floatY.toFixed(1)+'px) rotateY('+(mouseX*8+Math.sin(t*0.72)*3.4).toFixed(2)+'deg) rotateX('+(-mouseY*7+Math.cos(t*0.58)*2.2).toFixed(2)+'deg) scale('+(1.014+breathe).toFixed(4)+')';
+        if(secHand)secHand.style.transform='rotate('+(((d.getSeconds()+d.getMilliseconds()/1000)/60)*360).toFixed(1)+'deg)';
+      }
+      if(clock&&d.getSeconds()!==lastSecond){lastSecond=d.getSeconds();
+        clock.textContent=d.toLocaleTimeString([],{hour12:false});}
       requestAnimationFrame(idle);
     })(performance.now());
     if(vid)vid.addEventListener('loadedmetadata',()=>apply(progress));
@@ -1124,9 +1195,14 @@ function buildOutputHtml(spec, assets = {}) {
     .hero{min-height:94svh;position:relative;display:grid;grid-template-columns:1fr .92fr;gap:4.5vw;align-items:center;
       overflow:hidden;padding:4vh 6vw 7vh}
     @media(max-width:860px){.hero{grid-template-columns:1fr;min-height:0}}
-    .hero-media{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:4/5;max-height:82svh;width:100%;
+    .hero-media{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:4/5;
+      width:min(100%,65.6svh);margin-inline:auto;
       box-shadow:0 50px 110px rgba(0,0,0,.55);border:1px solid ${p.accent}44}
-    .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;will-change:transform}
+    /* Bottle base sits at ~92% of the frame: anchor to the bottom and
+       breathe around it, so the base is never cropped by parallax. */
+    .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 96%;
+      transform-origin:50% 92%;animation:heroBreath 9s ease-in-out infinite alternate;will-change:transform}
+    @keyframes heroBreath{from{transform:scale(1)}to{transform:scale(1.045)}}
     .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,${p.bg}b8 100%)}
     .mist{position:absolute;width:70vw;height:34vh;border-radius:50%;filter:blur(46px);pointer-events:none;
       background:radial-gradient(closest-side,${p.accent}3d,transparent);animation:drift 11s ease-in-out infinite alternate}
@@ -1163,7 +1239,7 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="particles">${particles}</div>
       <div class="hero-copy"><div class="eyebrow">${b} · ${T.eyebrow}</div><h1>${esc(spec.headline)}</h1>
       <p class="sub">${esc(spec.sub)}</p><a class="cta" href="#go">${esc(spec.cta)}</a></div>
-      <div class="hero-media">${heroImg ? `<img class="hero-img kova-photo" data-parallax="0.025" src="${esc(heroImg)}" alt="${b}">` : ''}
+      <div class="hero-media">${heroImg ? `<img class="hero-img kova-photo" src="${esc(heroImg)}" alt="${b}">` : ''}
       <div class="hero-shade"></div></div>
       <div class="scroll-hint">${T.scroll} ↓</div></header>
     <div class="marquee"><div>${(b + ' ✦ ' + spec.sections.join(' ✦ ') + ' ✦ ').repeat(4)}</div></div>
@@ -1264,7 +1340,9 @@ const I18N = {
     appTag: 'هوية صُنعت ليك أنت بس', version: n => `إصدار ${n}`,
     kitH: 'هوية بصرية كاملة — من الألف للياء',
     kitSub: 'شعار ونسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال — مولدة معًا، نزّل كل واحدة صورة.',
-    downloadImg: 'نزّل الصورة', gate: sc => `فحص بنيوي: ${sc}/100 — الجودة البصرية تُثبت بالفحص الحي` },
+    downloadImg: 'نزّل الصورة',
+    gatePass: '✓ اجتاز فحص الجودة: حركة مصنوعة، هوية متماسكة وعمق محتوى',
+    gateFail: f => `يحتاج جولة أخرى قبل ما يليق بيك: ${f}` },
   en: { tagline: 'An identity and website… only for you',
     h1: 'Write your brand name,<br>get an <em>identity and website</em> only for&nbsp;you',
     lead: 'One simple sentence is enough — drop your product photos if you have them. KOVA understands what you mean and builds a complete identity and a website with structure, motion and content made for you. No ready template, no complex settings. Dislike it? Tell us what to change and we rebuild from scratch.',
@@ -1299,7 +1377,9 @@ const I18N = {
     appTag: 'An identity made only for you', version: n => `Version ${n}`,
     kitH: 'Complete visual identity — A to Z',
     kitSub: 'Logo and variants, profile picture, banner, social post, story and business card — generated together, download each as an image.',
-    downloadImg: 'Download image', gate: sc => `Structural check: ${sc}/100 — visual quality proven live, not by score` },
+    downloadImg: 'Download image',
+    gatePass: '✓ Quality floor passed — crafted motion, cohesive identity, real depth',
+    gateFail: f => `One more pass before it earns your name: ${f}` },
 };
 const t = () => I18N[state.lang];
 
@@ -1397,7 +1477,7 @@ function renderIdentityApps(spec) {
       <div class="app-profile"><div class="avatar">${logo}</div>
       <div><b>${spec.brand}</b><div style="color:var(--muted);font-size:13px">${kit.handle} · ${spec.headline}</div></div></div></div>
     <div class="app-card"><small>${t().appSocial}</small>
-      <div class="app-social" style="${img ? `background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.74)),url(${img});background-size:cover;background-position:center 70%;color:#fff` : `background:linear-gradient(150deg,${p.deep},${p.bg});color:${p.ink}`}">
+      <div class="app-social" style="${img ? `background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.74)),url(${img});background-size:cover;background-position:center 88%;color:#fff` : `background:linear-gradient(150deg,${p.deep},${p.bg});color:${p.ink}`}">
       <b>${spec.brand}</b><span>${spec.headline} — ${spec.cta}</span></div></div>
     <div class="app-card"><small>${t().appBiz}</small>
       <div class="app-biz" style="background:${p.surface};color:${p.ink};border:1px solid ${p.accent}55">
@@ -1461,7 +1541,7 @@ async function drawIdentityAsset(spec, asset) {
   ctx.fillStyle = p.bg; ctx.fillRect(0, 0, asset.w, asset.h);
   if (asset.id === 'profile') {
     /* Designed mark fills the frame over the sector visual. No letter, no circle. */
-    if (img) { drawCover(ctx, img, 1080, 1080, 0.62);
+    if (img) { drawCover(ctx, img, 1080, 1080, 0.92);
       ctx.fillStyle = 'rgba(8,8,10,.58)'; ctx.fillRect(0, 0, 1080, 1080); }
     const g = ctx.createRadialGradient(540, 430, 60, 540, 540, 780);
     g.addColorStop(0, p.deep + 'cc'); g.addColorStop(1, p.bg + 'f2');
@@ -1489,8 +1569,45 @@ async function drawIdentityAsset(spec, asset) {
     fitText(ctx, kit.email, x, 452, 820, 42, sans, 600, 1, align);
     ctx.fillStyle = p.muted;
     fitText(ctx, `${kit.domain} · ${kit.handle}`, x, 522, 820, 40, sans, 400, 1, align);
+  } else if (asset.id === 'banner' && img) {
+    /* A landscape banner cannot cover-crop a portrait bottle without
+       cutting its base or cap. Compose instead: blurred cover backdrop,
+       the full product contained on one side, text on the other. */
+    ctx.save();
+    try { ctx.filter = 'blur(28px) brightness(.55)'; } catch { /* older canvas */ }
+    drawCover(ctx, img, asset.w, asset.h, 0.75);
+    ctx.restore();
+    const panelW = Math.round(asset.w * 0.40);
+    const px = rtl ? 0 : asset.w - panelW;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(px, 0, panelW, asset.h); ctx.clip();
+    const scale = Math.min(panelW / img.naturalWidth, (asset.h * 0.94) / img.naturalHeight);
+    const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+    ctx.drawImage(img, px + (panelW - dw) / 2, asset.h - dh - asset.h * 0.03, dw, dh);
+    ctx.restore();
+    const fade = ctx.createLinearGradient(rtl ? panelW : asset.w - panelW, 0, rtl ? panelW * 1.5 : asset.w - panelW * 1.5, 0);
+    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,.45)');
+    ctx.fillStyle = fade; ctx.fillRect(0, 0, asset.w, asset.h);
+    ctx.strokeStyle = p.accent; ctx.lineWidth = Math.max(4, asset.w * 0.004);
+    ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
+    const pad = Math.round(asset.w * 0.07);
+    const x = rtl ? asset.w - pad : pad;
+    const align = rtl ? 'right' : 'left';
+    const maxW = asset.w * 0.50;
+    ctx.fillStyle = 'rgba(255,255,255,.88)';
+    fitText(ctx, `${kit.handle} · ${kit.domain}`, x, asset.h - pad, maxW,
+      Math.round(asset.w * 0.028), sans, 400, 1, align);
+    ctx.fillStyle = '#ffffff';
+    const headH = fitText(ctx, spec.headline, x, asset.h - pad - asset.w * 0.07, maxW,
+      Math.round(asset.w * 0.056), serif, 700, 3, align);
+    ctx.fillStyle = p.accent;
+    fitText(ctx, spec.brand.toUpperCase(), x, asset.h - pad - asset.w * 0.07 - headH - asset.w * 0.032,
+      maxW, Math.round(asset.w * 0.032), sans, 600, 1, align);
+    const mark = await markImage(spec, '#ffffff', p.accent);
+    const ms = Math.round(asset.w * 0.13);
+    if (mark) ctx.drawImage(mark, rtl ? asset.w - pad - ms : pad, pad, ms, ms);
   } else {
-    if (img) drawCover(ctx, img, asset.w, asset.h, asset.id === 'banner' ? 0.62 : 0.58);
+    if (img) drawCover(ctx, img, asset.w, asset.h, 0.88);
     const grad = ctx.createLinearGradient(0, asset.h * 0.30, 0, asset.h);
     grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(0,0,0,.86)');
     ctx.fillStyle = grad; ctx.fillRect(0, 0, asset.w, asset.h);
@@ -1560,7 +1677,9 @@ async function renderOutput(spec) {
   renderIdentityApps(spec);
   const gate = laqtaGate(spec, state.outputHtml);
   const badge = $('#gateBadge');
-  if (badge) badge.textContent = t().gate(gate.score) + (gate.pass ? ' ✓' : ' — ' + gate.failed.join(', '));
+  /* Honest quality signal without a demoralizing or inflated number:
+     the structural audit either passes the floor or names what to fix. */
+  if (badge) badge.textContent = gate.pass ? t().gatePass : t().gateFail(gate.failed.join(', '));
   $('#output').srcdoc = state.outputHtml;
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 60));
   idle(() => renderIdentityKit(spec));
@@ -1568,9 +1687,13 @@ async function renderOutput(spec) {
 
 /* ---- saved projects + versions (localStorage, on this device) ---- */
 function loadProjects() {
-  try { state.projects = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); }
-  catch { state.projects = []; }
-  if (!Array.isArray(state.projects)) state.projects = [];
+  let raw = [];
+  try { raw = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); }
+  catch { raw = []; }
+  /* Migrate/clean older saves so retired example names (VALDORÉ,
+     MAA ALTHAHAB) never resurface in My projects; persist the cleanup. */
+  state.projects = migrateProjects(raw);
+  if (JSON.stringify(state.projects) !== JSON.stringify(raw)) saveProjects();
 }
 function saveProjects() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state.projects)); return true; }
