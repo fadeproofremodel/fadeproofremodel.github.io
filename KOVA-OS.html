@@ -175,15 +175,63 @@ h1.play .ch{animation:kin .9s cubic-bezier(.16,1,.3,1) forwards}
 [dir=ltr] .toast{transform:translate(-50%,80px)}
 .toast.show{transform:translate(50%,0);opacity:1}
 [dir=ltr] .toast.show{transform:translate(-50%,0)}
+
+.boot-status{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%);z-index:120;
+  background:rgba(18,18,21,.94);border:1px solid var(--accent);color:var(--text);border-radius:14px;
+  padding:13px 20px;font-size:14px;line-height:1.8;max-width:min(92vw,560px);text-align:center}
+[dir=ltr] .boot-status{transform:translateX(-50%)}
+.boot-status.hidden{display:none}
+.boot-status button{background:var(--accent);color:#141005;border:none;border-radius:999px;
+  padding:7px 18px;font-family:var(--font);font-weight:700;cursor:pointer;margin-inline-start:8px}
+.boot-panel h2{font-size:15px;margin-bottom:6px}
+
+.topnav{display:flex;align-items:center;gap:18px}
+.topnav a{color:var(--text);text-decoration:none;font-size:14px;opacity:.85}
+.topnav a:hover{opacity:1;color:var(--accent)}
+.demo-badge{position:absolute;top:84px;inset-inline-end:6vw;z-index:5;color:var(--accent);
+  border:1px solid var(--accent);border-radius:999px;padding:7px 16px;font-size:12.5px;
+  background:rgba(10,10,12,.55);pointer-events:none;max-width:78vw;text-align:center}
+@media(max-width:900px){.demo-badge{top:auto;bottom:96px;inset-inline:5vw}}
+.pricing{background:var(--bg);color:var(--text);padding:96px 6vw 48px;border-top:1px solid var(--line)}
+.pricing-eyebrow{color:var(--accent);letter-spacing:.28em;font-size:12px;text-transform:uppercase;margin-bottom:14px}
+.pricing h2{font-size:clamp(28px,4.4vw,52px);line-height:1.25;max-width:22ch;font-weight:700}
+.pricing-sub{color:var(--muted);font-size:17px;line-height:1.9;max-width:62ch;margin-top:16px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px 26px;position:relative}
+.plan.featured{border-color:var(--accent);transform:translateY(-8px)}
+@media(max-width:900px){.plan.featured{transform:none}}
+.plan-tag{position:absolute;top:-13px;inset-inline-start:22px;background:var(--accent);color:#141005;
+  border-radius:999px;padding:3px 14px;font-size:12px;font-weight:700}
+.plan h3{font-family:'Space Grotesk',sans-serif;letter-spacing:.12em;font-size:17px}
+.price{font-size:46px;font-weight:800;margin:14px 0 4px}
+.price span{font-size:15px;color:var(--muted);font-weight:400}
+.plan ul{list-style:none;margin:18px 0 26px}
+.plan li{color:var(--muted);line-height:2;font-size:14.5px}
+.plan li::before{content:'✓ ';color:var(--accent);font-weight:700}
+.plan-cta{display:block;text-align:center;background:var(--accent);color:#141005;text-decoration:none;
+  border-radius:999px;padding:14px;font-weight:700;font-size:15px;transition:.25s}
+.plan-cta:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+@media(max-width:900px){.trust{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.trust{grid-template-columns:1fr}}
+.trust div{border-top:2px solid var(--accent);padding-top:14px}
+.trust b{display:block;font-size:16px;margin-bottom:6px}
+.trust span{color:var(--muted);font-size:13.5px;line-height:1.9}
+.site-footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
 <header>
   <div class="logo">KOVA<sup>®</sup> OS<small data-i18n="tagline">استوديو الإطلاق ثلاثي الأبعاد</small></div>
-  <button class="langbtn" id="langBtn">English</button>
+  <nav class="topnav">
+    <a href="#panel" data-ar="جرّب الأداة" data-en="Try the tool">جرّب الأداة</a>
+    <a href="#pricing" data-ar="الأسعار" data-en="Pricing">الأسعار</a>
+    <button class="langbtn" id="langBtn">English</button>
+  </nav>
 </header>
 <main>
-  <aside id="panel"></aside>
+  <aside id="panel"><div class="boot-panel"><h2>افهم دماغك أولًا</h2><p class="hint">جارٍ تجهيز الأسئلة والمشهد ثلاثي الأبعاد…</p></div></aside>
   <section class="stage" id="stage">
     <canvas id="gl"></canvas>
     <div class="sweep" id="sweep"></div>
@@ -192,20 +240,85 @@ h1.play .ch{animation:kin .9s cubic-bezier(.16,1,.3,1) forwards}
     <div class="cards" id="cards"></div>
     <div class="hero-copy">
       <div class="eyebrow" id="eyebrow">KOVA STUDIO</div>
-      <h1 id="headline"></h1>
-      <p class="sub" id="subline"></p>
+      <h1 id="headline">حضورٌ هادئ… يُلاحَظ</h1>
+      <p class="sub" id="subline">تفاصيل مدروسة، ومساحة تتنفس، ولا شيء يصرخ.</p>
       <div class="cta-row">
-        <button class="cta" id="ctaMain"></button>
-        <button class="cta alt" id="ctaAlt"></button>
+        <button class="cta" id="ctaMain">اكتشف المزيد</button>
+        <button class="cta alt" id="ctaAlt">شاهد التفاصيل</button>
       </div>
     </div>
     <div id="watchLabels"></div>
     <div class="detail-card" id="detailCard" role="dialog" aria-hidden="true"></div>
     <div class="sting" id="sting"><div class="ring"></div><div class="ring r2"></div><div class="word">KOVA</div></div>
+    <div class="demo-badge" data-ar="مثال حي من مخرجات KOVA — اضغط الساعة لتنقلب وتنفتح" data-en="Live example of KOVA output — click the watch to flip it open">مثال حي من مخرجات KOVA — اضغط الساعة لتنقلب وتنفتح</div>
     <div class="drag-hint" data-i18n="drag">اسحب لتدوير الموديل</div>
   </section>
 </main>
+<!-- ===== KOVA product: pricing / subscription / trust =====
+     Static on purpose: visible and sellable even if WebGL/JS fails.
+     The watch above is a live example of the tool's output; this
+     section sells the tool itself by subscription. -->
+<section class="pricing" id="pricing">
+  <p class="pricing-eyebrow" data-ar="KOVA® OS — اشتراك شهري" data-en="KOVA® OS — monthly subscription">KOVA® OS — اشتراك شهري</p>
+  <h2 data-ar="ابنِ موقعك ثلاثي الأبعاد وهويتك كاملة من إجابات قليلة" data-en="Build your 3D website and full identity from a few answers">ابنِ موقعك ثلاثي الأبعاد وهويتك كاملة من إجابات قليلة</h2>
+  <p class="pricing-sub" data-ar="جرّب الأسئلة في الأعلى مجانًا وشاهد النتيجة حية، ثم اشترك لتفعيل التصدير الكامل. الدفع والتفعيل عبر واتساب بمفتاح VIP." data-en="Try the questions above for free and watch the result live, then subscribe to unlock full export. Payment and VIP activation via WhatsApp.">جرّب الأسئلة في الأعلى مجانًا وشاهد النتيجة حية، ثم اشترك لتفعيل التصدير الكامل. الدفع والتفعيل عبر واتساب بمفتاح VIP.</p>
+  <div class="plans">
+    <article class="plan">
+      <h3>Starter</h3><p class="price">$149<span data-ar="/شهر" data-en="/mo">/شهر</span></p>
+      <ul>
+        <li data-ar="موقع 3D واحد بأسئلة ذكية" data-en="One 3D website from smart questions">موقع 3D واحد بأسئلة ذكية</li>
+        <li data-ar="شعار وألوان وخطوط متناسقة" data-en="Matching logo, colors and fonts">شعار وألوان وخطوط متناسقة</li>
+        <li data-ar="تصدير HTML وصور" data-en="HTML and image export">تصدير HTML وصور</li>
+      </ul>
+      <a class="plan-cta" href="https://wa.me/201042249255?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20KOVA%C2%AE%20OS%20%E2%80%94%20%D8%AE%D8%B7%D8%A9%20Starter." target="_blank" rel="noopener" data-ar="اشترك عبر واتساب" data-en="Subscribe via WhatsApp">اشترك عبر واتساب</a>
+    </article>
+    <article class="plan featured">
+      <p class="plan-tag" data-ar="الأكثر اختيارًا" data-en="Most popular">الأكثر اختيارًا</p>
+      <h3>Studio</h3><p class="price">$349<span data-ar="/شهر" data-en="/mo">/شهر</span></p>
+      <ul>
+        <li data-ar="مواقع وهويات متعددة" data-en="Multiple websites and identities">مواقع وهويات متعددة</li>
+        <li data-ar="فيديو موشن وصور منتج احترافية" data-en="Motion video and pro product images">فيديو موشن وصور منتج احترافية</li>
+        <li data-ar="نصوص إطلاق عربي وإنجليزي" data-en="Arabic and English launch copy">نصوص إطلاق عربي وإنجليزي</li>
+        <li data-ar="تصدير كامل HTML/PNG/WebM" data-en="Full HTML/PNG/WebM export">تصدير كامل HTML/PNG/WebM</li>
+      </ul>
+      <a class="plan-cta" href="https://wa.me/201042249255?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20KOVA%C2%AE%20OS%20%E2%80%94%20%D8%AE%D8%B7%D8%A9%20Studio." target="_blank" rel="noopener" data-ar="اشترك عبر واتساب" data-en="Subscribe via WhatsApp">اشترك عبر واتساب</a>
+    </article>
+    <article class="plan">
+      <h3>Empire</h3><p class="price">$899<span data-ar="/شهر" data-en="/mo">/شهر</span></p>
+      <ul>
+        <li data-ar="كل مزايا Studio بلا حدود عملية" data-en="Everything in Studio, effectively unlimited">كل مزايا Studio بلا حدود عملية</li>
+        <li data-ar="أولوية في الموديلات والتأثيرات الجديدة" data-en="Priority on new models and effects">أولوية في الموديلات والتأثيرات الجديدة</li>
+        <li data-ar="دعم مباشر عبر واتساب" data-en="Direct WhatsApp support">دعم مباشر عبر واتساب</li>
+      </ul>
+      <a class="plan-cta" href="https://wa.me/201042249255?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20KOVA%C2%AE%20OS%20%E2%80%94%20%D8%AE%D8%B7%D8%A9%20Empire." target="_blank" rel="noopener" data-ar="اشترك عبر واتساب" data-en="Subscribe via WhatsApp">اشترك عبر واتساب</a>
+    </article>
+  </div>
+  <div class="trust">
+    <div><b data-ar="بوابة جودة صارمة" data-en="Strict quality gate">بوابة جودة صارمة</b><span data-ar="لا مخرج بلا 3D أو حركة مصنوعة، ولا مظهر قوالب جاهزة." data-en="No output without real 3D or crafted motion, no template look.">لا مخرج بلا 3D أو حركة مصنوعة، ولا مظهر قوالب جاهزة.</span></div>
+    <div><b data-ar="عربي وإنجليزي" data-en="Arabic and English">عربي وإنجليزي</b><span data-ar="أسئلة ومخرجات باللغتين وخطوط مناسبة لكل براند." data-en="Questions and output in both languages, fonts fitted per brand.">أسئلة ومخرجات باللغتين وخطوط مناسبة لكل براند.</span></div>
+    <div><b data-ar="ملف واحد يعمل" data-en="One working file">ملف واحد يعمل</b><span data-ar="الموقع الناتج ملف مستقل يفتح في أي متصفح حديث." data-en="The generated site is a standalone file that opens in any modern browser.">الموقع الناتج ملف مستقل يفتح في أي متصفح حديث.</span></div>
+    <div><b data-ar="تفعيل VIP" data-en="VIP activation">تفعيل VIP</b><span data-ar="ادفع عبر واتساب واستلم مفتاح التفعيل وابدأ فورًا." data-en="Pay via WhatsApp, receive your activation key, start instantly.">ادفع عبر واتساب واستلم مفتاح التفعيل وابدأ فورًا.</span></div>
+  </div>
+  <footer class="site-footer">KOVA® OS — <span data-ar="استوديو الإطلاق ثلاثي الأبعاد" data-en="3D Launch Studio">استوديو الإطلاق ثلاثي الأبعاد</span></footer>
+</section>
+
 <div class="toast" id="toast"></div>
+<div class="boot-status" id="bootStatus" role="status">جارٍ تحميل KOVA والمشهد ثلاثي الأبعاد…</div>
+<script>
+/* Boot watchdog: if the module dies early (WebGL blocked, parse error,
+   slow device) the visitor must see a clear state, never a silent
+   black shell. The app sets __KOVA_READY__ once the UI is built. */
+window.__KOVA_READY__ = false;
+setTimeout(function(){
+  if(window.__KOVA_READY__) return;
+  var el = document.getElementById('bootStatus');
+  if(!el) return;
+  el.classList.add('boot-error');
+  el.innerHTML = 'تعذّر بدء المشهد ثلاثي الأبعاد في هذا المتصفح (WebGL غير متاح أو محظور). ' +
+    'الأسئلة والمحتوى يعملان، ويمكنك إعادة المحاولة بعد تفعيل WebGL. ' +
+    '<button type="button" onclick="location.reload()">إعادة المحاولة</button>';
+}, 12000);
+</script>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 /**
@@ -59952,51 +60065,83 @@ const $ = s=>document.querySelector(s);
 const t = ()=>COPY[state.lang];
 const label = (o)=> state.lang==='ar'?o.ar:o.en;
 
-/* ============ Three.js scene ============ */
+/* ============ Three.js scene (guarded) ============
+   Live failure 2026-12-29: an unguarded top-level WebGLRenderer threw
+   "Error creating WebGL context" in a WebGL-blocked browser and killed
+   the whole module before the UI was built — static shell, empty
+   panel/headline/buttons, silent black scene. 3D init is therefore
+   isolated: any failure leaves the questions/copy/buttons fully usable
+   with a visible fallback banner instead of a silent void. */
 const canvas = $('#gl'), stage = $('#stage');
-const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, preserveDrawingBuffer:true});
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
-camera.position.set(0, .4, 7.2);
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
-const key = new THREE.DirectionalLight(0xfff1dd, 2.7); key.position.set(4,6,5); scene.add(key);
-const fill = new THREE.DirectionalLight(0xdfe9f2, 0.55); fill.position.set(-6,1.5,4); scene.add(fill);
-const topStrip = new THREE.PointLight(0xffffff, 14, 26); topStrip.position.set(0,5.5,3.2); scene.add(topStrip);
-const rim = new THREE.PointLight(new THREE.Color(state.accent), 30, 30); rim.position.set(-5,2,-3); scene.add(rim);
-scene.add(new THREE.AmbientLight(0xffffff,.12));
-
-const composer = new EffectComposer(renderer);
-composer.addPass(new RenderPass(scene,camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(800,800), .55, .55, .78);
-composer.addPass(bloom);
-const gradePass = new ShaderPass({
-  uniforms:{ tDiffuse:{value:null}, uTime:{value:0}, uAberr:{value:0}, uGrain:{value:0}, uDistort:{value:0} },
-  vertexShader:`varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-  fragmentShader:`
-    uniform sampler2D tDiffuse; uniform float uTime,uAberr,uGrain,uDistort; varying vec2 vUv;
-    float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
-    void main(){
-      vec2 uv=vUv; vec2 c=uv-.5; float r=length(c);
-      uv += vec2(sin(uv.y*28.0+uTime*1.4), cos(uv.x*24.0-uTime*1.1)) * uDistort * smoothstep(.15,.65,r);
-      vec2 off = c * uAberr * r;
-      vec3 col;
-      col.r = texture2D(tDiffuse, uv+off).r;
-      col.g = texture2D(tDiffuse, uv).g;
-      col.b = texture2D(tDiffuse, uv-off).b;
-      col += (hash(uv*vec2(1920.,1080.)+fract(uTime)*7.0)-.5) * uGrain;
-      col *= 1.0 - r*r*.55;
-      gl_FragColor = vec4(col,1.0);
-    }`
-});
-composer.addPass(gradePass);
-composer.addPass(new OutputPass());
-
+let renderer=null, scene=null, camera=null, composer=null, bloom=null,
+    gradePass=null, rim=null, loader=null, particles=null;
+let threeOK=false, threeError=null;
 let modelRoot=null, modelLoaded=false, dragRot={x:0,y:0}, dragging=false, lastP=null;
 let downAt=0, downPos=null;
-const loader = new GLTFLoader();
+function showBootStatus(html, isError){
+  const el = $('#bootStatus'); if(!el) return;
+  el.innerHTML = html;
+  el.classList.toggle('boot-error', !!isError);
+  el.classList.remove('hidden');
+}
+function hideBootStatus(){ const el = $('#bootStatus'); if(el) el.classList.add('hidden'); }
+function initThree(){
+  try {
+  const canvas = $('#gl'), stage = $('#stage');
+  renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, preserveDrawingBuffer:true});
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
+  camera.position.set(0, .4, 7.2);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+  const key = new THREE.DirectionalLight(0xfff1dd, 2.7); key.position.set(4,6,5); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xdfe9f2, 0.55); fill.position.set(-6,1.5,4); scene.add(fill);
+  const topStrip = new THREE.PointLight(0xffffff, 14, 26); topStrip.position.set(0,5.5,3.2); scene.add(topStrip);
+  rim = new THREE.PointLight(new THREE.Color(state.accent), 30, 30); rim.position.set(-5,2,-3); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0xffffff,.12));
+
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene,camera));
+  bloom = new UnrealBloomPass(new THREE.Vector2(800,800), .55, .55, .78);
+  composer.addPass(bloom);
+  gradePass = new ShaderPass({
+    uniforms:{ tDiffuse:{value:null}, uTime:{value:0}, uAberr:{value:0}, uGrain:{value:0}, uDistort:{value:0} },
+    vertexShader:`varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader:`
+      uniform sampler2D tDiffuse; uniform float uTime,uAberr,uGrain,uDistort; varying vec2 vUv;
+      float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+      void main(){
+        vec2 uv=vUv; vec2 c=uv-.5; float r=length(c);
+        uv += vec2(sin(uv.y*28.0+uTime*1.4), cos(uv.x*24.0-uTime*1.1)) * uDistort * smoothstep(.15,.65,r);
+        vec2 off = c * uAberr * r;
+        vec3 col;
+        col.r = texture2D(tDiffuse, uv+off).r;
+        col.g = texture2D(tDiffuse, uv).g;
+        col.b = texture2D(tDiffuse, uv-off).b;
+        col += (hash(uv*vec2(1920.,1080.)+fract(uTime)*7.0)-.5) * uGrain;
+        col *= 1.0 - r*r*.55;
+        gl_FragColor = vec4(col,1.0);
+      }`
+  });
+  composer.addPass(gradePass);
+  composer.addPass(new OutputPass());
+
+  loader = new GLTFLoader();
+    /* particles */
+    particles = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0xffffff,size:.035,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
+    particles.visible=false; scene.add(particles);
+    threeOK = true;
+  } catch(err) {
+    threeOK = false; threeError = err;
+    console.error('KOVA 3D init failed; UI continues without WebGL:', err);
+    showBootStatus(state.lang==='ar'
+      ? 'تعذّر بدء المشهد ثلاثي الأبعاد في هذا المتصفح (WebGL غير متاح أو محظور). الأسئلة والمحتوى يعملان بالكامل. <button type="button" onclick="location.reload()">إعادة المحاولة</button>'
+      : 'The 3D scene could not start in this browser (WebGL unavailable or blocked). Questions and content still work. <button type="button" onclick="location.reload()">Retry</button>', true);
+  }
+}
+initThree();
 /* Blender procedural/gradient materials lose base color in glTF and arrive
    white or neon in Three.js (knot, device screen, portal surface, particles).
    Repair by material name to a disciplined premium palette: champagne,
@@ -60050,6 +60195,7 @@ async function embeddedModelBuffer(id){
   return buf;
 }
 function loadModel(id){
+  if(!threeOK) return;
   if(state.watchMode) return; /* procedural watch is the hero */
   modelLoaded=false;
   const fail = err=>{ console.warn('model load failed', id, err); updateMeta(); runGate(); };
@@ -60297,6 +60443,7 @@ function tickLiveHands(){
   for(const h of liveHands) h.node.rotation.y = -(target[h.kind]-h.baked);
 }
 function loadWatchGlb(){
+  if(!threeOK) return;
   if(watchGlbTried) return; watchGlbTried=true;
   const fail = err=>console.warn('watch GLB unavailable, procedural watch stays', err);
   const ready = gltf=>{
@@ -60337,6 +60484,7 @@ function loadWatchGlb(){
   }
 }
 function setWatchMode(on){
+  if(!threeOK){ state.watchMode = on; modelLoaded = false; updateMeta(); runGate(); return; }
   if(on === state.watchMode && (!on || watchGroup)) { if(on) modelLoaded=true; return; }
   state.watchMode = on;
   if(on){
@@ -60433,17 +60581,15 @@ function hideDetailCard(){
 const P_COUNT=900, pGeo=new THREE.BufferGeometry(), pPos=new Float32Array(P_COUNT*3), pVel=[];
 for(let i=0;i<P_COUNT;i++){ pPos.set([0,.55,0],i*3); pVel.push(new THREE.Vector3((Math.random()-.5),Math.random()*.9,(Math.random()-.5)).multiplyScalar(1.6)); }
 pGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3));
-const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0xffffff,size:.035,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false}));
-particles.visible=false; scene.add(particles);
 let burstT=99;
-function burst(){ burstT=0; particles.visible=true;
+function burst(){ if(!particles) return; burstT=0; particles.visible=true;
   for(let i=0;i<P_COUNT;i++) pPos.set([0,.55,0],i*3);
   pGeo.attributes.position.needsUpdate=true;
 }
 function applyAccent(){
   document.documentElement.style.setProperty('--accent', state.accent);
-  rim.color.set(state.accent);
-  particles.material.color.set(state.accent);
+  if(rim) rim.color.set(state.accent);
+  if(particles) particles.material.color.set(state.accent);
   if(modelRoot && !state.watchMode) modelRoot.traverse(o=>{
     if(o.isMesh && o.material && 'emissive' in o.material){
       if(o.material.emissiveIntensity>0.05) o.material.emissive.set(state.accent);
@@ -60462,13 +60608,14 @@ function applyTheme(){
   stage.dataset.align = state.layout.copyAlign;
   stage.dataset.cards = state.layout.cardsSide;
   stage.dataset.layout = state.layout.id;
-  renderer.toneMappingExposure = state.motion.exposure;
+  if(renderer) renderer.toneMappingExposure = state.motion.exposure;
   const mark = $('#stageMark');
   if(mark) mark.innerHTML = logoMarkSvg(state.brand,
     {shape:state.logoShape, accent:state.accent, bg:p.bg, fg:p.text}, 58);
   applyAccent();
 }
 function resize(){
+  if(!threeOK) return;
   const w=stage.clientWidth, h=stage.clientHeight;
   renderer.setSize(w,h,false); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   composer.setSize(w,h); camera.aspect=w/h;
@@ -60499,6 +60646,7 @@ let sweepTimer=0;
 const easeInOut = x=> x<0.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2;
 function animate(){
   requestAnimationFrame(animate);
+  if(!threeOK) return;
   const dt=Math.min(clock.getDelta(),0.05), time=clock.elapsedTime;
   const fx=state.fx, speed=state.motion.speed;
   const mirror = document.documentElement.dir==='rtl' ? -1 : 1;
@@ -60758,7 +60906,7 @@ function applyIntent(){
 }
 function syncFx(){
   $('#cards').classList.toggle('show', state.fx.has('staggered-cards'));
-  if(state.fx.has('particle-burst') && !particles.visible) burst();
+  if(state.fx.has('particle-burst') && particles && !particles.visible) burst();
   runGate();
 }
 function sting(){ const s=$('#sting'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go'); }
@@ -61004,7 +61152,7 @@ function drawComposite(x,W,H,progress=1){
 async function exportPng(){
   try{
     await document.fonts.ready;
-    composer.render();
+    if(composer) composer.render();
     const c=document.createElement('canvas'); c.width=1600; c.height=1000;
     drawComposite(c.getContext('2d'),1600,1000,1);
     c.toBlob(b=>{
@@ -61041,7 +61189,7 @@ function exportWebm(){
     rec.start(200);
     (function frame(){
       const elapsed=performance.now()-started;
-      composer.render();
+      if(composer) composer.render();
       drawComposite(x,W,H,Math.min(1,elapsed/1100));
       if(elapsed<duration) requestAnimationFrame(frame);
       else if(rec.state!=='inactive') rec.stop();
@@ -61157,6 +61305,9 @@ $('#langBtn').onclick=()=>{
   document.documentElement.dir = state.lang==='ar'?'rtl':'ltr';
   $('#langBtn').textContent = state.lang==='ar'?'English':'العربية';
   document.querySelector('[data-i18n=tagline]').textContent=t().tagline;
+  document.querySelectorAll('[data-ar]').forEach(el=>{
+    el.textContent = state.lang==='ar' ? el.dataset.ar : el.dataset.en;
+  });
   document.querySelector('[data-i18n=drag]').textContent =
     state.lang==='ar'?'اسحب للتدوير — اضغط الموديل لقلبه وكشف تفاصيله':'Drag to rotate — click the model to flip & reveal';
   if(state.intentBuilt && !state.manualCopy){
@@ -61174,7 +61325,16 @@ $('#ctaAlt').onclick=()=>{ if(state.watchMode) dispatchWatch('click'); else show
    Open on the built Swiss-watch scene so the first thing a visitor can do
    is click the watch and watch it flip open. The questionnaire stays
    filled with those answers, ready to change sector and rebuild. */
-resize(); applyTheme(); buildPanel(); renderCopy(); animate();
+try {
+  resize(); applyTheme(); buildPanel(); renderCopy(); animate();
+} catch(err) {
+  console.error('KOVA boot failed:', err);
+  showBootStatus(state.lang==='ar'
+    ? 'حدث خطأ أثناء بدء الأداة. جرّب إعادة التحميل. <button type="button" onclick="location.reload()">إعادة المحاولة</button>'
+    : 'Something failed while starting the tool. Try reloading. <button type="button" onclick="location.reload()">Retry</button>', true);
+}
+window.__KOVA_READY__ = true;
+if(threeOK) hideBootStatus();
 state.brand='HELVETIA';
 state.answers={output:'website',sector:'watch_luxury',result:'prestige',audience:'general',
   feelings:['luxury_calm','powerful_cinematic'],taste:'cinematic',assets:'nothing'};
