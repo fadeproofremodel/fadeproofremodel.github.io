@@ -878,7 +878,7 @@ function buildOutputHtml(spec, assets = {}) {
   const en = spec.lang === 'en';
   const L = en ? { dir: 'ltr', foot: 'identity and website made exclusively for this brand by KOVA® OS',
       watchLabels: ['Sapphire crystal', 'Sunburst dial', 'Mainspring barrel', 'Balance wheel'],
-      watchHint: 'Click the watch or scroll to open its heart', watchStory: '28 jewels, a hand-assembled automatic movement, and a case polished to reflect light as it should.',
+      watchHint: 'Click the watch to open its heart', watchHintClose: 'Click again to close it', watchStory: '28 jewels, a hand-assembled automatic movement, and a case polished to reflect light as it should.',
       watchSpecs: ['jewels in the movement', 'power reserve', 'water resistance', 'case diameter'],
       reserveSub: 'A limited edition, reserved by name.', reserveNow: 'Reserve now',
       fresh: 'fresh every day', storyP: 'We began with one recipe and a small table, and grew because honest flavor needs no advertising.',
@@ -890,7 +890,7 @@ function buildOutputHtml(spec, assets = {}) {
       startSub: 'One step and you begin.', start: 'Start' }
     : { dir: 'rtl', foot: 'هوية وموقع صُنعا خصيصًا لهذا البراند بواسطة KOVA® OS',
       watchLabels: ['كريستال ياقوتي', 'مينا صن بيرست', 'برميل النابض', 'عجلة التوازن'],
-      watchHint: 'انقر على الساعة أو مرّر لتنفتح على قلبها', watchStory: '٢٨ جوهرة، وحركة أوتوماتيكية تُجمَع يدويًا، وعلبة تُصقل حتى تعكس الضوء كما يجب.',
+      watchHint: 'انقر على الساعة لتنفتح على قلبها', watchHintClose: 'انقر مرة أخرى لإغلاقها', watchStory: '٢٨ جوهرة، وحركة أوتوماتيكية تُجمَع يدويًا، وعلبة تُصقل حتى تعكس الضوء كما يجب.',
       watchSpecs: ['جوهرة في الحركة', 'احتياطي طاقة', 'مقاومة ماء', 'قطر العلبة'],
       reserveSub: 'إصدار محدود، يُحجز بالاسم.', reserveNow: 'احجز الآن',
       fresh: 'طازج كل يوم', storyP: 'بدأنا بوصفة واحدة ومائدة صغيرة، وكبرنا لأن الطعم الصادق لا يحتاج إعلانًا.',
@@ -938,26 +938,24 @@ function buildOutputHtml(spec, assets = {}) {
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
     .hero{min-height:96svh;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:3vw;padding:2vh 6vw 6vh;position:relative}
     @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:4vh}}
-    #stage{position:relative;cursor:pointer;justify-self:center;width:min(86svh,92vw);aspect-ratio:1;perspective:1400px}
+    #stage{position:relative;cursor:pointer;justify-self:center;width:min(80svh,92vw);aspect-ratio:1;perspective:1400px}
     #tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
     #watchVideo,#frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:36px;
       -webkit-mask-image:radial-gradient(76% 76% at 50% 50%,#000 64%,transparent 99%);mask-image:radial-gradient(76% 76% at 50% 50%,#000 64%,transparent 99%)}
     .shine{position:absolute;inset:0;border-radius:36px;pointer-events:none;overflow:hidden;
       -webkit-mask-image:radial-gradient(76% 76% at 50% 50%,#000 64%,transparent 99%);mask-image:radial-gradient(76% 76% at 50% 50%,#000 64%,transparent 99%)}
     .shine::before{content:'';position:absolute;top:-30%;bottom:-30%;width:34%;left:-45%;
-      background:linear-gradient(100deg,transparent,rgba(255,244,214,.26),transparent);transform:skewX(-18deg);
-      animation:sweep 3.4s cubic-bezier(.6,0,.2,1) infinite}
-    @keyframes sweep{0%,38%{left:-45%}78%,100%{left:115%}}
-    .dial-brand{position:absolute;left:50%;top:39.5%;transform:translate(-50%,-50%) rotate(19deg);pointer-events:none;z-index:3;
-      color:#f7ecd2;font-family:'${spec.fonts.display}',serif;letter-spacing:.26em;text-indent:.26em;font-weight:700;
-      font-size:clamp(14px,2.3vw,26px);text-transform:uppercase;text-align:center;white-space:nowrap;
-      padding:.34em .85em;border-radius:999px;
-      background:radial-gradient(closest-side,rgba(9,32,25,.62),rgba(9,32,25,.28) 68%,transparent);
-      text-shadow:0 1px 3px rgba(0,0,0,.85),0 2px 14px rgba(0,0,0,.6);transition:opacity .45s}
-    .live-seconds{position:absolute;left:39.6%;top:56.4%;width:2.5px;height:5.4%;z-index:3;pointer-events:none;
+      background:linear-gradient(100deg,transparent,rgba(255,244,214,.42),transparent);transform:skewX(-18deg);
+      animation:sweep 2.8s cubic-bezier(.6,0,.2,1) infinite}
+    @keyframes sweep{0%,28%{left:-45%}72%,100%{left:115%}}
+    .dial-brand{position:absolute;left:47%;top:37.5%;transform:translate(-50%,-50%) rotate(-14deg);pointer-events:none;z-index:3;
+      color:#f7ecd2;font-family:'${spec.fonts.display}',Georgia,serif;letter-spacing:.3em;text-indent:.3em;font-weight:700;
+      font-size:clamp(13px,2vw,23px);text-transform:uppercase;text-align:center;white-space:nowrap;
+      text-shadow:0 1px 2px rgba(0,0,0,.9),0 2px 10px rgba(0,0,0,.65);transition:opacity .45s}
+    .live-seconds{position:absolute;left:calc(40.5% - 2px);top:53.2%;width:4px;height:5.8%;z-index:3;pointer-events:none;
       background:linear-gradient(180deg,#f3d98b,#c8a24a);border-radius:99px;box-shadow:0 0 8px rgba(216,168,78,.75);
       transform-origin:50% 100%;transition:opacity .45s}
-    .live-chip{position:absolute;bottom:4%;inset-inline-start:5%;z-index:4;display:flex;align-items:center;gap:8px;
+    .live-chip{position:absolute;top:4%;inset-inline-start:5%;z-index:4;display:flex;align-items:center;gap:8px;
       color:${p.ink};font-size:12.5px;letter-spacing:.18em;padding:8px 14px;border-radius:999px;
       background:rgba(8,10,12,.52);border:1px solid ${p.accent}55;backdrop-filter:blur(8px)}
     .live-chip i{width:8px;height:8px;border-radius:50%;background:${p.accent};animation:pulse 1.6s infinite}
@@ -972,9 +970,8 @@ function buildOutputHtml(spec, assets = {}) {
       text-shadow:0 2px 14px rgba(0,0,0,.8)}
     .labels span::before{content:'';width:34px;height:1px;background:linear-gradient(90deg,transparent,${p.accent})}
     .labels span::after{content:'';width:6px;height:6px;border-radius:50%;background:${p.accent};box-shadow:0 0 12px ${p.accent}}
-    .labels.on span{opacity:1;transform:none}
-    .labels.on span:nth-child(2){transition-delay:.12s}.labels.on span:nth-child(3){transition-delay:.24s}
-    .labels.on span:nth-child(4){transition-delay:.36s}
+    .labels[data-stage="1"] span:nth-child(1),.labels[data-stage="2"] span:nth-child(-n+2),
+    .labels[data-stage="3"] span:nth-child(-n+3),.labels[data-stage="4"] span{opacity:1;transform:none}
     .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.spec{background:${p.surface};border-radius:20px;padding:28px}
     .spec b{font-size:34px;color:${p.accent};display:block}.story{font-size:clamp(24px,3.4vw,44px);line-height:1.7;max-width:22ch}
     </style></head><body>${nav}
@@ -985,10 +982,10 @@ function buildOutputHtml(spec, assets = {}) {
               : `<img id="frame" alt="${b}" src="${poster}">`}
       <div class="shine"></div><div class="dial-brand" id="dialBrand">${b}</div><div class="live-seconds" id="liveSeconds"></div>
       <div class="live-chip"><i></i><span id="liveClock">--:--:--</span></div>
-      <div class="labels" id="labels">
+      <div class="labels" id="labels" data-stage="0">
       <span style="top:14%;inset-inline-start:6%">${L.watchLabels[0]}</span><span style="top:34%;inset-inline-end:4%">${L.watchLabels[1]}</span>
       <span style="bottom:30%;inset-inline-start:4%">${L.watchLabels[2]}</span><span style="bottom:16%;inset-inline-end:8%">${L.watchLabels[3]}</span></div>
-      </div><div class="hint">${L.watchHint}</div></div></header>
+      </div><div class="hint" id="watchHint">${L.watchHint}</div></div></header>
     <section class="reveal"><p class="story">${L.watchStory}</p></section>
     <section class="reveal"><div class="specs">
       ${[['28',0],['72h',1],['5 ATM',2],['41mm',3]].map(([v,i]) =>
@@ -1020,7 +1017,7 @@ function buildOutputHtml(spec, assets = {}) {
       if(Math.abs(vid.currentTime-t)>=1/48)vid.currentTime=t;}});
     function paint(p){
       progress=p;
-      labels.classList.toggle('on',p>0.74);
+      labels.dataset.stage=p>0.9?4:p>0.75?3:p>0.6?2:p>0.45?1:0;
       const face=p<0.10?1:0;
       if(dial)dial.style.opacity=face;
       if(secHand)secHand.style.opacity=face;
@@ -1047,11 +1044,12 @@ function buildOutputHtml(spec, assets = {}) {
         anim=requestAnimationFrame(watch);};
       vid.play().then(()=>{anim=requestAnimationFrame(watch);}).catch(()=>animateTo(1,2900));
     }
+    const hint=document.getElementById('watchHint');
     stage.addEventListener('click',()=>{open=!open;target=open?1:0;
+      if(hint)hint.textContent=open?'${L.watchHintClose}':'${L.watchHint}';
       if(open)playOpen();else animateTo(0,2400);});
-    addEventListener('scroll',()=>{if(open)return;const h=document.documentElement;
-      const f=h.scrollTop/Math.max(1,h.scrollHeight-innerHeight);
-      animateTo(Math.min(1,f*2.2),420);},{passive:true});
+    /* Scroll never opens the watch: one clear gesture (click) owns the
+       mechanism, so opening/closing never fights page scroll. */
     stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
       mouseX=(e.clientX-r.left)/r.width-.5;mouseY=(e.clientY-r.top)/r.height-.5;});
     stage.addEventListener('pointerleave',()=>{mouseX=0;mouseY=0;});
@@ -1059,10 +1057,14 @@ function buildOutputHtml(spec, assets = {}) {
     (function idle(now){
       const t=now/1000,d=new Date();
       if(!reduced){
-        const floatY=Math.sin(t*1.45)*10;
-        const breathe=Math.sin(t*0.9)*0.014;
-        tilt.style.transform='translateY('+floatY.toFixed(1)+'px) rotateY('+(mouseX*8+Math.sin(t*0.72)*3.4).toFixed(2)+'deg) rotateX('+(-mouseY*7+Math.cos(t*0.58)*2.2).toFixed(2)+'deg) scale('+(1.014+breathe).toFixed(4)+')';
+        const floatY=Math.sin(t*1.75)*16;
+        const breathe=Math.sin(t*1.1)*0.02;
+        tilt.style.transform='translateY('+floatY.toFixed(1)+'px) rotateY('+(mouseX*8+Math.sin(t*0.9)*5.5).toFixed(2)+'deg) rotateX('+(-mouseY*7+Math.cos(t*0.75)*3.5).toFixed(2)+'deg) scale('+(1.03+breathe).toFixed(4)+')';
         if(secHand)secHand.style.transform='rotate('+(((d.getSeconds()+d.getMilliseconds()/1000)/60)*360).toFixed(1)+'deg)';
+      }else if(secHand){
+        /* Reduced motion: no float/tilt, but the seconds hand still ticks
+           once per second like a real watch — alive, not frozen. */
+        secHand.style.transform='rotate('+((d.getSeconds()/60)*360).toFixed(1)+'deg)';
       }
       if(clock&&d.getSeconds()!==lastSecond){lastSecond=d.getSeconds();
         clock.textContent=d.toLocaleTimeString([],{hour12:false});}
@@ -1341,7 +1343,7 @@ const I18N = {
     kitH: 'هوية بصرية كاملة — من الألف للياء',
     kitSub: 'شعار ونسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال — مولدة معًا، نزّل كل واحدة صورة.',
     downloadImg: 'نزّل الصورة',
-    gatePass: '✓ اجتاز فحص الجودة: حركة مصنوعة، هوية متماسكة وعمق محتوى',
+    gatePass: '✓ اجتاز الفحص البنيوي الداخلي — الحكم النهائي للفحص الحي وعينك',
     gateFail: f => `يحتاج جولة أخرى قبل ما يليق بيك: ${f}` },
   en: { tagline: 'An identity and website… only for you',
     h1: 'Write your brand name,<br>get an <em>identity and website</em> only for&nbsp;you',
@@ -1378,7 +1380,7 @@ const I18N = {
     kitH: 'Complete visual identity — A to Z',
     kitSub: 'Logo and variants, profile picture, banner, social post, story and business card — generated together, download each as an image.',
     downloadImg: 'Download image',
-    gatePass: '✓ Quality floor passed — crafted motion, cohesive identity, real depth',
+    gatePass: '✓ Passed the internal structural check — final proof is live inspection',
     gateFail: f => `One more pass before it earns your name: ${f}` },
 };
 const t = () => I18N[state.lang];
@@ -1577,13 +1579,20 @@ async function drawIdentityAsset(spec, asset) {
     try { ctx.filter = 'blur(28px) brightness(.55)'; } catch { /* older canvas */ }
     drawCover(ctx, img, asset.w, asset.h, 0.75);
     ctx.restore();
-    const panelW = Math.round(asset.w * 0.40);
+    const panelW = Math.round(asset.w * 0.46);
     const px = rtl ? 0 : asset.w - panelW;
     ctx.save();
     ctx.beginPath(); ctx.rect(px, 0, panelW, asset.h); ctx.clip();
-    const scale = Math.min(panelW / img.naturalWidth, (asset.h * 0.94) / img.naturalHeight);
-    const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
-    ctx.drawImage(img, px + (panelW - dw) / 2, asset.h - dh - asset.h * 0.03, dw, dh);
+    /* The perfume visual carries the bottle in its lower half; containing
+       the whole frame shrinks it. Focus-crop the bottle region so the
+       product itself fills the panel, raised to the top margin. */
+    const focus = spec.archetype === 'perfume-atelier' && !state.photos[0];
+    const sx = focus ? img.naturalWidth * 0.22 : 0, sy = focus ? img.naturalHeight * 0.36 : 0;
+    const sw = focus ? img.naturalWidth * 0.64 : img.naturalWidth;
+    const sh = focus ? img.naturalHeight * 0.60 : img.naturalHeight;
+    const scale = Math.min(panelW / sw, (asset.h * 0.98) / sh);
+    const dw = sw * scale, dh = sh * scale;
+    ctx.drawImage(img, sx, sy, sw, sh, px + (panelW - dw) / 2, asset.h - dh - asset.h * 0.01, dw, dh);
     ctx.restore();
     const fade = ctx.createLinearGradient(rtl ? panelW : asset.w - panelW, 0, rtl ? panelW * 1.5 : asset.w - panelW * 1.5, 0);
     fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,.45)');
@@ -1594,9 +1603,11 @@ async function drawIdentityAsset(spec, asset) {
     const x = rtl ? asset.w - pad : pad;
     const align = rtl ? 'right' : 'left';
     const maxW = asset.w * 0.50;
-    ctx.fillStyle = 'rgba(255,255,255,.88)';
+    ctx.fillStyle = '#ffffff';
+    ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 12;
     fitText(ctx, `${kit.handle} · ${kit.domain}`, x, asset.h - pad, maxW,
-      Math.round(asset.w * 0.028), sans, 400, 1, align);
+      Math.round(asset.w * 0.033), sans, 700, 1, align);
+    ctx.shadowBlur = 0;
     ctx.fillStyle = '#ffffff';
     const headH = fitText(ctx, spec.headline, x, asset.h - pad - asset.w * 0.07, maxW,
       Math.round(asset.w * 0.056), serif, 700, 3, align);
@@ -1793,7 +1804,8 @@ $('#builderForm').addEventListener('submit', e => {
   e.preventDefault(); state.round = 0; state.currentProjectId = null; build();
 });
 document.querySelectorAll('[data-ex]').forEach(btn => btn.onclick = () => {
-  const [brand, sentence] = btn.dataset.ex.split('|');
+  let [brand, sentence] = btn.dataset.ex.split('|');
+  if (state.lang === 'ar' && brand === 'AL DHAHAB') { brand = 'ماء الذهب'; sentence = 'عطور عود فاخرة — ماء الذهب'; }
   $('#brand').value = brand; $('#sentence').value = sentence;
   state.round = 0; state.currentProjectId = null; build();
 });
