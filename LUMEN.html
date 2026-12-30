@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night46">
+<meta name="lumen-build" content="2026-12-30-lumen-night47">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -684,6 +684,27 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(40px,4.4vw,68px)}
 iframe#output{height:min(86svh,900px)}
 .kit-foot button{padding:8px 14px;min-height:40px}
 .feedback{padding:18px 22px}
+
+.hero::after{background-image:linear-gradient(90deg,rgba(23,17,6,.74) 0%,rgba(23,17,6,.36) 42%,rgba(23,17,6,.06) 72%,rgba(23,17,6,0) 100%),var(--hero-photo,none);background-size:cover;background-position:50% 26%;filter:saturate(1.48) contrast(1.10) brightness(1.06)}
+html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,.74) 0%,rgba(23,17,6,.36) 42%,rgba(23,17,6,.06) 72%,rgba(23,17,6,0) 100%),var(--hero-photo,none);background-position:50% 26%}
+.hero{padding-bottom:46px}
+.hero-copy{text-shadow:0 2px 22px rgba(0,0,0,.72),0 1px 6px rgba(0,0,0,.8)}
+.hero .lead{color:#fff3d6;font-weight:600}
+.builder{background:rgba(24,17,8,.92);backdrop-filter:blur(14px)}
+.hero .specimen{background:rgba(23,17,6,.58);backdrop-filter:blur(12px);margin-top:18px;padding:14px 18px 16px}
+.hero .specimen figure{aspect-ratio:16/9}
+.fs-btn{width:48px;height:48px;opacity:.92;font-size:21px}
+.ai-panel{background:#211708;border:1.5px solid rgba(232,200,126,.65);box-shadow:0 44px 110px rgba(0,0,0,.55)}
+.ai-msg{font-size:15.5px}
+.ai-msg.bot{background:#382a14;color:#fff6e0;border:1px solid rgba(232,200,126,.35)}
+.ai-sugs button{background:#2e2110}
+.ai-form input{background:#2e2110}
+.kit{align-items:stretch}
+.kit-card{display:flex;flex-direction:column;height:100%}
+.kit-media{flex:1;min-height:200px}
+.kit-foot{margin-top:auto;background:rgba(23,17,6,.94);border-top:1px solid rgba(232,200,126,.38);padding:11px 14px}
+.kit-foot small{color:#f7ecd9}
+.kit-card[data-asset=palette] .kit-info{flex:1}
 </style>
 </head>
 <body>
@@ -734,7 +755,7 @@ iframe#output{height:min(86svh,900px)}
         <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#2b2118"/><circle cx="100" cy="86" r="70" fill="#d8a84e" opacity=".16"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><circle cx="100" cy="86" r="62" fill="none" stroke="#e8c87e" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 15"/><circle cx="100" cy="86" r="46" fill="none" stroke="#f3ead9" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="86 24 40 24" transform="rotate(-24 100 86)"/><path d="M100 54l24 32-24 32-24-32Z" fill="#d8a84e"/><path d="M100 68l11 18-11 18-11-18Z" fill="#fff4dc"/><g stroke="#fff4dc" stroke-width="4" stroke-linecap="round"><path d="M100 16v12M164 34l-9 9M36 34l9 9M172 86h-12M28 86h12"/></g><circle cx="100" cy="86" r="4" fill="#2b2118"/></svg><figcaption data-i18n="specNoor">Noor: light</figcaption></figure>
         <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#33231f"/><circle cx="104" cy="88" r="68" fill="#d8a84e" opacity=".13"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><g stroke="#f3ead9" stroke-width="5" stroke-linecap="round"><path d="M34 56h52M34 136h52"/></g><path d="M46 56v80M74 56v80" stroke="#f3ead9" stroke-width="3.5"/><path d="M46 72l28 14M46 92l28 14M46 112l28 14" stroke="#d8a84e" stroke-width="3.5" stroke-linecap="round"/><path d="M60 96c12 2 21 6 29 11" fill="none" stroke="#e8c87e" stroke-width="4" stroke-linecap="round"/><path d="M166 40 94 122q-9 10-18 7-7-8 3-18l72-82q8-9 15 11Z" fill="#f3ead9"/><ellipse cx="89" cy="107" rx="14" ry="5.5" fill="#33231f" stroke="#d8a84e" stroke-width="2.5" transform="rotate(-47 94 120)"/><path d="M89 107c18 18 40 20 58 39" fill="none" stroke="#e8c87e" stroke-width="4" stroke-linecap="round"/></svg><figcaption data-i18n="specKhait">Khait: spool and needle</figcaption></figure>
         <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#26301f"/><circle cx="100" cy="88" r="68" fill="#d8a84e" opacity=".12"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><path d="M48 150V86a52 52 0 0 1 104 0v64" fill="none" stroke="#f7efe3" stroke-width="4.5"/><path d="M66 150V92a34 34 0 0 1 68 0v58" fill="none" stroke="#d8a84e" stroke-width="3"/><path d="M100 58l30 20v72h-30Z" fill="#d8a84e"/><path d="M100 150h52l-22-54Z" fill="#fff4dc" opacity=".28"/><circle cx="120" cy="112" r="4.5" fill="#26301f"/><path d="M38 158h124M52 168h96" stroke="#e8c87e" stroke-width="4" stroke-linecap="round"/></svg><figcaption data-i18n="specDar">Dar: open door</figcaption></figure>
-        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#0d0a07"/><rect x="14" y="14" width="172" height="172" rx="24" fill="none" stroke="#d8a84e" stroke-opacity=".4" stroke-width="1.5"/><g transform="translate(100 92) scale(0.62) translate(-100 -100)"><path d="M138 24 a78 78 0 1 0 38 128 a62 62 0 0 1 -38 -128Z" fill="#d8a84e"/><path d="M126 40 a62 62 0 1 0 28 104" fill="none" stroke="#f5ead6" stroke-width="3" opacity=".55" stroke-linecap="round"/><path d="M158 34 l3.5 10.5 L172 48 l-10.5 3.5 L158 62 l-3.5 -10.5 L144 48 l10.5 -3.5Z" fill="#f5ead6"/><path d="M52 176 H148" stroke="#f5ead6" stroke-width="3" stroke-linecap="round" opacity=".6"/></g><text x="100" y="168" text-anchor="middle" font-family="Georgia,serif" font-size="17" letter-spacing="4" fill="#f5ead6">QAMAR</text></svg><figcaption data-i18n="specQamar">Qamar: crescent</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#0d0a07"/><rect x="14" y="14" width="172" height="172" rx="24" fill="none" stroke="#d8a84e" stroke-opacity=".4" stroke-width="1.5"/><g transform="translate(100 92) scale(0.62) translate(-100 -100)"><path d="M138 24 a78 78 0 1 0 38 128 a62 62 0 0 1 -38 -128Z" fill="#d8a84e"/><path d="M126 40 a62 62 0 1 0 28 104" fill="none" stroke="#f5ead6" stroke-width="3" opacity=".55" stroke-linecap="round"/><path d="M158 34 l3.5 10.5 L172 48 l-10.5 3.5 L158 62 l-3.5 -10.5 L144 48 l10.5 -3.5Z" fill="#f5ead6"/><path d="M52 176 H148" stroke="#f5ead6" stroke-width="3" stroke-linecap="round" opacity=".6"/></g></svg><figcaption data-i18n="specQamar">Qamar: crescent</figcaption></figure>
       </div></div>    <div class="building" id="building">
       <div class="ring"></div>
       <p id="buildingStep">Understanding what you mean…</p>
@@ -758,7 +779,7 @@ iframe#output{height:min(86svh,900px)}
       <p data-i18n="kitSub">Logo and variants, profile picture, banner, social post, story and business card — generated together, download each as an image.</p></div>
       <span class="gate" id="gateBadge"></span></div>
     <div class="kit" id="identityKit"></div>
-    <div class="frame-wrap" id="frameWrap"><button type="button" class="fs-btn" id="fsBtn" data-i18n="fullscreen" aria-label="Full screen — website only" title="Full screen — website only">⛶</button><iframe id="output" title="LUMEN output"></iframe></div>
+    <div class="frame-wrap" id="frameWrap"><button type="button" class="fs-btn" id="fsBtn" aria-label="ملء الشاشة — الموقع بس" title="ملء الشاشة — الموقع بس">⛶</button><iframe id="output" title="LUMEN output"></iframe></div>
     <div class="feedback">
       <p data-i18n="feedbackQ">Not for you? Tell us what to change, and we rebuild from scratch.</p>
       <div class="row">
@@ -844,7 +865,7 @@ iframe#output{height:min(86svh,900px)}
   <form class="ai-form" id="aiForm"><input type="text" id="aiInput" data-i18n-ph="aiPh" placeholder="Ask me anything…" autocomplete="off">
   <button type="submit" data-i18n="aiSend">Send</button></form>
 </section>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><nav class="foot-nav"><a href="#builderForm" data-i18n="navBuild">Build</a><a href="#proof" data-i18n="navProof">Proof</a><a href="#pricing" data-i18n="navPricing">Pricing</a><a href="#faq" data-i18n="navFaq">FAQ</a></nav><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="build-stamp">night46</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><nav class="foot-nav"><a href="#builderForm" data-i18n="navBuild">Build</a><a href="#proof" data-i18n="navProof">Proof</a><a href="#pricing" data-i18n="navPricing">Pricing</a><a href="#faq" data-i18n="navFaq">FAQ</a></nav><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="build-stamp">night47</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -2387,14 +2408,10 @@ function deepSections(spec, L, en, b, ICONS, p) {
       'Cuts and drape presented around your presence, from morning to evening.',
       'Ask us which fabrics are available, and how each one falls and feels.',
       'Ask about the available pieces and sizes before you decide.']
-    : (women ? [
-      'اسألي عن القطع المتاحة وما يناسب مناسبتك.',
-      'اسألي عن الخامات المتاحة قبل أن تقرري.',
-      'اسألي عن القطع والمقاسات المتاحة قبل أن تقرري.']
     : [
-      'اسألي عن القطع المتاحة وما يناسب مناسبتك.',
-      'اسألنا عن الخامات المتاحة قبل أن تقرر.',
-      'اسألنا عن القطع والمقاسات المتاحة قبل أن تقرر.']),
+      'قصّة تنساب بهدوء، وحضور يسبق الكلام من أول نظرة.',
+      'خامة تُلمس قبل أن تُوصف — اسألي عما هو متاح منها اليوم.',
+      'قياسك ولونك ومناسبتك في رسالة واحدة، وإجابة واضحة قبل أن تقرري.'],
     watch: en ? [
       'Click the watch and watch the movement open before you, gear by gear.',
       'Ask us for the real specifications, materials and availability before you reserve.',
@@ -2477,6 +2494,19 @@ function deepSections(spec, L, en, b, ICONS, p) {
     'سؤال واحد عن ' + (secs[1] || secs[0] || 'البداية') + ' يكفي لتبدأ — إجابة واضحة، قبل أي التزام.'];
   const quotes = (sectorQuotes[spec.intent.sector] || genericQuotes)
     .map((q, i) => [q, secs[i] || b]);
+  const craftBySector = {
+    fashion: en ? 'Cut, drape and embroidery chosen around your presence — from the first look to the final hem.'
+      : 'قصّة وانسدال وتطريز اختيرت حول حضورك — من أول نظرة إلى آخر غرزة في الذيل.',
+    flowers: en ? 'Colour, season and occasion chosen together, so the bouquet says it before you do.'
+      : 'اللون والموسم والمناسبة تُختار معًا، فيقول البوكيه رسالتك قبل أن تتكلم.',
+    coffee: en ? 'Origin, roast and brew chosen together, so the cup tastes like its story.'
+      : 'المحصول والتحميص والتحضير تُختار معًا، فيحمل الفنجان حكايته في طعمه.',
+    restaurant: en ? 'Table, menu and timing chosen around your guests, from booking to the last course.'
+      : 'الطاولة والقائمة والموعد تُختار حول ضيوفك، من الحجز إلى آخر طبق.',
+    perfume: en ? 'Opening, heart and base chosen to resemble you, from first spray to dry-down.'
+      : 'الافتتاح والقلب والقاعدة اختيرت لتشبهك، من أول رشة إلى آخر أثر.',
+    candles: en ? 'Scent, size and corner chosen together, so the light lands where it should.'
+      : 'الرائحة والحجم والركن تُختار معًا، فيقع الضوء حيث يجب أن يقع.' };
   const T = en ? {
     voices: 'What this presence stands for', quotes,
     faq: 'Before you order', items: [
@@ -2484,7 +2514,7 @@ function deepSections(spec, L, en, b, ICONS, p) {
       ['What should I mention in my message?', 'The occasion, the date you have in mind, and which of ' + secs.slice(0,3).join(' / ') + ' you are asking about. One short message is enough.'],
       ['Can I ask before I commit?', 'Always. Ask first, see the full answer, then decide — nothing starts until you say so.']],
     craft: 'The story of ' + spec.brand,
-    craftP: 'Every detail here was chosen to resemble the name and to suit whoever chooses it — from the first look to the moment of ordering.' }
+    craftP: craftBySector[spec.intent.sector] || 'Every detail here was chosen to resemble the name and to suit whoever chooses it — from the first look to the moment of ordering.' }
   : {
     voices: 'ما يقف خلف هذا الحضور', quotes,
     faq: 'قبل أن تطلب', items: [
@@ -2492,7 +2522,7 @@ function deepSections(spec, L, en, b, ICONS, p) {
       ['ماذا أكتب في رسالتي؟', 'المناسبة، والموعد الذي تفكر فيه، وأي قسم تسأل عنه: ' + secs.slice(0,3).join(' / ') + '. رسالة قصيرة واحدة تكفي.'],
       ['هل أستطيع السؤال قبل الالتزام؟', 'طبعًا — اسأل عن كل ما يهمك، وشاهد الصورة كاملة، ثم قرّر على مهل. البداية دائمًا من عندك.']],
     craft: 'حكاية ' + spec.brand,
-    craftP: 'كل تفصيلة هنا اختيرت لتشبه الاسم وتليق بمن يختاره — من أول نظرة إلى لحظة الطلب.' };
+    craftP: craftBySector[spec.intent.sector] || 'كل تفصيلة هنا اختيرت لتشبه الاسم وتليق بمن يختاره — من أول نظرة إلى لحظة الطلب.' };
 
   const whyBySector = {
     flowers: en ? [['A bouquet for the occasion', 'Apology, gratitude or joy — tell us the occasion and who it is for, and ask which bouquet says it for you.'], ['Colours chosen with you', 'Ask what is available today in the colours you love, and see the price before you confirm.'], ['One message is enough', 'Occasion, date and colours in a single message — and a clear answer comes back before anything is ordered.']]
@@ -2945,9 +2975,9 @@ function buildOutputHtmlInner(spec, assets = {}) {
     <div class="marquee"><div>${marqueeSeq([b, ...spec.sections.map(esc), esc(spec.cta)])}</div></div>
     <section class="reveal"><h2 style="font-size:clamp(30px,4.4vw,54px);margin-bottom:28px">${esc(spec.sections[0])}</h2>
       <div class="rail">${pieces.map((pc, i) => { const piecePool = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean);
-        const pieceImg = photos.length > 1 ? photos[(i + 1) % photos.length] : (piecePool.length ? piecePool[[1, 2, 1][i] % piecePool.length] : sectorPhoto);
+        const pieceImg = photos.length > 1 ? photos[(i + 1) % photos.length] : (piecePool.length ? piecePool[[1, 2, 0][i] % piecePool.length] : sectorPhoto);
         return `<div class="piece">${pieceImg
-        ? `<div class="photo-frame scene-${i}" style="aspect-ratio:3/4"><img class="lumen-photo" style="object-position:${['50% 18%','50% 52%','50% 88%'][i]};transform:scale(${[1.02,1.45,1.9][i]});filter:${['contrast(1.07) saturate(1.08)','contrast(1.12) saturate(.94) sepia(.18)','contrast(1.14) brightness(1.04) sepia(.28)'][i]}" src="${esc(pieceImg)}" alt="${esc(pc[0])}"><span class="scene-tag">${esc(pc[0])}</span></div>`
+        ? `<div class="photo-frame scene-${i}" style="aspect-ratio:3/4"><img class="lumen-photo" style="object-position:${['50% 30%','50% 50%','50% 30%'][i]};transform:scale(${[1.02,1.06,1.02][i]});filter:${['contrast(1.07) saturate(1.08)','contrast(1.12) saturate(.94) sepia(.18)','contrast(1.14) brightness(1.04) sepia(.28)'][i]}" src="${esc(pieceImg)}" alt="${esc(pc[0])}"><span class="scene-tag">${esc(pc[0])}</span></div>`
         : abaya(fills[i], p.accent, 'p' + i)}<h3>${esc(pc[0])}</h3><p>${esc(pc[1])}</p><div class="price">${esc(pc[2])}</div></div>`; }).join('')}</div></section>
     ${deepSections(spec, L, en, b, ICONS, p)}
     <section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
@@ -3367,7 +3397,8 @@ function buildOutputHtml(spec, assets = {}) {
     `.hero-photo{object-position:50% 82%;filter:contrast(1.1) saturate(1.4) sepia(.14)}.hero-copy{text-align:center;margin-inline:auto}.hero-copy h1{margin-inline:auto}`,
   ][sceneIdx] + `section{padding-inline:max(6vw,calc((100vw - 1500px)/2))}nav{padding-inline:max(6vw,calc((100vw - 1500px)/2))}`;
   const featuredCss = `.card.card-featured{background:linear-gradient(160deg,${p.deep},${p.deep})!important;color:${readableOn(p.deep, p.ink)}!important;border:1.5px solid ${p.accent}!important}.card.card-featured h3{color:${readableOn(p.deep, p.ink)}!important}.card.card-featured p{color:${readableOn(p.deep, p.ink)}!important;opacity:1!important;font-weight:600}.card.card-featured .price-tag{background:#fffaf0!important;color:${p.deep}!important;padding:7px 16px;border-radius:999px}`;
-  html = html.replace('</style>', `${heroCss}${cardCss}${featuredCss}${geometries[geometryIndex]}${motionCss}${sceneCss}${mobile}</style>`);
+  const goCss = `#go{overflow:hidden;padding-inline:max(6vw,24px)}#go h1{font-size:clamp(34px,4.6vw,58px)!important;max-width:min(18ch,92vw);margin-inline:auto;text-wrap:balance;line-height:1.35}body{overflow-x:hidden}`;
+  html = html.replace('</style>', `${heroCss}${cardCss}${featuredCss}${geometries[geometryIndex]}${motionCss}${sceneCss}${mobile}${goCss}</style>`);
 
   { let si = 0; html = html.replace(/<section\b([^>]*)>/g, (m, attrs) =>
       /id=/.test(attrs) ? m : `<section id="sec-${si++}"${attrs}>`); }
@@ -3700,7 +3731,7 @@ const I18N = {
     steps: ['بنفهم قصدك…', 'بنختار ألوانك وخطوطك…', 'بنرسم شعارك…', 'بنحط صورك وبنبني موقعك وحرّكته…', 'بنظبط اللمسات الأخيرة…'],
     identity: s => `هوية ${s.brand} · ${s.story?.meaning || ''}`,
     fullscreen: '⛶ ملء الشاشة — الموقع بس', exitFull: '✕ اخرج من ملء الشاشة',
-    valueLine: 'ابنِ براندك هنا أولًا واحكم بعينك — البداية $149 شهريًا، والاشتراك للتنزيل وإعادة البناء، لا للدفع قبل الرؤية.', heroTry: 'جرّب حيًا الآن: ابنِ «ورد» أمامك', hot: 'خطة الاستوديو', perMonth: ' / شهر', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'الإمبراطورية',
+    valueLine: 'جرّب حيًا وابنِ براندك هنا أولًا واحكم بعينك قبل أي دفع — البداية $149 شهريًا، والاشتراك للتنزيل وإعادة البناء وحفظ الإصدارات، لا للدفع قبل الرؤية.', heroTry: 'جرّب حيًا الآن: ابنِ «ورد» أمامك', hot: 'خطة الاستوديو', perMonth: ' / شهر', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'الإمبراطورية',
     feat1: 'براند واحد: 8 أصول هوية قابلة للتنزيل', feat2: 'ملف موقع واحد بحركة هادئة وصور منتجك', feat3: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat4: 'حتى 5 براندات، لكلٍّ هويته وموقعه', feat5: '8 أصول هوية وملف موقع لكل براند', feat6: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat7: 'حتى 20 براندًا، لكلٍّ هويته وموقعه', feat8: '8 أصول هوية وملف موقع لكل براند', feat9: 'تواصل واتساب مباشر',
@@ -3759,7 +3790,7 @@ const I18N = {
     steps: ['Understanding what you mean…', 'Choosing your colors and fonts…', 'Drawing your logo…', 'Placing your photos, building your website and motion…', 'Final touches…'],
     identity: s => `${s.brand} identity · ${s.story?.meaning || ''}`,
     fullscreen: '⛶ Full screen — website only', exitFull: '✕ Exit full screen',
-    valueLine: 'Build your brand here first and judge with your own eye — Starter is $149 a month, and subscribing is for downloads and rebuilds, not for paying before you see it.', heroTry: 'Try it live now: build “Ward” in front of you', hot: 'Studio plan', perMonth: ' / month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Empire',
+    valueLine: 'Try it live and build your brand here first, judging with your own eye before any payment — Starter is $149 a month, and subscribing is for downloads, rebuilds and saved versions, not for paying before you see it.', heroTry: 'Try it live now: build “Ward” in front of you', hot: 'Studio plan', perMonth: ' / month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Empire',
     feat1: '1 brand: 8 downloadable identity assets', feat2: '1 website file with calm motion and your photos', feat3: 'Up to 12 saved versions per project',
     feat4: 'Up to 5 brands, each with its identity and website', feat5: '8 identity assets and 1 website file per brand', feat6: 'Up to 12 saved versions per project',
     feat7: 'Up to 20 brands, each with its identity and website', feat8: '8 identity assets and 1 website file per brand', feat9: 'Direct WhatsApp contact',
@@ -3805,6 +3836,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t()[el.dataset.i18nPh]; });
   $('#publishSteps').innerHTML = publishGuide(state.lang).map(step => `<li>${step}</li>`).join('');
   const mq = $('#heroMarquee'); if (mq) mq.textContent = t().marquee + t().marquee;
+  const fsb = $('#fsBtn'); if (fsb) { fsb.title = t().fullscreen; fsb.setAttribute('aria-label', t().fullscreen); }
   renderSmart(); renderVersions(); renderProjects();
 }
 
