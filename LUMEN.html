@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-fix2">
+<meta name="lumen-build" content="2026-12-30-lumen-fix3">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LUMEN — Write your brand name, get an identity and website only for you</title>
 <style>
@@ -17,7 +17,7 @@ html[dir=rtl] .logo{text-align:right}
 .langbtn{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;
   padding:9px 18px;cursor:pointer;font-family:var(--font);min-height:44px}
 .hero{position:relative;min-height:94svh;display:grid;grid-template-columns:1.08fr .92fr;gap:5vw;align-items:center;
-  padding:clamp(40px,7vh,84px) 6vw;text-align:start;overflow:hidden;
+  padding:clamp(36px,6vh,72px) 6vw 118px;text-align:start;overflow:hidden;
   background:radial-gradient(58% 80% at 84% 42%,rgba(185,138,62,.22),transparent 68%),
              radial-gradient(42% 60% at 6% 88%,rgba(185,138,62,.12),transparent 65%),
              linear-gradient(180deg,#fdfaf3,#faf6ef 82%)}
@@ -25,7 +25,11 @@ html[dir=rtl] .logo{text-align:right}
   background:repeating-linear-gradient(90deg,rgba(33,28,20,.035) 0 1px,transparent 1px 72px),
              repeating-linear-gradient(0deg,rgba(33,28,20,.025) 0 1px,transparent 1px 72px);
   -webkit-mask-image:radial-gradient(90% 90% at 50% 40%,#000,transparent 92%);mask-image:radial-gradient(90% 90% at 50% 40%,#000,transparent 92%)}
-.hero-copy{position:relative;z-index:1}
+.hero-copy{position:relative;z-index:1;max-width:660px}
+.hero-word{position:absolute;bottom:64px;inset-inline-start:2vw;z-index:0;font-family:var(--serif);
+  font-size:clamp(90px,15vw,230px);line-height:.9;letter-spacing:.08em;color:transparent;
+  -webkit-text-stroke:1px rgba(185,138,62,.34);pointer-events:none;user-select:none}
+html[dir=rtl] h1{font-size:clamp(40px,5.1vw,76px);line-height:1.32}
 .hero .lead{margin-inline:0}
 @media(max-width:980px){.hero{grid-template-columns:1fr;min-height:0;text-align:center}.hero .lead{margin-inline:auto}}
 
@@ -33,35 +37,26 @@ html[dir=rtl] .logo{text-align:right}
    motion websites must itself move like one. Pure CSS 3D, GPU-cheap,
    paused for reduced-motion. */
 .hero-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;perspective:1200px}
-.orb{position:absolute;width:min(46vw,620px);aspect-ratio:1;border-radius:50%;
-  inset-inline-end:4vw;top:6vh;
+.orb{position:absolute;width:min(38vw,520px);aspect-ratio:1;border-radius:50%;
+  inset-inline-end:-5vw;top:14vh;
   background:radial-gradient(circle at 34% 30%,#fff8e6,#f3d894 38%,#c8a24a 62%,#8a6420 100%);
   box-shadow:0 60px 140px rgba(185,138,62,.45),inset -30px -40px 80px rgba(90,60,10,.35);
   animation:orbFloat 7s cubic-bezier(.37,0,.23,1) infinite alternate}
 @keyframes orbFloat{from{transform:translate(0,0) scale(1) rotate(0)}to{transform:translate(-34px,-44px) scale(1.07) rotate(6deg)}}
 .orb::after{content:'';position:absolute;inset:-12%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,248,220,.75) 82%,transparent 94%);animation:orbShine 6s linear infinite}
 @keyframes orbShine{to{transform:rotate(360deg)}}
-.ring3d{position:absolute;border:1.5px solid rgba(185,138,62,.55);border-radius:50%;
-  inset-inline-end:1vw;top:2vh;width:min(54vw,730px);aspect-ratio:1;
+.ring3d{position:absolute;border:1.5px solid rgba(185,138,62,.5);border-radius:50%;
+  inset-inline-end:-9vw;top:8vh;width:min(46vw,620px);aspect-ratio:1;
   transform-style:preserve-3d;animation:ringSpin 15s linear infinite}
-.ring3d.r2{inset-inline-end:7vw;top:10vh;width:min(40vw,540px);border-color:rgba(185,138,62,.35);animation-duration:22s;animation-direction:reverse}
+.ring3d.r2{inset-inline-end:-2vw;top:18vh;width:min(34vw,460px);border-color:rgba(185,138,62,.35);animation-duration:22s;animation-direction:reverse}
 @keyframes ringSpin{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
-.float-card{position:absolute;background:rgba(255,253,248,.82);border:1px solid rgba(185,138,62,.4);
-  border-radius:18px;padding:14px 18px;backdrop-filter:blur(10px);box-shadow:0 30px 70px rgba(122,95,45,.22);
-  font-family:var(--serif);color:var(--text);animation:cardFloat 8s cubic-bezier(.37,0,.23,1) infinite alternate}
-.float-card small{display:block;font-family:var(--font);color:var(--muted);font-size:11px;letter-spacing:.14em;margin-top:4px}
-.float-card{max-width:min(230px,42vw);overflow-wrap:break-word}
-.fc1{inset-inline-end:31vw;top:9vh;transform:rotate(-4deg)}
-.fc2{inset-inline-end:2.5vw;bottom:17vh;animation-delay:-3s;transform:rotate(3deg)}
-.fc3{inset-inline-start:2.5vw;bottom:12vh;animation-delay:-5s;transform:rotate(-2deg)}
-@keyframes cardFloat{from{translate:0 0;rotate:-1deg}to{translate:0 -30px;rotate:1.5deg}}
 .hero-marquee{position:absolute;left:0;right:0;bottom:0;overflow:hidden;border-top:1px solid rgba(185,138,62,.35);
   padding:13px 0;white-space:nowrap;background:rgba(250,246,239,.7);backdrop-filter:blur(8px)}
 .hero-marquee div{display:inline-block;animation:heroMarq 36s linear infinite;
   font-family:var(--serif);letter-spacing:.22em;font-size:14px;color:var(--muted)}
 @keyframes heroMarq{to{transform:translateX(-50%)}}
-@media(max-width:980px){.orb{opacity:.5}.float-card{display:none}}
-@media(prefers-reduced-motion:reduce){.orb,.ring3d,.float-card,.hero-marquee div{animation:none!important}}
+@media(max-width:980px){.orb{opacity:.45}.hero-word{display:none}}
+@media(prefers-reduced-motion:reduce){.orb,.ring3d,.hero-marquee div{animation:none!important}}
 .eyebrow{color:var(--accent);letter-spacing:.3em;font-size:12px;margin-bottom:18px}
 h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,6.4vw,96px);line-height:1.14;text-wrap:balance;letter-spacing:.01em}
 h1 em{color:var(--accent);font-style:normal}
@@ -99,7 +94,7 @@ h1 em{color:var(--accent);font-style:normal}
 .identity{min-width:0}.identity>div{min-width:0}.identity h2{font-size:24px;overflow-wrap:anywhere}.identity p{color:var(--muted);font-size:13.5px;line-height:1.8;overflow-wrap:anywhere}
 .palette{display:flex;gap:6px;margin-top:8px}.palette i{width:34px;height:20px;border-radius:6px;display:block}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px}
-.app-card{border:1px solid var(--line);border-radius:20px;padding:16px;position:relative;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
+.app-card{min-height:196px;border:1px solid var(--line);border-radius:20px;padding:16px;position:relative;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
 .app-card small{display:block;color:var(--muted);margin-bottom:14px;font-size:12px;letter-spacing:.08em}
 .app-profile{display:flex;align-items:center;gap:14px}.app-profile .avatar{width:64px;height:64px;border-radius:18px;overflow:hidden;flex:none}
 .app-profile .avatar svg{width:100%;height:100%}
@@ -115,31 +110,34 @@ h1 em{color:var(--accent);font-style:normal}
   cursor:pointer;font-family:var(--font);min-height:44px;backdrop-filter:blur(8px)}
 .fs-btn:hover,.fs-btn:focus-visible{border-color:var(--accent);color:var(--accent);opacity:1}
 iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}
-/* Identity board: masonry of complete assets at their own aspect ratios.
-   Nothing is enlarged-and-cropped, nothing sits in an empty cell: each
-   card is exactly as tall as its asset, label + download float over it. */
-.kit{columns:3;column-gap:14px;margin:0 0 22px}
-@media(max-width:900px){.kit{columns:2}}
-@media(max-width:520px){.kit{columns:1}}
+/* Identity board: one designed grid. Every asset sits complete inside its
+   media area (contained, never cropped, never lost in a void); label and
+   download live in a static footer bar — nothing floats over the artwork. */
+.kit{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:330px;gap:14px;margin:0 0 22px}
+.kit-card[data-asset=banner]{grid-column:span 2}
+.kit-card[data-asset=story]{grid-row:span 2}
+.kit-card[data-asset=card]{grid-column:span 2}
+@media(max-width:900px){.kit{grid-template-columns:repeat(2,1fr);grid-auto-rows:300px}}
+@media(max-width:520px){.kit{grid-template-columns:1fr;grid-auto-rows:320px}
+  .kit-card[data-asset=banner],.kit-card[data-asset=card]{grid-column:auto}
+  .kit-card[data-asset=story]{grid-row:auto}}
 .kit-card{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
-  break-inside:avoid;margin:0 0 14px;display:block;
+  display:flex;flex-direction:column;min-width:0;
   background:radial-gradient(90% 120% at 50% 0%,#f3e9d2,#e9dfc9 70%)}
-.kit-card::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;z-index:1;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 56px),
-             repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 56px)}
-.kit-card canvas{position:relative;width:100%;height:auto;display:block}
-.kit-card .logo-prev{position:relative;aspect-ratio:1;display:grid;place-items:center;padding:7%}
+.kit-media{flex:1;min-height:0;display:grid;place-items:center;padding:16px;overflow:hidden}
+.kit-card canvas{max-width:100%;max-height:100%;width:auto;height:auto;display:block;
+  border-radius:12px;box-shadow:0 22px 54px rgba(60,44,16,.28)}
+.kit-card .logo-prev{width:min(100%,280px);aspect-ratio:1;display:grid;place-items:center}
 .kit-card .logo-prev svg{width:100%;height:100%;display:block;
-  filter:drop-shadow(0 18px 44px rgba(0,0,0,.5))}
-.kit-card small{position:absolute;top:12px;inset-inline-start:12px;z-index:2;color:#fff;font-size:12px;
-  letter-spacing:.06em;background:rgba(8,8,10,.62);border:1px solid rgba(255,255,255,.18);
-  border-radius:999px;padding:6px 12px;backdrop-filter:blur(8px);max-width:calc(100% - 24px);overflow-wrap:anywhere}
-.kit-card button{position:absolute;bottom:12px;inset-inline-end:12px;z-index:2;width:auto;
-  background:rgba(8,8,10,.72);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;
-  padding:10px 18px;font-weight:700;cursor:pointer;font-family:var(--font);min-height:44px;backdrop-filter:blur(8px)}
-.kit-card button:hover{border-color:var(--accent);color:var(--accent)}
+  filter:drop-shadow(0 18px 44px rgba(60,44,16,.35))}
+.kit-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;background:rgba(255,253,248,.94);border-top:1px solid var(--line)}
+.kit-foot small{color:var(--muted);font-size:12.5px;letter-spacing:.04em;min-width:0;overflow-wrap:anywhere}
+.kit-foot button{flex:none;background:var(--accent);border:none;color:#fffaf0;border-radius:999px;
+  padding:10px 18px;font-weight:700;cursor:pointer;font-family:var(--font);min-height:44px}
+.kit-foot button:hover{filter:brightness(1.08)}
 .kit-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 16px}
-.kit-head h3{font-size:22px}.kit-head p{color:var(--muted);font-size:13.5px;line-height:1.8}
+.kit-head h3{font-size:22px;overflow-wrap:anywhere}.kit-head p{color:var(--muted);font-size:13.5px;line-height:1.8}
 .gate{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
 .feedback{margin:26px 4vw 0;background:var(--panel);border:1px solid var(--line);
   border-radius:22px;padding:24px;text-align:center}
@@ -204,10 +202,7 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 </header>
 <main id="home">
   <section class="hero">
-    <div class="hero-scene" aria-hidden="true"><div class="orb"></div><div class="ring3d"></div><div class="ring3d r2"></div>
-      <div class="float-card fc1"><span data-i18n="fc1">Identity</span><small data-i18n="fc1s">LOGO · COLORS · TYPE</small></div>
-      <div class="float-card fc2"><span data-i18n="fc2">Website</span><small data-i18n="fc2s">3D · MOTION · STORY</small></div>
-      <div class="float-card fc3"><span data-i18n="fc3">Only for you</span><small data-i18n="fc3s">NO READY TEMPLATE</small></div>
+    <div class="hero-scene" aria-hidden="true"><div class="hero-word">LUMEN</div><div class="orb"></div><div class="ring3d"></div><div class="ring3d r2"></div>
       <div class="hero-marquee"><div>LUMEN ✦ IDENTITY ✦ WEBSITE ✦ MOTION ✦ 3D ✦ LUMEN ✦ IDENTITY ✦ WEBSITE ✦ MOTION ✦ 3D ✦ LUMEN ✦ IDENTITY ✦ WEBSITE ✦ MOTION ✦ 3D ✦ LUMEN ✦ IDENTITY ✦ WEBSITE ✦ MOTION ✦ 3D ✦ </div></div></div>
     <div class="hero-copy"><div class="eyebrow">LUMEN</div>
     <h1 data-i18n-html="h1">Write your brand name,<br>get an <em>identity and website</em> only for&nbsp;you</h1>
@@ -894,9 +889,12 @@ function markSvg(spec, fg, accent) {
       <path d="M100 62 C114 84 124 98 124 114 a24 24 0 1 1 -48 0 C76 98 86 84 100 62Z" fill="${fg}" opacity=".9"/>
       <circle cx="152" cy="52" r="6" fill="${accent}"/><circle cx="166" cy="82" r="4" fill="${accent}" opacity=".7"/>
       <circle cx="44" cy="66" r="4.5" fill="${accent}" opacity=".7"/>`,
-    restaurant: `<path d="M38 172 V96 a62 62 0 0 1 124 0 V172" fill="none" stroke="${fg}" stroke-width="11"/>
-      <path d="M78 150 c-12-16 12-24 0-42 M104 150 c-12-16 12-24 0-42 M130 150 c-12-16 12-24 0-42" fill="none" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>
-      <path d="M28 172 H172" stroke="${accent}" stroke-width="11" stroke-linecap="round"/>`,
+    restaurant: `<path d="M74 62 c-9-13 9-19 0-34 M100 58 c-9-13 9-19 0-34 M126 62 c-9-13 9-19 0-34" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="100" cy="78" r="9" fill="${accent}"/>
+      <path d="M34 146 a66 58 0 0 1 132 0Z" fill="${fg}"/>
+      <path d="M58 146 a42 40 0 0 1 30-38" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+      <path d="M22 160 H178" stroke="${accent}" stroke-width="11" stroke-linecap="round"/>
+      <path d="M52 180 H148" stroke="${fg}" stroke-width="7" stroke-linecap="round" opacity=".65"/>`,
     coffee: `<ellipse cx="100" cy="112" rx="52" ry="64" fill="${accent}" transform="rotate(18 100 112)"/>
       <path d="M112 52 C84 84 122 104 94 138 C82 152 84 164 92 176" fill="none" stroke="${fg}" stroke-width="9" stroke-linecap="round"/>
       <path d="M70 38 c-8-10 8-14 0-26 M104 38 c-8-10 8-14 0-26" fill="none" stroke="${fg}" stroke-width="7" stroke-linecap="round" opacity=".85"/>`,
@@ -912,10 +910,12 @@ function markSvg(spec, fg, accent) {
     realestate: `<path d="M26 104 L100 36 L174 104" fill="none" stroke="${fg}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M52 172 V104 H148 V172" fill="none" stroke="${accent}" stroke-width="11"/>
       <path d="M84 172 V132 a16 16 0 0 1 32 0 V172Z" fill="${fg}"/>`,
-    fashion: `<path d="M100 18 C118 44 132 84 142 182 L58 182 C68 84 82 44 100 18Z" fill="${fg}"/>
-      <path d="M100 18 C110 60 116 118 118 182 L100 182 C98 118 92 60 100 18Z" fill="${accent}" opacity=".85"/>
-      <path d="M64 150 C88 132 112 168 136 148" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 12"/>
-      <circle cx="100" cy="34" r="7" fill="${accent}"/>`,
+    fashion: `<circle cx="100" cy="26" r="11" fill="${accent}"/>
+      <path d="M100 38 C86 52 74 76 62 116 L32 176 Q100 198 168 176 L138 116 C126 76 114 52 100 38Z" fill="${fg}"/>
+      <path d="M100 38 C92 86 88 134 90 186 Q100 190 110 186 C112 134 108 86 100 38Z" fill="${accent}" opacity=".88"/>
+      <path d="M62 116 C48 140 40 158 32 176 M138 116 C152 140 160 158 168 176" fill="none" stroke="${accent}" stroke-width="5" opacity=".7"/>
+      <path d="M44 158 C76 132 124 184 158 150" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 13"/>
+      <circle cx="162" cy="146" r="6" fill="${accent}"/>`,
     sweets: `<path d="M52 96 h96 l-12 78 a10 10 0 0 1 -10 8 H74 a10 10 0 0 1 -10 -8Z" fill="${accent}"/>
       <path d="M44 96 a20 20 0 0 1 18-34 a24 24 0 0 1 38-16 a24 24 0 0 1 38 16 a20 20 0 0 1 18 34Z" fill="${fg}"/>
       <circle cx="100" cy="30" r="11" fill="${accent}"/>`,
@@ -993,8 +993,13 @@ function logoVariantSvg(spec, variant = 'primary', size = 800) {
   const bg = variant === 'light' ? p.ink : variant === 'mono' ? '#ffffff' : p.deep;
   const fg = variant === 'light' ? p.deep : variant === 'mono' ? '#111111' : p.ink;
   const accent = variant === 'mono' ? '#111111' : p.accent;
-  const name = esc(String(spec.brand || '').toUpperCase());
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="${bg}"/><g transform="translate(100 84) scale(0.62) translate(-100 -100)">${markSvg(spec, fg, accent)}</g><text x="100" y="172" text-anchor="middle" font-family="'${spec.fonts.display}',Georgia,serif" font-size="17" font-weight="700" letter-spacing="3" textLength="${Math.min(168, Math.max(60, name.length * 15))}" lengthAdjust="spacingAndGlyphs" fill="${fg}">${name}</text></svg>`;
+  const rawName = String(spec.brand || '');
+  const isArabic = /[\u0600-\u06FF]/.test(rawName);
+  const name = esc(isArabic ? rawName : rawName.toUpperCase());
+  /* Letter-spacing shatters Arabic joining into disjoint letters — never
+     space an Arabic wordmark; Latin keeps its tracked luxury spacing. */
+  const spacing = isArabic ? 0 : 3;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="${bg}"/><g transform="translate(100 80) scale(0.68) translate(-100 -100)">${markSvg(spec, fg, accent)}</g><text x="100" y="176" text-anchor="middle" font-family="'${spec.fonts.display}',Georgia,serif" font-size="20" font-weight="700" letter-spacing="${spacing}" textLength="${Math.min(172, Math.max(60, name.length * 16))}" lengthAdjust="spacingAndGlyphs" fill="${fg}">${name}</text></svg>`;
 }
 
 /* ---- laqta.pro quality gate: the literal floor, never below it ----
@@ -1096,35 +1101,46 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 /* Depth sections: testimonials + FAQ + craft, so outputs are complete
    websites, not a hero and three cards. */
 function deepSections(spec, L, en, b, ICONS, p) {
+  /* Depth derived from THIS brand: its own sections, its own sentence,
+     its sector — never the same filler promise pasted on every output,
+     and never invented people, numbers or guarantees. */
+  const secs = spec.sections.filter(Boolean);
+  const sentence = String(spec.sentence || '').trim();
   const T = en ? {
-    voices: 'The promise', quotes: [
-      [`Made to be recognised at a glance — ${b} carries itself before a word is spoken.`, 'Our design principle'],
-      ['Detail you can feel. Nothing here is decoration; everything earns its place.', 'Our craft standard'],
-      ['One clear promise, kept in every piece that carries the name.', 'Our word']],
-    faq: 'Questions, answered', items: [
-      ['How long does it take?', 'Each piece is made in small batches. Reserve yours and we confirm your date within one business day.'],
-      ['What about care and service?', 'Ask us before you order and we will explain care, exchange and service for your exact piece — in writing.'],
-      ['Can I see it first?', 'Book a private viewing or a live video session and we walk you through every detail.']],
-    craft: `Made slowly, on purpose — the ${b} way`, craftP: `Small batches, named makers, and a final inspection by hand before anything carries the ${b} name. That is the whole secret — and why it cannot be rushed.` }
+    voices: 'What ' + b + ' stands for',
+    quotes: secs.slice(0, 3).map(sec => [sec + ' — ' + (sentence
+      ? 'built around what ' + b + ' actually does: ' + sentence
+      : 'shaped around ' + b + ' alone, a copy of no one.'), sec]),
+    faq: 'Before you order', items: [
+      ['How do I start?', 'Use the button on this page and ' + b + ' confirms the details with you directly — no surprises after.'],
+      ['Can I ask first?', 'Yes. Ask about ' + (secs[0] || 'anything') + ' before you commit, and get the answer in writing.'],
+      ['What if I change my mind?', 'Tell ' + b + ' what you need and it is handled case by case, honestly and directly.']],
+    craft: 'Made for ' + b + ', and only ' + b,
+    craftP: (sentence ? sentence + ' — ' : '') + 'Every section of this site, from ' +
+      (secs[0] || 'the first') + ' to ' + (secs[secs.length - 1] || 'the last') +
+      ', was composed around that single idea: structure, motion, type and color chosen for this brand alone.' }
   : {
-    voices: 'وعدنا', quotes: [
-      [`صُنع ليُعرف من أول نظرة — ${b} يقدّم نفسه قبل أن تُقال كلمة.`, 'مبدأنا في التصميم'],
-      ['«تفاصيل تُحس. لا شيء هنا للزينة؛ كل عنصر له مكانه.»', 'معيارنا في الحرفة'],
-      ['وعد واحد واضح، يُحفظ في كل قطعة تحمل الاسم.', 'كلمتنا']],
-    faq: 'أسئلة وإجابات', items: [
-      ['كم يستغرق؟', 'كل قطعة تُصنع على دفعات صغيرة. احجز قطعتك ونؤكد موعدك خلال يوم عمل واحد.'],
-      ['ماذا عن العناية والخدمة؟', 'اسألنا قبل الطلب وسنشرح لك العناية والاستبدال والخدمة لقطعتك تحديدًا — كتابةً.'],
-      ['هل أستطيع رؤيته أولًا؟', 'احجز معاينة خاصة أو جلسة فيديو حية ونشرح لك كل تفصيلة.']],
-    craft: `يُصنع على مهل، عن قصد — على طريقة ${b}`, craftP: `دفعات صغيرة، وصُنّاع بأسمائهم، وفحص أخير باليد قبل أن يحمل أي شيء اسم ${b}. هذا هو السر كله — ولهذا لا يمكن استعجاله.` };
+    voices: 'ما يقف خلفه ' + b,
+    quotes: secs.slice(0, 3).map(sec => [sec + ' — ' + (sentence
+      ? 'مبني حول ما يفعله ' + b + ' فعلًا: ' + sentence
+      : 'مصمم حول ' + b + ' وحده، لا نسخة من أحد.'), sec]),
+    faq: 'قبل أن تطلب', items: [
+      ['كيف أبدأ؟', 'استخدم الزر في هذه الصفحة وسيؤكد لك ' + b + ' التفاصيل مباشرة — دون مفاجآت بعدها.'],
+      ['هل أستطيع السؤال أولًا؟', 'نعم. اسأل عن ' + (secs[0] || 'أي شيء') + ' قبل أن تلتزم، وستصلك الإجابة كتابةً.'],
+      ['ماذا لو غيّرت رأيي؟', 'أخبر ' + b + ' بما تحتاجه وسيُعالج الأمر حالة بحالة، بصدق ومباشرة.']],
+    craft: 'صُنع لـ' + b + '، ولـ' + b + ' وحده',
+    craftP: (sentence ? sentence + ' — ' : '') + 'كل قسم في هذا الموقع، من ' +
+      (secs[0] || 'الأول') + ' إلى ' + (secs[secs.length - 1] || 'الأخير') +
+      '، رُكّب حول هذه الفكرة الواحدة: هيكل وحركة وخط ولون اختيروا لهذا البراند وحده.' };
   return `<section class="reveal"><div class="sec-eyebrow">${T.voices}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
-    ${T.quotes.map(([q, who], i) => `<figure style="background:${p.surface};border-radius:20px;padding:28px">${ICONS[i % ICONS.length]}<blockquote style="font-size:19px;line-height:1.8">${q}</blockquote><figcaption style="color:${p.muted};margin-top:14px;font-size:14px">${who}</figcaption></figure>`).join('')}
+    ${T.quotes.map(([q, who], i) => `<figure style="background:${p.surface};border-radius:20px;padding:28px">${ICONS[i % ICONS.length]}<blockquote style="font-size:19px;line-height:1.8">${esc(q)}</blockquote><figcaption style="color:${p.muted};margin-top:14px;font-size:14px">${esc(who)}</figcaption></figure>`).join('')}
     </div></section>
     <section class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start">
     <div><div class="sec-eyebrow">${b}</div><h2 style="font-size:clamp(32px,4.6vw,56px);line-height:1.25">${T.craft}</h2>
-    <p style="color:${p.muted};font-size:19px;line-height:1.95;margin-top:18px;max-width:44ch">${T.craftP}</p></div>
+    <p style="color:${p.muted};font-size:19px;line-height:1.95;margin-top:18px;max-width:44ch">${esc(T.craftP)}</p></div>
     <div><div class="sec-eyebrow">${T.faq}</div>
-    ${T.items.map(([q, a]) => `<details style="border-bottom:1px solid ${p.muted}44;padding:20px 2px"><summary style="cursor:pointer;font-size:19px;font-weight:700">${q}</summary><p style="color:${p.muted};line-height:1.9;margin-top:10px">${a}</p></details>`).join('')}
+    ${T.items.map(([q, a]) => `<details style="border-bottom:1px solid ${p.muted}44;padding:20px 2px"><summary style="cursor:pointer;font-size:19px;font-weight:700">${q}</summary><p style="color:${p.muted};line-height:1.9;margin-top:10px">${esc(a)}</p></details>`).join('')}
     </div></section>`;
 }
 
@@ -1139,24 +1155,24 @@ function buildOutputHtml(spec, assets = {}) {
   const en = spec.lang === 'en';
   const L = en ? { dir: 'ltr', foot: 'identity and website made exclusively for this brand by LUMEN',
       watchLabels: ['Sapphire crystal', 'Sunburst dial', 'Mainspring barrel', 'Balance wheel'],
-      watchHint: 'Click the watch to open its heart', watchHintClose: 'Click again to close it', watchStory: '28 jewels, a hand-assembled automatic movement, and a case polished to reflect light as it should.',
-      watchSpecs: ['jewels in the movement', 'power reserve', 'water resistance', 'case diameter'],
+      watchHint: 'Click the watch to open its heart', watchHintClose: 'Click again to close it', watchStory: 'A hand-assembled automatic movement in a case polished to reflect light as it should.',
+      watchSpecs: ['movement, assembled by hand', 'case, polished to a mirror', 'crystal, scratch-resistant', 'edition, reserved by name'],
       reserveSub: 'A limited edition, reserved by name.', reserveNow: 'Reserve now',
       fresh: 'fresh every day', storyP: 'We began with one recipe and a small table, and grew because honest flavor needs no advertising.',
-      since: 'since day one', hours: 'Daily from noon to midnight.', bookNow: 'Book now',
-      kpis: ['active clients', 'client satisfaction', 'hours saved'],
+      since: 'since day one', hours: 'Reserve your table and we confirm the details with you directly.', bookNow: 'Book now',
+      kpis: ['reports as they happen', 'repetitive work, handled', 'permissions per team'],
       cards: [['Live reports', 'Your numbers speak every minute, not at month end.'], ['Smart automation', 'Repetitive tasks done and logged on their own.'], ['Safe permissions', 'Each team sees only what concerns it.']],
       perMonth: '/month', saasSub: 'Start today, cancel anytime.',
       genericCard: 'Details made to the measure of', genericOnly: 'alone, a copy of no one.',
       startSub: 'One step and you begin.', start: 'Start' }
     : { dir: 'rtl', foot: 'هوية وموقع صُنعا خصيصًا لهذا البراند بواسطة LUMEN',
       watchLabels: ['كريستال ياقوتي', 'مينا صن بيرست', 'برميل النابض', 'عجلة التوازن'],
-      watchHint: 'انقر على الساعة لتنفتح على قلبها', watchHintClose: 'انقر مرة أخرى لإغلاقها', watchStory: '٢٨ جوهرة، وحركة أوتوماتيكية تُجمَع يدويًا، وعلبة تُصقل حتى تعكس الضوء كما يجب.',
-      watchSpecs: ['جوهرة في الحركة', 'احتياطي طاقة', 'مقاومة ماء', 'قطر العلبة'],
+      watchHint: 'انقر على الساعة لتنفتح على قلبها', watchHintClose: 'انقر مرة أخرى لإغلاقها', watchStory: 'حركة أوتوماتيكية تُجمَع يدويًا، وعلبة تُصقل حتى تعكس الضوء كما يجب.',
+      watchSpecs: ['حركة تُجمَع يدويًا', 'علبة مصقولة كالمرآة', 'كريستال مقاوم للخدش', 'إصدار يُحجز بالاسم'],
       reserveSub: 'إصدار محدود، يُحجز بالاسم.', reserveNow: 'احجز الآن',
       fresh: 'طازج كل يوم', storyP: 'بدأنا بوصفة واحدة ومائدة صغيرة، وكبرنا لأن الطعم الصادق لا يحتاج إعلانًا.',
-      since: 'منذ اليوم الأول', hours: 'يوميًا من ١٢ ظهرًا حتى منتصف الليل.', bookNow: 'احجز الآن',
-      kpis: ['عميل نشط', 'رضا العملاء', 'ساعة موفرة'],
+      since: 'منذ اليوم الأول', hours: 'احجز طاولتك وسنؤكد لك التفاصيل مباشرة.', bookNow: 'احجز الآن',
+      kpis: ['تقارير لحظة بلحظة', 'مهام متكررة تُنجز وحدها', 'صلاحيات لكل فريق'],
       cards: [['تقارير لحظية', 'أرقامك تتحدث كل دقيقة، لا آخر الشهر.'], ['أتمتة ذكية', 'مهام متكررة تُنجز وحدها وتُسجَّل.'], ['صلاحيات آمنة', 'كل فريق يرى ما يخصه فقط.']],
       perMonth: '/شهر', saasSub: 'ابدأ اليوم، وألغِ متى شئت.',
       genericCard: 'تفاصيل صُنعت على مقاس', genericOnly: 'وحده، لا نسخة من أحد.',
@@ -1344,7 +1360,7 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="hint" id="watchHint">${L.watchHint}</div></div></header>
     <section class="reveal"><p class="story">${L.watchStory}</p></section>
     <section class="reveal"><div class="specs">
-      ${[['28',0],['72h',1],['5 ATM',2],['41mm',3]].map(([v,i]) =>
+      ${[['Automatic',0],['Hand-finished',1],['Sapphire',2],['Numbered',3]].map(([v,i]) =>
         `<div class="spec">${ICONS[i % ICONS.length]}<b>${v}</b>${L.watchSpecs[i]}</div>`).join('')}</div></section>
     ${photos.length ? `<section class="reveal"><div class="specs">${photos.map((src, i) =>
       `<div class="photo-frame" style="aspect-ratio:4/5"><img class="lumen-photo" src="${esc(src)}" alt="${b} ${i + 1}"></div>`).join('')}</div></section>` : ''}
@@ -1471,8 +1487,8 @@ function buildOutputHtml(spec, assets = {}) {
       <path d="M104 150 C128 132 172 132 196 150" fill="none" stroke="${trim}" stroke-width="3" opacity=".65"/>
       <circle cx="150" cy="52" r="9" fill="${trim}"/></svg>`;
     const pieces = en
-      ? [['The Signature Abaya', 'Flowing crepe, hand-stitched gold thread', '$189'], ['Evening Wrap', 'Satin-lined, made for occasions', '$249'], ['Everyday Elegance', 'Breathable, modest, effortless', '$129']]
-      : [['عباية التوقيع', 'كريب منساب وخيط ذهبي بتطريز يدوي', '١٬٨٥٠ ج.م'], ['لفّة السهرة', 'مبطنة بالساتان، صُنعت للمناسبات', '٢٬٤٥٠ ج.م'], ['أناقة كل يوم', 'خفيفة ومحتشمة ودون أي مجهود', '١٬٢٥٠ ج.م']];
+      ? [['The Signature Abaya', 'Flowing crepe, hand-stitched gold thread', 'made to measure'], ['Evening Wrap', 'Satin-lined, made for occasions', 'made to measure'], ['Everyday Elegance', 'Breathable, modest, effortless', 'ready to wear']]
+      : [['عباية التوقيع', 'كريب منساب وخيط ذهبي بتطريز يدوي', 'تفصيل حسب المقاس'], ['لفّة السهرة', 'مبطنة بالساتان، صُنعت للمناسبات', 'تفصيل حسب المقاس'], ['أناقة كل يوم', 'خفيفة ومحتشمة ودون أي مجهود', 'جاهزة للارتداء']];
     const fills = [p.deep, '#3a2a3f', '#24382c'];
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
     .hero{min-height:96svh;position:relative;overflow:hidden;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:3vw;padding:4vh 5vw 6vh;
@@ -1519,16 +1535,34 @@ function buildOutputHtml(spec, assets = {}) {
   if (spec.archetype === 'warm-editorial') {
     const menu = en
       ? (spec.intent.sector === 'coffee'
-        ? [['Single-origin espresso', '$6'], ['Filter of the day', '$8'], ['Fresh-milk latte', '$9'], ['18-hour cold brew', '$11']]
-        : [['Lamb shank fattah', '$38'], ['Molokhia with rabbit', '$29'], ['Stuffed pigeon, freekeh', '$34'], ['Om Ali with nuts', '$14']])
+        ? [['Single-origin espresso', 'one farm, one roast'], ['Filter of the day', 'rotating origins'], ['Fresh-milk latte', 'silky, never scalded'], ['Slow cold brew', 'steeped overnight']]
+        : [['Lamb shank fattah', 'slow-cooked, crisped bread, garlic vinegar'], ['Molokhia with rabbit', 'the house classic, served bubbling'], ['Stuffed pigeon, freekeh', 'roasted golden, green wheat'], ['Om Ali with nuts', 'baked to order']])
       : (spec.intent.sector === 'coffee'
-        ? [['إسبريسو المنشأ الواحد', '٩٥ ج.م'], ['فلتر اليوم', '١٢٠ ج.م'], ['لاتيه الحليب الطازج', '١٤٠ ج.م'], ['كولد برو ١٨ ساعة', '١٦٠ ج.م']]
-        : [['فتة موزة ضأن', '٤٨٠ ج.م'], ['ملوخية بالأرانب', '٣٦٠ ج.م'], ['حمام محشي فريك', '٤٢٠ ج.م'], ['أم علي بالمكسرات', '١٨٠ ج.م']]);
+        ? [['إسبريسو المنشأ الواحد', 'مزرعة واحدة وتحميص واحد'], ['فلتر اليوم', 'محاصيل تتبدل كل أسبوع'], ['لاتيه الحليب الطازج', 'حريري دون أن يحترق'], ['كولد برو على مهل', 'يُنقع طوال الليل']]
+        : [['فتة موزة ضأن', 'تُطهى على مهل، خبز محمّص وخل بالثوم'], ['ملوخية بالأرانب', 'طبق الدار الأشهر، يُقدَّم يغلي'], ['حمام محشي فريك', 'محمّر ذهبيًا على قمح أخضر'], ['أم علي بالمكسرات', 'تُخبز عند الطلب']]);
     const heroImg = photoAt(0, assets.food), storyImg = photoAt(1, assets.food);
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{padding:5vh 6vw 6vh;display:grid;grid-template-columns:1.05fr .95fr;gap:5vw;align-items:center;text-align:start}
-    @media(max-width:820px){.hero{grid-template-columns:1fr;text-align:center}}
-    .arch{width:min(480px,86vw);aspect-ratio:4/4.6;margin:0 auto;border-radius:999px 999px 28px 28px;position:relative;overflow:hidden;
+    .hero{min-height:96svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:6vh 6vw 8vh;
+      background:linear-gradient(180deg,${p.deep},${p.bg} 130%)}
+    .hero-media{position:absolute;inset:0;overflow:hidden}
+    .hero-media img{width:100%;height:124%;margin-top:-12%;object-fit:cover;object-position:68% 62%;display:block;will-change:transform}
+    [dir=rtl] .hero-media img{object-position:32% 62%}
+    .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,${p.bg}f2 0%,${p.bg}b3 36%,transparent 66%),linear-gradient(180deg,transparent 55%,${p.bg}d9 100%)}
+    [dir=rtl] .hero-shade{background:linear-gradient(-90deg,${p.bg}f2 0%,${p.bg}b3 36%,transparent 66%),linear-gradient(180deg,transparent 55%,${p.bg}d9 100%)}
+    .hero-copy{position:relative;z-index:3;max-width:min(46vw,600px)}
+    @media(max-width:820px){.hero{min-height:92svh;align-items:flex-end;padding-bottom:11vh}.hero-copy{max-width:100%}}
+    .hero .steam{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+    .hero .steam i{position:absolute;bottom:16%;width:13%;height:52%;border-radius:50%;
+      background:radial-gradient(closest-side,rgba(255,253,248,.8),rgba(255,253,248,.24) 55%,rgba(255,253,248,0) 78%);
+      filter:blur(11px);opacity:0;mix-blend-mode:screen;animation:steamRise 3.1s ease-in-out infinite;will-change:transform,opacity}
+    .hero .steam i:nth-child(1){left:52%}.hero .steam i:nth-child(2){left:62%;height:66%;animation-delay:.75s}
+    .hero .steam i:nth-child(3){left:72%;animation-delay:1.5s}.hero .steam i:nth-child(4){left:82%;height:62%;animation-delay:2.25s}
+    .hero .steam i:nth-child(5){left:57%;animation-delay:.4s}.hero .steam i:nth-child(6){left:77%;height:72%;animation-delay:1.9s}
+    [dir=rtl] .hero .steam i:nth-child(1){left:35%}[dir=rtl] .hero .steam i:nth-child(2){left:25%}
+    [dir=rtl] .hero .steam i:nth-child(3){left:15%}[dir=rtl] .hero .steam i:nth-child(4){left:5%}
+    [dir=rtl] .hero .steam i:nth-child(5){left:30%}[dir=rtl] .hero .steam i:nth-child(6){left:10%}
+    .arch{width:min(520px,88vw);aspect-ratio:4/4.4;margin:0 auto;border-radius:999px 999px 28px 28px;position:relative;overflow:hidden;
+      background:radial-gradient(120% 90% at 50% 0%,${p.accent},${p.deep});box-shadow:0 40px 90px rgba(43,29,18,.35)}
       background:radial-gradient(120% 90% at 50% 0%,${p.accent},${p.deep});box-shadow:0 40px 90px rgba(43,29,18,.35)}
     .arch img{width:100%;height:128%;margin-top:-14%;object-fit:cover;display:block;will-change:transform}
     /* Real rising steam: blurred wisps that are born over the dish, curl
@@ -1548,17 +1582,17 @@ function buildOutputHtml(spec, assets = {}) {
       100%{opacity:0;transform:translate(18%,-142%) scale(1.7) rotate(-9deg)}}
     .arch .cap{position:absolute;bottom:0;inset-inline:0;padding:44px 26px 24px;color:#fff;font-size:22px;font-weight:700;
       background:linear-gradient(180deg,transparent,rgba(20,12,6,.78))}
-    h1{font-size:clamp(40px,6vw,82px)}.sub{color:${p.muted};font-size:20px;line-height:1.9;margin:20px 0 30px;max-width:46ch}
-    @media(max-width:820px){.sub{margin-inline:auto}}
+    h1{font-size:clamp(42px,6.2vw,88px);max-width:12ch;text-wrap:balance;text-shadow:0 18px 60px rgba(0,0,0,.4)}.sub{color:${p.ink};opacity:.9;font-size:20px;line-height:1.9;margin:20px 0 30px;max-width:44ch}
     .marquee{overflow:hidden;white-space:nowrap;border-block:1px solid ${p.accent};padding:14px 0;font-weight:800;color:${p.accent}}
     .marquee div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(50%)}}
     .menu{max-width:760px;margin:auto}.row{display:flex;justify-content:space-between;gap:20px;padding:22px 4px;border-bottom:1px dashed ${p.muted};font-size:21px}
     .row b{color:${p.accent}}.story{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}@media(max-width:760px){.story{grid-template-columns:1fr}}
     .story p{font-size:clamp(22px,3vw,36px);line-height:1.8}
     </style></head><body>${nav}
-    <header class="hero"><div><div class="sec-eyebrow">${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
-      <a class="cta" href="#go">${esc(spec.cta)}</a></div>
-      <div class="arch" data-tilt>${heroImg ? `<img class="lumen-photo" data-parallax="0.24" src="${esc(heroImg)}" alt="${b}">` : ''}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${b}</div></div></header>
+    <header class="hero"><div class="hero-media">${heroImg ? `<img class="lumen-photo" data-parallax="0.3" src="${esc(heroImg)}" alt="${b}">` : ''}<div class="hero-shade"></div></div>
+      <div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-copy"><div class="sec-eyebrow">${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
+      <a class="cta" href="#go">${esc(spec.cta)}</a></div></header>
     <div class="marquee"><div>${(b + ' ✦ ' + L.fresh + ' ✦ ').repeat(6)}</div></div>
     <section class="reveal"><div class="menu"><h1 style="font-size:44px;margin-bottom:16px">${esc(spec.sections[0])}</h1>
       ${menu.map(([n, pr]) => `<div class="row"><span>${n}</span><b>${pr}</b></div>`).join('')}</div></section>
@@ -1596,8 +1630,8 @@ function buildOutputHtml(spec, assets = {}) {
     <header class="hero"><div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
       <a class="cta" href="#go">${esc(spec.cta)}</a></div>
       <div class="dash"><div class="live"><i></i>${b} · Live</div>
-      ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;margin-bottom:18px"><img class="lumen-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}<div class="kpis"><div class="kpi"><b data-count="128">0</b>${L.kpis[0]}</div>
-      <div class="kpi"><b><span data-count="94">0</span>%</b>${L.kpis[1]}</div><div class="kpi"><b data-count="37">0</b>${L.kpis[2]}</div></div>
+      ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;margin-bottom:18px"><img class="lumen-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}<div class="kpis"><div class="kpi"><b>${en ? 'Live' : 'لحظي'}</b>${L.kpis[0]}</div>
+      <div class="kpi"><b>${en ? 'Auto' : 'تلقائي'}</b>${L.kpis[1]}</div><div class="kpi"><b>${en ? 'Safe' : 'آمن'}</b>${L.kpis[2]}</div></div>
       <div class="bars">${[42, 58, 50, 72, 64, 86, 78, 96].map((h, i) => `<i style="height:${h}%;animation-delay:${i * 0.09}s"></i>`).join('')}</div>
       <svg class="chart" viewBox="0 0 320 92" preserveAspectRatio="none"><polyline points="0,78 45,62 90,68 135,44 180,52 225,28 270,34 320,10"/></svg>
       <div class="toast" style="top:-18px;inset-inline-end:22px">+${en ? 'New client' : 'عميل جديد'} ✓</div>
@@ -1613,10 +1647,9 @@ function buildOutputHtml(spec, assets = {}) {
            ['أتمت', 'يراقب الأرقام ويتصرف قبل أن تكبر المشاكل.'],
            ['انمُ', 'ملخصات أسبوعية يقرأها فريقك فعلًا.']])
         .map(([h, d], i) => `<div class="card">${ICONS[(i + 1) % ICONS.length]}<h3>${h}</h3><p>${d}</p></div>`).join('')}</div></section>
-    ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><div class="price">$49<span style="font-size:18px;color:${p.muted}">${L.perMonth}</span></div>
+    ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><div class="price">${en ? 'Start' : 'ابدأ'}<span style="font-size:18px;color:${p.muted}">${L.perMonth}</span></div>
       <p class="sub">${L.saasSub}</p><a class="cta" href="#">${esc(spec.cta)}</a></section>
-    ${foot}<script>document.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;let v=0;
-      const t=setInterval(()=>{v+=Math.ceil(end/40);if(v>=end){v=end;clearInterval(t);}el.textContent=v;},30);});<\/script>${revealJs}</body></html>`;
+    ${foot}${revealJs}</body></html>`;
   }
 
   if (spec.archetype === 'perfume-atelier') {
@@ -1631,8 +1664,8 @@ function buildOutputHtml(spec, assets = {}) {
          ['القلب', 'عود · ورد', 'قلب عميق يُفتح على مهل فوق الجلد.'],
          ['القاعدة', 'عنبر · مسك', 'الأثر الذي يبقى طويلًا بعد رحيلك.']];
     const editions = en
-      ? [['No. 01 — Golden Water', '$240'], ['No. 02 — Night Oud', '$290'], ['No. 03 — Amber Mist', '$220'], ['Discovery set · 3 × 10ml', '$95']]
-      : [['رقم ٠١ — ماء الذهب', '٢٤٠$'], ['رقم ٠٢ — عود الليل', '٢٩٠$'], ['رقم ٠٣ — ضباب العنبر', '٢٢٠$'], ['طقم الاكتشاف · ٣ × ١٠مل', '٩٥$']];
+      ? [['No. 01 — Golden Water', '50ml · 100ml'], ['No. 02 — Night Oud', '50ml · 100ml'], ['No. 03 — Amber Mist', '50ml · 100ml'], ['Discovery set', '3 × 10ml']]
+      : [['رقم ٠١ — ماء الذهب', '٥٠مل · ١٠٠مل'], ['رقم ٠٢ — عود الليل', '٥٠مل · ١٠٠مل'], ['رقم ٠٣ — ضباب العنبر', '٥٠مل · ١٠٠مل'], ['طقم الاكتشاف', '٣ × ١٠مل']];
     const particles = Array.from({ length: 26 }, (_, i) => {
       const left = (((spec.seed >>> (i % 13)) + i * 37) % 100);
       const top = (((spec.seed >>> (i % 7)) + i * 53) % 100);
@@ -2019,16 +2052,16 @@ async function drawIdentityAsset(spec, asset) {
     ctx.strokeStyle = p.accent; ctx.lineWidth = 5;
     ctx.strokeRect(36, 36, 1008, 1008);
     const mark = await markImage(spec, p.ink, p.accent);
-    if (mark) ctx.drawImage(mark, 190, 96, 700, 700);
+    if (mark) ctx.drawImage(mark, 130, 30, 820, 820);
     ctx.fillStyle = p.ink;
-    fitText(ctx, spec.brand.toUpperCase(), 540, 918, 900, 76, serif, 700, 1, 'center');
+    fitText(ctx, spec.brand.toUpperCase(), 540, 946, 900, 76, serif, 700, 1, 'center');
     ctx.fillStyle = p.accent;
-    fitText(ctx, kit.handle, 540, 986, 900, 44, sans, 600, 1, 'center');
+    fitText(ctx, kit.handle, 540, 1014, 900, 44, sans, 600, 1, 'center');
   } else if (asset.id === 'card') {
     ctx.fillStyle = p.surface; ctx.fillRect(0, 0, asset.w, asset.h);
     ctx.fillStyle = p.accent; ctx.fillRect(0, 0, 18, asset.h);
     const mark = await markImage(spec, p.ink, p.accent);
-    if (mark) ctx.drawImage(mark, rtl ? 56 : asset.w - 276, 64, 220, 220);
+    if (mark) ctx.drawImage(mark, rtl ? 44 : asset.w - 304, 44, 260, 260);
     const x = rtl ? asset.w - 80 : 80;
     const align = rtl ? 'right' : 'left';
     ctx.fillStyle = p.ink;
@@ -2079,7 +2112,7 @@ async function drawIdentityAsset(spec, asset) {
     fitText(ctx, spec.brand.toUpperCase(), x, asset.h - pad - asset.w * 0.065 - headH - asset.w * 0.030,
       maxW, Math.round(asset.w * 0.034), sans, 600, 1, align);
     const mark = await markImage(spec, '#ffffff', p.accent);
-    const ms = Math.round(asset.w * 0.11);
+    const ms = Math.round(asset.w * 0.15);
     if (mark) ctx.drawImage(mark, rtl ? asset.w - pad - ms : pad, pad, ms, ms);
   } else {
     if (!img) {
@@ -2142,7 +2175,7 @@ async function drawIdentityAsset(spec, asset) {
     fitText(ctx, spec.brand.toUpperCase(), x, asset.h - pad - asset.w * 0.075 - headH - asset.w * 0.035,
       maxW, Math.round(asset.w * 0.034), sans, 600, 1, align);
     const mark = await markImage(spec, '#ffffff', p.accent);
-    const ms = Math.round(asset.w * 0.16);
+    const ms = Math.round(asset.w * 0.24);
     if (mark) ctx.drawImage(mark, rtl ? asset.w - pad - ms : pad, pad, ms, ms);
   }
   return canvas;
@@ -2164,9 +2197,12 @@ async function renderIdentityKit(spec) {
     card.style.background =
       `radial-gradient(85% 120% at 50% 0%, ${p.accent}2e, transparent 62%),` +
       `linear-gradient(155deg, ${p.deep}, ${p.bg} 78%)`;
+    const media = document.createElement('div'); media.className = 'kit-media';
+    card.appendChild(media);
+    const foot = document.createElement('div'); foot.className = 'kit-foot';
     const label = document.createElement('small');
     label.textContent = `${asset.label} · ${asset.w}×${asset.h}`;
-    card.appendChild(label);
+    foot.appendChild(label);
     const btn = document.createElement('button'); btn.type = 'button';
     btn.textContent = t().downloadImg;
     btn.setAttribute('aria-label', `${t().downloadImg} — ${asset.label}`);
@@ -2174,14 +2210,14 @@ async function renderIdentityKit(spec) {
       const variant = asset.id.replace('logo-', '');
       const svg = logoVariantSvg(spec, variant);
       const prev = document.createElement('div'); prev.className = 'logo-prev';
-      prev.innerHTML = svg; card.appendChild(prev);
+      prev.innerHTML = svg; media.appendChild(prev);
       btn.onclick = () => downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), asset.file);
     } else {
       const canvas = await drawIdentityAsset(spec, asset);
-      card.appendChild(canvas);
+      media.appendChild(canvas);
       btn.onclick = () => canvas.toBlob(b => downloadBlob(b, asset.file), 'image/png');
     }
-    card.appendChild(btn);
+    foot.appendChild(btn); card.appendChild(foot);
     box.appendChild(card);
     await new Promise(r => requestAnimationFrame(r)); /* yield: no long task */
   }
