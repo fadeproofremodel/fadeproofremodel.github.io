@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night24">
+<meta name="lumen-build" content="2026-12-30-lumen-night25">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>/* Language before first paint: the visitor's saved choice wins;
    otherwise an Arabic browser opens in Arabic RTL, anything else English. */
@@ -13,7 +13,7 @@ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl
 <title>LUMEN — Write your brand name, get an identity and website only for you</title>
 <style>
 :root{--bg:#faf6ef;--panel:#fffdf8;--line:#e7dcc6;--text:#211c14;--muted:#6b5f4a;--accent:#b98a3e;--serif:'Playfair Display','Cormorant Garamond',Georgia,serif;
-  --font:'IBM Plex Sans Arabic','Segoe UI',system-ui,sans-serif}
+  --font:'Alexandria','IBM Plex Sans Arabic','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scrollbar-gutter:stable}
 body{padding-bottom:40px;background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden}
@@ -30,7 +30,7 @@ html[dir=rtl] .logo{text-align:right}
   padding:10px 26px;cursor:pointer;font-family:var(--font);min-height:48px;min-width:136px;
   font-size:17px;font-weight:800;box-shadow:0 10px 28px rgba(122,95,45,.16)}
 .langbtn:hover{background:rgba(185,138,62,.12)}
-.hero{position:relative;min-height:0;display:grid;grid-template-columns:1.08fr .92fr;gap:3vw;max-width:1480px;margin-inline:auto;align-items:center;
+.hero{position:relative;min-height:0;display:grid;grid-template-columns:1.08fr .92fr;gap:3vw;max-width:1660px;margin-inline:auto;align-items:center;
   padding:clamp(10px,2vh,22px) 6vw 58px;text-align:start;overflow:hidden;
   background:radial-gradient(58% 80% at 84% 42%,rgba(185,138,62,.22),transparent 68%),
              radial-gradient(42% 60% at 6% 88%,rgba(185,138,62,.12),transparent 65%),
@@ -40,8 +40,8 @@ html[dir=rtl] .logo{text-align:right}
              repeating-linear-gradient(0deg,rgba(33,28,20,.025) 0 1px,transparent 1px 72px);
   -webkit-mask-image:radial-gradient(90% 90% at 50% 40%,#000,transparent 92%);mask-image:radial-gradient(90% 90% at 50% 40%,#000,transparent 92%)}
 .hero-copy{position:relative;z-index:1;max-width:730px}
-.hero-word{position:absolute;bottom:56px;inset-inline-start:3vw;z-index:0;font-family:var(--serif);
-  font-size:clamp(34px,3.6vw,56px);line-height:.9;letter-spacing:.08em;color:transparent;opacity:.13;
+.hero-word{position:absolute;bottom:64px;inset-inline-start:3vw;z-index:0;font-family:var(--serif);
+  font-size:clamp(52px,6vw,104px);line-height:.9;letter-spacing:.08em;color:transparent;opacity:.2;
   max-width:36vw;overflow:hidden;white-space:nowrap;
   -webkit-text-stroke:1px rgba(185,138,62,.30);pointer-events:none;user-select:none}
 html[dir=rtl] h1{font-size:clamp(38px,4.6vw,68px);line-height:1.38;text-wrap:balance}
@@ -74,7 +74,7 @@ html[dir=rtl] h1{font-size:clamp(38px,4.6vw,68px);line-height:1.38;text-wrap:bal
 @media(max-width:980px){.orb{opacity:.45}.hero-word{display:none}}
 @media(prefers-reduced-motion:reduce){.orb,.ring3d,.hero-marquee div{animation:none!important}}
 .eyebrow{color:var(--accent);letter-spacing:.3em;font-size:12px;margin-bottom:14px}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,3.9vw,60px);line-height:1.15;text-wrap:balance;letter-spacing:.01em}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(44px,4.6vw,76px);line-height:1.15;text-wrap:balance;letter-spacing:.01em}
 h1 em{color:var(--accent);font-style:normal}
 .lead{color:#5d5340;font-size:clamp(15.5px,1.15vw,16.5px);line-height:1.8;margin:14px auto 0;max-width:62ch}
 .builder{position:relative;z-index:1;width:100%;max-width:640px;margin:0;justify-self:end;
@@ -210,8 +210,8 @@ iframe#output{width:100%;height:min(82svh,880px);border:0;display:block;backgrou
 .faq summary::after{content:'+';float:inline-end;color:var(--accent);font-size:22px;line-height:1}
 .faq details[open] summary::after{content:'–'}
 .faq details p{color:var(--muted);line-height:1.9;margin-top:12px}
-footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text-align:center;font-size:13.5px;line-height:2}
-footer a{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(185,138,62,.55);padding-bottom:2px}footer a:hover{color:var(--accent)}
+footer{padding:52px 6vw 44px;color:#e9dcc0;border-top:2px solid rgba(185,138,62,.65);text-align:center;font-size:14.5px;line-height:2;background:radial-gradient(60% 160% at 85% 0%,rgba(216,168,78,.22),transparent 60%),linear-gradient(160deg,#2a1e0e,#171106 70%)}
+footer a{color:#e8c87e;text-decoration:none;font-weight:800;border-bottom:2px solid #b98a3e;padding-bottom:3px}footer a:hover{color:#f7e3ae;border-bottom-color:#f7e3ae}footer b{font-family:var(--serif);color:#f3d894}footer small{color:#cdbb96}
 .upload{border:1.5px dashed var(--line);border-radius:16px;padding:12px 14px;text-align:center;cursor:pointer;margin-bottom:9px;transition:border-color .2s}
 .upload:hover,.upload.drag{border-color:var(--accent)}
 .upload b{display:block;font-size:15px;margin-bottom:4px}.upload span{color:var(--muted);font-size:13px;line-height:1.6}
@@ -258,7 +258,7 @@ footer a{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(185
 .specimen small::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(185,138,62,.65),transparent)}
 html[dir=rtl] .specimen small::after{background:linear-gradient(270deg,rgba(185,138,62,.65),transparent)}
 .specimen-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:14px;padding-bottom:10px}
-.specimen figure{position:relative;min-width:0;aspect-ratio:1;border-radius:22px;overflow:hidden;
+.specimen figure{position:relative;min-width:0;aspect-ratio:4/5;border-radius:22px;overflow:hidden;
   border:1px solid rgba(185,138,62,.38);box-shadow:0 24px 52px rgba(60,44,16,.30);
   animation:specFloat 6.5s ease-in-out infinite alternate}
 .specimen figure:nth-child(2){animation-name:specFloatB;animation-delay:-1.3s}
@@ -285,7 +285,7 @@ html[dir=rtl] .specimen small::after{background:linear-gradient(270deg,rgba(185,
    desktop the whole specimen strip) sit above the fold; empty thumbs
    take no space; Arabic h1 slightly tighter than the old clamp. */
 .hero{padding:6px 6vw 60px}
-html[dir=rtl] h1{font-size:clamp(36px,3.6vw,60px);line-height:1.34}
+html[dir=rtl] h1{font-family:'El Messiri',var(--serif);font-size:clamp(40px,4.2vw,72px);line-height:1.32}
 .thumbs:empty{display:none}
 .building{grid-column:2;grid-row:1;align-self:center;margin:0;width:100%}
 .proof-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
@@ -309,14 +309,17 @@ html[dir=rtl] h1{font-size:clamp(36px,3.6vw,60px);line-height:1.34}
   background:radial-gradient(circle at 34% 28%,#f3d894,#c8a24a 55%,#8a6420);box-shadow:0 22px 54px rgba(122,95,45,.42);
   animation:fabFloat 5s ease-in-out infinite alternate}
 @keyframes fabFloat{from{transform:translateY(0)}to{transform:translateY(-9px)}}
-.ai-panel{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom,0px));inset-inline-end:20px;z-index:81;width:min(392px,calc(100vw - 40px));max-height:min(620px,78svh);
+.ai-panel{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom,0px));inset-inline-end:20px;z-index:81;width:min(448px,calc(100vw - 32px));max-height:min(700px,84svh);
   display:none;flex-direction:column;background:rgba(255,253,248,.97);border:1px solid rgba(185,138,62,.45);border-radius:24px;
   box-shadow:0 44px 110px rgba(60,44,16,.34);overflow:hidden}
-.ai-panel.open{display:flex}
+.ai-panel.open{display:flex;animation:panelIn .45s cubic-bezier(.16,1,.3,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.ai-panel.closing{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s cubic-bezier(.16,1,.3,1)}
+@media(prefers-reduced-motion:reduce){.ai-panel.open{animation:none}.ai-panel.closing{transition:none}}
 .ai-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
 .ai-head b{font-family:var(--serif);letter-spacing:.14em}.ai-head small{display:block;color:var(--muted);font-size:12px;margin-top:3px;letter-spacing:0}
 .ai-close{background:none;border:1px solid var(--line);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:16px}
-.ai-msgs{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;flex:1;min-height:220px}
+.ai-msgs{padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;flex:1;min-height:300px}
 .ai-msg{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.75;font-size:14.5px;white-space:pre-wrap}
 .ai-msg.bot{background:#f7f1e3;align-self:flex-start;border-start-start-radius:6px}
 .ai-msg.me{background:var(--accent);color:#fffaf0;align-self:flex-end;border-start-end-radius:6px}
@@ -458,7 +461,7 @@ iframe#output{vertical-align:top}
 .specimen-row{gap:12px;margin-top:12px}
 .specimen figure{border-color:rgba(138,100,32,.5);
   box-shadow:0 26px 56px rgba(60,44,16,.34),inset 0 0 0 1px rgba(255,248,230,.25)}
-.specimen figcaption{font-size:14.5px;padding:34px 14px 13px;
+.specimen figcaption{font-size:16px;padding:34px 14px 13px;
   background:linear-gradient(180deg,transparent,rgba(16,11,4,.90))}
 @media(max-width:980px){.specimen{margin-inline:0}}
 /* Dead space out of previews and sections. */
@@ -493,7 +496,7 @@ body.fs-on{overflow:hidden}
 </head>
 <body>
 <header>
-  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night24</sup><small data-i18n="tagline">An identity and website… only for you</small></span></div>
+  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night25</sup><small data-i18n="tagline">An identity and website… only for you</small></span></div>
   <nav class="topnav" aria-label="LUMEN">
     <a href="#journey" data-i18n="navJourney">How it works</a>
     <a href="#proof" data-i18n="navProof">Proof</a>
@@ -616,7 +619,7 @@ body.fs-on{overflow:hidden}
     <h2 data-i18n="pricingH">One subscription… a complete brand</h2>
     <p class="sub" data-i18n="pricingSub">Pay monthly and activate with an activation key on WhatsApp. Every plan limit is written in numbers below, with no vague wording.</p>
     <p class="pricing-proof" data-i18n="pricingProof">Build your brand on this page first and judge it with your own eye — you subscribe only after you have seen the identity and website. No invented clients, no borrowed proof.</p>
-    <ol class="activate-steps"><li data-i18n="act1">1 · Build and judge here first</li><li data-i18n="act2">2 · One ready WhatsApp message with your plan name</li><li data-i18n="act3">3 · We reply with your activation key — about a minute</li></ol>
+    <ol class="activate-steps"><li data-i18n="act1">1 · Build and judge here first</li><li data-i18n="act2">2 · One ready WhatsApp message with your plan name</li><li data-i18n="act3">3 · Send it, and we reply with your activation key</li></ol>
     <div class="plans">
       <div class="plan"><h3 data-i18n="plan1">Starter</h3><div class="price">$149<small data-i18n="perMonth">/month</small></div>
         <p class="per-brand" data-i18n="per1">1 brand, complete</p><ul><li data-i18n="feat1">1 brand: 8 complete identity assets</li><li data-i18n="feat2">1 website file with designed motion and your photos</li><li data-i18n="feat3">Up to 12 saved versions per project</li></ul>
@@ -981,15 +984,15 @@ const FONT_PAIRS = {
 const AR_FONT_POOL = {
   'cinematic-product': ['El Messiri','Amiri','Markazi Text','Tajawal','Alexandria','Noto Kufi Arabic','Almarai','Mada'],
   'warm-editorial': ['Amiri','Markazi Text','Harmattan','Aref Ruqaa','Tajawal','Almarai','Mada','El Messiri'],
-  'tech-grid': ['Alexandria','IBM Plex Sans Arabic','Readex Pro','Cairo','Rubik','Mada','Noto Kufi Arabic','Tajawal'],
-  'calm-trust': ['IBM Plex Sans Arabic','Tajawal','Alexandria','Readex Pro','Almarai','Mada','Harmattan','Rubik'],
+  'tech-grid': ['Alexandria','IBM Plex Sans Arabic','Readex Pro','Cairo','Mada','Alexandria','Noto Kufi Arabic','Tajawal'],
+  'calm-trust': ['IBM Plex Sans Arabic','Tajawal','Alexandria','Readex Pro','Almarai','Mada','Harmattan','Noto Kufi Arabic'],
   'perfume-atelier': ['Aref Ruqaa','El Messiri','Amiri','Markazi Text','Lemonada','Harmattan','Tajawal','Almarai'],
-  'bold-poster': ['Cairo','Changa','Alexandria','Noto Kufi Arabic','Lemonada','Baloo Bhaijaan 2','Rubik','Almarai'],
+  'bold-poster': ['Cairo','Changa','Alexandria','Noto Kufi Arabic','Lemonada','Baloo Bhaijaan 2','Almarai','Cairo'],
   'fashion-editorial': ['Markazi Text','Amiri','Lemonada','Aref Ruqaa','El Messiri','Tajawal','Almarai','Noto Kufi Arabic'],
   'brand-editorial': ['El Messiri','Alexandria','Markazi Text','Mada','Lemonada','Noto Kufi Arabic','Tajawal','Almarai'],
 };
 const SERIF_AR = ['El Messiri','Amiri','Markazi Text','Aref Ruqaa','Harmattan'];
-const SANS_AR = ['IBM Plex Sans Arabic','Alexandria','Tajawal','Readex Pro','Almarai','Mada','Rubik'];
+const SANS_AR = ['Alexandria','IBM Plex Sans Arabic','Tajawal','Readex Pro','Almarai','Mada','Noto Kufi Arabic'];
 /* Curated English font pools drawn from brand-system/english-fonts.json
    (1,840 latin Google Fonts families). Seed-selected so no two outputs
    share one English font by default. */
@@ -1064,7 +1067,7 @@ const EN_FONT_POOL = {
     "IBM Plex Sans",
     "Source Sans 3",
     "Noto Sans",
-    "Rubik",
+    "Lexend",
     "Karla",
     "Mulish",
     "Nunito Sans",
@@ -1090,7 +1093,7 @@ const EN_FONT_POOL = {
     "Instrument Sans",
     "Onest",
     "Barlow",
-    "Rubik",
+    "Bricolage Grotesque",
     "Archivo",
     "Sora",
     "Space Grotesk",
@@ -1134,7 +1137,7 @@ const EN_FONT_POOL = {
     "Space Grotesk",
     "Chivo",
     "Work Sans",
-    "Rubik",
+    "Unbounded",
     "Montserrat",
     "Poppins",
     "Raleway",
@@ -1546,10 +1549,19 @@ function nameMarkSvg(root, fg, accent) {
     'موج': `<path d="M16 78 C48 42 82 112 114 76 C136 52 160 58 184 84 L184 106 C160 80 136 74 114 98 C82 134 48 64 16 100Z" fill="${fg}"/>
       <path d="M16 132 C48 98 82 166 114 132 C136 110 160 114 184 138 L184 158 C160 134 136 130 114 152 C82 186 48 118 16 152Z" fill="${accent}"/>
       <circle cx="156" cy="38" r="11" fill="${accent}"/>`,
-    'ورد': `<path d="M100 34 a40 40 0 1 1 -40 40 a29 29 0 1 0 29 -29 a19 19 0 1 1 -19 19 a10 10 0 1 0 10 -10" fill="none" stroke="${accent}" stroke-width="11" stroke-linecap="round"/>
-      <circle cx="100" cy="74" r="6.5" fill="${fg}"/>
-      <path d="M100 116 C97 142 97 164 101 188" fill="none" stroke="${fg}" stroke-width="7" stroke-linecap="round"/>
-      <path d="M100 156 C77 150 63 136 59 115 C80 118 95 132 100 156Z M101 170 C122 164 135 151 139 134 C120 137 106 149 101 170Z" fill="${fg}"/>`,
+    'ورد': `<!-- night25: layered rose petals, not a generic swirl; leaves in
+         the accent family, never grey/black -->
+      <g fill="${accent}">
+        <path d="M100 82 C76 54 78 24 100 10 C122 24 124 54 100 82Z" opacity=".45"/>
+        <path d="M100 82 C76 54 78 24 100 10 C122 24 124 54 100 82Z" opacity=".6" transform="rotate(72 100 82)"/>
+        <path d="M100 82 C76 54 78 24 100 10 C122 24 124 54 100 82Z" opacity=".75" transform="rotate(144 100 82)"/>
+        <path d="M100 82 C76 54 78 24 100 10 C122 24 124 54 100 82Z" opacity=".88" transform="rotate(216 100 82)"/>
+        <path d="M100 82 C76 54 78 24 100 10 C122 24 124 54 100 82Z" transform="rotate(288 100 82)"/>
+      </g>
+      <path d="M100 66 a16 16 0 1 1 -16 16 a10 10 0 1 0 10 -10" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="100" cy="82" r="5" fill="${fg}"/>
+      <path d="M100 140 C97 158 97 172 101 190" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>
+      <path d="M100 162 C79 157 66 145 62 126 C81 129 95 141 100 162Z M101 176 C120 171 132 160 136 145 C119 148 106 159 101 176Z" fill="${accent}" opacity=".85"/>`,
     'عود': `<path d="M62 188 C74 132 92 84 134 32" fill="none" stroke="${fg}" stroke-width="11" stroke-linecap="round"/>
       <path d="M84 148 C104 144 122 132 132 112 C112 112 94 124 84 148Z M76 112 C94 112 110 102 120 86 C102 84 86 94 76 112Z" fill="${accent}"/>
       <path d="M134 32 C124 56 150 64 140 90 C132 110 154 118 146 142" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round" opacity=".85"/>`,
@@ -3331,6 +3343,17 @@ window.__LUMEN_SECTOR_PHOTOS__ = {"flowers":"data:image/webp;base64,UklGRjL5AABX
    No side editor, no template panel. */
 
 const $ = s => document.querySelector(s);
+/* night25: LUMEN's own display faces. The standalone builder strips the
+   static font link for offline isolation, so load them here instead —
+   non-fatal offline, system fallback carries the page. Without this the
+   hero rendered in system sans: the template rhythm seen live. */
+try {
+  const fl = document.createElement('link'); fl.rel = 'stylesheet';
+  fl.href = 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800' +
+    '&family=El+Messiri:wght@500;600;700&family=Alexandria:wght@400;600;700;800' +
+    '&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap';
+  document.head.appendChild(fl);
+} catch { /* offline: fallback stack */ }
 /* Language default: the visitor's saved choice wins; otherwise an Arabic
    browser opens in Arabic RTL and any other browser in English. The same
    rule runs inline in index.html before first paint, so no flash. */
@@ -3363,7 +3386,7 @@ const I18N = {
     versionsH: 'إصداراتك — اضغط أي إصدار لترجع له',
     publishH: 'خذ موقعك وانشره', publishSub: 'اشتراكك يمنحك الهوية الكاملة، وملف الموقع بصورك داخله، وإعادة بناء بالكلام، وإصدارات ومشاريع محفوظة. وهذا هو طريق النشر البسيط:',
     journeyH: 'من الاشتراك لبراند حي', journeySub: 'بلا إعدادات معقدة وبلا لوحة تعديل جانبية. أنت تتكلم، وLUMEN تبني من اسمك وقطاعك، وتعيد البناء حتى تشعر أنه يشبهك.',
-    j1h: 'اشترك', j1p: 'اضغط زر خطتك أسفل الصفحة — رسالة واتساب جاهزة باسم الخطة، نرد عليك بمفتاح التفعيل. دقيقة واحدة، بلا نماذج طويلة.',
+    j1h: 'اشترك', j1p: 'اضغط زر خطتك أسفل الصفحة — رسالة واتساب جاهزة باسم الخطة، ونرد عليك بمفتاح التفعيل، بلا نماذج طويلة.',
     j2h: 'الاسم + جملة واحدة', j2p: 'اكتب اسم براندك وجملة بسيطة، وارفع صور منتجك إن وُجدت.',
     j3h: 'استلم براندك', j3p: 'هوية كاملة وموقع بهيكل وحركة ومحتوى صُنعا لك وحدك.',
     j4h: 'عدّل بالكلام', j4p: 'قل «أغمق وأفخم» وLUMEN تعيد البناء من الأول. وكل إصدار محفوظ.',
@@ -3373,7 +3396,7 @@ const I18N = {
     pricingH: 'اشتراك واحد… وبراند كامل',
     pricingSub: 'ابنِ براندك هنا أولًا واحكم بعينك، ثم اشترك: زر خطتك يفتح واتساب برسالة جاهزة، ونرد بمفتاح التفعيل. حدود كل خطة بالأرقام أسفلها.',
     pricingProof: 'ابنِ براندك في هذه الصفحة أولًا واحكم بعينك — لا تشترك إلا بعد أن ترى الهوية والموقع. لا عملاء مخترعين ولا إثبات مستعار.',
-    act1: '١ · ابنِ واحكم هنا أولًا', act2: '٢ · رسالة واتساب جاهزة باسم خطتك', act3: '٣ · نرد بمفتاح التفعيل — دقيقة تقريبًا',
+    act1: '١ · ابنِ واحكم هنا أولًا', act2: '٢ · رسالة واتساب جاهزة باسم خطتك', act3: '٣ · أرسلها، ونرد عليك بمفتاح التفعيل',
     per1: 'براند واحد كامل', per2: '≈ 70$ لكل براند', per3: '≈ 45$ لكل براند',
     steps: ['بنفهم قصدك…', 'بنختار ألوانك وخطوطك…', 'بنرسم شعارك…', 'بنحط صورك وبنبني موقعك وحرّكته…', 'بنظبط اللمسات الأخيرة…'],
     identity: s => `هوية ${s.brand} · ${s.story?.meaning || ''} · خط العناوين ${s.fonts?.display || '—'}`,
@@ -3432,7 +3455,7 @@ const I18N = {
     pricingH: 'One subscription… a complete brand',
     pricingSub: 'Pay monthly and activate with an activation key on WhatsApp. Every plan limit is written in numbers below, with no vague wording.',
     pricingProof: 'Build your brand on this page first and judge it with your own eye — you subscribe only after you have seen the identity and website. No invented clients, no borrowed proof.',
-    act1: '1 · Build and judge here first', act2: '2 · One ready WhatsApp message with your plan name', act3: '3 · We reply with your activation key — about a minute',
+    act1: '1 · Build and judge here first', act2: '2 · One ready WhatsApp message with your plan name', act3: '3 · Send it, and we reply with your activation key',
     per1: '1 brand, complete', per2: '≈ $70 per brand', per3: '≈ $45 per brand',
     steps: ['Understanding what you mean…', 'Choosing your colors and fonts…', 'Drawing your logo…', 'Placing your photos, building your website and motion…', 'Final touches…'],
     identity: s => `${s.brand} identity · ${s.story?.meaning || ''} · display font ${s.fonts?.display || '—'}`,
@@ -3948,11 +3971,23 @@ async function drawIdentityAsset(spec, asset) {
     ctx.fillStyle = textOn(p.surface, p.muted);
     fitText(ctx, spec.story?.meaning || spec.headline, x, 268, colW, 40, sans, 600, 2, align);
     ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 308, 96, 6);
-    ctx.fillStyle = textOn(p.surface, p.ink);
-    fitText(ctx, kit.email, x, 408, colW, 38, sans, 600, 1, align);
-    ctx.fillStyle = textOn(p.surface, p.muted);
-    fitText(ctx, kit.domain, x, 474, colW, 37, sans, 600, 1, align);
-    fitText(ctx, kit.handle, x, 540, colW, 37, sans, 600, 1, align);
+    /* night25: labeled fill lines read as a designed card awaiting the
+       owner's own data — dotted placeholders read unfinished. */
+    const fillRows = spec.lang === 'en'
+      ? [['Email', '✉'], ['Website', 'www'], ['Handle', '@']]
+      : [['البريد', '✉'], ['الموقع', 'www'], ['الحساب', '@']];
+    fillRows.forEach(([label, glyph], i) => {
+      const ry = 392 + i * 72;
+      ctx.fillStyle = textOn(p.surface, p.accent);
+      fitText(ctx, glyph, x, ry, 90, 34, sans, 800, 1, align);
+      ctx.fillStyle = textOn(p.surface, p.muted);
+      fitText(ctx, label, rtl ? x - 96 : x + 96, ry, 150, 30, sans, 700, 1, align);
+      ctx.strokeStyle = p.accent; ctx.globalAlpha = .65; ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (rtl) { ctx.moveTo(x - 262, ry + 8); ctx.lineTo(x - colW + 8, ry + 8); }
+      else { ctx.moveTo(x + 262, ry + 8); ctx.lineTo(x + colW - 8, ry + 8); }
+      ctx.stroke(); ctx.globalAlpha = 1;
+    });
     ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 18, asset.w, 18);
   } else if (asset.id === 'banner' && img) {
     /* Full-bleed banner scene: the bottle is the hero, standing at full
@@ -4057,22 +4092,24 @@ async function drawIdentityAsset(spec, asset) {
     bgG.addColorStop(1, mixHex(storyLight, p.accent, 0.18));
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
     ctx.strokeStyle = p.accent; ctx.globalAlpha = .5; ctx.lineWidth = 4;
-    [400, 330].forEach(r => { ctx.beginPath(); ctx.arc(540, 490, r, 0, Math.PI * 2); ctx.stroke(); });
+    [440, 368].forEach(r => { ctx.beginPath(); ctx.arc(540, 520, r, 0, Math.PI * 2); ctx.stroke(); });
     ctx.globalAlpha = 1;
     const bigMark = await markImage(spec, fgS, textOn(storyLight, p.accent), 'story');
-    if (bigMark) ctx.drawImage(bigMark, 220, 170, 640, 640); /* proportionate mark, wordmark stack below */
+    if (bigMark) ctx.drawImage(bigMark, 160, 140, 760, 760); /* night25: mark fills the story, no pink void */
     /* Top-down measured stack under the mark: a 3-line meaning used to
        stack upward through the rule and into the title. */
-    const brandBlkS = measureFit(ctx, spec.brand.toUpperCase(), 880, 106, serif, 700, 2);
-    const meanBlkS = measureFit(ctx, spec.story?.meaning || spec.headline, 840, 48, sans, 600, 3);
-    let cyS = 880;
+    const brandBlkS = measureFit(ctx, spec.brand.toUpperCase(), 880, 124, serif, 700, 2);
+    const meanBlkS = measureFit(ctx, spec.story?.meaning || spec.headline, 840, 54, sans, 600, 3);
+    const headBlkS = measureFit(ctx, spec.headline || '', 840, 46, serif, 700, 2);
+    let cyS = 960;
     ctx.fillStyle = fgS;
     cyS = drawBlock(ctx, brandBlkS, 540, cyS, 'center') + 30;
     ctx.fillStyle = textOn(storyLight, p.accent); ctx.fillRect(492, cyS, 96, 7);
     cyS += 7 + 34;
     ctx.fillStyle = fgS;
-    cyS = drawBlock(ctx, meanBlkS, 540, cyS, 'center') + 58;
-    paletteDots(ctx, p, 540, Math.max(cyS + 17, asset.h - 300), 17); /* anchored low: no dead band above the dot field */
+    cyS = drawBlock(ctx, meanBlkS, 540, cyS, 'center') + 44;
+    if (headBlkS.text && headBlkS.text !== meanBlkS.text) { ctx.fillStyle = textOn(storyLight, p.accent); cyS = drawBlock(ctx, headBlkS, 540, cyS, 'center') + 64; }
+    paletteDots(ctx, p, 540, cyS + 17, 19); /* dots follow the stack: no dead band */
     dotField(ctx, 96, asset.h - 150, 6, 3, 36, 5, textOn(storyLight, p.accent), .75);
     ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 24, asset.w, 24);
     ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
@@ -4565,10 +4602,14 @@ renderThumbs();
       $('#sentence').value = a.sentence || ''; /* new brand never inherits old sector sentence */
       /* same brand via assistant = a new visible version, never a reset to 1/1 */
       if (sameBrand) state.round += 1; else { state.round = 0; state.currentProjectId = null; }
-      panel.classList.remove('open');
+      panel.classList.add('closing');
+      await new Promise(r => setTimeout(r, 430));
+      panel.classList.remove('open', 'closing');
       await build();
     } else if (a.type === 'rebuild') {
-      state.round += 1; panel.classList.remove('open');
+      state.round += 1; panel.classList.add('closing');
+      await new Promise(r => setTimeout(r, 430));
+      panel.classList.remove('open', 'closing');
       await build(a.feedback || q);
     } else if (a.type === 'fill') {
       if (a.sentence) $('#sentence').value = a.sentence;
