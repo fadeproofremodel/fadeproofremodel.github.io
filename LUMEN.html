@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night55">
+<meta name="lumen-build" content="2026-12-30-lumen-night56">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -764,13 +764,25 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(40px,4.3vw,68px)}
 .kit-card[data-asset=story]{grid-row:span 2}
 .kit-info b,.kit-info span,.kit-info small{border:none;text-decoration:none}
 .kit-info small{line-height:1.5}
-.hero-try,.proof-demos button{background:linear-gradient(160deg,#d98a12,#a86a08)!important;color:#fff7e6!important;border:2px solid #7c4f04!important;font-weight:900!important;text-shadow:0 1px 2px rgba(60,35,0,.45)}
+.hero-try{background:linear-gradient(160deg,#d98a12,#a86a08)!important;color:#fff7e6!important;border:2px solid #7c4f04!important;font-weight:900!important;text-shadow:0 1px 2px rgba(60,35,0,.45)}
 .kit{grid-auto-flow:dense}
 .specimen-row{border:1px solid rgba(217,138,18,.55);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .version-toast{top:calc(76px + env(safe-area-inset-top,0px));bottom:auto!important}.ai-fab{width:48px!important;height:48px!important;font-size:13px}
 .result>.version-toast{position:fixed;top:calc(76px + env(safe-area-inset-top,0px));bottom:auto!important;inset-inline:0;margin-inline:auto!important;width:fit-content;max-width:min(calc(100vw - 32px),560px);z-index:120}
 .ai-fab{inset-inline-end:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 18px 44px rgba(23,17,6,.42)}
 .result{padding-bottom:96px}.kit{padding-bottom:28px}.kit-head{margin-top:30px}
+
+.hero::after{background-image:linear-gradient(90deg,rgba(23,17,6,.72) 0%,rgba(23,17,6,.26) 42%,rgba(23,17,6,0) 74%),var(--hero-photo,none);background-size:cover;background-position:76% 34%;filter:saturate(1.38) contrast(1.08)}
+html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,.72) 0%,rgba(23,17,6,.26) 42%,rgba(23,17,6,0) 74%),var(--hero-photo,none);background-position:24% 34%}
+.builder{max-width:480px}
+.hero .proof-row span:nth-child(n+3){display:none}
+.proof-demos button{background-color:#241a10;background-size:cover;background-position:center;color:#fffaf0!important;border:1.5px solid rgba(232,200,126,.65);text-shadow:0 2px 16px rgba(0,0,0,.8);min-height:196px;align-items:flex-end}
+.proof-demos button:hover{color:#fffaf0;filter:brightness(1.08)}
+.pricing-terms{max-width:62ch;margin:0 auto 26px;color:var(--muted);line-height:1.9;font-weight:700}
+footer{padding:44px 6vw 36px}
+.foot-word{font-size:clamp(44px,6vw,84px)}
+.foot-terms{display:block;margin-top:10px;color:#cdbb96}
+.ai-fab{width:44px!important;height:44px!important;opacity:.94}
 </style>
 </head>
 <body>
@@ -909,6 +921,7 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(40px,4.3vw,68px)}
     <ol class="activate-steps"><li data-i18n="act1">1 · Build and judge here first</li><li data-i18n="act2">2 · One ready WhatsApp message with your plan name</li><li data-i18n="act3">3 · Send it, and we arrange your subscription directly</li></ol>
     <p class="value-line" data-i18n="valueLine">Build your brand here first and judge with your own eye — subscribing is for downloads and rebuilds, not for paying before you see it.</p>
     <div class="proof-demos"><button type="button" data-demo="ورد|أبيع وردًا طبيعيًا" data-i18n="demoWard">Try live: Ward, flowers</button><button type="button" data-demo="قمر|أبيع قهوة مختصة" data-i18n="demoQamar">Try live: Qamar, coffee</button><button type="button" data-demo="لمسة|أبيع شموعًا" data-i18n="demoLamsa">Try live: Lamsa, candles</button></div>
+    <p class="pricing-terms" data-i18n="pricingTerms">Subscription is arranged on WhatsApp before any payment — build and judge here first. No payment is taken on this page.</p>
     <div class="plans">
       <div class="plan"><h3 data-i18n="plan1">Starter</h3><div class="price">$149<small data-i18n="perMonth">/month</small></div>
         <p class="per-brand" data-i18n="per1">1 brand, complete</p><ul><li data-i18n="feat1">1 brand: 8 complete identity assets</li><li data-i18n="feat2">1 website file with calm motion and your photos</li><li data-i18n="feat3">Up to 12 saved versions per project</li><li data-i18n="feat10">Rebuilds by talking, assistant inside the page</li></ul>
@@ -931,7 +944,7 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(40px,4.3vw,68px)}
   <form class="ai-form" id="aiForm"><input type="text" id="aiInput" data-i18n-ph="aiPh" placeholder="Ask me anything…" autocomplete="off">
   <button type="submit" data-i18n="aiSend">Send</button></form>
 </section>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="build-stamp">night55</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="build-stamp">night56</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -2036,6 +2049,30 @@ function buildSpec(input = {}) {
     ];
     palette = { ...SEA[(divHash + round) % SEA.length], id: `sea-${(divHash + round) % SEA.length}` };
   }
+  if (storyEarly.known && storyEarly.accent) {
+    const na = storyEarly.accent.replace('#', '');
+    const nr = parseInt(na.slice(0, 2), 16), ng = parseInt(na.slice(2, 4), 16), nb = parseInt(na.slice(4, 6), 16);
+    const spread = Math.max(nr, ng, nb) - Math.min(nr, ng, nb);
+    const goldBrown = nr > ng && ng > nb && ng / Math.max(nb, 1) > 1.35;
+    if (spread >= 60 && !goldBrown) {
+      const mix = (hex, target, amt) => {
+        const a = hex.replace('#', ''), b = target.replace('#', '');
+        const ch = i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - amt) + parseInt(b.slice(i, i + 2), 16) * amt);
+        return '#' + [0, 2, 4].map(i => ch(i).toString(16).padStart(2, '0')).join('');
+      };
+      const darkBg = ['night', 'deep'].includes(palette.mood) ||
+        (parseInt(palette.bg.slice(1, 3), 16) + parseInt(palette.bg.slice(3, 5), 16) + parseInt(palette.bg.slice(5, 7), 16)) < 300;
+      palette = darkBg
+        ? { ...palette, bg: mix(storyEarly.accent, '#0d0908', 0.80), surface: mix(storyEarly.accent, '#171110', 0.68),
+            ink: mix(storyEarly.accent, '#fff6ec', 0.88), muted: mix(storyEarly.accent, '#cbb8ae', 0.55),
+            accent: mix(storyEarly.accent, '#ffb3c1', 0.22), deep: mix(storyEarly.accent, '#12060a', 0.55),
+            id: `${palette.id}-name-${storyEarly.root}` }
+        : { ...palette, bg: mix(storyEarly.accent, '#fffaf2', 0.82), surface: mix(storyEarly.accent, '#ffffff', 0.93),
+            ink: mix(storyEarly.accent, '#1c1917', 0.74), muted: mix(storyEarly.accent, '#6f675c', 0.45),
+            accent: mix(storyEarly.accent, '#14250f', 0.28), deep: mix(storyEarly.accent, '#101a0c', 0.52),
+            id: `${palette.id}-name-${storyEarly.root}` };
+    }
+  }
   if (intent.adjust.color) palette.accent = intent.adjust.color;
   if (intent.adjust.darker) { palette.bg = '#0a0a0c'; palette.surface = '#141418'; palette.ink = '#f4f1ea'; palette.muted = '#a8a29a'; }
   if (intent.adjust.lighter) { palette.bg = '#faf7f1'; palette.surface = '#ffffff'; palette.ink = '#1c1917'; palette.muted = '#6f675c'; }
@@ -2738,9 +2775,26 @@ function deepSections(spec, L, en, b, ICONS, p) {
     </div></section>
     <section class="reveal" data-lumen-proof="ask-answer-decide"><div class="sec-eyebrow">${en ? 'How it works here' : 'كيف تسير الأمور هنا'}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-    ${[[en?'1 · Ask':'١ · اسأل', en?('Ask about '+(secs[0]||'the details')+' — price, options and timing, in writing.') : ('اسأل عن '+(secs[0]||'التفاصيل')+' — السعر والخيارات والمواعيد بوضوح.')],
-       [en?'2 · See the answer':'٢ · شاهد الإجابة', en?'You receive a clear answer about what is actually available, before any commitment.':'تصلك إجابة واضحة عما هو متاح فعلًا، قبل أي التزام.'],
-       [en?'3 · Decide':'٣ · قرّر', en?('Decide with the full picture, then start with '+(secs[1]||secs[0]||'the first step')+'.') : ('قرّر والصورة كاملة أمامك، ثم ابدأ بـ'+(secs[1]||secs[0]||'الخطوة الأولى')+'.')]]
+    ${(() => { const stepsBySector = en ? {
+        flowers: [['1 · The occasion', 'Tell us who it is for, the occasion and the day.'], ['2 · Colours & price', 'We confirm what is available today, in writing, before you order.'], ['3 · Your bouquet', 'Approve the colours, and the bouquet is prepared for your moment.']],
+        candles: [['1 · The corner', 'Tell us where it will burn: reading, guests, or a quiet evening.'], ['2 · Scent & size', 'We confirm available scents, sizes and price before you order.'], ['3 · Light it', 'Choose, and let the soft light do the rest.']],
+        perfume: [['1 · Your moments', 'Tell us when you wear it and what you love.'], ['2 · Notes & size', 'We walk you through opening, heart and base, and the sizes available.'], ['3 · Your scent', 'Try it on skin first; the real scent appears with time.']],
+        fashion: [['1 · The occasion', 'Tell us the occasion, your size and your colours.'], ['2 · Fabric & price', 'We confirm fabric, cut and price in writing before anything is confirmed.'], ['3 · Your piece', 'Approve the details, and the piece is prepared for your presence.']],
+        coffee: [['1 · Your method', 'Espresso, pour-over or Arabic — tell us how you brew.'], ['2 · Origin & roast', 'We confirm the season origin and roast that fits your cup.'], ['3 · First cup', 'Taste, compare, and choose your daily coffee.']],
+        restaurant: [['1 · The table', 'Tell us the occasion, party size and time.'], ['2 · Menu & price', 'We confirm today\'s menu and prices before you book.'], ['3 · Your evening', 'Arrive, and leave the rest to the kitchen.']],
+      } : {
+        flowers: [['١ · المناسبة', 'قل لنا لمن الورد، وما المناسبة، وأي يوم.'], ['٢ · الألوان والسعر', 'نؤكد لك ما يتوفر اليوم كتابةً، قبل أن تطلب.'], ['٣ · بوكيهك', 'وافق على الألوان، ويُنسَّق البوكيه للحظتك.']],
+        candles: [['١ · الركن', 'قل لنا أين ستُشعلها: قراءة، ضيوف، أو هدوء آخر اليوم.'], ['٢ · الرائحة والحجم', 'نؤكد الروائح والأحجام والسعر قبل أن تطلب.'], ['٣ · أشعلها', 'اختر، واترك للضوء الخافت أن يقول الباقي.']],
+        perfume: [['١ · لحظاتك', 'قل لنا متى تلبسه وما الذي تحبه.'], ['٢ · النوتات والحجم', 'نمرّ معك على الافتتاح والقلب والقاعدة والأحجام المتاحة.'], ['٣ · عطرك', 'جرّبه على بشرتك أولًا؛ العطر الحقيقي يظهر مع الوقت.']],
+        fashion: [['١ · المناسبة', 'حدّثنا عن المناسبة والمقاس والألوان.'], ['٢ · الخامة والسعر', 'نؤكد القماش والقصّة والسعر كتابةً قبل أن يُؤكَّد شيء.'], ['٣ · قطعتك', 'وافقي على التفاصيل، وتُجهَّز القطعة لحضورك.']],
+        coffee: [['١ · طريقتك', 'إسبريسو أو تقطير أو عربي — قل لنا كيف تحضّر قهوتك.'], ['٢ · المحصول والتحميص', 'نؤكد محصول الموسم ودرجة التحميص التي تليق بفنجانك.'], ['٣ · أول فنجان', 'تذوّق، وقارن، واختر قهوتك اليومية.']],
+        restaurant: [['١ · الطاولة', 'أخبرنا بالمناسبة وعدد الضيوف والموعد.'], ['٢ · القائمة والسعر', 'نؤكد قائمة اليوم وأسعارها قبل أن تحجز.'], ['٣ · أمسيتك', 'صِل، واترك الباقي على المطبخ.']],
+      };
+      return stepsBySector[spec.intent?.sector] || stepsBySector[spec.sector] ||
+        [[en?'1 · Ask':'١ · اسأل', en?('Ask about '+(secs[0]||'the details')+' — price, options and timing, in writing.') : ('اسأل عن '+(secs[0]||'التفاصيل')+' — السعر والخيارات والمواعيد بوضوح.')],
+         [en?'2 · See the answer':'٢ · شاهد الإجابة', en?'You receive a clear answer about what is actually available, before any commitment.':'تصلك إجابة واضحة عما هو متاح فعلًا، قبل أي التزام.'],
+         [en?'3 · Decide':'٣ · قرّر', en?('Decide with the full picture, then start with '+(secs[1]||secs[0]||'the first step')+'.') : ('قرّر والصورة كاملة أمامك، ثم ابدأ بـ'+(secs[1]||secs[0]||'الخطوة الأولى')+'.')]];
+    })()
       .map(([h,t])=>`<article style="background:${p.surface};border:1px solid ${p.accent}55;border-radius:22px;padding:28px"><h3 style="font-size:21px;margin-bottom:10px">${esc(h)}</h3><p style="color:${contrastText(p.surface,p.muted)};font-size:18px;line-height:1.9">${esc(t)}</p></article>`).join('')}
     </div></section>
     <section class="reveal" data-lumen-proof="specimen"><div class="sec-eyebrow">${en ? 'Why ' + esc(spec.brand) + '?' : 'لماذا ' + b + '؟'}</div>
@@ -3120,14 +3174,16 @@ function buildOutputHtmlInner(spec, assets = {}) {
         : [[pieceNames[0], 'قصّة هادئة لليوم كله — اسألنا عن المقاس واللون والخامة والسعر', 'السعر عند الطلب'], [pieceNames[1], 'تطريز وانسدال يليقان بالمناسبة — حدّثنا عن المناسبة واسألنا عن المتاح', 'السعر عند الطلب'], [pieceNames[2], 'حضور يليق بالمساء، بالخامة التي تختارها — اسألنا عن الألوان والمقاسات', 'السعر عند الطلب']]);
     const fills = [p.deep, '#3a2a3f', '#24382c'];
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{min-height:88svh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:3vw;padding:3vh 5vw 3vh;
-      background:radial-gradient(54% 78% at 80% 46%,${p.accent}2e,transparent 70%),linear-gradient(180deg,${p.surface},${p.bg} 88%)}
-    [dir=rtl] .hero{background:radial-gradient(54% 78% at 20% 46%,${p.accent}2e,transparent 70%),linear-gradient(180deg,${p.surface},${p.bg} 88%)}
-    h1{font-size:clamp(38px,5.4vw,82px);max-width:12ch;overflow-wrap:break-word;text-wrap:balance;line-height:1.28}.hero-copy{min-width:0}
+    .hero{min-height:92svh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:3vw;padding:3vh 5vw 3vh;
+      background:linear-gradient(90deg,transparent 0 54%,${p.deep} 54% 100%),radial-gradient(54% 78% at 80% 46%,${p.accent}40,transparent 70%),linear-gradient(180deg,${p.surface},${p.bg} 88%)}
+    [dir=rtl] .hero{background:linear-gradient(270deg,transparent 0 54%,${p.deep} 54% 100%),radial-gradient(54% 78% at 20% 46%,${p.accent}40,transparent 70%),linear-gradient(180deg,${p.surface},${p.bg} 88%)}
+    h1{font-size:clamp(38px,4.7vw,72px);max-width:11ch;overflow-wrap:break-word;text-wrap:balance;line-height:1.38}.hero-copy{min-width:0}
+    .hero-mark{width:74px;height:74px;margin-bottom:18px}.hero-mark svg{width:100%;height:100%}
+    .hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.hero-chips span{border:1px solid ${p.accent}77;background:${p.surface}cc;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:800}
     .sub{color:${p.muted};font-size:20px;line-height:1.95;margin:22px 0 32px;max-width:44ch}
     .stage{position:relative;display:grid;place-items:center;min-height:0}.stage::after{content:'';position:absolute;inset:6% 2%;border-radius:50%;background:radial-gradient(50% 50% at 50% 42%,${p.accent}40,transparent 72%);z-index:-1}
-    .stage::before{content:'';position:absolute;width:min(520px,92vw);aspect-ratio:3/4.15;max-height:80svh;border:1px solid ${p.accent}66;border-radius:999px 999px 28px 28px;transform:translate(16px,16px)}
-    .fashion-hero{width:min(520px,92vw);aspect-ratio:3/4.15;max-height:80svh;border-radius:999px 999px 28px 28px}
+    .stage::before{content:'';position:absolute;width:min(560px,92vw);aspect-ratio:3/4.15;max-height:84svh;border:1px solid ${p.accent}66;border-radius:999px 999px 28px 28px;transform:translate(16px,16px)}
+    .fashion-hero{width:min(560px,92vw);aspect-ratio:3/4.15;max-height:84svh;border-radius:999px 999px 28px 28px}
     .fashion-hero{background:linear-gradient(165deg,${p.deep},${p.accent}55);background-size:cover;background-position:50% 12%}.fashion-hero img{object-position:50% 12%}.stage::before{pointer-events:none;z-index:0}.stage .fashion-hero{position:relative;z-index:1}
     .abaya{height:min(76svh,720px);filter:drop-shadow(0 44px 70px rgba(20,14,6,.35));transform-origin:50% 8%;
       animation:fabricSway 7s cubic-bezier(.37,0,.23,1) infinite alternate}
@@ -3148,9 +3204,10 @@ function buildOutputHtmlInner(spec, assets = {}) {
     @keyframes marq{to{transform:translateX(-50%)}}
     @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:4vh}.stage{min-height:0}.abaya{height:56svh}}
     </style></head><body>${nav}
-    <header class="hero"><div class="hero-copy"><div class="eyebrow">${b} ✦ ${esc(spec.sections[0])}</div>
+    <header class="hero"><div class="hero-copy"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><div class="eyebrow">${b} ✦ ${esc(spec.sections[0])}</div>
       <h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
-      <a class="cta" href="#go">${esc(spec.cta)}</a></div>
+      <a class="cta" href="#go">${esc(spec.cta)}</a>
+      <div class="hero-chips">${spec.sections.slice(0, 3).map(x => `<span>${esc(x)}</span>`).join('')}</div></div>
       <div class="stage" data-tilt>${(photos[0] || sectorPhoto)
         ? `<div class="photo-frame fashion-hero"><img class="lumen-photo" decoding="sync" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;opacity:1;display:block" src="${esc(photos[0] || sectorPhoto)}" alt="${b}">${photos[0] ? '' : `<span class="scene-tag">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>`}</div>`
         : abaya(p.deep, p.accent)}</div></header>
@@ -3421,18 +3478,18 @@ function buildOutputHtmlInner(spec, assets = {}) {
 
   const bold = spec.archetype === 'bold-poster';
   return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-  .hero{min-height:min(68svh,680px);display:flex;flex-direction:column;justify-content:center;padding:4vh 6vw;position:relative;overflow:hidden}
-  .hero-photo{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;object-position:18% 50%;filter:contrast(1.14) saturate(1.34) brightness(1.0)}
+  .hero{min-height:min(78svh,760px);display:flex;flex-direction:column;justify-content:center;padding:4vh 6vw;position:relative;overflow:hidden}
+  .hero-photo{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;object-position:18% 50%;filter:contrast(1.18) saturate(1.44) brightness(1.02)}
   [dir=rtl] .hero-photo{object-position:18% 50%}
-  .hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,${p.bg}38 0%,transparent 34%,${p.bg}a6 74%)}
-  [dir=rtl] .hero-veil{background:linear-gradient(-90deg,${p.bg}38 0%,transparent 34%,${p.bg}a6 74%)}
+  .hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,${p.bg}26 0%,transparent 36%,${p.bg}8c 76%)}
+  [dir=rtl] .hero-veil{background:linear-gradient(-90deg,${p.bg}26 0%,transparent 36%,${p.bg}8c 76%)}
   .photo-note{position:absolute;bottom:14px;inset-inline-start:6vw;z-index:4;font-size:12.5px;color:${contrastText(p.bg,p.muted)};background:${p.bg}cc;padding:5px 12px;border-radius:999px}
   .blob{position:absolute;width:56vw;height:56vw;border-radius:50%;background:radial-gradient(circle,${p.accent}55,transparent 65%);
     inset-inline-end:-14vw;top:-14vw;animation:float 9s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(46px) scale(1.08)}}
   h1{font-size:clamp(${bold ? '48px,8vw,104px' : '40px,5.6vw,76px'});max-width:12ch;position:relative}
   .sub{color:${p.muted};font-size:20px;line-height:1.9;margin:22px 0 32px;max-width:46ch;position:relative}
   .hero-copy{position:relative;z-index:3;max-width:min(46vw,560px)}
-  .hero:has(.hero-photo) .hero-copy{background:${p.bg}c2;backdrop-filter:blur(12px);padding:30px 34px;border-radius:26px;border:1px solid ${p.accent}55}
+  .hero:has(.hero-photo) .hero-copy{background:${p.bg}b3;backdrop-filter:blur(12px);padding:30px 34px;border-radius:26px;border:1px solid ${p.accent}55}
   .hero:has(.hero-photo) .hero-copy h1{color:${contrastText(p.bg, p.ink)}}
   @media(max-width:860px){.hero-copy{max-width:100%}.hero-scene{opacity:.34}}
   .hero-scene{position:absolute;inset-inline-end:4vw;top:50%;transform:translateY(-50%);z-index:1}
@@ -3498,7 +3555,10 @@ function buildOutputHtmlInner(spec, assets = {}) {
       'For your next occasion: ' + sec + ' chosen with care, from the first detail to the last.',
       'Tell us the moment behind it, and we shape ' + sec + ' to match.']
     : (sectorCopy[spec.intent?.sector] || sectorCopy[spec.sector] || fallbackCopy);
-    return `<div class="card${i === 1 ? ' card-featured' : ''}">${cardImg ? `<div class="photo-frame" style="aspect-ratio:4/3.6;margin-bottom:18px"><img class="lumen-photo" style="object-position:${crops[0]};transform:${crops[1]}" src="${esc(cardImg)}" alt="${esc(sec)}"></div>` : ICONS[i % ICONS.length]}<h3>${esc(sec)}</h3><p>${esc(copy[i % 3])}</p><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap"><span class="price-tag">${en ? 'Price on request' : 'السعر عند الطلب'}</span><a href="#ask" style="background:${p.accent};color:${p.bg};padding:10px 22px;border-radius:999px;font-weight:800;text-decoration:none">${esc(spec.cta)}</a></div></div>`; }).join('')}</div></section>
+    return `<div class="card${i === 1 ? ' card-featured' : ''}">${cardImg ? `<div class="photo-frame" style="aspect-ratio:4/3.6;margin-bottom:18px"><img class="lumen-photo" style="object-position:${crops[0]};transform:${crops[1]}" src="${esc(cardImg)}" alt="${esc(sec)}"></div>` : ICONS[i % ICONS.length]}<h3>${esc(sec)}</h3><p>${esc(copy[i % 3])}</p><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap"><span class="price-tag">${esc((en
+      ? { flowers: 'By occasion & colours', candles: 'By scent & size', perfume: 'By size', coffee: 'By origin & roast', fashion: 'By fabric & size', restaurant: 'Ask for today\'s menu' }
+      : { flowers: 'حسب المناسبة والألوان', candles: 'حسب الرائحة والحجم', perfume: 'حسب الحجم', coffee: 'حسب المحصول والتحميص', fashion: 'حسب الخامة والمقاس', restaurant: 'اسأل عن قائمة اليوم' }
+      )[spec.intent?.sector] || (en ? 'Price on request' : 'السعر عند الطلب'))}</span><a href="#ask" style="background:${p.accent};color:${p.bg};padding:10px 22px;border-radius:999px;font-weight:800;text-decoration:none">${esc(spec.cta)}</a></div></div>`; }).join('')}</div></section>
   ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
     <p class="sub" style="margin:18px auto 28px">${L.startSub}</p><a class="cta" href="#ask">${L.start}</a></section>
   ${foot}${revealJs}</body></html>`;
@@ -3899,8 +3959,8 @@ const LEGACY_STORE_KEY = 'kova.projects.v1';
 
 const I18N = {
   ar: { tagline: 'هوية وموقع حول اسمك وقطاعك',
-    h1: 'اكتب اسم براندك،<br>واستلم <em>هوية وموقعًا</em><br>حول اسمك وقطاعك',
-    lead: 'جملة واحدة تكفي: اسمك وقطاعك، وLUMEN تبني الهوية والموقع. لم يعجبك؟ نعيد البناء من الأول.',
+    h1: 'اسم براندك،<br>و<em>هوية وموقع</em> حوله',
+    lead: 'جملة واحدة تكفي. لم يعجبك الناتج؟ نعيد البناء من الأول.',
     brandLabel: 'اسم البراند', brandPh: 'مثال: دار',
     sentenceLabel: 'جملة واحدة: ماذا تعمل؟', sentencePh: 'مثال: براند عبايات فخم',
     uploadLabel: 'صور منتجك (اختياري)', uploadTitle: 'اسحب صور منتجك هنا، أو اضغط للاختيار',
@@ -3941,7 +4001,7 @@ const I18N = {
     pf3h: 'تعديل بالكلام', pf3p: 'قل «أغمق وأفخم» فتعيد LUMEN البناء من الأول باتجاه جديد. كل إصدار محفوظ، والمساعد المحلي داخل هذه الصفحة يبني ويعدّل معك.',
     pf4h: 'ملفك تأخذه وتنشره', pf4p: 'ملف HTML واحد كامل بصورك داخله. ارفعه على أي استضافة ثابتة، واربط دومينك، فيصبح موقعك حيًا، بلا احتكار منا.',
     proofHonest: 'بياناتك الحقيقية — بريدك وحسابك وأسعارك — تضيفها أنت في أماكن واضحة؛ LUMEN لا تخترعها عنك.',
-    demo1: 'جرّب حيًا: ورد — زهور', demo2: 'جرّب حيًا: سدرة — عبايات', demo3: 'جرّب حيًا: دار — مطعم', demoWard: 'جرّب حيًا قبل الاشتراك: ورد — زهور', demoQamar: 'جرّب حيًا: قمر — قهوة', demoLamsa: 'جرّب حيًا: لمسة — شموع', contactQ: 'تواصلك الحقيقي (اختياري) — اكتبه مرة ويظهر على بطاقتك وموقعك', contactWaLabel: 'رقم واتساب', contactSiteLabel: 'الموقع أو إنستغرام', footerHonest: 'احكم على الناتج بعينك.', recPlan: 'الأقوى قيمة', feat10: 'إعادة بناء بالكلام، ومساعد داخل الصفحة', feat11: 'إعادة بناء بالكلام لكل براند', feat12: 'صور منتجك داخل موقعك كما ترفعها', feat13: 'إعادة بناء بالكلام لكل برانداتك', proofM1: '8 أصول هوية لكل براند', proofM2: '3 نسخ من الشعار', proofM3: 'ملف HTML واحد تملكه', proofM4: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
+    demo1: 'جرّب حيًا: ورد — زهور', demo2: 'جرّب حيًا: سدرة — عبايات', demo3: 'جرّب حيًا: دار — مطعم', demoWard: 'جرّب حيًا قبل الاشتراك: ورد — زهور', demoQamar: 'جرّب حيًا: قمر — قهوة', demoLamsa: 'جرّب حيًا: لمسة — شموع', contactQ: 'تواصلك الحقيقي (اختياري) — اكتبه مرة ويظهر على بطاقتك وموقعك', contactWaLabel: 'رقم واتساب', contactSiteLabel: 'الموقع أو إنستغرام', footerHonest: 'احكم على الناتج بعينك.', footTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع. لا دفع داخل هذه الصفحة.', pricingTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع — ابنِ واحكم هنا أولًا. لا دفع داخل هذه الصفحة.', recPlan: 'الأقوى قيمة', feat10: 'إعادة بناء بالكلام، ومساعد داخل الصفحة', feat11: 'إعادة بناء بالكلام لكل براند', feat12: 'صور منتجك داخل موقعك كما ترفعها', feat13: 'إعادة بناء بالكلام لكل برانداتك', proofM1: '8 أصول هوية لكل براند', proofM2: '3 نسخ من الشعار', proofM3: 'ملف HTML واحد تملكه', proofM4: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     faqH: 'أسئلة… وإجابات بصدق',
     fq1: 'ما الذي أستلمه بالضبط؟', fa1: 'هوية بصرية للمراجعة والتنزيل — شعار بثلاث نسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال، كل واحدة قابلة للتنزيل — وموقع بهيكل وحركة ومحتوى مبني من اسم براندك وجملة واحدة، في ملف HTML واحد تملكه.',
     fq2: 'كيف يُبنى براندي؟', fa2: 'LUMEN تقرأ معنى اسمك وقصته وقطاعك وإجاباتك، ثم تبني الهوية والموقع حولها: الألوان والخط والعلامة والأقسام والحركة تُختار لبراندك أنت. المطعم ومشغل العبايات والساعة يخرج كلٌّ منها بقصة وشكل وأقسام مختلفة وحركة هادئة — ولو لم يعجبك، تقول ما نغيّره فتعيد البناء من الأول.',
@@ -3958,8 +4018,8 @@ const I18N = {
     gatePass: '✓ بُنيت هويتك وموقعك — نزّلها واحكم بعينك',
     gateFail: () => 'يحتاج جولة أخرى قبل أن يليق بك — جرّب اتجاهًا جديدًا' },
   en: { tagline: 'An identity and website around your name',
-    h1: 'Write your brand name,<br>get an <em>identity and website</em> only for&nbsp;you',
-    lead: 'One sentence is enough: your name and sector, and LUMEN builds the identity and website. Dislike it? We rebuild from scratch.',
+    h1: 'Your brand name,<br>an <em>identity &amp; website</em> around it',
+    lead: 'One sentence is enough. Dislike the result? We rebuild from scratch.',
     brandLabel: 'Brand name', brandPh: 'Your brand name',
     sentenceLabel: 'One sentence: what do you do?', sentencePh: 'e.g. a luxury abaya brand',
     uploadLabel: 'Your product photos (optional)', uploadTitle: 'Drop your product photos here, or tap to choose',
@@ -4000,7 +4060,7 @@ const I18N = {
     pf3h: 'Edit by talking', pf3p: 'Say \u201Cdarker and more luxurious\u201D and LUMEN rebuilds from scratch in a new direction. Every version is saved, and the local assistant inside this page can build and edit with you.',
     pf4h: 'Yours to take and publish', pf4p: 'One complete HTML file with your photos inside it. Upload it to any static host, connect your domain, and you are live — no lock-in to us.',
     proofHonest: 'Your real data — email, handle, prices — is added by you in clear places; LUMEN never invents it for you.',
-    demo1: 'Try live: Ward — flowers', demo2: 'Try live: Sidra — abayas', demo3: 'Try live: Dar — restaurant', demoWard: 'Try live before you subscribe: Ward — flowers', demoQamar: 'Try live: Qamar — coffee', demoLamsa: 'Try live: Lamsa — candles', contactQ: 'Your real contact (optional) — write it once, it appears on your card and website', contactWaLabel: 'WhatsApp number', contactSiteLabel: 'Website or Instagram', footerHonest: 'Judge the output with your own eye.', recPlan: 'Best value', feat10: 'Rebuilds by talking, assistant inside the page', feat11: 'Rebuilds by talking for every brand', feat12: 'Your product photos inside your site, as you upload them', feat13: 'Rebuilds by talking for all your brands', proofM1: '8 identity assets per brand', proofM2: '3 logo variants', proofM3: '1 HTML file you own', proofM4: 'Up to 12 saved versions per project',
+    demo1: 'Try live: Ward — flowers', demo2: 'Try live: Sidra — abayas', demo3: 'Try live: Dar — restaurant', demoWard: 'Try live before you subscribe: Ward — flowers', demoQamar: 'Try live: Qamar — coffee', demoLamsa: 'Try live: Lamsa — candles', contactQ: 'Your real contact (optional) — write it once, it appears on your card and website', contactWaLabel: 'WhatsApp number', contactSiteLabel: 'Website or Instagram', footerHonest: 'Judge the output with your own eye.', footTerms: 'Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.', pricingTerms: 'Subscription is arranged on WhatsApp before any payment — build and judge here first. No payment is taken on this page.', recPlan: 'Best value', feat10: 'Rebuilds by talking, assistant inside the page', feat11: 'Rebuilds by talking for every brand', feat12: 'Your product photos inside your site, as you upload them', feat13: 'Rebuilds by talking for all your brands', proofM1: '8 identity assets per brand', proofM2: '3 logo variants', proofM3: '1 HTML file you own', proofM4: 'Up to 12 saved versions per project',
     faqH: 'Questions, answered honestly',
     fq1: 'What exactly do I receive?', fa1: 'A complete visual identity — logo in three variants, profile picture, banner, social post, story and business card, each downloadable — plus a website with structure, motion and content built from your brand name and one sentence, delivered as one HTML file you own.',
     fq2: 'How is my brand built?', fa2: 'LUMEN reads the meaning and story of your name, your sector and your answers, then builds the identity and website around them: colours, type, mark, sections and motion are chosen for your brand. A restaurant, an abaya atelier and a watch each come out with a different story, shape and sections, with calm motion — and if you dislike the result, you say what to change and it rebuilds from scratch.',
@@ -4904,8 +4964,8 @@ function recordVersion() {
 
     const grew = n > beforeCount;
     toast.textContent = state.lang === 'ar'
-      ? (grew ? `✓ حُفظ إصدار جديد من «${project.brand}» — إصدار ${n} / ${n}` : `✓ هذا الإصدار من «${project.brand}» محفوظ أصلًا — إصدار ${n} / ${n}`)
-      : (grew ? `✓ New version of “${project.brand}” saved — version ${n} / ${n}` : `✓ This version of “${project.brand}” was already saved — version ${n} / ${n}`);
+      ? (grew ? `✓ حُفظ إصدار جديد من «${project.brand}»` : `✓ هذا الإصدار من «${project.brand}» محفوظ أصلًا`)
+      : (grew ? `✓ New version of “${project.brand}” saved` : `✓ This version of “${project.brand}” was already saved`);
     toast.classList.add('show'); clearTimeout(toast._t);
     toast._t = setTimeout(() => toast.classList.remove('show'), 2600); }
   (window.requestIdleCallback || (fn => setTimeout(fn, 50)))(() => saveProjects());
@@ -5052,7 +5112,7 @@ applyLang();
   const heroEl = document.querySelector('.hero');
   if (heroEl && (photos.__sidra || photos.__noor))
     heroEl.style.setProperty('--hero-photo', `url(${photos.__sidra || photos.__noor})`);
-  const demoPhoto = { 'ورد': photos.flowers, 'سدرة': photos.fashion, 'دار': photos.restaurant, 'قمر': photos.coffee, 'لمسة': photos.__noor };
+  const demoPhoto = { 'ورد': photos.flowers, 'سدرة': photos.fashion, 'دار': photos.restaurant, 'قمر': photos.coffee, 'لمسة': photos.candles };
   document.querySelectorAll('[data-demo]').forEach(btn => {
     const src = demoPhoto[String(btn.dataset.demo || '').split('|')[0]];
     if (src) btn.style.backgroundImage = `linear-gradient(180deg,rgba(23,17,6,.05),rgba(23,17,6,.78)),url(${src})`;
