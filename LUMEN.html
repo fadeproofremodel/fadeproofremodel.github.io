@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night111">
+<meta name="lumen-build" content="2026-12-30-lumen-night112">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1563,6 +1563,18 @@ iframe#output{height:min(88svh,940px)}
 .plan li{line-height:1.9}
 @media(max-width:760px){header{width:100%;margin:0;padding-inline:14px}html{scroll-padding-top:132px}section[id]{scroll-margin-top:132px}.result{scroll-margin-top:132px}}
 </style>
+<style>
+.result>.version-toast{position:fixed;top:auto!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;inset-inline-start:20px!important;inset-inline-end:auto!important;margin-inline:0!important;max-width:min(360px,calc(100vw - 120px));pointer-events:none;z-index:90}
+.ai-fab{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;inset-inline-end:18px!important;z-index:95}
+.ai-panel{z-index:96;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+header{position:sticky;top:0;z-index:60;background:#241a0d;box-shadow:0 10px 34px rgba(23,17,6,.35)}
+.frame-wrap:fullscreen,.frame-wrap.solo{width:100vw;height:100dvh;background:#171106}
+.frame-wrap:fullscreen iframe#output,.frame-wrap.solo iframe#output{width:100%;height:100dvh}
+.ai-photo-btn{display:block;width:100%;margin-top:10px;padding:11px 16px;border-radius:999px;border:1.5px solid rgba(232,200,126,.7);background:rgba(232,200,126,.12);color:inherit;font:inherit;font-weight:800;cursor:pointer}
+.ai-photo-btn:hover{background:rgba(232,200,126,.24)}
+.ai-photo-btn[disabled]{opacity:.55;cursor:wait}
+.ai-photo-out{display:block;margin-top:8px;font-size:14.5px;line-height:1.75;font-weight:700}
+</style>
 </head>
 <body>
 <header>
@@ -1600,6 +1612,8 @@ iframe#output{height:min(88svh,940px)}
       </div>
       <input type="file" id="photoInput" accept="image/*" multiple hidden>
       <div class="thumbs" id="photoThumbs"></div>
+      <button type="button" id="aiPhotoBtn" class="ai-photo-btn" data-i18n="aiPhotoBtn">حلّل صورة منتجك محليًا (ذكاء على جهازك، تحميل ~10MB مرة واحدة)</button>
+      <output id="aiPhotoOut" class="ai-photo-out" aria-live="polite"></output>
       <details class="contact-q"><summary data-i18n="contactQ">Your real contact (optional)</summary><small class="contact-hint" data-i18n="contactHint">Write it once — it appears on your card and website.</small>
         <label for="contactWa" data-i18n="contactWaLabel">WhatsApp number</label>
         <input type="text" id="contactWa" inputmode="tel" placeholder="+20 1xx xxx xxxx" autocomplete="off">
@@ -1734,7 +1748,7 @@ iframe#output{height:min(88svh,940px)}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night111</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night112</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -2311,6 +2325,81 @@ const SECTION_FLOWS = [
 ];
 const HERO_VARIANTS = ['split-scene', 'center-stage', 'editorial-offset', 'fullbleed-type'];
 const CARD_STYLES = ['arch-cards', 'sharp-editorial', 'soft-layered', 'outline-index'];
+
+
+const ARCHETYPES_V2 = {
+  'organic-bloom':   { nav:'floating-capsule', hero:'offset-organic', flow:1, cards:'blob-arch',     icons:'petal-line',  fonts:['El Messiri','Fraunces','Tajawal'],        motion:'drift',        buttons:'pill',      scene:'petals' },
+  'editorial-magazine':{ nav:'masthead-bar',   hero:'masthead',       flow:2, cards:'sharp-index',   icons:'thread-line', fonts:['Amiri','Bodoni Moda','IBM Plex Sans Arabic'], motion:'reveal-lines', buttons:'underline', scene:'fabric' },
+  'hearth-editorial':{ nav:'warm-bar',         hero:'table-scene',    flow:0, cards:'menu-rows',     icons:'flame-line',  fonts:['Markazi Text','EB Garamond','Almarai'],   motion:'steam-rise',   buttons:'soft-rect', scene:'plate' },
+  'cinematic-night': { nav:'minimal-ghost',    hero:'fullbleed-night',flow:4, cards:'glass-dark',    icons:'moon-line',   fonts:['Noto Kufi Arabic','Cormorant Garamond','Mada'], motion:'slow-orbit', buttons:'ghost-pill', scene:'cup' },
+  'quiet-luxury':    { nav:'hairline-center',  hero:'center-stage',   flow:3, cards:'hairline',      icons:'droplet-line',fonts:['Noto Naskh Arabic','Italiana','Tajawal'],  motion:'mist',         buttons:'hairline',  scene:'bottle' },
+  'swiss-minimal':   { nav:'grid-bar',         hero:'grid-type',      flow:5, cards:'grid-cells',    icons:'gear-line',   fonts:['Alexandria','Archivo','IBM Plex Sans Arabic'], motion:'precise',   buttons:'sharp',     scene:'gears' },
+  'bold-poster':     { nav:'block-bar',        hero:'mega-type',      flow:2, cards:'sticker',       icons:'burst-line',  fonts:['Cairo','Anton','Cairo'],                   motion:'kinetic',      buttons:'block',     scene:'knot' },
+  'masonry-gallery': { nav:'side-rail',        hero:'gallery-offset', flow:1, cards:'masonry',       icons:'frame-line',  fonts:['Lemonada','Playfair Display','Almarai'],    motion:'stagger',      buttons:'chip',      scene:'arch' },
+};
+
+const ARCHETYPE_FONT_POOLS = {
+  'organic-bloom': { ar: ['El Messiri','Lemonada','Amiri','Noto Naskh Arabic','Markazi Text','Noto Kufi Arabic','Cairo','Alexandria'],
+    en: ['Fraunces','Playfair Display','Cormorant Garamond','EB Garamond','Italiana','Marcellus','Manrope','Outfit'], body: 'Tajawal' },
+  'editorial-magazine': { ar: ['Amiri','El Messiri','Noto Naskh Arabic','Markazi Text','Lemonada','Noto Kufi Arabic','Cairo','Alexandria'],
+    en: ['Bodoni Moda','Playfair Display','EB Garamond','Cormorant Garamond','Fraunces','Marcellus','Manrope','Outfit'], body: 'IBM Plex Sans Arabic' },
+  'hearth-editorial': { ar: ['Markazi Text','Amiri','El Messiri','Noto Naskh Arabic','Noto Kufi Arabic','Lemonada','Cairo','Alexandria'],
+    en: ['EB Garamond','Cormorant Garamond','Fraunces','Playfair Display','Marcellus','Italiana','Manrope','Outfit'], body: 'Almarai' },
+  'cinematic-night': { ar: ['Noto Kufi Arabic','Alexandria','El Messiri','Cairo','Amiri','Lemonada','Almarai','IBM Plex Sans Arabic'],
+    en: ['Cormorant Garamond','Sora','Italiana','Space Grotesk','Marcellus','Fraunces','Manrope','Outfit'], body: 'Mada' },
+  'quiet-luxury': { ar: ['Noto Naskh Arabic','Amiri','El Messiri','Markazi Text','Noto Kufi Arabic','Lemonada','Cairo','Alexandria'],
+    en: ['Italiana','Cormorant Garamond','Bodoni Moda','Marcellus','EB Garamond','Fraunces','Manrope','Outfit'], body: 'Tajawal' },
+  'swiss-minimal': { ar: ['Alexandria','Cairo','Noto Kufi Arabic','Readex Pro','Mada','Tajawal','Almarai','IBM Plex Sans Arabic'],
+    en: ['Archivo','Space Grotesk','Inter','Sora','Manrope','Outfit','DM Sans','Work Sans'], body: 'IBM Plex Sans Arabic' },
+  'bold-poster': { ar: ['Cairo','Alexandria','Noto Kufi Arabic','Readex Pro','Mada','Tajawal','Almarai','IBM Plex Sans Arabic'],
+    en: ['Anton','Archivo Black','Bebas Neue','Archivo','Space Grotesk','Sora','Manrope','Outfit'], body: 'Cairo' },
+  'masonry-gallery': { ar: ['Lemonada','El Messiri','Amiri','Markazi Text','Noto Naskh Arabic','Noto Kufi Arabic','Cairo','Alexandria'],
+    en: ['Playfair Display','Fraunces','EB Garamond','Cormorant Garamond','Marcellus','Italiana','Manrope','Outfit'], body: 'Almarai' },
+};
+
+const SECTOR_ARCHETYPE_V2 = {
+  flowers:'organic-bloom', fashion:'editorial-magazine', restaurant:'hearth-editorial',
+  coffee:'cinematic-night', perfume:'quiet-luxury', watch:'swiss-minimal',
+  jewelry:'quiet-luxury', beauty:'organic-bloom', clinic:'swiss-minimal',
+  saas:'swiss-minimal', store:'bold-poster', agency:'bold-poster', candles:'cinematic-night',
+  tea:'hearth-editorial', crafts:'masonry-gallery', photography:'masonry-gallery',
+  hospitality:'quiet-luxury', sweets:'organic-bloom', grocery:'bold-poster',
+  furniture:'masonry-gallery', architecture:'swiss-minimal', law:'editorial-magazine',
+  fitness:'bold-poster', kids:'organic-bloom', travel:'masonry-gallery',
+  realestate:'editorial-magazine', finance:'swiss-minimal', logistics:'swiss-minimal',
+  electronics:'cinematic-night', cars:'cinematic-night', education:'editorial-magazine',
+  cleaning:'organic-bloom', energy:'swiss-minimal', pets:'organic-bloom', brand:'masonry-gallery',
+};
+const SECTOR_SCENE_3D = {
+  perfume:'bottle', flowers:'petals', fashion:'fabric', restaurant:'plate', coffee:'cup',
+  watch:'gears', candles:'flame', jewelry:'gem', beauty:'droplet', clinic:'orb',
+  saas:'cubes', store:'box', agency:'knot', tea:'cup', crafts:'vase',
+  photography:'arch', hospitality:'arch', sweets:'orb', grocery:'box',
+  furniture:'arch', architecture:'cubes', law:'arch', fitness:'knot', kids:'orb',
+  travel:'arch', realestate:'cubes', finance:'cubes', logistics:'box',
+  electronics:'device', cars:'knot', education:'arch', cleaning:'droplet',
+  energy:'orb', pets:'orb', brand:'knot',
+};
+function pickArchetypeV2(intent, root, round = 0, seed = 0) {
+  const keys = Object.keys(ARCHETYPES_V2);
+  let base = SECTOR_ARCHETYPE_V2[intent.sector] || 'masonry-gallery';
+  if (intent.feeling === 'bold' && !['watch','perfume'].includes(intent.sector)) base = 'bold-poster';
+  if (intent.feeling === 'luxury' && ['brand','store'].includes(intent.sector)) base = 'quiet-luxury';
+  if (root === 'قمر' && intent.sector === 'coffee') base = 'cinematic-night';
+  if (root === 'خيط' && intent.sector === 'fashion') base = 'editorial-magazine';
+  const idx = (keys.indexOf(base) + Math.abs(Math.trunc(round) || 0)) % keys.length;
+  return keys[idx];
+}
+function fingerprintOf(spec) {
+  const a = ARCHETYPES_V2[spec.archetypeV2] || ARCHETYPES_V2['masonry-gallery'];
+  return { archetype: spec.archetypeV2, nav: a.nav, hero: a.hero,
+    flow: 'flow-' + a.flow, cards: a.cards, icons: a.icons,
+    fonts: a.fonts[0] + '+' + a.fonts[1], motion: a.motion,
+    buttons: a.buttons, scene: spec.scene3d || a.scene };
+}
+function fingerprintDistance(f1, f2) {
+  return Object.keys(f1).filter(k => f1[k] !== f2[k]).length;
+}
 
 const COPY = {
   watch: { headline: ['الوقت، كما يُرى من الداخل', 'حركة تنفتح أمامك', 'ثوانٍ تحمل توقيعك'],
@@ -2914,6 +3003,14 @@ function buildSpec(input = {}) {
   if (intent.adjust.sans) { enFont = SANS_EN[(seed + round) % SANS_EN.length]; arFont = SANS_AR[(divHash + round) % SANS_AR.length]; }
   const layouts = SECTOR_LAYOUTS[intent.sector] || LAYOUTS[intent.archetype];
   let layout = layouts[((divHash >>> 11) + round * 2) % layouts.length];
+  const archetypeV2 = pickArchetypeV2(intent, storyEarly.root, round, seed);
+  const archV2 = ARCHETYPES_V2[archetypeV2];
+  const scene3d = SECTOR_SCENE_3D[intent.sector] || archV2.scene;
+  const fontPool = ARCHETYPE_FONT_POOLS[archetypeV2];
+  if (!intent.adjust.serif && !intent.adjust.sans) {
+    arFont = fontPool.ar[((seed >>> 0) + round * 3) % fontPool.ar.length];
+    enFont = fontPool.en[((seed >>> 0) + round * 7) % fontPool.en.length];
+  }
   const detected = detectLang(`${brand} ${input.sentence || ''}`);
   const lang = (input.langChoice === 'ar' || input.langChoice === 'en') ? input.langChoice
     : detected || (input.lang === 'en' ? 'en' : 'ar');
@@ -2989,7 +3086,7 @@ function buildSpec(input = {}) {
     direction: aiDirection(intent.archetype, seed, round), ai: aiIntentConfidence(input), archetype: intent.archetype, sector: intent.sector, layout,
     palette, fonts: { ar: arFont, en: enFont,
       display: (lang === 'en' ? enFont : arFont),
-      body: (lang === 'en' ? 'Manrope' : 'IBM Plex Sans Arabic') },
+      body: (lang === 'en' ? 'Manrope' : fontPool.body) },
     logo: { shape: story.known ? 'name-' + story.root : logoShapes[intent.archetype], initial: brand.replace(/^(ال)/, '').charAt(0).toUpperCase() },
     headline, sub, story, answers: intent.answers,
     cta: intent.sector === 'restaurant' && !/توصيل|طلبات|delivery|takeaway/.test(String(input.sentence || '')) ? copyAdj.cta
@@ -3004,7 +3101,7 @@ function buildSpec(input = {}) {
       : copyAdj.sections,
 
     structure: (() => { const h = hashSeed(`${brand}|${intent.sector}|${story.root || ''}`);
-      const fi = (h + round) % SECTION_FLOWS.length;
+      const fi = (ARCHETYPES_V2[archetypeV2].flow + round) % SECTION_FLOWS.length;
       return { flow: SECTION_FLOWS[fi], flowIndex: fi,
         hero: HERO_VARIANTS[((h >>> 4) + round) % HERO_VARIANTS.length],
         cards: CARD_STYLES[((h >>> 8) + round) % CARD_STYLES.length] }; })(),
@@ -3032,6 +3129,8 @@ function buildSpec(input = {}) {
     diversity: { paletteId: palette.id, paletteIndex,
       fontPairId: `${arFont} + ${enFont}`, layoutId: layout,
       root: story.root || null, sector: intent.sector },
+    archetypeV2, scene3d,
+    fingerprint: fingerprintOf({ archetypeV2, scene3d }),
     simpler: intent.adjust.simpler, bolder: intent.adjust.bolder,
     photoCount: Array.isArray(input.photos) ? input.photos.length : Number(input.photoCount || 0),
   };
@@ -3671,7 +3770,7 @@ function deepSections(spec, L, en, b, ICONS, p) {
     </div></section>
     <section class="reveal" data-lumen-proof="specimen"><div class="sec-eyebrow">${en ? 'Why ' + esc(spec.brand) + '?' : 'لماذا ' + b + '؟'}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:stretch">
-      ${whyCards.map(([h, t]) => `<article style="background:${p.surface};border:1px solid ${p.accent}55;border-radius:22px;padding:28px"><h3 style="font-size:21px;margin-bottom:10px">${esc(h)}</h3><p style="color:${contrastText(p.surface, p.muted)};font-size:17.5px;line-height:1.9">${esc(t)}</p></article>`).join('')}
+      ${whyCards.map(([h, t], i) => `<article style="background:linear-gradient(165deg,${p.surface},${p.accent}1f);border:1px solid ${p.accent}66;border-radius:22px;padding:28px">${ICONS[i % ICONS.length]}<h3 style="font-size:21px;margin-bottom:10px">${esc(h)}</h3><p style="color:${contrastText(p.surface, p.muted)};font-size:17.5px;line-height:1.9">${esc(t)}</p></article>`).join('')}
     </div></section>
     <section class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start">
     <div><div class="sec-eyebrow">${esc(secs[1] || T.faq)}</div><h2 style="font-size:clamp(32px,4.6vw,56px);line-height:1.25">${esc(T.craft)}</h2>
@@ -3695,7 +3794,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       watchHint: 'Click the watch to open its heart', watchHintClose: 'Click again to close it', watchStory: 'Click to see the movement inside, and ask us for the real specifications before you reserve.',
       watchSpecs: ['a movement you watch open', 'details confirmed with you directly', 'ask us about materials and specs', 'reserving, explained step by step'],
       reserveSub: 'Ask us about availability and details, and how reserving works.', reserveNow: 'Ask us',
-      fresh: 'a table with a story', storyP: 'Here is the place for the house story, in its owners’ own words, added as they are.',
+      fresh: 'a table with a story', storyP: 'A house built around its table — ask us what is cooking today and book the evening that suits you.',
       since: 'our story', hours: 'Tell us the time and we confirm the details with you directly.', bookNow: 'Book now',
       kpis: ['your numbers, seen clearly', 'repetitive work, ask about it', 'your team, who sees what'],
       cards: [['Your numbers', 'Ask us to show you how your numbers would look inside.'], ['Your repetitive work', 'Tell us what slows you, and ask what the tool can take on.'], ['Your team', 'Ask who would see what, before you start.']],
@@ -3707,7 +3806,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       watchHint: 'انقر على الساعة لتنفتح على قلبها', watchHintClose: 'انقر مرة أخرى لإغلاقها', watchStory: 'انقر لترى الحركة من الداخل، واسألنا عن المواصفات الحقيقية قبل الحجز.',
       watchSpecs: ['حركة تراها تنفتح أمامك', 'تفاصيل تُؤكَّد معك مباشرة', 'اسألنا عن الخامة والمواصفات', 'الحجز يُشرح خطوة بخطوة'],
       reserveSub: 'اسألنا عن التوفر والتفاصيل، وكيف يتم الحجز.', reserveNow: 'اسألنا',
-      fresh: 'مائدة لها حكاية', storyP: 'هنا مكان حكاية الدار بكلمات أصحابها، تُضاف كما هي.',
+      fresh: 'مائدة لها حكاية', storyP: 'دار تُبنى حول مائدتها — اسألنا عما يُطبخ اليوم واحجز الأمسيّة التي تليق بك.',
       since: 'حكايتنا', hours: 'أخبرنا بالموعد وسنؤكد لك التفاصيل مباشرة.', bookNow: 'احجز الآن',
       kpis: ['أرقامك تراها بوضوح', 'عملك المتكرر، اسأل عنه', 'فريقك، من يرى ماذا'],
       cards: [['أرقامك', 'اسألنا أن نريك كيف تبدو أرقامك داخل الأداة.'], ['عملك المتكرر', 'أخبرنا بما يبطئك، واسألنا عما تستطيع الأداة أن تتولاه.'], ['فريقك', 'اسألنا عمن سيرى ماذا، قبل أن تبدأ.']],
@@ -4107,17 +4206,17 @@ function buildOutputHtmlInner(spec, assets = {}) {
   if (spec.archetype === 'warm-editorial') {
 
     const menuBySector = en ? {
-        coffee: [['Seasonal origin', 'ask what is on the bar now'], ['Roast level', 'light, medium or dark — ask us'], ['Your brew method', 'pour-over, espresso, or your way'], ['Your origins here', 'your real beans, in your words']],
-        tea: [['The welcome', 'tell us about your occasion and guests'], ['The teas', 'ask which teas are poured today'], ['The pouring', 'how each cup is served, step by step'], ['Your teas here', 'your real teas, in your words']],
-        crafts: [['The pieces', 'ask what came off the wheel today'], ['Clay & glaze', 'what each piece is made of'], ['Made for you', 'a piece shaped for your corner'], ['Your pieces here', 'your real work, in your words']],
+        coffee: [['Seasonal origin', 'ask what is on the bar now'], ['Roast level', 'light, medium or dark — ask us'], ['Your brew method', 'pour-over, espresso, or your way'], ['An origin you choose', 'ask what arrived this season and how it is roasted']],
+        tea: [['The welcome', 'tell us about your occasion and guests'], ['The teas', 'ask which teas are poured today'], ['The pouring', 'how each cup is served, step by step'], ['Tea poured slowly', 'ask which teas are served today']],
+        crafts: [['The pieces', 'ask what came off the wheel today'], ['Clay & glaze', 'what each piece is made of'], ['Made for you', 'a piece shaped for your corner'], ['A piece with a maker\'s hand', 'ask what came off the wheel this week']],
       } : {
-        coffee: [['محصول الموسم', 'اسألنا عما يُقدَّم الآن'], ['درجة التحميص', 'فاتح، وسط، أو غامق — اسألنا'], ['طريقة تحضيرك', 'مقطّرة، إسبريسو، أو على ذوقك'], ['محاصيلك هنا', 'حبوبك الحقيقية بكلماتك']],
-        tea: [['الاستقبال', 'أخبرنا عن مناسبتك وضيوفك'], ['أصناف الشاي', 'اسألنا عما يُسكب اليوم'], ['طقوس التقديم', 'كيف يصل الكوب إليك خطوة بخطوة'], ['شايك هنا', 'أصنافك الحقيقية بكلماتك']],
-        crafts: [['القطع', 'اسألنا عما خرج من العجلة اليوم'], ['الطين والطلاء', 'ممَّ صُنعت كل قطعة'], ['قطعة خاصة', 'تُشكَّل لركنك أنت'], ['قطعك هنا', 'شغلك الحقيقي بكلماتك']],
+        coffee: [['محصول الموسم', 'اسألنا عما يُقدَّم الآن'], ['درجة التحميص', 'فاتح، وسط، أو غامق — اسألنا'], ['طريقة تحضيرك', 'مقطّرة، إسبريسو، أو على ذوقك'], ['محصول تختاره بنفسك', 'اسألنا عما يصلك هذا الموسم وكيف يُحمَّص']],
+        tea: [['الاستقبال', 'أخبرنا عن مناسبتك وضيوفك'], ['أصناف الشاي', 'اسألنا عما يُسكب اليوم'], ['طقوس التقديم', 'كيف يصل الكوب إليك خطوة بخطوة'], ['شاي يُسكب على مهل', 'اسألنا عن أصناف اليوم وطريقة تقديمها']],
+        crafts: [['القطع', 'اسألنا عما خرج من العجلة اليوم'], ['الطين والطلاء', 'ممَّ صُنعت كل قطعة'], ['قطعة خاصة', 'تُشكَّل لركنك أنت'], ['قطعة تحمل يد صانعها', 'اسألنا عما خرج من العجلة هذا الأسبوع']],
       };
     const menu = menuBySector[spec.intent.sector] || (en
-      ? [['The welcome', 'tell us about your occasion'], ['The house story', 'why this kitchen exists'], ['The occasion', 'tell us what you are celebrating'], ['Your menu here', 'your real dishes, in your words']]
-      : [['الاستقبال', 'أخبرنا عن مناسبتك'], ['حكاية الدار', 'لماذا وُجد هذا المطبخ'], ['المناسبة', 'أخبرنا بما تحتفل به'], ['قائمتك هنا', 'أطباقك الحقيقية بكلماتك']]);
+      ? [['The welcome', 'tell us about your occasion'], ['The house story', 'why this kitchen exists'], ['The occasion', 'tell us what you are celebrating'], ['Today\'s menu', 'ask about today\'s dishes and prices before you book']]
+      : [['الاستقبال', 'أخبرنا عن مناسبتك'], ['حكاية الدار', 'لماذا وُجد هذا المطبخ'], ['المناسبة', 'أخبرنا بما تحتفل به'], ['قائمة اليوم', 'اسألنا عن أطباق اليوم وأسعارها قبل أن تحجز']]);
     const heroImg = photos[0] || sectorPhoto || null, storyImg = photos[1] || photos[0] || sectorPhoto || null;
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title><meta name="description" content="${b} — ${en ? 'Ask about what is available before you decide.' : 'اسأل عما هو متاح قبل أن تقرر.'}">${fontLink}<style>${base}
     .hero{min-height:96svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:6vh 3.5vw 8vh;
@@ -4181,7 +4280,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     <section class="reveal"><div class="menu"><h1 style="font-size:44px;margin-bottom:12px">${esc(spec.sections[0])}</h1>
       <p class="menu-intro">${esc(spec.sub)}</p><div class="menu-grid">
       ${menu.map(([n, pr]) => `<div class="row"><span>${n}</span><b>${pr}</b></div>`).join('')}</div></div></section>
-    <section class="story reveal"><p>${spec.intent.sector === 'coffee' ? (en ? 'Here is the place for your origin story — where the bean grew, and how you roast it, in your own words.' : 'هنا مكان حكاية محصولك: أين نبتت الحبة، وكيف تحمّصها، بكلماتك أنت.') : spec.intent.sector === 'tea' ? (en ? 'Here is the place for your tea story — where the leaf comes from, and how the majlis welcomes, in your own words.' : 'هنا مكان حكاية شايك: من أين تأتي الورقة، وكيف يستقبل المجلس ضيوفه، بكلماتك أنت.') : spec.intent.sector === 'crafts' ? (en ? 'Here is the place for your workshop story — the clay, the wheel, and the hands behind each piece, in your own words.' : 'هنا مكان حكاية ورشتك: الطين والعجلة واليد خلف كل قطعة، بكلماتك أنت.') : L.storyP}</p>
+    <section class="story reveal"><p>${spec.intent.sector === 'coffee' ? (en ? 'From the farm to your cup: ask us where this season\'s bean grew and how it is roasted.' : 'من المزرعة إلى فنجانك: اسألنا أين نبتت حبة هذا الموسم وكيف تُحمَّص.') : spec.intent.sector === 'tea' ? (en ? 'From the leaf to the majlis: ask us where today\'s tea comes from and how it is poured.' : 'من الورقة إلى المجلس: اسألنا من أين يأتي شاي اليوم وكيف يُسكب لضيوفك.') : spec.intent.sector === 'crafts' ? (en ? 'Clay, wheel and hands: ask us what is being shaped in the workshop this week.' : 'طين وعجلة وأيدٍ تصنع: اسألنا عما يُشكَّل في الورشة هذا الأسبوع.') : L.storyP}</p>
       <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r2"></span><span class="scene-word" style="position:relative;order:2;font-size:clamp(40px,6vw,72px)">${b}</span><svg viewBox="0 0 200 200" style="width:46%;height:auto;order:1" aria-hidden="true">${markSvg(spec, '#fffaf0', p.accent)}</svg><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span></div></div>`}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
     ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><div class="hero-mark" style="margin:0 auto 16px" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><h1>${spec.intent.sector === 'coffee' ? (en ? 'Your cup is waiting' : 'فنجانك في انتظارك') : spec.intent.sector === 'tea' ? (en ? 'Your cup is waiting' : 'كوبك في انتظارك') : spec.intent.sector === 'crafts' ? (en ? 'Your piece is waiting' : 'قطعتك في انتظارك') : spec.intent.sector === 'restaurant' ? (en ? 'Your table is waiting' : 'طاولتك في انتظارك') : (en ? 'One question is enough to start' : 'سؤال واحد يكفي لتبدأ')}</h1>
       <p class="sub" style="margin:18px auto 28px">${L.hours}</p><a class="cta" href="#ask">${en ? 'Ask us' : 'اسألنا'}</a></section>
@@ -4265,10 +4364,10 @@ function buildOutputHtmlInner(spec, assets = {}) {
             en ? 'Illustrative photo — replaced by yours' : 'صورة توضيحية — تُستبدل بصورك', src,
             ['object-position:18% 38%', namePhoto ? 'object-position:64% 50%' : 'object-position:50% 42%','object-position:50% 42%;filter:contrast(1.14) saturate(1.24) brightness(1.02)'][i]])
         : (en
-        ? [['Your products here', 'Add your real product photos', ''],
+        ? [['Chosen for you', 'Ask what is available today', ''],
            ['Your product names', 'Written as you name them, nothing invented', ''],
            ['Ask us', 'Ask what is available before you order', '']]
-        : [[women ? 'منتجاتك هنا' : 'منتجاتك هنا', women ? 'أضيفي صور منتجاتك الحقيقية' : 'أضف صور منتجاتك الحقيقية', ''],
+        : [[women ? 'مختار لكِ' : 'مختار لك', women ? 'اسألي عما هو متاح اليوم' : 'اسأل عما هو متاح اليوم', ''],
            ['أسماء منتجاتك', 'تُكتب كما تسمّيها أنت، بلا اختراع', ''],
            ['قبل الطلب', women ? 'راجعي التفاصيل قبل أن تطلبي' : 'راجع التفاصيل قبل أن تطلب', '']]));
     const particles = Array.from({ length: 26 }, (_, i) => {
@@ -4277,12 +4376,12 @@ function buildOutputHtmlInner(spec, assets = {}) {
       return `<i style="left:${left}%;top:${top}%;animation-delay:${(i % 9) * 0.7}s;animation-duration:${7 + (i % 6)}s"></i>`;
     }).join('');
     const T = en ? { eyebrow: 'MAISON DE PARFUM', notesH: 'The story',
-        collH: hasUserPhotos ? 'From the products of ' + spec.brand : (perfumeSet.length ? 'The collection, in pictures' : 'Your products here'),
+        collH: hasUserPhotos ? 'From the products of ' + spec.brand : (perfumeSet.length ? 'The collection, in pictures' : 'Chosen for the season'),
         ritualH: 'Ask us', ritualP: 'Ask us which scent fits you, and know its name and every detail in writing before you order.',
         sizes: 'Size, price and delivery, before you order', orderSub: 'Message us and ask about the available scents, size, price and delivery before you commit.',
         scroll: 'Discover the story' }
       : { eyebrow: 'دار عطور', notesH: 'الحكاية',
-        collH: hasUserPhotos ? 'من منتجات ' + spec.brand : (perfumeSet.length ? 'المجموعة، بالصور' : 'منتجاتك هنا'),
+        collH: hasUserPhotos ? 'من منتجات ' + spec.brand : (perfumeSet.length ? 'المجموعة، بالصور' : 'مختار للموسم'),
         ritualH: 'قبل الطلب', ritualP: women ? 'اسألي عن العطر الذي يناسبك، واعرفي اسمه وتفاصيله قبل أن تطلبي.' : 'اسأل عن العطر الذي يناسبك، واعرف اسمه وتفاصيله قبل أن تطلب.',
         sizes: 'الحجم والسعر والتوصيل، قبل الطلب', orderSub: women ? 'راسلينا واسألي عن العطور المتاحة والحجم والسعر والتوصيل قبل أن تلتزمي.' : 'راسلنا واسأل عن العطور المتاحة والحجم والسعر والتوصيل قبل أن تلتزم.',
         scroll: 'اكتشف الحكاية' };
@@ -4506,6 +4605,229 @@ function askLine(spec) {
     : (en ? 'Write your question and we will prepare it ready to send.' : 'اكتب سؤالك وسنجهّزه جاهزًا للإرسال.');
 }
 
+
+function scene3dHtml(spec) {
+  const p = spec.palette, en = spec.lang === 'en';
+  const cfg = JSON.stringify({ scene: spec.scene3d || 'knot',
+    accent: p.accent, deep: p.deep, surface: p.surface, ink: p.ink });
+  const hint = en ? 'Drag to rotate · click to open' : 'اسحب للتدوير · انقر للفتح';
+  const js = `(function(){try{var cfg=${cfg};
+var wrap=document.currentScript.previousElementSibling;var cv=wrap.querySelector('canvas');
+var gl=cv.getContext('webgl',{antialias:true,alpha:true})||cv.getContext('experimental-webgl');
+if(!gl){wrap.classList.add('lumen3d-fallback');return;}
+function hex(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255];}
+var A=hex(cfg.accent),D=hex(cfg.deep),S=hex(cfg.surface),I=hex(cfg.ink);
+var GOLD=[0.85,0.66,0.32],GREEN=[0.32,0.48,0.28],CREAM=[0.98,0.94,0.87],BROWN=[0.36,0.2,0.12];
+var vs='attribute vec3 p;attribute vec3 n;uniform mat4 m;uniform mat4 v;varying vec3 N;varying vec3 W;void main(){vec4 w=m*vec4(p,1.0);W=w.xyz;N=normalize(mat3(m)*n);gl_Position=v*w;}';
+var fs='precision mediump float;varying vec3 N;varying vec3 W;uniform vec3 c;uniform float e;void main(){vec3 L=normalize(vec3(0.5,0.8,0.6));vec3 V=normalize(vec3(0.0,0.2,4.0)-W);float d=max(dot(normalize(N),L),0.0);float f=pow(1.0-abs(dot(normalize(N),V)),2.4);vec3 col=c*(0.34+0.78*d)+f*vec3(1.0,0.9,0.72)*0.34+e*c;gl_FragColor=vec4(col,1.0);}';
+function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
+var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+var aP=gl.getAttribLocation(pr,'p'),aN=gl.getAttribLocation(pr,'n'),uM=gl.getUniformLocation(pr,'m'),uV=gl.getUniformLocation(pr,'v'),uC=gl.getUniformLocation(pr,'c'),uE=gl.getUniformLocation(pr,'e');
+function tri(g,a,b,c){var u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+var n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];var l=Math.hypot(n[0],n[1],n[2])||1;n=n.map(function(x){return x/l;});
+[a,b,c].forEach(function(q){g.p.push(q[0],q[1],q[2]);g.n.push(n[0],n[1],n[2]);});}
+function quad(g,a,b,c,d){tri(g,a,b,c);tri(g,a,c,d);}
+function lathe(prof,seg){var g={p:[],n:[]};for(var i=0;i<prof.length-1;i++)for(var j=0;j<seg;j++){
+var t1=j/seg*Math.PI*2,t2=(j+1)/seg*Math.PI*2,r1=prof[i][0],y1=prof[i][1],r2=prof[i+1][0],y2=prof[i+1][1];
+quad(g,[Math.cos(t1)*r1,y1,Math.sin(t1)*r1],[Math.cos(t2)*r1,y1,Math.sin(t2)*r1],[Math.cos(t2)*r2,y2,Math.sin(t2)*r2],[Math.cos(t1)*r2,y2,Math.sin(t1)*r2]);}return g;}
+function sphere(r){var prof=[];for(var i=0;i<=12;i++){var t=i/12*Math.PI;prof.push([Math.max(0.001,Math.sin(t)*r),Math.cos(t)*r]);}return lathe(prof,20);}
+function torus(R,r,arc){var g={p:[],n:[]},seg=36,tub=12;arc=arc||Math.PI*2;
+for(var i=0;i<seg;i++)for(var j=0;j<tub;j++){function pt(a,b){var ca=Math.cos(a),sa=Math.sin(a);return[(R+r*Math.cos(b))*ca,(R+r*Math.cos(b))*sa,r*Math.sin(b)];}
+var a1=i/seg*arc,a2=(i+1)/seg*arc,b1=j/tub*Math.PI*2,b2=(j+1)/tub*Math.PI*2;
+quad(g,pt(a1,b1),pt(a2,b1),pt(a2,b2),pt(a1,b2));}return g;}
+function cyl(r1,r2,h){return lathe([[0.001,-h/2],[r1,-h/2],[r2,h/2],[0.001,h/2]],22);}
+function box(w,h,d){var g={p:[],n:[]},x=w/2,y=h/2,z=d/2;
+quad(g,[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]);quad(g,[x,-y,-z],[-x,-y,-z],[-x,y,-z],[x,y,-z]);
+quad(g,[x,-y,z],[x,-y,-z],[x,y,-z],[x,y,z]);quad(g,[-x,-y,-z],[-x,-y,z],[-x,y,z],[-x,y,-z]);
+quad(g,[-x,y,z],[x,y,z],[x,y,-z],[-x,y,-z]);quad(g,[-x,-y,-z],[x,-y,-z],[x,-y,z],[-x,-y,z]);return g;}
+function wave(w,h,amp){var g={p:[],n:[]},nx=22,ny=16;
+function pt(i,j){var x=(i/nx-0.5)*w,y=(j/ny-0.5)*h;return[x,y,Math.sin(i*0.55)*amp*(0.4+0.6*(1-j/ny))+Math.cos(j*0.4)*amp*0.35];}
+for(var i=0;i<nx;i++)for(var j=0;j<ny;j++){quad(g,pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1));quad(g,pt(i,j+1),pt(i+1,j+1),pt(i+1,j),pt(i,j));}return g;}
+function xform(g,rz,tx,ty,tz,sx,sy,sz){var c=Math.cos(rz),s=Math.sin(rz),o={p:[],n:[]};
+for(var i=0;i<g.p.length;i+=3){var x=g.p[i]*(sx||1),y=g.p[i+1]*(sy||1),z=g.p[i+2]*(sz||1);
+o.p.push(x*c-y*s+tx,x*s+y*c+ty,z+tz);var nx=g.n[i],ny=g.n[i+1];
+o.n.push(nx*c-ny*s,nx*s+ny*c,g.n[i+2]);}return o;}
+function merge(list){var o={p:[],n:[]};list.forEach(function(g){o.p=o.p.concat(g.p);o.n=o.n.concat(g.n);});return o;}
+function gear(r,teeth){var parts=[cyl(r,r,0.16)];parts[0]=xform(parts[0],0,0,0,0,1,1,1);
+for(var i=0;i<teeth;i++){var a=i/teeth*Math.PI*2;parts.push(xform(box(r*0.34,r*0.3,0.16),a,Math.cos(a)*r*1.05,Math.sin(a)*r*1.05,0));}
+parts.push(xform(cyl(r*0.22,r*0.22,0.3),0,0,0,0));return merge(parts);}
+var meshes=[],points={n:0,mode:'mist'};
+function M(geo,color,o){o=o||{};meshes.push({geo:geo,color:color,x:o.x||0,y:o.y||0,z:o.z||0,rx:o.rx||0,ry:o.ry||0,rz:o.rz||0,
+s:o.s||[1,1,1],spin:o.spin||[0,0.25,0],bob:o.bob||0,open:o.open||[0,0,0],e:o.e||0,ph:o.ph||0});}
+var sc=cfg.scene;
+if(sc==='bottle'){M(lathe([[0.001,-1.05],[0.52,-1.05],[0.62,-0.8],[0.62,0.35],[0.3,0.72],[0.2,0.85],[0.2,1.05],[0.001,1.05]],26),D,{spin:[0,0.5,0]});
+M(lathe([[0.001,-0.98],[0.46,-0.98],[0.54,-0.75],[0.54,0.05],[0.001,0.05]],22),A,{spin:[0,0.5,0],e:0.25});
+M(cyl(0.26,0.26,0.42),GOLD,{y:1.28,spin:[0,0.5,0],open:[0,0.55,0]});
+M(torus(0.95,0.035),A,{rx:1.35,spin:[0.2,0.3,0]});points={n:90,mode:'mist'};}
+else if(sc==='petals'){M(sphere(0.34),GOLD,{y:0.55,bob:0.06});
+for(var i=0;i<9;i++){var a=i/9*Math.PI*2;M(sphere(0.42),i%2?A:S,{x:Math.cos(a)*0.55,y:0.55+Math.sin(a)*0.18,z:Math.sin(a)*0.55,rz:a,s:[1.5,0.55,0.8],spin:[0,0.35,0],open:[Math.cos(a)*0.35,0.22,Math.sin(a)*0.35],ph:i});}
+M(cyl(0.05,0.07,1.5),GREEN,{y:-0.45,rz:0.08});
+M(sphere(0.4),GREEN,{x:0.42,y:-0.55,rz:-0.7,s:[1.6,0.4,0.7]});
+M(sphere(0.36),GREEN,{x:-0.4,y:-0.85,rz:0.7,s:[1.6,0.4,0.7]});points={n:70,mode:'fall'};}
+else if(sc==='fabric'){M(wave(1.9,2.5,0.22),D,{spin:[0,0.32,0]});
+M(torus(1.25,0.05,Math.PI),A,{y:0.35,spin:[0,0.32,0]});
+M(cyl(0.035,0.035,1.7),GOLD,{x:0.85,y:0.5,rz:0.9,spin:[0,0.32,0],open:[0.3,0.3,0]});
+M(torus(0.3,0.045),A,{x:-0.8,y:-0.9,spin:[0.6,0.4,0]});points={n:50,mode:'mist'};}
+else if(sc==='plate'){M(lathe([[0.001,-0.12],[0.55,-0.12],[1.05,-0.02],[1.15,0.08],[0.001,0.1]],30),CREAM,{spin:[0,0.4,0]});
+M(lathe([[0.001,0.62],[0.4,0.55],[0.78,0.3],[0.9,0.08],[0.001,0.06]],26),A,{spin:[0,0.4,0],open:[0,0.7,0]});
+M(sphere(0.13),GOLD,{y:0.72,open:[0,0.7,0]});
+M(cyl(1.35,1.35,0.07),D,{y:-0.34,spin:[0,0.4,0]});points={n:80,mode:'steam'};}
+else if(sc==='cup'){M(lathe([[0.001,-0.75],[0.42,-0.75],[0.58,-0.55],[0.66,0.25],[0.6,0.3],[0.5,-0.4],[0.001,-0.45]],26),CREAM,{spin:[0,0.45,0]});
+M(cyl(0.55,0.55,0.05),BROWN,{y:0.24,spin:[0,0.45,0]});
+M(torus(0.34,0.07,Math.PI),CREAM,{x:0.72,y:-0.15,rz:-1.57,spin:[0,0.45,0]});
+M(sphere(0.3),A,{x:-0.95,y:0.85,e:0.35,bob:0.08});
+M(cyl(0.85,0.65,0.07),D,{y:-0.92,spin:[0,0.45,0]});points={n:90,mode:'vortex'};}
+else if(sc==='gears'){M(torus(1.15,0.14),GOLD,{spin:[0,0.3,0]});
+M(cyl(1.05,1.05,0.08),D,{rz:0,rx:1.5708,spin:[0,0.3,0]});
+M(gear(0.52,10),A,{x:-0.32,y:0.22,z:0.16,spin:[0,0,0.9],open:[-0.35,0.3,0.55]});
+M(gear(0.38,8),GOLD,{x:0.42,y:-0.3,z:0.2,spin:[0,0,-1.2],open:[0.4,-0.32,0.7]});
+M(gear(0.27,8),S,{x:0.38,y:0.48,z:0.14,spin:[0,0,1.5],open:[0.32,0.42,0.45]});
+M(box(0.07,0.85,0.05),CREAM,{y:0.3,z:0.34,rz:0.5,spin:[0,0,-0.25]});
+M(box(0.06,0.6,0.05),CREAM,{x:0.18,y:0.1,z:0.36,rz:-1.2,spin:[0,0,-0.25]});points={n:40,mode:'mist'};}
+else if(sc==='flame'){M(cyl(0.52,0.58,1.25),CREAM,{y:-0.45,spin:[0,0.4,0]});
+M(cyl(0.46,0.46,0.08),A,{y:0.2,spin:[0,0.4,0]});
+M(lathe([[0.001,0],[0.2,0.18],[0.24,0.45],[0.1,0.85],[0.001,1.2]],18),GOLD,{y:0.28,e:0.85,bob:0.05});
+M(torus(0.95,0.03),A,{rx:1.4,spin:[0.3,0.3,0]});points={n:60,mode:'steam'};}
+else if(sc==='gem'){M(merge([xform(cyl(0.001,0.62,0.7),0,0,0.35,0),xform(cyl(0.62,0.001,0.95),0,0,-0.47,0)]),A,{spin:[0,0.7,0],e:0.2});
+M(torus(0.95,0.045),GOLD,{rx:1.25,spin:[0.2,0.4,0]});points={n:70,mode:'mist'};}
+else if(sc==='droplet'){M(lathe([[0.001,-0.95],[0.55,-0.8],[0.72,-0.25],[0.5,0.45],[0.18,0.95],[0.001,1.25]],24),A,{spin:[0,0.55,0],e:0.18});
+M(torus(0.98,0.035),S,{rx:1.4,spin:[0.25,0.3,0]});points={n:60,mode:'mist'};}
+else if(sc==='vase'){M(lathe([[0.001,-1.05],[0.5,-1.05],[0.72,-0.5],[0.55,0.35],[0.34,0.75],[0.42,1.0],[0.001,1.02]],24),A,{spin:[0,0.5,0]});
+M(torus(0.42,0.05),GOLD,{y:1.0,rx:1.5708,spin:[0,0.5,0]});points={n:40,mode:'mist'};}
+else if(sc==='arch'){M(torus(1.05,0.13,Math.PI),A,{y:0.1,spin:[0,0.35,0]});
+M(cyl(0.13,0.13,1.5),D,{x:-1.05,y:-0.65,spin:[0,0.35,0]});
+M(cyl(0.13,0.13,1.5),D,{x:1.05,y:-0.65,spin:[0,0.35,0]});
+M(sphere(0.34),GOLD,{y:0.25,e:0.4,bob:0.07});points={n:50,mode:'mist'};}
+else if(sc==='cubes'){for(var i=0;i<7;i++){M(box(0.52,0.52,0.52),i%3?A:(i%3===1?D:S),
+{x:(i%3-1)*0.72,y:(Math.floor(i/3)-0.7)*0.72,z:(i%2)*0.4-0.2,spin:[0.3,0.5,0.15],bob:0.06,ph:i,open:[(i%3-1)*0.3,0.25,0.3]});}points={n:50,mode:'mist'};}
+else if(sc==='device'){M(box(0.95,1.8,0.14),D,{spin:[0,0.5,0]});
+M(box(0.8,1.6,0.05),A,{z:0.1,spin:[0,0.5,0],e:0.3});
+M(torus(1.25,0.035),A,{rx:1.3,spin:[0.2,0.3,0]});points={n:50,mode:'mist'};}
+else if(sc==='box'){M(box(1.25,0.95,1.25),D,{y:-0.25,spin:[0,0.45,0]});
+M(box(1.35,0.22,1.35),A,{y:0.36,spin:[0,0.45,0],open:[0,0.65,0]});
+M(sphere(0.34),GOLD,{y:0.05,e:0.3,open:[0,0.5,0]});points={n:50,mode:'mist'};}
+else{M(torus(0.78,0.26),A,{spin:[0.35,0.5,0.12]});
+M(torus(0.78,0.2),D,{rx:1.1,spin:[0.5,0.35,0.2]});
+M(sphere(0.3),GOLD,{e:0.3,bob:0.07});points={n:70,mode:'mist'};}
+meshes.forEach(function(m){m.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m.geo.p),gl.STATIC_DRAW);
+m.nbuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.nbuf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m.geo.n),gl.STATIC_DRAW);m.count=m.geo.p.length/3;});
+var pts=[];for(var i=0;i<points.n;i++)pts.push({a:Math.random()*6.28,r:0.5+Math.random()*1.1,y:Math.random()*2.6-1.3,s:0.25+Math.random()*0.6});
+var pbuf=gl.createBuffer();
+function mat(){return[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];}
+function mul(a,b){var o=new Array(16);for(var c=0;c<4;c++)for(var r=0;r<4;r++){var s=0;for(var k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o;}
+function persp(f,asp,n,fa){var t=1/Math.tan(f/2);return[t/asp,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0];}
+function tr(x,y,z){var m=mat();m[12]=x;m[13]=y;m[14]=z;return m;}
+function rx(a){var m=mat(),c=Math.cos(a),s=Math.sin(a);m[5]=c;m[6]=s;m[9]=-s;m[10]=c;return m;}
+function ry(a){var m=mat(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[2]=-s;m[8]=s;m[10]=c;return m;}
+function rz(a){var m=mat(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[1]=s;m[4]=-s;m[5]=c;return m;}
+function scl(x,y,z){var m=mat();m[0]=x;m[5]=y;m[10]=z;return m;}
+var rotY=0.4,rotX=0.12,velY=0.0035,drag=false,lx=0,ly=0,open=0,openT=0,zoom=4.6,px=0,py=0,visible=true;
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();
+px=((e.clientX-r.left)/r.width-0.5);py=((e.clientY-r.top)/r.height-0.5);
+if(!drag)return;rotY+=(e.clientX-lx)*0.012;rotX+=(e.clientY-ly)*0.008;
+rotX=Math.max(-0.9,Math.min(0.9,rotX));velY=(e.clientX-lx)*0.0006;lx=e.clientX;ly=e.clientY;});
+cv.addEventListener('pointerup',function(){drag=false;});
+cv.addEventListener('click',function(){openT=openT>0.5?0:1;wrap.classList.toggle('lumen3d-open',openT>0.5);});
+cv.addEventListener('wheel',function(e){zoom=Math.max(3.4,Math.min(6.2,zoom+e.deltaY*0.003));},{passive:true});
+new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(wrap);
+function resize(){var r=wrap.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.75);
+cv.width=Math.max(2,r.width*d);cv.height=Math.max(2,r.height*d);gl.viewport(0,0,cv.width,cv.height);}
+addEventListener('resize',resize);resize();
+var t0=performance.now();
+function frame(now){requestAnimationFrame(frame);if(!visible)return;
+var t=(now-t0)/1000;if(!drag&&!reduced)rotY+=velY+0.0016;
+open+=(openT-open)*0.07;
+gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+var asp=cv.width/Math.max(1,cv.height);
+var view=mul(persp(0.72,asp,0.1,30),tr(px*0.35,-py*0.25,-zoom));
+view=mul(view,mul(rx(rotX),ry(rotY)));
+gl.uniformMatrix4fv(uV,false,view);
+meshes.forEach(function(m){var bob=reduced?0:Math.sin(t*1.3+m.ph)*m.bob;
+var mm=tr(m.x+m.open[0]*open,m.y+m.open[1]*open+bob,m.z+m.open[2]*open);
+mm=mul(mm,rz(m.rz+(reduced?0:t*m.spin[2])));mm=mul(mm,rx(m.rx+(reduced?0:t*m.spin[0])));
+mm=mul(mm,ry(m.ry+(reduced?0:t*m.spin[1])));mm=mul(mm,scl(m.s[0],m.s[1],m.s[2]));
+gl.uniformMatrix4fv(uM,false,mm);gl.uniform3fv(uC,m.color);gl.uniform1f(uE,m.e);
+gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);
+gl.bindBuffer(gl.ARRAY_BUFFER,m.nbuf);gl.enableVertexAttribArray(aN);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,0,0);
+gl.drawArrays(gl.TRIANGLES,0,m.count);});
+var pa=new Float32Array(pts.length*3);
+pts.forEach(function(q,i){var y=q.y,a=q.a;
+if(!reduced){if(points.mode==='steam'){y=((q.y+t*q.s*0.55+1.3)%2.6)-1.3;a=q.a+Math.sin(t+q.r*4)*0.35;}
+else if(points.mode==='fall'){y=1.3-((1.3-q.y+t*q.s*0.4)%2.6);a=q.a+t*0.25;}
+else if(points.mode==='vortex'){a=q.a+t*(0.7+q.s);y=q.y*0.55+Math.sin(t*2+q.r*5)*0.08;}
+else{a=q.a+t*0.12*q.s;y=q.y+Math.sin(t*q.s+q.r*6)*0.12;}}
+pa[i*3]=Math.cos(a)*q.r;pa[i*3+1]=y;pa[i*3+2]=Math.sin(a)*q.r;});
+gl.bindBuffer(gl.ARRAY_BUFFER,pbuf);gl.bufferData(gl.ARRAY_BUFFER,pa,gl.DYNAMIC_DRAW);
+gl.uniformMatrix4fv(uM,false,mat());gl.uniform3fv(uC,A);gl.uniform1f(uE,0.55);
+gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);
+gl.disableVertexAttribArray(aN);gl.vertexAttrib3f(aN,0,0,1);
+gl.drawArrays(gl.POINTS,0,pts.length);
+wrap.dataset.lumen3dReady='1';}
+requestAnimationFrame(frame);}catch(e){}})();`;
+  return `<div class="lumen3d" data-lumen-scene="${esc(spec.scene3d || 'knot')}" role="img" aria-label="${en ? 'Interactive 3D scene — drag to rotate' : 'مشهد ثلاثي الأبعاد تفاعلي — اسحب للتدوير'}"><canvas></canvas><span class="lumen3d-hint">${hint}</span><span class="lumen3d-fb">${en ? '3D scene unavailable in this browser' : 'المشهد ثلاثي الأبعاد غير متاح في هذا المتصفح'}</span></div><script>${js}<\/script>`;
+}
+
+function archetypeCss(spec) {
+  const p = spec.palette, a = ARCHETYPES_V2[spec.archetypeV2] || ARCHETYPES_V2['masonry-gallery'];
+  const base3d = `.lumen3d{position:absolute;inset-inline-end:1vw;top:9%;width:min(47vw,600px);height:82%;z-index:1;touch-action:none}
+    .lumen3d canvas{width:100%;height:100%;display:block;cursor:grab}.lumen3d canvas:active{cursor:grabbing}
+    .lumen3d-hint{position:absolute;bottom:2%;inset-inline:0;text-align:center;font-size:13.5px;font-weight:800;color:${contrastText(p.bg, p.muted)};opacity:.85;pointer-events:none}
+    .lumen3d-fb{display:none}.lumen3d-fallback{background:radial-gradient(60% 60% at 50% 45%,${p.accent}44,transparent 72%);border-radius:28px}
+    .lumen3d-fallback canvas{display:none}.lumen3d-fallback .lumen3d-fb{display:grid;place-items:center;height:100%;font-weight:800;color:${contrastText(p.bg, p.muted)}}
+    .hero-copy{position:relative;z-index:2}
+    @media(max-width:860px){.lumen3d{position:relative;inset:auto;width:100%;height:44svh;margin-top:8px}}
+    section{scroll-margin-top:132px}html{scroll-padding-top:132px}.photo-note,.scene-tag{position:relative;z-index:6}.hero{min-height:min(94svh,980px)}`;
+  const byArch = {
+    'organic-bloom': `nav{top:14px;margin-inline:3vw;border-radius:999px;background:${p.surface}f2;box-shadow:0 18px 44px rgba(0,0,0,.14);padding:10px 22px}
+      .card,.note,.piece{border-radius:46% 54% 24px 24px/34% 38% 24px 24px!important}
+      .cta{border-radius:999px}.hero h1{font-weight:600}section{padding-block:clamp(44px,7vh,84px)}`,
+    'editorial-magazine': `nav{top:0;border-block:3px double ${p.accent};background:${p.bg};border-radius:0;padding:14px 6vw}
+      .brand,.nav-links a{background:transparent;border:none;backdrop-filter:none;border-radius:0}
+      .card,.note,.piece{border-radius:0!important;border:none!important;border-top:2px solid ${p.ink}!important;box-shadow:none!important;background:transparent!important}
+      .cta{background:transparent;color:${contrastText(p.bg, p.ink)};border-bottom:3px solid ${p.accent};border-radius:0;padding:10px 4px}
+      .hero h1{font-size:clamp(46px,6.4vw,96px);letter-spacing:-.01em}.sec-eyebrow{letter-spacing:.42em}`,
+    'hearth-editorial': `nav{top:0;background:${p.deep};border-radius:0;padding:14px 6vw}
+      nav .brand,nav .nav-links a{background:transparent;border-color:${p.accent}77;color:${readableOn(p.deep, p.ink)}}
+      .card,.note,.piece{border-radius:14px!important;border-inline-start:5px solid ${p.accent}!important}
+      .cta{border-radius:14px}.hero h1{font-weight:800}`,
+    'cinematic-night': `nav{top:0;background:transparent;border-radius:0;padding:16px 5vw}
+      .brand,.nav-links a{background:rgba(8,8,14,.42);border-color:${p.accent}55;color:#f4f0e6}
+      .card,.note,.piece{background:rgba(14,14,22,.72)!important;color:#f2ecdf!important;border:1px solid ${p.accent}55!important;border-radius:20px!important;backdrop-filter:blur(10px)}
+      .card p,.note p{color:#d8d2c2!important}.cta{border-radius:999px;background:transparent;border:1.5px solid ${p.accent};color:${contrastText(p.bg, p.ink)}}
+      .marquee{opacity:.75}`,
+    'quiet-luxury': `nav{top:0;background:${p.bg}f5;border-bottom:1px solid ${p.accent}44;border-radius:0;justify-content:center;flex-direction:column;gap:8px;padding:18px 6vw 12px}
+      .brand,.nav-links a{background:transparent;border:none;backdrop-filter:none}
+      .card,.note,.piece{background:transparent!important;border:none!important;border-top:1px solid ${p.accent}66!important;border-radius:0!important;box-shadow:none!important}
+      .cta{background:transparent;color:${contrastText(p.bg, p.ink)};border:1px solid ${p.accent};border-radius:0;letter-spacing:.18em}
+      .marquee{display:none}section{padding-block:clamp(56px,9vh,110px)}.hero h1{font-weight:500;letter-spacing:.02em}`,
+    'swiss-minimal': `nav{top:0;background:${p.bg};border-bottom:2px solid ${p.ink};border-radius:0;padding:12px 4vw}
+      .brand,.nav-links a{background:transparent;border:none;backdrop-filter:none;border-radius:0;text-transform:uppercase;letter-spacing:.12em}
+      .card,.note,.piece{border-radius:0!important;border:1.5px solid ${p.ink}!important;box-shadow:6px 6px 0 ${p.accent}!important}
+      .cta{border-radius:0;letter-spacing:.14em;text-transform:uppercase}.marquee{display:none}
+      .hero h1{letter-spacing:-.02em;font-weight:800}`,
+    'bold-poster': `nav{top:0;background:${p.accent};border-radius:0;padding:14px 5vw}
+      .brand,.nav-links a{background:transparent;border:none;color:${contrastText(p.accent, p.bg)};backdrop-filter:none;text-transform:uppercase}
+      .card,.note,.piece{border-radius:18px!important;border:2.5px solid ${p.ink}!important;box-shadow:8px 8px 0 ${p.ink}!important;transform:rotate(-.6deg)}
+      .card:nth-child(even),.note:nth-child(even){transform:rotate(.7deg)}
+      .cta{border-radius:10px;border:2.5px solid ${p.ink};box-shadow:5px 5px 0 ${p.ink}}
+      .hero h1{font-size:clamp(50px,7.4vw,116px);text-transform:uppercase;line-height:1.18}`,
+    'masonry-gallery': `nav{position:fixed;inset-inline-start:14px;top:50%;transform:translateY(-50%);flex-direction:column;align-items:flex-start;background:${p.surface}f0;border-radius:22px;padding:18px 14px;box-shadow:0 22px 54px rgba(0,0,0,.18);max-width:190px}
+      .nav-links{flex-direction:column;align-items:flex-start}
+      @media(max-width:980px){nav{position:sticky;top:0;transform:none;flex-direction:row;max-width:none;border-radius:0}}
+      .card,.note,.piece{border-radius:10px!important}
+      section>div[style*="grid-template-columns"]{columns:2;column-gap:20px;display:block!important}
+      section>div[style*="grid-template-columns"]>*{break-inside:avoid;margin-bottom:20px}
+      @media(max-width:760px){section>div[style*="grid-template-columns"]{columns:1}}
+      .cta{border-radius:999px;padding:12px 26px}`,
+  };
+  return base3d + (byArch[spec.archetypeV2] || '');
+}
+
 function buildOutputHtml(spec, assets = {}) {
   let html = buildOutputHtmlInner(spec, assets);
   const userText = String(spec.sentence || '') + ' ' + String(spec.intent?.feedback || '');
@@ -4582,7 +4904,7 @@ function buildOutputHtml(spec, assets = {}) {
   const featuredCss = `.card.card-featured{background:linear-gradient(160deg,${p.deep},${p.deep})!important;color:${readableOn(p.deep, p.ink)}!important;border:1.5px solid ${p.accent}!important}.card.card-featured h3{color:${readableOn(p.deep, p.ink)}!important}.card.card-featured p{color:${readableOn(p.deep, p.ink)}!important;opacity:1!important;font-weight:600}.card.card-featured .price-tag{background:#fffaf0!important;color:${p.deep}!important;padding:7px 16px;border-radius:999px}`;
   const goCss = `#go{overflow:hidden;padding-inline:max(6vw,24px)}#go h1{font-size:clamp(34px,4.6vw,58px)!important;max-width:min(18ch,92vw);margin-inline:auto;text-wrap:balance;line-height:1.35}body{overflow-x:hidden}h2{text-wrap:balance;max-width:22ch}`;
   const panelCss = `@media(min-width:861px){.hero:has(.hero-photo) .hero-copy,.hero:has(.hero-img) .hero-copy{margin-inline:0!important;max-width:min(44vw,620px)!important;text-align:start!important}.hero:has(.hero-photo) .hero-copy h1,.hero:has(.hero-img) .hero-copy h1{margin-inline:0!important}}`;
-  html = html.replace('</style>', `${heroCss}${cardCss}${featuredCss}${geometries[geometryIndex]}${motionCss}${sceneCss}${panelCss}${mobile}${goCss}.hero-chips{gap:22px}.hero-chips span{border:none;border-bottom:2px solid currentColor;border-radius:0;background:transparent;padding:4px 2px}</style>`);
+  html = html.replace('</style>', `${heroCss}${cardCss}${featuredCss}${geometries[geometryIndex]}${motionCss}${sceneCss}${panelCss}${mobile}${goCss}${archetypeCss(spec)}.hero-chips{gap:22px}.hero-chips span{border:none;border-bottom:2px solid currentColor;border-radius:0;background:transparent;padding:4px 2px}</style>`);
 
   { let si = 0; html = html.replace(/<section\b([^>]*)>/g, (m, attrs) =>
       /id=/.test(attrs) ? m : `<section id="sec-${si++}"${attrs}>`); }
@@ -4625,7 +4947,9 @@ function buildOutputHtml(spec, assets = {}) {
       html = html.replace(new RegExp(escRe(m) + '(?![يى])', 'g'), f);
     html = html.replace(/(تطلبي|اطلبي|جرّبي|اسألي|شاهدي|اكتبي|اضغطي|قرّري|وافقي)ي(?=[\s.،؛:!?؟»")\]]|$)/g, '$1');
   }
-  html = html.replace('<body>', `<body data-lumen-cta="ask-form" data-lumen-flow="${plan.flow.join('>')}" data-lumen-hero="${plan.hero}" data-lumen-cards="${plan.cards}" data-lumen-layout="${esc(spec.layout || '')}" data-lumen-layout-geometry="${geometryIndex}" data-lumen-scene="${sceneIdx}" data-lumen-motion="${esc(mp.name)}" data-lumen-motion-duration="${mp.durationMs}" data-lumen-palette="${esc(spec.palette?.id || '')}" data-lumen-font="${esc(spec.fonts?.display || '')}">`);
+  html = html.replace(/<header class="hero[^"]*">/, m => m + scene3dHtml(spec));
+  html = html.replace('<nav>', `<nav class="nav-${(ARCHETYPES_V2[spec.archetypeV2] || {}).nav || 'bar'}">`);
+  html = html.replace('<body>', `<body data-lumen-archetype="${esc(spec.archetypeV2 || '')}" data-lumen-scene3d="${esc(spec.scene3d || '')}" data-lumen-fingerprint="${esc(Object.values(spec.fingerprint || {}).join('|'))}" data-lumen-cta="ask-form" data-lumen-flow="${plan.flow.join('>')}" data-lumen-hero="${plan.hero}" data-lumen-cards="${plan.cards}" data-lumen-layout="${esc(spec.layout || '')}" data-lumen-layout-geometry="${geometryIndex}" data-lumen-scene="${sceneIdx}" data-lumen-motion="${esc(mp.name)}" data-lumen-motion-duration="${mp.durationMs}" data-lumen-palette="${esc(spec.palette?.id || '')}" data-lumen-font="${esc(spec.fonts?.display || '')}">`);
   return html;
 }
 
@@ -5029,7 +5353,7 @@ const I18N = {
     per1: 'براند واحد كامل: هوية + موقع', per2: 'عند استخدام البراندات الخمسة: نحو 70 دولارًا للبراند', per3: 'عند استخدام البراندات العشرين: نحو 45 دولارًا للبراند',
     steps: ['بنفهم قصدك…', 'بنختار ألوانك وخطوطك…', 'بنرسم شعارك…', 'بنحط صورك وبنبني موقعك وحرّكته…', 'بنظبط اللمسات الأخيرة…'],
     identity: s => `هوية ${s.brand} · ${s.story?.meaning || ''}`,
-    fullscreen: 'ملء الشاشة — الموقع بس', exitFull: 'اخرج من ملء الشاشة',
+    fullscreen: 'ملء الشاشة — الموقع بس', aiPhotoBtn: 'حلّل صورة منتجك محليًا (ذكاء على جهازك، تحميل ~10MB مرة واحدة)', aiPhotoBusy: 'جارٍ تحميل الموديل المحلي وتحليل صورتك على جهازك…', aiPhotoNone: 'ارفع صورة منتج أولًا، ثم اضغط التحليل.', aiPhotoFail: 'تعذّر التحليل المحلي هنا — صورتك لم تغادر جهازك، وتقدر تكمل عادي.', aiPhotoResult: 'الموديل المحلي رأى في صورتك: ', aiPhotoHint: ' — استخدمه كتلميح لوصف براندك، لا كحقيقة.', exitFull: 'اخرج من ملء الشاشة',
     valueLine: 'ابنِ واحكم بعينك قبل أي دفع — الاشتراك للتنزيل وإعادة البناء فقط.', heroTry: 'جرّب حيًا الآن: ابنِ «ورد» أمامك', heroPrice: 'البداية 149 دولارًا شهريًا · الأسعار', showH: 'رمان — عطور من معنى الاسم', showP: 'مثال بناه LUMEN هنا، ليس عميلًا — الهوية والموقع من معنى الاسم نفسه.', showBtn: 'ابنِ «رمان» أمامي', hot: 'خطة الاستوديو', perMonth: 'شهريًا', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'التوسع',
     feat1: 'براند واحد: 8 أصول هوية قابلة للتنزيل', feat2: 'ملف موقع واحد بحركة هادئة وصور منتجك', feat3: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat4: 'حتى 5 براندات، لكلٍّ هويته وموقعه', feat5: '8 أصول هوية وملف موقع لكل براند', feat6: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
@@ -5089,7 +5413,7 @@ const I18N = {
     per1: '1 complete brand: identity + website', per2: 'Using all 5 brands: ≈ $70 per brand', per3: 'Using all 20 brands: ≈ $45 per brand',
     steps: ['Understanding what you mean…', 'Choosing your colors and fonts…', 'Drawing your logo…', 'Placing your photos, building your website and motion…', 'Final touches…'],
     identity: s => `${s.brand} identity · ${s.story?.meaning || ''}`,
-    fullscreen: 'Full screen — website only', exitFull: 'Exit full screen',
+    fullscreen: 'Full screen — website only', aiPhotoBtn: 'Analyse your product photo locally (on-device AI, ~10MB one-time download)', aiPhotoBusy: 'Loading the local model and analysing your photo on your device…', aiPhotoNone: 'Upload a product photo first, then tap analyse.', aiPhotoFail: 'Local analysis unavailable here — your photo never left your device, and you can continue normally.', aiPhotoResult: 'The local model saw in your photo: ', aiPhotoHint: ' — use it as a hint for your brand sentence, not as fact.', exitFull: 'Exit full screen',
     valueLine: 'Build and judge with your own eye before any payment — subscribing is only for downloads and rebuilds.', heroTry: 'Try it live now: build “Ward” in front of you', heroPrice: 'Starter $149/month · Pricing', showH: 'Rumman — perfume from the meaning of the name', showP: 'An example LUMEN built here, not a client — identity and website from the meaning of the name.', showBtn: 'Build “Rumman” in front of me', hot: 'Studio plan', perMonth: ' / month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Scale',
     feat1: '1 brand: 8 downloadable identity assets', feat2: '1 website file with calm motion and your photos', feat3: 'Up to 12 saved versions per project',
     feat4: 'Up to 5 brands, each with its identity and website', feat5: '8 identity assets and 1 website file per brand', feat6: 'Up to 12 saved versions per project',
@@ -5955,16 +6279,9 @@ async function renderOutput(spec) {
   const frame = $('#output');
   frame.onload = () => { try {
     const doc = frame.contentDocument; if (!doc) return;
-    doc.addEventListener('click', e => {
-      const a = e.target.closest && e.target.closest('a[href^="#"]');
-      if (!a) return;
-      const id = a.getAttribute('href').slice(1);
-      const t = id && doc.getElementById(id);
-      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    }, true);
   } catch {   } };
   frame.srcdoc = state.outputHtml.replace('</head>',
-    '<style>nav{position:static!important}html{scroll-padding-top:14px}section{scroll-margin-top:14px}.scroll-progress{display:none}</style></head>');
+    '<style>nav{position:static!important}html{scroll-padding-top:84px}section{scroll-margin-top:84px}.scroll-progress{display:none}.photo-note,.scene-tag{position:relative;z-index:6}</style></head>');
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 60));
   idle(() => renderIdentityKit(spec));
 }
@@ -6012,7 +6329,7 @@ function recordVersion() {
       ? `✓ تم البناء — الناتج تحت`
       : `✓ Built — see your result below`;
     toast.classList.add('show'); clearTimeout(toast._t);
-    toast._t = setTimeout(() => toast.classList.remove('show'), 3800); }
+    toast._t = setTimeout(() => toast.classList.remove('show'), 2600); }
   (window.requestIdleCallback || (fn => setTimeout(fn, 50)))(() => saveProjects());
 }
 function renderVersions() {
@@ -6279,6 +6596,53 @@ renderThumbs();
     });
   }, { passive: true });
 })();
+
+const AI_PHOTO_LABELS = [
+  [/flower|rose|daisy|sunflower|tulip|bouquet|petal/i, 'زهور وورد', 'flowers'],
+  [/perfume|cologne|bottle|fragrance/i, 'عطور', 'perfume'],
+  [/coffee|espresso|cup|mug/i, 'قهوة', 'coffee'],
+  [/abaya|dress|gown|cloak|robe|kimono/i, 'عبايات وأزياء', 'fashion'],
+  [/candle|lamp|lantern/i, 'شموع وإضاءة', 'candles'],
+  [/watch|clock/i, 'ساعات', 'watch'],
+  [/cake|dessert|chocolate|ice cream/i, 'حلويات', 'sweets'],
+  [/tea|teapot/i, 'شاي وضيافة', 'tea'],
+  [/chair|sofa|table|furniture/i, 'أثاث', 'furniture'],
+  [/necklace|ring|bracelet|jewel/i, 'مجوهرات', 'jewelry'],
+  [/car|wheel/i, 'سيارات', 'cars'],
+  [/plate|dish|food|pizza|burger/i, 'طعام ومطعم', 'restaurant'],
+];
+let aiClassifier = null;
+async function analysePhotoLocally() {
+  const out = $('#aiPhotoOut'), btn = $('#aiPhotoBtn');
+  if (!out || !btn) return;
+  if (!state.photos.length) { out.textContent = t().aiPhotoNone; return; }
+  btn.disabled = true; out.textContent = t().aiPhotoBusy;
+  try {
+    if (!aiClassifier) {
+      const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+      const fileset = await vision.FilesetResolver.forVisionTasks(
+        'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+      aiClassifier = await vision.ImageClassifier.createFromOptions(fileset, {
+        baseOptions: { modelAssetPath:
+          'https://storage.googleapis.com/mediapipe-models/image_classifier/efficientnet_lite0/int8/latest/efficientnet_lite0.tflite' },
+        maxResults: 5 });
+    }
+    const img = new Image();
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = state.photos[0].dataUrl; });
+    const result = aiClassifier.classify(img);
+    const cats = result?.classifications?.[0]?.categories || [];
+    const seen = cats.slice(0, 3).map(c =>
+      `${c.categoryName} ${Math.round((c.score || 0) * 100)}%`).join('، ');
+    const hit = AI_PHOTO_LABELS.find(([re]) => cats.some(c => re.test(c.categoryName || '')));
+    out.textContent = t().aiPhotoResult + (seen || '—') +
+      (hit ? ` ← ${state.lang === 'ar' ? hit[1] : hit[2]}` : '') + t().aiPhotoHint;
+    if (hit) state.aiPhotoSector = hit[2];
+  } catch {
+    out.textContent = t().aiPhotoFail;
+  } finally { btn.disabled = false; }
+}
+{ const b = $('#aiPhotoBtn'); if (b) b.onclick = analysePhotoLocally; }
+
 
 </script>
 </body>
