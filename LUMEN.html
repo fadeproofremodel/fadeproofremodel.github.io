@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night37">
+<meta name="lumen-build" content="2026-12-30-lumen-night38">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>/* Language before first paint: the visitor's saved choice wins;
    otherwise an Arabic browser opens in Arabic RTL, anything else English. */
@@ -630,11 +630,30 @@ html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,
 .kit-card .kit-media{flex:none}
 .kit-card[data-asset=story] .kit-media{flex:none;aspect-ratio:9/16}
 .kit-info{flex:none}
+
+/* night38: hero photo truly leads (lighter veil, saturated grade,
+   compact builder + short specimen so proof enters the first screen);
+   kit rows pair tall/short assets so no pale voids remain. */
+.hero::after{background-image:linear-gradient(90deg,rgba(23,17,6,.62) 0%,rgba(23,17,6,.18) 46%,rgba(23,17,6,0) 78%),var(--hero-photo,none);background-size:cover;background-position:50% 38%;filter:saturate(1.28) contrast(1.08)}
+html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,.62) 0%,rgba(23,17,6,.18) 46%,rgba(23,17,6,0) 78%),var(--hero-photo,none);background-position:50% 38%}
+.builder{background:rgba(26,19,9,.82);padding:14px 18px}
+.builder input[type=text]{padding:9px 14px;margin-bottom:6px}
+.builder label{margin-bottom:3px}
+.hero{padding-bottom:34px}
+.hero .specimen{margin-top:10px;padding:11px 16px 12px}
+.hero .specimen figure{aspect-ratio:16/8}
+.hero .specimen-row{margin-top:10px;padding-bottom:4px}
+.kit{grid-auto-flow:dense}
+.kit-card[data-asset=story]{grid-row:span 2}
+.kit-card[data-asset=palette]{align-self:stretch;display:flex;flex-direction:column}
+.kit-card[data-asset=palette] .kit-info{flex:1}
+.kit-card[data-asset=card] .kit-media{aspect-ratio:7/4} /* night38: canvas ratio, no square void */
+.kit-card[data-asset=social] .kit-media{aspect-ratio:4/5}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night37</sup><small data-i18n="tagline">An identity and website around your name</small></span></div>
+  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night38</sup><small data-i18n="tagline">An identity and website around your name</small></span></div>
   <nav class="topnav" aria-label="LUMEN">
     <a href="#journey" data-i18n="navJourney">How it works</a>
     <a href="#proof" data-i18n="navProof">Proof</a>
@@ -2537,8 +2556,8 @@ function deepSections(spec, L, en, b, ICONS, p) {
     <section class="reveal" data-lumen-proof="specimen"><div class="sec-eyebrow">${en ? 'Proof you can see on this page' : 'دليل تراه على هذه الصفحة'}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:stretch">
       <article style="background:${p.surface};border:1px solid ${p.accent}55;border-radius:22px;padding:28px;display:grid;place-items:center"><svg viewBox="0 0 200 200" style="width:118px;height:118px" aria-hidden="true">${markSvg(spec, contrastText(p.surface, p.ink), p.accent)}</svg><p style="color:${contrastText(p.surface, p.muted)};font-size:17px;line-height:1.85;text-align:center;margin-top:12px">${en ? 'The mark above is drawn from the meaning of the name — the same mark in the identity files.' : 'العلامة أعلاه مرسومة من معنى الاسم — وهي نفسها في ملفات الهوية.'}</p></article>
-      <article style="background:${p.surface};border:1px solid ${p.accent}55;border-radius:22px;padding:28px"><div style="display:flex;gap:8px;margin-bottom:16px">${[p.bg, p.deep, p.accent, p.ink, p.muted].map(c => `<i style="flex:1;height:44px;border-radius:10px;background:${c};border:1px solid ${p.accent}44;display:block"></i>`).join('')}</div><p style="color:${contrastText(p.surface, p.muted)};font-size:17px;line-height:1.85">${en ? 'These are the exact colors of this page, and the type you are reading is ' + esc(spec.fonts.display) + '.' : 'هذه ألوان هذه الصفحة نفسها، والخط الذي تقرأه الآن هو ' + esc(spec.fonts.display) + '.'}</p></article>
-      <article style="background:${p.surface};border:1px solid ${p.accent}55;border-radius:22px;padding:28px"><p style="font-size:19px;line-height:1.9">${en ? 'Colors, type and motion chosen from the name itself — open the identity files and compare.' : 'ألوان وخط وحركة اختيرت من الاسم نفسه — افتح ملفات الهوية وقارن.'}</p><p style="color:${contrastText(p.surface, p.muted)};font-size:17px;line-height:1.85;margin-top:10px">${esc(askLine(spec))}</p></article>
+      <article style="background:${p.surface};border:1px solid ${p.accent}55;border-radius:22px;padding:28px"><div style="display:flex;gap:8px;margin-bottom:16px">${[p.bg, p.deep, p.accent, p.ink, p.muted].map(c => `<i style="flex:1;height:44px;border-radius:10px;background:${c};border:1px solid ${p.accent}44;display:block"></i>`).join('')}</div><p style="color:${contrastText(p.surface, p.muted)};font-size:17px;line-height:1.85">${en ? 'These are the colours of ' + esc(spec.brand) + ' itself — the same palette in the identity files, ready to use.' : 'هذه ألوان ' + esc(spec.brand) + ' نفسه — اللوحة ذاتها في ملفات الهوية، جاهزة للاستعمال.'}</p></article>
+      <article style="background:${p.surface};border:1px solid ${p.accent}55;border-radius:22px;padding:28px"><p style="font-size:19px;line-height:1.9">${en ? 'One identity everywhere: the same mark and colours on the profile, banner, story and card.' : 'هوية واحدة في كل مكان: العلامة والألوان نفسها على البروفايل والبانر والستوري والبطاقة.'}</p><p style="color:${contrastText(p.surface, p.muted)};font-size:17px;line-height:1.85;margin-top:10px">${esc(askLine(spec))}</p></article>
     </div></section>
     <section class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start">
     <div><div class="sec-eyebrow">${esc(secs[1] || T.faq)}</div><h2 style="font-size:clamp(32px,4.6vw,56px);line-height:1.25">${T.craft}</h2>
@@ -3304,7 +3323,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       'For your next occasion: ' + sec + ' chosen with care, from the first detail to the last.',
       'Tell us the moment behind it, and we shape ' + sec + ' to match.']
     : (sectorCopy[spec.intent?.sector] || sectorCopy[spec.sector] || fallbackCopy);
-    return `<div class="card">${cardImg ? `<div class="photo-frame" style="aspect-ratio:4/3;margin-bottom:18px"><img class="lumen-photo" style="object-position:${crops[0]};transform:${crops[1]}" src="${esc(cardImg)}" alt="${esc(sec)}"></div>` : ICONS[i % ICONS.length]}<h3>${esc(sec)}</h3><p>${esc(copy[i % 3])}</p></div>`; }).join('')}</div></section>
+    return `<div class="card">${cardImg ? `<div class="photo-frame" style="aspect-ratio:4/3;margin-bottom:18px"><img class="lumen-photo" style="object-position:${crops[0]};transform:${crops[1]}" src="${esc(cardImg)}" alt="${esc(sec)}"></div>` : ICONS[i % ICONS.length]}<h3>${esc(sec)}</h3><p>${esc(copy[i % 3])}</p><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap"><span style="font-weight:800;color:${contrastText(p.surface, p.accent)}">${en ? 'Price on request' : 'السعر عند الطلب'}</span><a href="#ask" style="background:${p.accent};color:${p.bg};padding:10px 22px;border-radius:999px;font-weight:800;text-decoration:none">${esc(spec.cta)}</a></div></div>`; }).join('')}</div></section>
   ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
     <p class="sub" style="margin:18px auto 28px">${L.startSub}</p><a class="cta" href="#ask">${L.start}</a></section>
   ${foot}${revealJs}</body></html>`;
@@ -3535,7 +3554,7 @@ function assistantReply(input = {}) {
   const newBrand = parseNewBrandRequest(msg);
   if (newBrand) return reply(en
     ? `Building a new brand: ${newBrand.brand}${newBrand.sentence ? ` — ${newBrand.sentence}` : ''}. Identity and website from its own name's story.`
-    : `أبني براندًا جديدًا: ${newBrand.brand}${newBrand.sentence ? ` — ${newBrand.sentence}` : ''}. هوية وموقع من قصة اسمه هو.`,
+    : `أبني براندًا جديدًا اسمه ${newBrand.brand}${newBrand.sentence ? ` — ${newBrand.sentence}` : ''}. سأبني هويته وموقعه من قصة اسمه.`,
     { type: 'build', brand: newBrand.brand, sentence: newBrand.sentence, isNewBrand: true });
   const ctx = inferIntent({ brand: brandName, sentence: input.sentence || msg });
   const who = brandName || (en ? 'your brand' : 'براندك');
@@ -3612,7 +3631,7 @@ function assistantReply(input = {}) {
   }
   if (/هويه|identity|logo|شعار|الوان|colors/.test(n) && !/ابن|اعمل|build|make/.test(n)) return reply(en
     ? 'Your identity files are ready: logo (primary/light/mono), profile picture, banner, social post, story and business card — each downloadable, all from your brand name\u2019s story. I never invent your email or handle; you add your own.'
-    : 'هويتك كاملة: شعار (أساسي/فاتح/أحادي)، صورة بروفايل، بانر، منشور، ستوري وبطاقة أعمال — كل واحدة قابلة للتنزيل، وكلها من قصة اسم براندك. ولا أخترع بريدك أو حسابك أبدًا؛ أنت تضيف بياناتك.');
+    : 'ملفات هويتك جاهزة: شعار (أساسي/فاتح/أحادي)، صورة بروفايل، بانر، منشور، ستوري وبطاقة أعمال — كل واحدة قابلة للتنزيل، وكلها من قصة اسم براندك. ولا أخترع بريدك أو حسابك أبدًا؛ أنت تضيف بياناتك.');
   /* name suggestion */
   const intentGuess = inferIntent({ sentence: msg });
   if (/اسم|name|سميني|اقترح/.test(n) && !/اسمه|اسمها|called|named/.test(n)) {
@@ -4148,7 +4167,7 @@ function logoLockupSvg(spec, variant, measureCtx) {
     /* Horizontal lockup: mark on the reading-start side over an accent
        disc, name/tag stacked in the other column, divider between. */
     const rtl = spec.lang === 'ar';
-    const markCx = rtl ? 170 : 30, colCx = rtl ? 64 : 136, divX = rtl ? 138 : 62; /* night36: type column leads, tagline wraps in two calm lines */
+    const markCx = rtl ? 164 : 36, colCx = rtl ? 62 : 138, divX = rtl ? 132 : 68; /* night38: mark zone clear of divider, type and edge */ /* night36: type column leads, tagline wraps in two calm lines */
     /* night32: wider type column — the 84-wide tag broke «الورد رقيق /
        الملمس، قوي / الحضور» over three ragged lines live. */
     const nameFit = measuredSvgText(measureCtx, name, 122, 27, display, 700, 2, spacing);
@@ -4158,7 +4177,7 @@ function logoLockupSvg(spec, variant, measureCtx) {
     const blockH = nameH + 14 + tagH;
     const top = (200 - blockH) / 2;
     inner = `` /* night28: no disc behind the mark — the mark itself is the logo */
-      + `<g transform="translate(${markCx} 100) scale(0.34) translate(-100 -100) /* night37: mark present, not lost in the cell */">${markSvg(spec, fg, accent, variant)}</g>`
+      + `<g transform="translate(${markCx} 100) scale(0.26) translate(-100 -100)">${markSvg(spec, fg, accent, variant)}</g>`
       + `<rect x="${divX}" y="34" width="2" height="132" rx="1" fill="${trim}" opacity=".7"/>`
       + text(nameFit.lines, colCx, top + nameFit.size * 1.08, nameFit.size, display, 700, spacing)
       + `<rect x="${colCx - 16}" y="${Math.round((top + nameH + 4) * 10) / 10}" width="32" height="2.6" rx="1.2" fill="${trim}"/>`
@@ -4702,7 +4721,7 @@ async function renderIdentityKit(spec) {
     .sort((a, b) => relLum(a) - relLum(b))[0];
   /* Ground must clear 4.5:1 under the kit-info cream text (#fff6e3),
      measured — not a raw-luminance guess. */
-  const ground = contrastRatio('#fff6e3', darkest) >= 4.5 ? darkest : '#241a10';
+  const ground = contrastRatio('#fff6e3', darkest) >= 4.5 ? darkest : mixHex(ip.deep, '#000000', 0.45); /* night38: darkened brand deep, never a foreign brown */
   /* night32: ground is tinted by the brand accent itself — a fixed
      brown read as a colour outside ورد's rose palette live. */
   info.style.background =
@@ -4715,7 +4734,7 @@ async function renderIdentityKit(spec) {
     <b>${spec.brand}</b><span>${spec.story?.meaning || ''}</span>
     <div class="kit-swatches">${sw.map(x => `<figure><i style="background:${x.c}"></i><figcaption>${x.role}<br><span dir="ltr">${String(x.c).toUpperCase()}</span></figcaption></figure>`).join('')}</div>
     <small style="font-family:'${spec.fonts.display}',serif;font-size:26px;opacity:1">${spec.brand} — ${state.lang === 'ar' ? 'خط العناوين' : 'display type'}</small>
-    <small style="font-family:'${spec.fonts.body}',sans-serif;font-size:17px;opacity:.92">${spec.headline || ''} · 0123456789</small></div>
+    <small style="font-family:'${spec.fonts.body}',sans-serif;font-size:17px;opacity:.92">${spec.headline || ''}</small></div>
     <div class="kit-foot"><small>${state.lang === 'ar' ? 'الألوان والخطوط' : 'Palette & type'}</small><button type="button" id="paletteDl">${t().downloadImg}</button></div>`;
   info.querySelector('#paletteDl').onclick = () => downloadBlob(new Blob([
     spec.brand + '\n' + (spec.story?.meaning || '') + '\n' +
