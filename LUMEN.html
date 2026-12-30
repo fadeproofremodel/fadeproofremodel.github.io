@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night77">
+<meta name="lumen-build" content="2026-12-30-lumen-night78">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1089,6 +1089,38 @@ header .logo small{color:#e8d9b4}
 .ai-fab{height:46px!important;padding:0 16px;opacity:.96}
 footer{padding-bottom:104px}
 .verify-line{max-width:74ch;margin:0 auto 30px;padding:14px 4px;border-block:1px solid rgba(185,138,62,.55);line-height:1.9;font-weight:700;color:#3f3220}
+</style><style>
+.kit{align-items:start}
+.kit-card{height:auto!important;align-self:start!important}
+.kit-card[data-asset=palette]{align-self:stretch!important}
+.kit-media{height:auto!important;min-height:0!important;aspect-ratio:1;width:100%}
+.kit-card[data-asset=banner] .kit-media{aspect-ratio:16/9}
+.kit-card[data-asset=card] .kit-media{aspect-ratio:7/4}
+.kit-card[data-asset=social] .kit-media{aspect-ratio:4/5}
+.kit-card[data-asset=story] .kit-media{aspect-ratio:9/16}
+.kit-card canvas{width:100%;height:100%;object-fit:contain;display:block}
+.contact-q summary{line-height:1.95;padding-block:4px}
+@media(max-width:760px){.kit-media{height:auto!important}}
+.contact-q summary{text-wrap:balance}
+.contact-hint{display:block;margin-top:6px;font-size:12.5px;line-height:1.7;color:#d8c69a}
+.hero{row-gap:18px;padding-top:8px;padding-bottom:28px}
+.hero-copy{align-self:center}
+html[dir=rtl] .hero-copy h1{font-size:clamp(46px,4.6vw,78px);line-height:1.26}
+.hero-copy h1{font-size:clamp(48px,4.8vw,80px)}
+.hero .lead{font-size:16px;line-height:1.75;margin-top:10px}
+.builder .upload span{font-size:12.5px;line-height:1.65}
+.hero-showcase{height:clamp(250px,36svh,380px)}
+.hero-showcase figcaption{padding:16px 20px;gap:6px}
+.hero-showcase figcaption span{font-size:14.5px;line-height:1.7}
+.verify-line{text-wrap:balance}
+.proof .specimen figure{aspect-ratio:4/3.5}
+.proof-demos button{min-height:248px;font-size:17px}
+.proof .sub{max-width:62ch;margin-inline:auto}
+.ai-panel{width:min(400px,calc(100vw - 32px));max-height:min(560px,78svh)}
+.hero-try,.hero-price a{font-size:16.5px;font-weight:900}
+.foot-nav a{font-size:15.5px;font-weight:800;padding:8px 4px}
+header .topnav a{font-size:15px;font-weight:800}
+@media(max-width:760px){.proof .specimen figure{aspect-ratio:4/3.8}.hero-showcase{height:clamp(260px,46svh,380px)}}
 </style></head>
 <body>
 <header>
@@ -1124,7 +1156,7 @@ footer{padding-bottom:104px}
       </div>
       <input type="file" id="photoInput" accept="image/*" multiple hidden>
       <div class="thumbs" id="photoThumbs"></div>
-      <details class="contact-q"><summary data-i18n="contactQ">Your real contact (optional) — appears on your card and website</summary>
+      <details class="contact-q"><summary data-i18n="contactQ">Your real contact (optional)</summary><small class="contact-hint" data-i18n="contactHint">Write it once — it appears on your card and website.</small>
         <label for="contactWa" data-i18n="contactWaLabel">WhatsApp number</label>
         <input type="text" id="contactWa" inputmode="tel" placeholder="+20 1xx xxx xxxx" autocomplete="off">
         <label for="contactSite" data-i18n="contactSiteLabel">Website or Instagram</label>
@@ -1255,7 +1287,7 @@ footer{padding-bottom:104px}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night77</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night78</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -2666,10 +2698,10 @@ function markSvgRaw(spec, fg, accent, variant = 'primary') {
       <path d="M52 108 C38 104 28 94 26 82 c12 2 22 8 28 16" fill="${accent}"/>
       <path d="M76 78 c-7-9 7-13 0-24 M100 78 c-7-9 7-13 0-24 M124 78 c-7-9 7-13 0-24" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>
       <path d="M40 176 H160" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>`,
-    crafts: `<path d="M78 30 h44 M84 30 c0 16-14 22-14 40 c0 34 12 58 30 58 s30-24 30-58 c0-18-14-24-14-40" fill="none" stroke="${fg}" stroke-width="10" stroke-linecap="round"/>
-      <path d="M70 92 C88 82 112 102 130 92" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>
-      <path d="M66 148 H134 L124 166 H76Z" fill="${accent}"/>
-      <path d="M56 180 H144" stroke="${fg}" stroke-width="8" stroke-linecap="round"/>`,
+    crafts: `<path d="M74 30 h52 M82 30 c0 18-16 24-16 44 c0 36 13 62 34 62 s34-26 34-62 c0-20-16-26-16-44" fill="none" stroke="${fg}" stroke-width="11" stroke-linecap="round"/>
+      <path d="M68 94 C88 83 112 105 132 94" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>
+      <path d="M66 134 H134 L126 158 H74Z" fill="${accent}"/>
+      <path d="M54 176 H146" stroke="${fg}" stroke-width="8" stroke-linecap="round"/>`,
     pets: `<ellipse cx="100" cy="132" rx="44" ry="36" fill="${fg}"/>
       <ellipse cx="46" cy="92" rx="17" ry="24" fill="${accent}" transform="rotate(-18 46 92)"/>
       <ellipse cx="78" cy="66" rx="18" ry="26" fill="${accent}" transform="rotate(-6 78 66)"/>
@@ -2700,7 +2732,7 @@ function markSvgRaw(spec, fg, accent, variant = 'primary') {
         ? `<path d="M158 30 a26 26 0 1 0 12 44 a20 20 0 0 1 -12 -44Z" fill="${fg}"/>` : '')
     : null;
   const teaHouse = sector === 'tea' && byName
-    ? byName + `<path d="M86 122 c-5-7 5-10 0-18 M104 122 c-5-7 5-10 0-18" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round"/><path d="M72 132 h48 l-5 26 a10 10 0 0 1 -10 8 H87 a10 10 0 0 1 -10 -8Z" fill="${accent}"/><path d="M120 138 c12-3 20 4 19 13 c-1 9-11 14-20 11" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round"/>`
+    ? byName + `<path d="M84 118 c-6-8 6-12 0-22 M104 118 c-6-8 6-12 0-22" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/><path d="M64 128 h64 l-6 32 a12 12 0 0 1 -12 10 H82 a12 12 0 0 1 -12 -10Z" fill="${accent}"/><path d="M128 136 c14-4 24 5 22 16 c-2 11-13 17-24 13" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>`
     : null;
   const base = (['ندى','رمان'].includes(spec.story?.root) ? byName : null) || (sector === 'candles' ? marks.candles : null) || coffeeMark || teaHouse || byName || marks[sector] || generic;
 
@@ -2708,9 +2740,9 @@ function markSvgRaw(spec, fg, accent, variant = 'primary') {
     const bloom = (cx, cy, s, o = 1) => `<g transform="translate(${cx} ${cy}) scale(${s}) translate(-100 -86)" opacity="${o}">${base}</g>`;
     if (variant === 'profile') return bloom(100, 104, 0.92);
     if (variant === 'banner') return `${bloom(100, 92, 0.94)}`;
-    if (variant === 'story') return `<path d="M100 196 C60 150 52 96 78 40" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round" opacity=".65"/>${bloom(112, 92, 1.02)}`;
-    if (variant === 'social') return `${bloom(72, 96, 0.78)}${bloom(138, 78, 0.52, .8)}`;
-    if (variant === 'card') return `<path d="M100 190 C96 150 96 128 100 108" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>${bloom(100, 74, 0.58)}`;
+    if (variant === 'story') return `<path d="M100 184 C64 146 56 98 80 44" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round" opacity=".65"/>${bloom(112, 92, 1.02)}`;
+    if (variant === 'social') return `${bloom(76, 100, 0.72)}${bloom(134, 82, 0.46, .8)}`;
+    if (variant === 'card') return `<path d="M100 182 C96 148 96 128 100 108" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>${bloom(100, 74, 0.58)}`;
     if (variant === 'mono') return `<g transform="translate(100 100) scale(1.06) translate(-100 -100)">${base.replaceAll(accent, fg)}</g>`;
     if (variant === 'light') return `${bloom(100, 100, 0.84)}`;
     return base;
@@ -2718,26 +2750,29 @@ function markSvgRaw(spec, fg, accent, variant = 'primary') {
   if (sector === 'candles') {
     const flame = `<path d="M100 18 C122 52 134 72 134 96 a34 37 0 1 1 -68 0 C66 72 78 52 100 18Z" fill="none" stroke="${accent}" stroke-width="8" stroke-linejoin="round"/><path d="M100 64 C112 80 118 90 118 102 a18 19 0 1 1 -36 0 C82 90 88 80 100 64Z" fill="${accent}"/><path d="M52 188 H148" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>`;
     if (variant === 'profile') return `<g transform="translate(100 102) scale(.94) translate(-100 -100)">${base}</g>`;
-    if (variant === 'banner') return `<g transform="translate(38 118) scale(.6) translate(-100 -100)" opacity=".75">${base}</g><g transform="translate(100 100) scale(.92) translate(-100 -100)">${base}</g><g transform="translate(162 118) scale(.6) translate(-100 -100)" opacity=".75">${base}</g>`;
+    if (variant === 'banner') return `<g transform="translate(54 122) scale(.44) translate(-100 -100)" opacity=".75">${base}</g><g transform="translate(100 100) scale(.84) translate(-100 -100)">${base}</g><g transform="translate(146 122) scale(.44) translate(-100 -100)" opacity=".75">${base}</g>`;
     if (variant === 'story') return `<path d="M36 190 V92 a64 64 0 0 1 128 0 V190" fill="none" stroke="${accent}" stroke-width="4" opacity=".55"/><g transform="translate(100 104) scale(.86) translate(-100 -100)">${base}</g>`;
-    if (variant === 'social') return `<circle cx="100" cy="92" r="84" fill="none" stroke="${accent}" stroke-width="3" opacity=".35"/><g transform="translate(84 104) scale(.8) translate(-100 -100)">${base}</g><g transform="translate(158 132) scale(.44) translate(-100 -100)" opacity=".8">${base}</g>`;
+    if (variant === 'social') return `<g transform="translate(88 102) scale(.78) translate(-100 -100)">${base}</g><g transform="translate(150 134) scale(.4) translate(-100 -100)" opacity=".8">${base}</g>`;
     if (variant === 'card') return `<g transform="translate(100 96) scale(.72) translate(-100 -100)">${base}</g>`;
     if (variant === 'light') return `<g transform="translate(100 100) scale(.9) translate(-100 -100)">${base}</g>`;
   }
   if (variant === 'profile') return `<g transform="translate(100 100) scale(.92) translate(-100 -100)">${base}</g>`;
-  if (variant === 'banner') return `<path d="M18 176 C64 158 136 158 182 176" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/><g transform="translate(100 92) scale(.9) translate(-100 -100)">${base}</g>`;
+  if (variant === 'banner') return `<path d="M40 172 C72 158 128 158 160 172" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/><g transform="translate(100 90) scale(.88) translate(-100 -100)">${base}</g>`;
   if (variant === 'story') return `<g transform="translate(100 92) scale(.94) translate(-100 -100)">${base}</g>`;
-  if (variant === 'social') return `<rect x="16" y="16" width="168" height="168" rx="34" fill="none" stroke="${accent}" stroke-width="3" opacity=".65"/><g transform="translate(100 100) scale(.82) translate(-100 -100)">${base}</g>`;
-  if (variant === 'card') return `<g transform="translate(100 96) scale(.78) translate(-100 -100)">${base}</g><rect x="64" y="178" width="72" height="5" rx="2.5" fill="${accent}"/>`;
-  if (variant === 'mono') return `<rect x="14" y="14" width="172" height="172" rx="26" fill="none" stroke="${fg}" stroke-width="3"/> <g transform="translate(100 100) scale(.8) translate(-100 -100)">${base}</g>`;
-  if (variant === 'light') return `<g transform="translate(84 100) scale(.82) translate(-100 -100)">${base}</g><circle cx="162" cy="58" r="10" fill="${accent}"/>`;
+  if (variant === 'social') return `<g transform="translate(100 100) scale(.9) translate(-100 -100)">${base}</g>`;
+  if (variant === 'card') return `<g transform="translate(100 100) scale(.84) translate(-100 -100)">${base}</g>`;
+  if (variant === 'mono') return `<rect x="22" y="22" width="156" height="156" rx="24" fill="none" stroke="${fg}" stroke-width="3"/><g transform="translate(100 100) scale(.76) translate(-100 -100)">${base}</g>`;
+  if (variant === 'light') return `<g transform="translate(88 100) scale(.8) translate(-100 -100)">${base}</g><circle cx="158" cy="60" r="9" fill="${accent}"/>`;
   return base;
 }
 
+const MARK_SAFE = 16;
 function markSvg(spec, fg, accent, variant = 'primary') {
   const out = markSvgRaw(spec, fg, variant === 'mono' ? fg : accent, variant);
   const clean = variant === 'mono' ? out.replace(/ (?:fill-|stroke-)?opacity="[^"]*"/g, '') : out;
-  return `<g transform="translate(100 100) scale(0.86) translate(-100 -100)">${clean}</g>`;
+  const s = MARK_SAFE, w = 200 - s * 2;
+  return `<defs><clipPath id="lumen-mark-safe"><rect x="${s}" y="${s}" width="${w}" height="${w}"/></clipPath></defs>`
+    + `<g clip-path="url(#lumen-mark-safe)"><g transform="translate(100 100) scale(0.86) translate(-100 -100)">${clean}</g></g>`;
 }
 function contrastText(bg, preferred) {
   const lum = hex => { let c = String(hex || '#000000').replace('#', '');
@@ -2770,7 +2805,7 @@ function readableOn(bg, preferred) {
 function logoSvg(spec, size = 200) {
   const { palette } = spec;
   const fg = readableOn(palette.deep, palette.ink);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"><defs><radialGradient id="g" cx="38%" cy="30%" r="95%"><stop offset="0%" stop-color="${palette.deep}"/><stop offset="100%" stop-color="${palette.bg}"/></radialGradient></defs><rect width="200" height="200" rx="44" fill="url(#g)"/><g transform="translate(100 100) scale(0.9) translate(-100 -100)">${markSvg(spec, fg, palette.accent)}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"><defs><radialGradient id="g" cx="38%" cy="30%" r="95%"><stop offset="0%" stop-color="${palette.deep}"/><stop offset="100%" stop-color="${palette.bg}"/></radialGradient></defs><rect width="200" height="200" rx="44" fill="url(#g)"/><g transform="translate(100 100) scale(1) translate(-100 -100)">${markSvg(spec, fg, palette.accent)}</g></svg>`;
 }
 
 const AR_TRANSLIT = { 'ا':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ة':'a','ى':'a','ؤ':'w','ئ':'y','ء':'','آ':'a','أ':'a','إ':'i','پ':'p','چ':'ch','گ':'g','ڤ':'v' };
@@ -2847,7 +2882,7 @@ function logoVariantSvg(spec, variant = 'primary', size = 800) {
   const tagSvg = tagLines.map((l, i) =>
     `<text x="100" y="${Math.round((tagTop + tagFs + i * tagFs * 1.45) * 10) / 10}" text-anchor="middle" font-family="'${spec.fonts.body}',system-ui,sans-serif" font-size="${tagFs}" fill="${fg}" opacity=".88">${esc(l)}</text>`).join('');
   const nameFit = isArabic ? '' : ` textLength="${Math.min(140, cap)}" lengthAdjust="spacingAndGlyphs"`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"><rect width="200" height="200" fill="${bg}"/><rect x="12" y="12" width="176" height="176" rx="24" fill="none" stroke="${trim}" stroke-width="1.4" opacity=".5"/><g transform="translate(100 52) scale(0.38) translate(-100 -100)">${markSvg(spec, fg, accent)}</g><text x="100" y="${nameY}" text-anchor="middle" font-family="'${spec.fonts.display}','${spec.fonts.ar}',Georgia,serif" font-size="${fs}" font-weight="700" letter-spacing="${spacing}"${nameFit} fill="${fg}">${name}</text><rect x="72" y="${ruleY}" width="56" height="2.4" rx="1.2" fill="${trim}"/>${tagSvg}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"><rect width="200" height="200" fill="${bg}"/><rect x="12" y="12" width="176" height="176" rx="24" fill="none" stroke="${trim}" stroke-width="1.4" opacity=".5"/><g transform="translate(100 54) scale(0.4) translate(-100 -100)">${markSvg(spec, fg, accent)}</g><text x="100" y="${nameY}" text-anchor="middle" font-family="'${spec.fonts.display}','${spec.fonts.ar}',Georgia,serif" font-size="${fs}" font-weight="700" letter-spacing="${spacing}"${nameFit} fill="${fg}">${name}</text><rect x="72" y="${ruleY}" width="56" height="2.4" rx="1.2" fill="${trim}"/>${tagSvg}</svg>`;
 }
 
 function laqtaGate(spec, html) {
@@ -3360,7 +3395,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     const poster = frames[0] || '';
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
 
-    .hero{min-height:96svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:4vh 6vw 7vh;
+    .hero{min-height:96svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:4vh 3.5vw 7vh;
       background:radial-gradient(62% 92% at 76% 50%,#2e332e,transparent 74%),
                  radial-gradient(38% 56% at 90% 14%,${p.accent}30,transparent 70%),
                  linear-gradient(180deg,#1b1e1b,#101312 130%)}
@@ -3412,7 +3447,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       background:rgba(8,10,12,.52);border:1px solid ${p.accent}55;backdrop-filter:blur(8px)}
     .live-chip i{width:8px;height:8px;border-radius:50%;background:${p.accent};animation:pulse 1.6s infinite}
     @keyframes pulse{0%{box-shadow:0 0 0 0 ${p.accent}88}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-    .hero-copy{position:relative;z-index:2;max-width:min(42vw,560px)}.eyebrow{display:block;color:${p.accent};letter-spacing:.35em;font-size:12px;margin-bottom:14px}
+    .hero-copy{position:relative;z-index:2;max-width:min(50vw,680px)}.eyebrow{display:block;color:${p.accent};letter-spacing:.35em;font-size:12px;margin-bottom:14px}
     h1{font-size:clamp(40px,5.8vw,84px);max-width:11ch;margin-top:6px;text-shadow:0 18px 60px rgba(0,0,0,.5)}.sub{color:${p.muted};font-size:clamp(16px,2vw,21px);line-height:1.9;max-width:44ch;margin:18px 0 28px}
     .hint{position:absolute;bottom:5%;inset-inline-end:6vw;color:${p.ink};font-size:13px;z-index:4;letter-spacing:.06em;
       padding:8px 16px;border-radius:999px;background:rgba(8,10,12,.52);border:1px solid ${p.accent}55;backdrop-filter:blur(8px)}
@@ -3572,7 +3607,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
         : [[pieceNames[0], 'قصّة هادئة لليوم كله — اسألنا عن المقاس واللون والخامة والسعر', 'السعر عند الطلب'], [pieceNames[1], 'تطريز وانسدال يليقان بالمناسبة — حدّثنا عن المناسبة واسألنا عن المتاح', 'السعر عند الطلب'], [pieceNames[2], 'حضور يليق بالمساء، بالخامة التي تختارها — اسألنا عن الألوان والمقاسات', 'السعر عند الطلب']]);
     const fills = [p.deep, '#3a2a3f', '#24382c'];
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{min-height:92svh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:3vw;padding:3vh 5vw 3vh;
+    .hero{min-height:92svh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);align-items:center;gap:2.6vw;padding:3vh 3.5vw 3vh;
       background:linear-gradient(90deg,transparent 0 54%,${p.deep} 54% 100%),radial-gradient(54% 78% at 80% 46%,${p.accent}40,transparent 70%),linear-gradient(180deg,${p.surface},${p.bg} 88%)}
     [dir=rtl] .hero{background:linear-gradient(270deg,transparent 0 54%,${p.deep} 54% 100%),radial-gradient(54% 78% at 20% 46%,${p.accent}40,transparent 70%),linear-gradient(180deg,${p.surface},${p.bg} 88%)}
     h1{font-size:clamp(38px,4.7vw,72px);max-width:11ch;overflow-wrap:break-word;text-wrap:balance;line-height:1.38}.hero-copy{min-width:0}
@@ -3638,14 +3673,14 @@ function buildOutputHtmlInner(spec, assets = {}) {
       : [['الاستقبال', 'أخبرنا عن مناسبتك'], ['حكاية الدار', 'لماذا وُجد هذا المطبخ'], ['المناسبة', 'أخبرنا بما تحتفل به'], ['قائمتك هنا', 'أطباقك الحقيقية بكلماتك']]);
     const heroImg = photos[0] || sectorPhoto || null, storyImg = photos[1] || photos[0] || sectorPhoto || null;
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{min-height:96svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:6vh 6vw 8vh;
+    .hero{min-height:96svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:6vh 3.5vw 8vh;
       background:linear-gradient(180deg,${p.deep},${p.bg} 130%)}
     .hero-media{position:absolute;inset:0;overflow:hidden}
     .hero-media img{width:100%;height:116%;margin-top:-8%;object-fit:cover;object-position:68% 62%;display:block;will-change:transform}
     [dir=rtl] .hero-media img{object-position:32% 62%}
     .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,${p.bg}f2 0%,${p.bg}b3 36%,transparent 66%),linear-gradient(180deg,transparent 55%,${p.bg}d9 100%)}
     [dir=rtl] .hero-shade{background:linear-gradient(-90deg,${p.bg}f2 0%,${p.bg}b3 36%,transparent 66%),linear-gradient(180deg,transparent 55%,${p.bg}d9 100%)}
-    .hero-copy{position:relative;z-index:3;max-width:min(44vw,600px)}
+    .hero-copy{position:relative;z-index:3;max-width:min(52vw,700px)}
     .photo-note{position:absolute;bottom:14px;inset-inline-start:6vw;z-index:4;font-size:12.5px;background:rgba(20,12,6,.55);color:#fffaf0;padding:5px 12px;border-radius:999px}
     .designed-scene{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(52% 68% at 72% 44%,${p.accent}40,transparent 70%),linear-gradient(160deg,${p.deep},${p.bg})}
     [dir=rtl] .designed-scene{background:radial-gradient(52% 68% at 28% 44%,${p.accent}40,transparent 70%),linear-gradient(160deg,${p.deep},${p.bg})}
@@ -3708,7 +3743,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
 
   if (spec.archetype === 'tech-grid') {
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{padding:9vh 6vw;display:grid;grid-template-columns:1.05fr 1fr;gap:5vw;align-items:center}@media(max-width:860px){.hero{grid-template-columns:1fr}}
+    .hero{padding:9vh 3.5vw;display:grid;grid-template-columns:1.18fr .82fr;gap:3.4vw;align-items:center}@media(max-width:860px){.hero{grid-template-columns:1fr}}
     h1{font-size:clamp(40px,6vw,78px)}.sub{color:${p.muted};font-size:20px;line-height:1.9;margin:20px 0 30px}
     .hero{position:relative}.hero::before{content:'';position:absolute;inset:0;pointer-events:none;
       background:radial-gradient(42% 55% at 82% 18%,${p.accent}38,transparent 65%),radial-gradient(36% 48% at 8% 88%,${p.deep}30,transparent 65%)}
@@ -3805,7 +3840,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
         sizes: 'الحجم والسعر والتوصيل، قبل الطلب', orderSub: women ? 'راسلينا واسألي عن العطور المتاحة والحجم والسعر والتوصيل قبل أن تلتزمي.' : 'راسلنا واسأل عن العطور المتاحة والحجم والسعر والتوصيل قبل أن تلتزم.',
         scroll: 'اكتشف الحكاية' };
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{min-height:96svh;position:relative;display:flex;align-items:center;overflow:hidden;padding:6vh 6vw 9vh;background:radial-gradient(58% 88% at 22% 42%,${p.accent}4d,transparent 72%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
+    .hero{min-height:96svh;position:relative;display:flex;align-items:center;overflow:hidden;padding:6vh 3.5vw 9vh;background:radial-gradient(58% 88% at 22% 42%,${p.accent}4d,transparent 72%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
     [dir=rtl] .hero{background:radial-gradient(58% 88% at 78% 42%,${p.accent}4d,transparent 72%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
     @media(max-width:860px){.hero{min-height:92svh;align-items:flex-end;padding-bottom:12vh}}
 
@@ -4510,7 +4545,7 @@ const I18N = {
     pf3h: 'تعديل بالكلام', pf3p: 'قل «أغمق وأفخم» فتُعاد البناية من الأول باتجاه جديد، وترجع لأي نسخة سابقة متى شئت.',
     pf4h: 'ملفك تأخذه وتنشره', pf4p: 'ملف HTML واحد بصورك داخله، تنشره أين تشاء.',
     proofHonest: 'بياناتك الحقيقية تضيفها أنت في أماكن واضحة؛ LUMEN لا تخترعها عنك.',
-    demo1: 'جرّب حيًا: ورد — زهور', demo2: 'جرّب حيًا: سدرة — عبايات', demo3: 'جرّب حيًا: دار — مطعم', demoWard: 'جرّب حيًا قبل الاشتراك: ورد — زهور', demoQamar: 'جرّب حيًا: قمر — قهوة', demoLamsa: 'جرّب حيًا: لمسة — شموع', demoRuman: 'جرّب حيًا: رمان — عطور من معنى الاسم', contactQ: 'تواصلك الحقيقي (اختياري) — اكتبه مرة ويظهر على بطاقتك وموقعك', contactWaLabel: 'رقم واتساب', contactSiteLabel: 'الموقع أو إنستغرام', footerHonest: 'احكم على الناتج بعينك.', footOperator: 'LUMEN مشروع مستقل يُدار مباشرة عبر واتساب — بلا شركة مسجلة أو عنوان مكتب بعد؛ اتفاقك المكتوب قبل أي دفع هو مرجعك، واحكم على الناتج هنا قبل أن تدفع.', footTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع. لا دفع داخل هذه الصفحة.', footPrivacy: 'الخصوصية: بناؤك وصورك يبقيان في متصفحك على جهازك؛ لا يُرسل شيء إلا إذا راسلتنا أنت على واتساب.', footContact: 'تواصل واتساب', privacyH: 'الخصوصية', privacyP: 'بناؤك وصورك ومشاريعك المحفوظة تبقى في متصفحك على جهازك؛ هذه الصفحة لا ترسلها إلى خادم. يمكنك مسح المشاريع المحفوظة من زر «مسح المشاريع المحفوظة على هذا الجهاز». لا يصلنا شيء منك إلا إذا راسلتنا أنت على واتساب، وعندها تنطبق سياسة خصوصية واتساب على تلك المحادثة.', termsH: 'شروط الاشتراك', termsP: 'الاشتراك يُرتب على واتساب قبل أي دفع، ولا دفع داخل هذه الصفحة. لا يبدأ أي التزام مالي قبل اتفاق مكتوب على واتساب يشمل الخطة والسعر ومدة الاشتراك وحدودها وطريقة الإلغاء والاسترداد إن وُجد. ما تستلمه هو ما تعرضه خطتك هنا: هوية قابلة للتنزيل وموقع في ملف واحد تملكه وإعادة بناء بالكلام ضمن حدود الخطة. الصور التوضيحية في المعاينة تُستبدل بصور منتجك الحقيقية، ولا نعرض عملاء أو شهادات مخترعة.', footPricing: 'الأسعار', footPrivacyLink: 'الخصوصية', footTermsLink: 'شروط الاشتراك', pricingTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع — ابنِ واحكم هنا أولًا. لا دفع داخل هذه الصفحة، ولا يبدأ أي التزام مالي قبل اتفاق مكتوب على واتساب يشمل الخطة والسعر ومدة الاشتراك وطريقة الإلغاء والاسترداد إن وُجد. لا شهادات ولا ضمانات مخترعة: احكم على الناتج الذي تبنيه هنا بعينك قبل أن تدفع.', verifyLine: 'تحقق بنفسك قبل أي دفع: ابنِ براندك في هذه الصفحة وشوف الهوية والموقع بعينك، وبعدها يُرتّب الاشتراك باتفاق مكتوب على واتساب.', verifyLine: 'Verify it yourself before any payment: build your brand on this page and see the identity and website with your own eye — then the subscription is arranged in a written WhatsApp agreement.', recPlan: 'الأقوى قيمة', feat10: 'إعادة بناء بالكلام ومساعد يرد عليك', feat11: 'إعادة بناء بالكلام لكل براند', feat12: 'صور منتجك داخل موقعك كما ترفعها', feat13: 'إعادة بناء بالكلام لكل برانداتك', proofM1: '8 أصول هوية لكل براند', proofM2: '3 نسخ من الشعار', proofM3: 'ملف HTML واحد تملكه', proofM4: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
+    demo1: 'جرّب حيًا: ورد — زهور', demo2: 'جرّب حيًا: سدرة — عبايات', demo3: 'جرّب حيًا: دار — مطعم', demoWard: 'جرّب حيًا قبل الاشتراك: ورد — زهور', demoQamar: 'جرّب حيًا: قمر — قهوة', demoLamsa: 'جرّب حيًا: لمسة — شموع', demoRuman: 'جرّب حيًا: رمان — عطور من معنى الاسم', contactQ: 'تواصلك الحقيقي (اختياري)', contactHint: 'اكتبه مرة ويظهر على بطاقتك وموقعك.', contactWaLabel: 'رقم واتساب', contactSiteLabel: 'الموقع أو إنستغرام', footerHonest: 'احكم على الناتج بعينك.', footOperator: 'LUMEN مشروع مستقل يُدار مباشرة عبر واتساب — بلا شركة مسجلة أو عنوان مكتب بعد؛ اتفاقك المكتوب قبل أي دفع هو مرجعك، واحكم على الناتج هنا قبل أن تدفع.', footTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع. لا دفع داخل هذه الصفحة.', footPrivacy: 'الخصوصية: بناؤك وصورك يبقيان في متصفحك على جهازك؛ لا يُرسل شيء إلا إذا راسلتنا أنت على واتساب.', footContact: 'تواصل واتساب', privacyH: 'الخصوصية', privacyP: 'بناؤك وصورك ومشاريعك المحفوظة تبقى في متصفحك على جهازك؛ هذه الصفحة لا ترسلها إلى خادم. يمكنك مسح المشاريع المحفوظة من زر «مسح المشاريع المحفوظة على هذا الجهاز». لا يصلنا شيء منك إلا إذا راسلتنا أنت على واتساب، وعندها تنطبق سياسة خصوصية واتساب على تلك المحادثة.', termsH: 'شروط الاشتراك', termsP: 'الاشتراك يُرتب على واتساب قبل أي دفع، ولا دفع داخل هذه الصفحة. لا يبدأ أي التزام مالي قبل اتفاق مكتوب على واتساب يشمل الخطة والسعر ومدة الاشتراك وحدودها وطريقة الإلغاء والاسترداد إن وُجد. ما تستلمه هو ما تعرضه خطتك هنا: هوية قابلة للتنزيل وموقع في ملف واحد تملكه وإعادة بناء بالكلام ضمن حدود الخطة. الصور التوضيحية في المعاينة تُستبدل بصور منتجك الحقيقية، ولا نعرض عملاء أو شهادات مخترعة.', footPricing: 'الأسعار', footPrivacyLink: 'الخصوصية', footTermsLink: 'شروط الاشتراك', pricingTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع — ابنِ واحكم هنا أولًا. لا دفع داخل هذه الصفحة، ولا يبدأ أي التزام مالي قبل اتفاق مكتوب على واتساب يشمل الخطة والسعر ومدة الاشتراك وطريقة الإلغاء والاسترداد إن وُجد. لا شهادات ولا ضمانات مخترعة: احكم على الناتج الذي تبنيه هنا بعينك قبل أن تدفع.', verifyLine: 'تحقق بنفسك قبل أي دفع: ابنِ براندك في هذه الصفحة وشوف الهوية والموقع بعينك، وبعدها يُرتّب الاشتراك باتفاق مكتوب على واتساب.', recPlan: 'الأقوى قيمة', feat10: 'إعادة بناء بالكلام ومساعد يرد عليك', feat11: 'إعادة بناء بالكلام لكل براند', feat12: 'صور منتجك داخل موقعك كما ترفعها', feat13: 'إعادة بناء بالكلام لكل برانداتك', proofM1: '8 أصول هوية لكل براند', proofM2: '3 نسخ من الشعار', proofM3: 'ملف HTML واحد تملكه', proofM4: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     faqH: 'أسئلة… وإجابات بصدق',
     fq1: 'ما الذي أستلمه بالضبط؟', fa1: 'هوية بصرية للمراجعة والتنزيل — شعار بثلاث نسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال، كل واحدة قابلة للتنزيل — وموقع بهيكل وحركة ومحتوى مبني من اسم براندك وجملة واحدة، في ملف HTML واحد تملكه.',
     fq2: 'كيف يُبنى براندي؟', fa2: 'LUMEN تقرأ معنى اسمك وقصته وقطاعك وإجاباتك، ثم تبني الهوية والموقع حولها: الألوان والخط والعلامة والأقسام والحركة تُختار لبراندك أنت. المطعم ومشغل العبايات والساعة يخرج كلٌّ منها بقصة وشكل وأقسام مختلفة وحركة هادئة — ولو لم يعجبك، تقول ما نغيّره فتعيد البناء من الأول.',
@@ -4570,7 +4605,7 @@ const I18N = {
     pf3h: 'Edit by talking', pf3p: 'Say “darker and more luxurious” and it rebuilds in a new direction. Versions saved.',
     pf4h: 'Yours to take and publish', pf4p: 'One HTML file with your photos inside, published anywhere. No lock-in.',
     proofHonest: 'Your real data is added by you in clear places; LUMEN never invents it for you.',
-    demo1: 'Try live: Ward — flowers', demo2: 'Try live: Sidra — abayas', demo3: 'Try live: Dar — restaurant', demoWard: 'Try live before you subscribe: Ward — flowers', demoQamar: 'Try live: Qamar — coffee', demoLamsa: 'Try live: Lamsa — candles', demoRuman: 'Try live: Rumman — perfume from the name', contactQ: 'Your real contact (optional) — write it once, it appears on your card and website', contactWaLabel: 'WhatsApp number', contactSiteLabel: 'Website or Instagram', footerHonest: 'Judge the output with your own eye.', footOperator: 'LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference, and you judge the output here before you pay.', footTerms: 'Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.', footPrivacy: 'Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.', footContact: 'WhatsApp contact', privacyH: 'Privacy', privacyP: 'Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server. You can erase saved projects with the clear-saved-projects button. Nothing reaches us unless you message us on WhatsApp, and WhatsApp privacy terms then apply to that conversation.', termsH: 'Subscription terms', termsP: 'Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page. No financial commitment starts before a written WhatsApp agreement covering plan, price, term, plan limits, and cancellation/refund terms if any. You receive what your plan shows here: a downloadable identity, a website in one file you own, and rebuilds by talking within plan limits. Illustrative preview photos are replaced by your real product photos, and we show no invented clients or testimonials.', footPricing: 'Pricing', footPrivacyLink: 'Privacy', footTermsLink: 'Subscription terms', pricingTerms: 'Subscription is arranged on WhatsApp before any payment — build and judge here first. No payment is taken on this page, and no financial commitment starts before a written WhatsApp agreement covering plan, price, term, and cancellation/refund terms if any. No invented testimonials or guarantees: judge the output you build here before you pay.', recPlan: 'Best value', feat10: 'Rebuilds by talking, assistant inside the page', feat11: 'Rebuilds by talking for every brand', feat12: 'Your product photos inside your site, as you upload them', feat13: 'Rebuilds by talking for all your brands', proofM1: '8 identity assets per brand', proofM2: '3 logo variants', proofM3: '1 HTML file you own', proofM4: 'Up to 12 saved versions per project',
+    demo1: 'Try live: Ward — flowers', demo2: 'Try live: Sidra — abayas', demo3: 'Try live: Dar — restaurant', demoWard: 'Try live before you subscribe: Ward — flowers', demoQamar: 'Try live: Qamar — coffee', demoLamsa: 'Try live: Lamsa — candles', demoRuman: 'Try live: Rumman — perfume from the name', contactQ: 'Your real contact (optional)', contactHint: 'Write it once — it appears on your card and website.', contactWaLabel: 'WhatsApp number', contactSiteLabel: 'Website or Instagram', footerHonest: 'Judge the output with your own eye.', footOperator: 'LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference, and you judge the output here before you pay.', footTerms: 'Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.', footPrivacy: 'Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.', footContact: 'WhatsApp contact', privacyH: 'Privacy', privacyP: 'Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server. You can erase saved projects with the clear-saved-projects button. Nothing reaches us unless you message us on WhatsApp, and WhatsApp privacy terms then apply to that conversation.', termsH: 'Subscription terms', termsP: 'Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page. No financial commitment starts before a written WhatsApp agreement covering plan, price, term, plan limits, and cancellation/refund terms if any. You receive what your plan shows here: a downloadable identity, a website in one file you own, and rebuilds by talking within plan limits. Illustrative preview photos are replaced by your real product photos, and we show no invented clients or testimonials.', footPricing: 'Pricing', footPrivacyLink: 'Privacy', footTermsLink: 'Subscription terms', pricingTerms: 'Subscription is arranged on WhatsApp before any payment — build and judge here first. No payment is taken on this page, and no financial commitment starts before a written WhatsApp agreement covering plan, price, term, and cancellation/refund terms if any. No invented testimonials or guarantees: judge the output you build here before you pay.', verifyLine: 'Verify it yourself before any payment: build your brand on this page and see the identity and website with your own eye — then the subscription is arranged in a written WhatsApp agreement.', recPlan: 'Best value', feat10: 'Rebuilds by talking, assistant inside the page', feat11: 'Rebuilds by talking for every brand', feat12: 'Your product photos inside your site, as you upload them', feat13: 'Rebuilds by talking for all your brands', proofM1: '8 identity assets per brand', proofM2: '3 logo variants', proofM3: '1 HTML file you own', proofM4: 'Up to 12 saved versions per project',
     faqH: 'Questions, answered honestly',
     fq1: 'What exactly do I receive?', fa1: 'A complete visual identity — logo in three variants, profile picture, banner, social post, story and business card, each downloadable — plus a website with structure, motion and content built from your brand name and one sentence, delivered as one HTML file you own.',
     fq2: 'How is my brand built?', fa2: 'LUMEN reads the meaning and story of your name, your sector and your answers, then builds the identity and website around them: colours, type, mark, sections and motion are chosen for your brand. A restaurant, an abaya atelier and a watch each come out with a different story, shape and sections, with calm motion — and if you dislike the result, you say what to change and it rebuilds from scratch.',
@@ -4770,7 +4805,7 @@ function drawBlock(ctx, block, x, topY, align) {
   return topY + block.height;
 }
 async function markImage(spec, fg, accent, variant = 'primary') {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="-16 -16 232 232">${markSvg(spec, fg, accent, variant)}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="6 6 188 188">${markSvg(spec, fg, accent, variant)}</svg>`;
   return loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
 }
 const __fontReady = new Map();
@@ -4929,9 +4964,9 @@ function logoLockupSvg(spec, variant, measureCtx) {
     const tagTop = 200 - 18 - tagH;
     const ruleY = tagTop - 12;
     const nameTop = ruleY - 10 - nameH;
-    const markZoneH = nameTop - 22;
-    const scale = Math.max(0.3, Math.min(0.46, markZoneH / 196, 118 / 196));
-    const markCy = 10 + markZoneH / 2;
+    const zoneTop = 21, zoneBottom = Math.max(zoneTop + 40, nameTop - 5);
+    const scale = Math.max(0.26, Math.min(0.46, (zoneBottom - zoneTop) / 148));
+    const markCy = (zoneTop + zoneBottom) / 2;
     const ring = variant === 'primary'
       ? `<rect x="12" y="12" width="176" height="176" rx="24" fill="none" stroke="${trim}" stroke-width="1.6" opacity=".55"/>`
       : '';
@@ -4993,15 +5028,15 @@ async function drawIdentityAsset(spec, asset) {
     await markPattern(ctx, spec, fgP, p.accent, 1080, 1080, 300, 0.11, 60);
 
     ctx.strokeStyle = p.accent; ctx.lineWidth = 5;
-    ctx.strokeRect(32, 32, 1016, 1016);
+    ctx.strokeRect(28, 28, 1024, 1024);
 
     const meaningTxt = String(spec.story?.meaning || kit.handle).split(/[.:—-]/)[0];
-    const nameBlock = measureFit(ctx, spec.brand.toUpperCase(), 840, 100, serif, 700, 2);
-    const meanBlock = measureFit(ctx, meaningTxt, 800, 44, sans, 600, 2);
+    const nameBlock = measureFit(ctx, spec.brand.toUpperCase(), 880, 118, serif, 700, 2);
+    const meanBlock = measureFit(ctx, meaningTxt, 840, 50, sans, 600, 2);
     const stackTop = 1080 - 76 - meanBlock.height - 14 - nameBlock.height;
-    const markSize = Math.max(300, Math.min(460, stackTop - 96));
+    const markSize = Math.max(320, Math.min(580, stackTop - 104));
     const mark = await markImage(spec, fgP, accentP, 'profile');
-    if (mark) ctx.drawImage(mark, 540 - markSize / 2, Math.max(48, stackTop - 56 - markSize), markSize, markSize);
+    if (mark) ctx.drawImage(mark, 540 - markSize / 2, Math.max(56, stackTop - 48 - markSize), markSize, markSize);
     ctx.fillStyle = fgP;
     drawBlock(ctx, nameBlock, 540, stackTop, 'center');
     ctx.fillStyle = accentP;
@@ -5010,7 +5045,7 @@ async function drawIdentityAsset(spec, asset) {
     ctx.fillStyle = p.surface; ctx.fillRect(0, 0, asset.w, asset.h);
     ctx.fillStyle = p.deep; ctx.fillRect(rtl ? asset.w - 364 : 0, 0, 364, asset.h);
     ctx.strokeStyle = p.accent; ctx.globalAlpha = .9; ctx.lineWidth = 5;
-    ctx.strokeRect(26, 26, asset.w - 52, asset.h - 52); ctx.globalAlpha = 1;
+    ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56); ctx.globalAlpha = 1;
     const colW = 300, colX = rtl ? asset.w - colW - 64 : 64;
     const mark = await markImage(spec, textOn(p.deep, '#ffffff'), textOn(p.deep, p.accent), 'card');
     if (mark) ctx.drawImage(mark, colX + 30, 84, 240, 240);
@@ -5018,7 +5053,7 @@ async function drawIdentityAsset(spec, asset) {
     const panelTag = String(spec.story?.meaning || '').split(/[.:—-]/)[0].trim();
     ctx.fillStyle = textOn(p.deep, '#ffffff');
     fitText(ctx, panelTag, colX + colW / 2, 478, colW - 16, 38, sans, 700, 2, 'center');
-    ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 18, asset.w, 18);
+    ctx.fillStyle = p.accent; ctx.fillRect(28, asset.h - 44, asset.w - 56, 12);
     const x = rtl ? asset.w - colW - 128 : colW + 128;
     const align = rtl ? 'right' : 'left';
     const textW = asset.w - colW - 208;
@@ -5052,7 +5087,7 @@ async function drawIdentityAsset(spec, asset) {
     ctx.drawImage(img, sx, sy, sw, sh, (asset.w - sw * coverScale) / 2, (asset.h - sh * coverScale) / 2, sw * coverScale, sh * coverScale);
     try { ctx.filter = 'none'; } catch {   }
     ctx.restore();
-    const heroH = asset.h * 0.96;
+    const heroH = asset.h * 0.92;
     const heroW = Math.min(sw * (heroH / sh), asset.w * 0.54);
     const heroX = rtl ? asset.w * 0.045 : asset.w - heroW - asset.w * 0.045;
     const heroY = (asset.h - heroH) / 2;
@@ -5113,9 +5148,9 @@ async function drawIdentityAsset(spec, asset) {
     glowB.addColorStop(0, p.accent + '55'); glowB.addColorStop(1, p.accent + '00');
     ctx.fillStyle = glowB; ctx.fillRect(0, 0, asset.w, asset.h);
     const bigMark = await markImage(spec, fgB, textOn(p.deep, p.accent), 'banner');
-    if (bigMark) { const ms = asset.h * 0.84;
+    if (bigMark) { const ms = asset.h * 0.76;
       ctx.drawImage(bigMark, endCx - ms / 2, asset.h * 0.5 - ms / 2, ms, ms); }
-    ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 20, asset.w, 20);
+    ctx.fillStyle = p.accent; ctx.fillRect(28, asset.h - 46, asset.w - 56, 12);
     const pad = 110, x = rtl ? asset.w - pad : pad, align = rtl ? 'right' : 'left';
     const maxW = asset.w * 0.54;
 
@@ -5162,7 +5197,7 @@ async function drawIdentityAsset(spec, asset) {
     ctx.fillStyle = p.deep; ctx.beginPath(); ctx.roundRect(540 - pillW / 2, pillY, pillW, 104, 52); ctx.fill();
     ctx.fillStyle = textOn(p.deep, '#ffffff'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(ctaTxt, 540, pillY + 54); ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 24, asset.w, 24);
+    ctx.fillStyle = p.accent; ctx.fillRect(28, asset.h - 46, asset.w - 56, 12);
     ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
     ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
   } else if (!img && asset.id === 'social') {
@@ -5175,8 +5210,8 @@ async function drawIdentityAsset(spec, asset) {
 
     ctx.fillStyle = p.accent; ctx.globalAlpha = .16;
     ctx.beginPath();
-    if (rtl) { ctx.moveTo(0, 0); ctx.lineTo(420, 0); ctx.lineTo(0, 420); }
-    else { ctx.moveTo(asset.w, 0); ctx.lineTo(asset.w - 420, 0); ctx.lineTo(asset.w, 420); }
+    if (rtl) { ctx.moveTo(28, 28); ctx.lineTo(400, 28); ctx.lineTo(28, 400); }
+    else { ctx.moveTo(asset.w - 28, 28); ctx.lineTo(asset.w - 400, 28); ctx.lineTo(asset.w - 28, 400); }
     ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
     const bigMark = await markImage(spec, fgS, textOn(p.deep, p.accent), 'social');
     if (bigMark) { ctx.save(); ctx.globalAlpha = .10; ctx.drawImage(bigMark, rtl ? 64 : asset.w - 624, asset.h - 624, 560, 560); ctx.restore(); }
@@ -5199,7 +5234,7 @@ async function drawIdentityAsset(spec, asset) {
     ctx.beginPath(); ctx.roundRect(540 - pillWS / 2, asset.h - 300, pillWS, 100, 50); ctx.fill();
     ctx.fillStyle = textOn(p.accent, '#ffffff'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(ctaS, 540, asset.h - 248); ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 20, asset.w, 20);
+    ctx.fillStyle = p.accent; ctx.fillRect(28, asset.h - 46, asset.w - 56, 12);
     ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
     ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
   } else {
@@ -5234,9 +5269,6 @@ async function drawIdentityAsset(spec, asset) {
     g2.addColorStop(0, p.deep); g2.addColorStop(1, p.bg);
     ctx.fillStyle = g2; ctx.fillRect(0, 0, asset.w, asset.h);
 
-    ctx.strokeStyle = p.accent; ctx.globalAlpha = .4; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(zone.x + 14, zone.y + 14, zone.w - 28, zone.h - 28, 44); ctx.stroke();
-    ctx.globalAlpha = 1;
     if (img) {
       const focus = spec.archetype === 'perfume-atelier' && !state.photos[0];
       const sx = focus ? img.naturalWidth * 0.30 : 0, sy = focus ? img.naturalHeight * 0.405 : 0;
@@ -5293,7 +5325,7 @@ async function drawIdentityAsset(spec, asset) {
     }
     ctx.globalAlpha = 1;
     ctx.strokeStyle = p.accent; ctx.lineWidth = Math.max(4, asset.w * 0.004);
-    ctx.strokeRect(24, 24, asset.w - 48, asset.h - 48);
+    ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
   }
   return canvas;
 }
