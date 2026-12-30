@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night60">
+<meta name="lumen-build" content="2026-12-30-lumen-night61">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -808,7 +808,35 @@ html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,
 @media(max-width:760px){.proof-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pricing-proof{display:block;max-width:72ch;margin:0 auto 22px;border:1.5px solid #c2922e;background:linear-gradient(160deg,#fffaf0,#f6ecd7);border-radius:18px;padding:18px 24px;line-height:1.95;font-weight:800;color:#4a3a26}
 .fs-btn{top:16px;bottom:auto;inset-inline-end:16px;opacity:.94;background:rgba(23,17,6,.85);border:1.5px solid rgba(232,200,126,.75);color:#f7ecd9}
-.fs-btn:hover,.fs-btn:focus-visible{opacity:1;border-color:#e8c87e;color:#e8c87e}</style></head>
+.fs-btn:hover,.fs-btn:focus-visible{opacity:1;border-color:#e8c87e;color:#e8c87e}</style><style>
+.hero .specimen figure{aspect-ratio:16/11;animation:specFloat 5s ease-in-out infinite alternate}
+.hero .specimen figure:nth-child(even){animation-name:specFloatB}
+.hero .specimen figure:nth-child(2){animation-delay:-1.2s}.hero .specimen figure:nth-child(3){animation-delay:-2.4s}
+.hero .specimen figure:nth-child(4){animation-delay:-3.6s}.hero .specimen figure:nth-child(5){animation-delay:-4.8s}
+.specimen figure img{animation:specPan 7s ease-in-out infinite alternate}
+.specimen figure:nth-child(2) img{animation-delay:-1.4s}.specimen figure:nth-child(3) img{animation-delay:-2.8s}
+.specimen figure:nth-child(4) img{animation-delay:-4.2s}.specimen figure:nth-child(5) img{animation-delay:-5.6s}
+@keyframes specPan{from{transform:scale(1.18) translate(-4.5%,-1.5%)}to{transform:scale(1.34) translate(4.5%,2%)}}
+.hero .specimen small{font-size:16px}
+.hero .specimen figcaption{font-size:19px;padding:38px 16px 14px}
+.journey{max-width:1400px}
+.steps{gap:30px}
+.steps::before{top:38px}
+.step i{display:block;width:auto;height:auto;border-radius:0;background:none!important;box-shadow:none;
+  font-family:var(--serif);font-size:clamp(56px,5.6vw,84px);font-weight:800;line-height:1;
+  color:transparent;-webkit-text-stroke:2px var(--accent);margin-bottom:14px}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{font-size:16px;line-height:1.8}
+.journey .sub,.proof .sub{max-width:62ch;margin-inline:auto}
+.proof-card p{line-height:1.8}
+.ai-panel{width:min(400px,calc(100vw - 32px));max-height:min(620px,76svh)}
+.ai-msgs{min-height:110px}
+.ai-sugs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-inline:16px}
+.ai-sugs::-webkit-scrollbar{display:none}
+.ai-sugs button{flex:none;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.hero .specimen figure,.specimen figure img{animation:none}}
+@media(max-width:760px){.hero .specimen figure{aspect-ratio:16/11}.hero .specimen figcaption{font-size:15px}}
+</style></head>
 <body>
 <header>
   <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN<small data-i18n="tagline">An identity and website around your name</small></span></div>
@@ -904,11 +932,11 @@ html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,
     <h2 data-i18n="journeyH">From subscription to a live brand</h2>
     <p class="sub" data-i18n="journeySub">No complex settings, no side editor. You talk, LUMEN builds from your name and sector — and rebuilds until it feels like you.</p>
     <div class="steps">
-      <div class="step"><i>1</i><h3 data-i18n="j1h">Subscribe</h3><p data-i18n="j1p">Choose a plan below — subscription and activation are arranged with us directly on WhatsApp.</p></div>
-      <div class="step"><i>2</i><h3 data-i18n="j2h">Name + one sentence</h3><p data-i18n="j2p">Write your brand name and one simple sentence. Drop your product photos if you have them.</p></div>
-      <div class="step"><i>3</i><h3 data-i18n="j3h">Receive your brand</h3><p data-i18n="j3p">A complete identity and a website with structure, motion and content around your name and sector.</p></div>
-      <div class="step"><i>4</i><h3 data-i18n="j4h">Edit by talking</h3><p data-i18n="j4p">Say “darker, more luxurious” and LUMEN rebuilds from scratch. Every version is saved.</p></div>
-      <div class="step"><i>5</i><h3 data-i18n="j5h">Download &amp; publish</h3><p data-i18n="j5p">Take one complete HTML file, upload it to any host, connect your domain — you are live.</p></div>
+      <div class="step"><i>01</i><h3 data-i18n="j1h">Subscribe</h3><p data-i18n="j1p">Choose a plan below — subscription and activation are arranged with us directly on WhatsApp.</p></div>
+      <div class="step"><i>02</i><h3 data-i18n="j2h">Name + one sentence</h3><p data-i18n="j2p">Write your brand name and one simple sentence. Drop your product photos if you have them.</p></div>
+      <div class="step"><i>03</i><h3 data-i18n="j3h">Receive your brand</h3><p data-i18n="j3p">A complete identity and a website with structure, motion and content around your name and sector.</p></div>
+      <div class="step"><i>04</i><h3 data-i18n="j4h">Edit by talking</h3><p data-i18n="j4p">Say “darker, more luxurious” and LUMEN rebuilds from scratch. Every version is saved.</p></div>
+      <div class="step"><i>05</i><h3 data-i18n="j5h">Download &amp; publish</h3><p data-i18n="j5p">Take one complete HTML file, upload it to any host, connect your domain — you are live.</p></div>
     </div>
     <details class="projects" id="projectsBox">
       <summary data-i18n="projectsH" style="cursor:pointer;font-weight:800">My projects (saved on this device)</summary>
@@ -968,7 +996,7 @@ html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,
   <form class="ai-form" id="aiForm"><input type="text" id="aiInput" data-i18n-ph="aiPh" placeholder="Ask me anything…" autocomplete="off">
   <button type="submit" data-i18n="aiSend">Send</button></form>
 </section>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="build-stamp">night60</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="build-stamp">night61</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -3420,19 +3448,19 @@ function buildOutputHtmlInner(spec, assets = {}) {
         sizes: 'الحجم والسعر والتوصيل، قبل الطلب', orderSub: women ? 'راسلينا واسألي عن العطور المتاحة والحجم والسعر والتوصيل قبل أن تلتزمي.' : 'راسلنا واسأل عن العطور المتاحة والحجم والسعر والتوصيل قبل أن تلتزم.',
         scroll: 'اكتشف الحكاية' };
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{min-height:96svh;position:relative;display:flex;align-items:center;overflow:hidden;padding:6vh 6vw 9vh;background:radial-gradient(52% 84% at 20% 42%,${p.accent}30,transparent 70%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
-    [dir=rtl] .hero{background:radial-gradient(52% 84% at 80% 42%,${p.accent}30,transparent 70%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
+    .hero{min-height:96svh;position:relative;display:flex;align-items:center;overflow:hidden;padding:6vh 6vw 9vh;background:radial-gradient(58% 88% at 22% 42%,${p.accent}4d,transparent 72%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
+    [dir=rtl] .hero{background:radial-gradient(58% 88% at 78% 42%,${p.accent}4d,transparent 72%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
     @media(max-width:860px){.hero{min-height:92svh;align-items:flex-end;padding-bottom:12vh}}
 
     .hero-media{position:absolute;inset:0;overflow:hidden}
 
     .hero-bg{display:none}
-    .hero-img{position:absolute;top:0;bottom:0;inset-inline-end:0;height:100%;width:min(46vw,740px);
+    .hero-img{position:absolute;top:0;bottom:0;inset-inline-end:0;height:100%;width:min(58vw,980px);
       object-fit:cover;object-position:56% 62%;
-      -webkit-mask-image:linear-gradient(90deg,transparent,#000 17%);mask-image:linear-gradient(90deg,transparent,#000 17%);
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%);mask-image:linear-gradient(90deg,transparent,#000 10%);
       filter:contrast(1.12) saturate(1.22) brightness(1.05);
       transform-origin:56% 88%;animation:heroKen 16s ease-in-out infinite alternate;will-change:transform}
-    [dir=rtl] .hero-img{-webkit-mask-image:linear-gradient(270deg,transparent,#000 17%);mask-image:linear-gradient(270deg,transparent,#000 17%)}
+    [dir=rtl] .hero-img{-webkit-mask-image:linear-gradient(270deg,transparent,#000 10%);mask-image:linear-gradient(270deg,transparent,#000 10%)}
     @media(max-width:860px){.hero-img{width:100%;object-position:50% 62%;-webkit-mask-image:none;mask-image:none}}
     @keyframes heroKen{from{transform:scale(1.01) translateY(0)}to{transform:scale(1.06) translateY(-1.2%)}}
     .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,${p.bg}59 0%,transparent 30%,transparent 62%,${p.bg}d9 100%)}
@@ -3507,10 +3535,10 @@ function buildOutputHtmlInner(spec, assets = {}) {
 
   const bold = spec.archetype === 'bold-poster';
   return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-  .hero{min-height:min(88svh,820px);display:flex;flex-direction:column;justify-content:center;padding:4vh 6vw;position:relative;overflow:hidden;background:radial-gradient(52% 84% at 20% 42%,${p.accent}2e,transparent 70%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
-  [dir=rtl] .hero{background:radial-gradient(52% 84% at 80% 42%,${p.accent}2e,transparent 70%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
-  .hero-photo{position:absolute;top:-28px;inset-inline-end:0;width:min(48vw,780px);height:calc(100% + 56px);object-fit:cover;object-position:50% 44%;filter:contrast(1.16) saturate(1.4) brightness(1.04);-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%);mask-image:linear-gradient(90deg,transparent,#000 16%)}
-  [dir=rtl] .hero-photo{-webkit-mask-image:linear-gradient(270deg,transparent,#000 16%);mask-image:linear-gradient(270deg,transparent,#000 16%)}
+  .hero{min-height:min(88svh,820px);display:flex;flex-direction:column;justify-content:center;padding:4vh 6vw;position:relative;overflow:hidden;background:radial-gradient(58% 88% at 22% 42%,${p.accent}45,transparent 72%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
+  [dir=rtl] .hero{background:radial-gradient(58% 88% at 78% 42%,${p.accent}45,transparent 72%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
+  .hero-photo{position:absolute;top:-28px;inset-inline-end:0;width:min(60vw,1020px);height:calc(100% + 56px);object-fit:cover;object-position:50% 44%;filter:contrast(1.16) saturate(1.4) brightness(1.04);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}
+  [dir=rtl] .hero-photo{-webkit-mask-image:linear-gradient(270deg,transparent,#000 9%);mask-image:linear-gradient(270deg,transparent,#000 9%)}
   .hero-veil{display:none}
   .photo-note{position:absolute;bottom:18px;inset-inline-end:18px;z-index:4;font-size:12.5px;color:#fffaf0;background:rgba(20,12,6,.62);padding:5px 12px;border-radius:999px}
   @media(max-width:860px){.hero-photo{width:100%;object-position:50% 44%;-webkit-mask-image:none;mask-image:none}}
@@ -4002,12 +4030,12 @@ const I18N = {
     feedbackPh: 'مثال: أريده أغمق وأفخم', rebuild: 'أعد البناء', again: 'اتجاه جديد تمامًا',
     versionsH: 'إصداراتك — اضغط أي إصدار لترجع له',
     publishH: 'خذ موقعك وانشره', publishSub: 'اشتراكك يمنحك ملفات الهوية القابلة للتنزيل، وملف الموقع بصورك داخله، وإعادة بناء بالكلام، وإصدارات ومشاريع محفوظة. وهذا هو طريق النشر البسيط:',
-    journeyH: 'من الاشتراك لبراند حي', journeySub: 'بلا إعدادات معقدة وبلا لوحة تعديل جانبية. أنت تتكلم، وLUMEN تبني من اسمك وقطاعك، وتعيد البناء حتى تشعر أنه يشبهك.',
-    j1h: 'اشترك', j1p: 'اضغط زر خطتك أسفل الصفحة — رسالة واتساب جاهزة باسم الخطة، ونرتب الاشتراك والتفعيل معك مباشرة، بلا نماذج طويلة.',
-    j2h: 'الاسم + جملة واحدة', j2p: 'اكتب اسم براندك وجملة بسيطة، وارفع صور منتجك إن وُجدت.',
-    j3h: 'استلم براندك', j3p: 'هوية للمراجعة والتنزيل وموقع  بهيكل وحركة ومحتوى حول اسمك وقطاعك وإجاباتك.',
-    j4h: 'عدّل بالكلام', j4p: 'قل «أغمق وأفخم» وLUMEN تعيد البناء من الأول. وكل إصدار محفوظ.',
-    j5h: 'نزّل وانشر', j5p: 'خذ ملف HTML واحدًا كاملًا، وارفعه على أي استضافة، واربط دومينك، فيصبح موقعك حيًا.',
+    journeyH: 'من الاشتراك لبراند حي', journeySub: 'أنت تتكلم، وLUMEN تبني من اسمك وقطاعك — وتعيد البناء حتى يشبهك.',
+    j1h: 'اشترك', j1p: 'زر خطتك يفتح واتساب برسالة جاهزة، ونرتب الاشتراك معك مباشرة.',
+    j2h: 'الاسم + جملة واحدة', j2p: 'اسمك وجملة واحدة، وصور منتجك إن وُجدت.',
+    j3h: 'استلم براندك', j3p: 'هوية للتنزيل وموقع بحركة ومحتوى حول اسمك وقطاعك.',
+    j4h: 'عدّل بالكلام', j4p: 'قل «أغمق وأفخم» فتُعاد البناية من الأول، وكل إصدار محفوظ.',
+    j5h: 'نزّل وانشر', j5p: 'ملف HTML واحد ترفعه على أي استضافة وتربط دومينك.',
     projectsH: 'مشاريعي (محفوظة على جهازك)', clearSaved: 'مسح المشاريع المحفوظة على هذا الجهاز', projectsHint: 'اضغط أي مشروع لاستعادته كما تركته — محفوظ على هذا الجهاز فقط.',
     proofSpecimen: 'علامات تُرسم من معنى الاسم نفسه', specSidra: 'سدرة: شجرة السدر', specNoor: 'نور: ضوء', specKhait: 'خيط: بكرة وإبرة', specDar: 'دار: باب مفتوح', specQamar: 'قمر: هلال', navBuild: 'ابنِ براندك', navJourney: 'كيف يعمل', navProof: 'الإثبات', navFaq: 'الأسئلة', navPricing: 'الأسعار',
     pricingH: 'اشتراك واحد… وبراند كامل',
@@ -4027,11 +4055,11 @@ const I18N = {
     appTag: 'هوية حول اسمك وقطاعك', version: n => `إصدار ${n}`,
     proof1: '٨ أصول هوية تُرسم من اسمك', proof2: 'موقع كامل في ملف واحد تملكه', proof3: 'تعديل وإعادة بناء بالكلام', proof4: 'ابنِ هنا أولًا واحكم بعينك قبل الدفع',
     proofH: 'ما تبنيه LUMEN فعلًا — إثبات لا وعود',
-    proofSub: 'لا عملاء مخترعون ولا أرقام مستعارة. هذا بالضبط ما تنتجه الأداة لبراندك، وتحكم عليه بعينك قبل أن تدفع اشتراكًا.',
-    pf1h: 'هوية من قصة اسمك', pf1p: 'شعار بثلاث نسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال — مرسومة من قصة اسم براندك، وكل واحدة قابلة للتنزيل صورة.',
-    pf2h: 'موقع بحركة هادئة على مقاس قطاعك', pf2p: 'هيكل وأقسام على مقاس قطاعك وحركة هادئة — مشغل العبايات ومائدة المطعم والساعة يختلف كلٌّ منها في الشكل والأقسام.',
-    pf3h: 'تعديل بالكلام', pf3p: 'قل «أغمق وأفخم» فتعيد LUMEN البناء من الأول باتجاه جديد. كل إصدار محفوظ، والمساعد المحلي داخل هذه الصفحة يبني ويعدّل معك.',
-    pf4h: 'ملفك تأخذه وتنشره', pf4p: 'ملف HTML واحد كامل بصورك داخله. ارفعه على أي استضافة ثابتة، واربط دومينك، فيصبح موقعك حيًا، بلا احتكار منا.',
+    proofSub: 'لا عملاء مخترعون. جرّب بنفسك واحكم بعينك قبل أن تدفع.',
+    pf1h: 'هوية من قصة اسمك', pf1p: 'شعار بثلاث نسخ وبروفايل وبانر ومنشور وستوري وبطاقة — كلها للتنزيل.',
+    pf2h: 'موقع بحركة هادئة على مقاس قطاعك', pf2p: 'أقسام وحركة على مقاس قطاعك — العبايات والمطعم والساعة لا تتشابه.',
+    pf3h: 'تعديل بالكلام', pf3p: 'قل «أغمق وأفخم» فتُعاد البناية باتجاه جديد، وكل إصدار محفوظ.',
+    pf4h: 'ملفك تأخذه وتنشره', pf4p: 'ملف HTML واحد بصورك داخله، تنشره أين تشاء بلا احتكار.',
     proofHonest: 'بياناتك الحقيقية — بريدك وحسابك وأسعارك — تضيفها أنت في أماكن واضحة؛ LUMEN لا تخترعها عنك.',
     demo1: 'جرّب حيًا: ورد — زهور', demo2: 'جرّب حيًا: سدرة — عبايات', demo3: 'جرّب حيًا: دار — مطعم', demoWard: 'جرّب حيًا قبل الاشتراك: ورد — زهور', demoQamar: 'جرّب حيًا: قمر — قهوة', demoLamsa: 'جرّب حيًا: لمسة — شموع', contactQ: 'تواصلك الحقيقي (اختياري) — اكتبه مرة ويظهر على بطاقتك وموقعك', contactWaLabel: 'رقم واتساب', contactSiteLabel: 'الموقع أو إنستغرام', footerHonest: 'احكم على الناتج بعينك.', footTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع. لا دفع داخل هذه الصفحة.', pricingTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع — ابنِ واحكم هنا أولًا. لا دفع داخل هذه الصفحة.', recPlan: 'الأقوى قيمة', feat10: 'إعادة بناء بالكلام، ومساعد داخل الصفحة', feat11: 'إعادة بناء بالكلام لكل براند', feat12: 'صور منتجك داخل موقعك كما ترفعها', feat13: 'إعادة بناء بالكلام لكل برانداتك', proofM1: '8 أصول هوية لكل براند', proofM2: '3 نسخ من الشعار', proofM3: 'ملف HTML واحد تملكه', proofM4: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     faqH: 'أسئلة… وإجابات بصدق',
@@ -4061,12 +4089,12 @@ const I18N = {
     feedbackPh: 'e.g. darker and more luxurious', rebuild: 'Rebuild', again: 'Totally new direction',
     versionsH: 'Your versions — tap any version to bring it back',
     publishH: 'Take your website live', publishSub: 'Your subscription gives you the downloadable identity files, the website file with your photos inside it, rebuilds by talking, saved versions and projects — and this simple path to publish:',
-    journeyH: 'From subscription to a live brand', journeySub: 'No complex settings, no side editor. You talk, LUMEN builds from your name and sector — and rebuilds until it feels like you.',
-    j1h: 'Subscribe', j1p: 'Choose a plan below — subscription and activation are arranged with us directly on WhatsApp.',
-    j2h: 'Name + one sentence', j2p: 'Write your brand name and one simple sentence. Drop your product photos if you have them.',
-    j3h: 'Receive your brand', j3p: 'An identity ready to review and download, and a website with structure, motion and content around your name and sector.',
-    j4h: 'Edit by talking', j4p: 'Say “darker, more luxurious” and LUMEN rebuilds from scratch. Every version is saved.',
-    j5h: 'Download & publish', j5p: 'Take one complete HTML file, upload it to any host, connect your domain — you are live.',
+    journeyH: 'From subscription to a live brand', journeySub: 'You talk, LUMEN builds from your name and sector — and rebuilds until it feels like you.',
+    j1h: 'Subscribe', j1p: 'Your plan button opens WhatsApp; we arrange it directly.',
+    j2h: 'Name + one sentence', j2p: 'Your name, one sentence, and your photos if you have them.',
+    j3h: 'Receive your brand', j3p: 'A downloadable identity and a website with motion, around your name.',
+    j4h: 'Edit by talking', j4p: 'Say “darker, more luxurious” and it rebuilds from scratch. Versions saved.',
+    j5h: 'Download & publish', j5p: 'One HTML file, any host, your domain — you are live.',
     projectsH: 'My projects (saved on this device)', clearSaved: 'Clear saved projects on this device', projectsHint: 'Tap any project to restore it exactly as you left it — saved on this device only.',
     proofSpecimen: 'Marks drawn from the meaning of the name itself', specSidra: 'Sidra: lote tree', specNoor: 'Noor: light', specKhait: 'Khait: spool and needle', specDar: 'Dar: open door', specQamar: 'Qamar: crescent', navBuild: 'Build', navJourney: 'How it works', navProof: 'Proof', navFaq: 'FAQ', navPricing: 'Pricing',
     pricingH: 'One subscription… a complete brand',
@@ -4086,11 +4114,11 @@ const I18N = {
     appTag: 'An identity around your name', version: n => `Version ${n}`,
     proof1: '8 identity assets drawn from your name', proof2: 'A full website in one file you own', proof3: 'Edit and rebuild by talking', proof4: 'Build here first, judge before you pay',
     proofH: 'What LUMEN actually builds — proof, not promises',
-    proofSub: 'No invented clients, no borrowed numbers. This is exactly what the tool produces for your brand, and you judge it with your own eye before you pay for a plan.',
-    pf1h: 'Eight identity files to download'  , pf1p: 'Logo in three variants, profile picture, banner, social post, story and business card — drawn from your brand name\u2019s story, each downloadable as an image.',
-    pf2h: 'A website with motion', pf2p: 'Structure and sections fitted to your sector with calm motion — an abaya atelier, a restaurant table and a watch each differ in shape and sections.',
-    pf3h: 'Edit by talking', pf3p: 'Say \u201Cdarker and more luxurious\u201D and LUMEN rebuilds from scratch in a new direction. Every version is saved, and the local assistant inside this page can build and edit with you.',
-    pf4h: 'Yours to take and publish', pf4p: 'One complete HTML file with your photos inside it. Upload it to any static host, connect your domain, and you are live — no lock-in to us.',
+    proofSub: 'No invented clients. Try it and judge with your own eye before you pay.',
+    pf1h: 'Eight identity files to download'  , pf1p: 'Logo in three variants, profile, banner, post, story and card — all downloadable.',
+    pf2h: 'A website with motion', pf2p: 'Sections and calm motion fitted to your sector — abayas, dining and watches never look alike.',
+    pf3h: 'Edit by talking', pf3p: 'Say “darker and more luxurious” and it rebuilds in a new direction. Versions saved.',
+    pf4h: 'Yours to take and publish', pf4p: 'One HTML file with your photos inside, published anywhere. No lock-in.',
     proofHonest: 'Your real data — email, handle, prices — is added by you in clear places; LUMEN never invents it for you.',
     demo1: 'Try live: Ward — flowers', demo2: 'Try live: Sidra — abayas', demo3: 'Try live: Dar — restaurant', demoWard: 'Try live before you subscribe: Ward — flowers', demoQamar: 'Try live: Qamar — coffee', demoLamsa: 'Try live: Lamsa — candles', contactQ: 'Your real contact (optional) — write it once, it appears on your card and website', contactWaLabel: 'WhatsApp number', contactSiteLabel: 'Website or Instagram', footerHonest: 'Judge the output with your own eye.', footTerms: 'Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.', pricingTerms: 'Subscription is arranged on WhatsApp before any payment — build and judge here first. No payment is taken on this page.', recPlan: 'Best value', feat10: 'Rebuilds by talking, assistant inside the page', feat11: 'Rebuilds by talking for every brand', feat12: 'Your product photos inside your site, as you upload them', feat13: 'Rebuilds by talking for all your brands', proofM1: '8 identity assets per brand', proofM2: '3 logo variants', proofM3: '1 HTML file you own', proofM4: 'Up to 12 saved versions per project',
     faqH: 'Questions, answered honestly',
@@ -5154,7 +5182,7 @@ applyLang();
     const im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'eager'; fig.prepend(im);
 
     const svg = fig.querySelector('svg');
-    if (svg) { svg.style.cssText = 'position:absolute;top:12px;inset-inline-start:12px;width:64px;height:64px;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.35);opacity:.96'; } }); })();
+    if (svg) { svg.style.cssText = 'position:absolute;top:12px;inset-inline-start:12px;width:52px;height:52px;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.35);opacity:.96'; } }); })();
 renderThumbs();
 
 (function wireFullscreen(){
