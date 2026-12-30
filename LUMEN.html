@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night131">
+<meta name="lumen-build" content="2026-12-30-lumen-night132">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1750,6 +1750,25 @@ body.fs-on .frame-wrap .fs-btn{top:auto!important;bottom:calc(14px + env(safe-ar
  .builder input[type=text]{padding:13px 15px!important}
 }
 </style>
+<style>
+body.fs-on .frame-wrap.solo,.frame-wrap:fullscreen{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:0!important;z-index:9999!important;background:#000!important;transform:none!important}
+body.fs-on .frame-wrap.solo iframe#output,.frame-wrap:fullscreen iframe#output{width:100%!important;height:100%!important;display:block!important;border:0!important}
+body.fs-on .fs-btn{top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;inset-inline-end:16px!important;width:auto!important;height:52px!important;min-width:52px!important;padding:0 20px!important;border-radius:999px!important;opacity:1!important;visibility:visible!important;z-index:10002!important}
+body.fs-on .fs-btn span{display:inline!important}
+.hero::before{animation:none!important}
+@media(min-width:981px){
+ .hero-copy h1{font-size:clamp(64px,6vw,118px)!important;line-height:1.16!important;padding-block:.05em!important;overflow:visible!important}
+ html[dir=rtl] .hero-copy h1{font-size:clamp(54px,4.9vw,94px)!important;line-height:1.3!important}
+ .hero .eyebrow{display:none!important}
+ .hero-price{margin-top:10px!important}
+ .hero-copy{max-width:920px!important}
+ .hero .lead{max-width:40ch!important}
+ .builder{max-width:560px!important}
+ .hero-showcase figcaption span{display:none!important}
+ .hero-showcase figcaption{padding:70px 34px 100px!important}
+}
+@media(max-width:980px){.hero-copy h1{font-size:clamp(40px,10.5vw,52px)!important;line-height:1.3!important;padding-block:.05em!important;overflow:visible!important}}
+</style>
 </head>
 <body>
 <header>
@@ -1925,7 +1944,7 @@ body.fs-on .frame-wrap .fs-btn{top:auto!important;bottom:calc(14px + env(safe-ar
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night131</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night132</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -4836,7 +4855,8 @@ function photoHeroHtml(spec, assets = {}) {
     .hero:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) .hero-copy{align-self:flex-end;margin:0 auto 7vh 0;max-width:min(28vw,460px);z-index:8}
     .hero:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) .hero-copy h1{color:#3d2226}
     .hero:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) .hero-copy .sub{color:#3d2226;background:rgba(253,248,244,.92);padding:10px 14px;border-radius:18px;font-weight:700;box-shadow:0 14px 36px rgba(93,49,49,.16)}
-    .lumen-photo-hero[data-lumen-layout="magazine-bouquet"].open .ph-main{transform:scale(1.08)}
+    .lumen-photo-hero[data-lumen-layout="magazine-bouquet"] .ph-main{transform-origin:72% 46%}
+    .lumen-photo-hero[data-lumen-layout="magazine-bouquet"].open .ph-main{transform:scale(1.22)}
     [dir=ltr] .hero:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) .hero-copy{margin:0 0 7vh auto}
     .hero:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) .hero-copy h1{font-size:clamp(52px,min(5.6vw,9vh),88px)}
     .hero:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) .hero-word{display:block!important;position:absolute;left:3.5vw;right:auto;top:5vh;bottom:auto;z-index:2;max-width:30vw;overflow:hidden;font-size:clamp(72px,9vw,150px);line-height:1.05;color:transparent;-webkit-text-stroke:1.5px ${p.accent}44;opacity:.34;pointer-events:none;white-space:nowrap}
@@ -4884,7 +4904,8 @@ function photoHeroHtml(spec, assets = {}) {
     [dir=ltr] .lumen-photo-hero[data-lumen-layout="atelier-bottle"] .ph-main{left:auto;right:0}
     .lumen-photo-hero[data-lumen-layout="atelier-bottle"] .ph-shade{display:none}
     .hero:has(.lumen-photo-hero[data-lumen-layout="atelier-bottle"]) .hero-copy{align-self:flex-end;margin:0 0 8vh auto;max-width:min(37vw,520px)}
-    body:has(.lumen-photo-hero) .photo-frame:hover img,body:has(.lumen-photo-hero) .card:hover,body:has(.lumen-photo-hero) .spec:hover,body:has(.lumen-photo-hero) .note:hover,body:has(.lumen-photo-hero) .cta:hover{transform:none}
+    body:has(.lumen-photo-hero) .photo-frame:hover img,body:has(.lumen-photo-hero) .card:hover,body:has(.lumen-photo-hero) .spec:hover,body:has(.lumen-photo-hero) .note:hover,body:has(.lumen-photo-hero) .cta:hover{transform:none!important;filter:none!important}
+    body:has(.lumen-photo-hero) .cta::after{display:none!important}
     body:has(.lumen-photo-hero) .marquee div{animation:none}
     body:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) nav{min-height:76px!important;padding:10px 4vw!important;flex-wrap:nowrap!important;overflow:visible!important;line-height:1.5!important}
     body:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) nav .brand{min-height:52px!important;padding:6px 18px!important;line-height:1.5!important;overflow:visible!important}
@@ -4899,6 +4920,22 @@ function photoHeroHtml(spec, assets = {}) {
     body:has(.lumen-photo-hero[data-lumen-layout="cinematic-bottle"]) nav .brand{font-family:'Reem Kufi','Readex Pro',sans-serif;letter-spacing:.18em;background:transparent;border:none}
     body:has(.lumen-photo-hero[data-lumen-layout="cinematic-bottle"]) nav .nav-links a{background:transparent;border:none;border-radius:0;letter-spacing:.14em;font-size:14.5px}
     .hero:has(.lumen-photo-hero[data-lumen-layout="cinematic-bottle"]) .hero-copy h1{font-family:'Reem Kufi','Readex Pro',sans-serif;font-weight:700;line-height:1.42;letter-spacing:.01em}
+
+    body:has(.lumen-photo-hero) nav{top:0!important;min-height:76px!important;padding:10px 4vw!important;flex-wrap:nowrap!important;overflow:visible!important;line-height:1.6!important;z-index:60!important}
+    body:has(.lumen-photo-hero) nav .brand{min-height:52px!important;display:inline-flex!important;align-items:center!important;padding-block:8px!important;line-height:1.6!important;overflow:visible!important}
+    body:has(.lumen-photo-hero) nav .brand span{overflow:visible!important}
+    body:has(.lumen-photo-hero) nav .nav-links{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:visible!important;padding-block:6px!important;scrollbar-width:none}
+    body:has(.lumen-photo-hero) nav .nav-links a{min-height:48px!important;display:inline-flex!important;align-items:center!important;padding-block:9px!important;line-height:1.6!important;white-space:nowrap!important;overflow:visible!important}
+    .hero:has(.lumen-photo-hero) .hero-copy h1{overflow:visible!important;padding-block:.07em!important}
+    body:has(.lumen-photo-hero[data-lumen-layout="fullbleed-pour"]) nav{background:#180d04!important;color:#fffaf0!important;border-bottom:1px solid rgba(232,200,126,.4)!important;justify-content:space-between!important}
+    body:has(.lumen-photo-hero[data-lumen-layout="fullbleed-pour"]) nav .brand{font-family:'Noto Kufi Arabic','Mada',sans-serif!important;background:transparent!important;border:none!important;border-radius:0!important;color:#fffaf0!important;backdrop-filter:none!important}
+    body:has(.lumen-photo-hero[data-lumen-layout="fullbleed-pour"]) nav .nav-links a{font-family:'Noto Kufi Arabic','Mada',sans-serif!important;background:transparent!important;border:none!important;border-radius:0!important;border-bottom:2px solid rgba(232,200,126,.55)!important;color:#fffaf0!important;backdrop-filter:none!important;letter-spacing:0!important}
+    .hero:has(.lumen-photo-hero[data-lumen-layout="fullbleed-pour"]) .hero-copy h1{font-family:'Noto Kufi Arabic','Mada',sans-serif!important;line-height:1.48!important}
+    .hero:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) .hero-copy h1{font-family:'Lalezar','Almarai',sans-serif!important;line-height:1.52!important}
+    .lumen-photo-hero[data-lumen-layout="dark-table"] .ph-note{inset-inline-start:auto!important;inset-inline-end:20px!important}
+    .hero:has(.lumen-photo-hero[data-lumen-layout="cinematic-bottle"]) .hero-copy h1{line-height:1.6!important;padding-block:.12em .16em!important;font-size:clamp(46px,min(4.8vw,7.8vh),76px)!important}
+    .hero:has(.lumen-photo-hero[data-lumen-layout="editorial-abaya"]) .hero-copy{max-width:min(38vw,560px)!important}
+    .hero:has(.lumen-photo-hero[data-lumen-layout="editorial-abaya"]) .hero-copy h1{line-height:1.95!important;padding-block:.1em!important}
     @media(max-width:860px){
       .hero:has(.lumen-photo-hero){flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;min-height:0;max-height:none;padding:10px 18px 24px;gap:12px}
       .lumen-photo-hero{position:relative;inset:auto;width:100%;height:42svh;min-height:300px;border-radius:26px;overflow:hidden;order:1;flex:none;background:${p.deep}}
