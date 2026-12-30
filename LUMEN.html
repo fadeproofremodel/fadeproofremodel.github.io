@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night73">
+<meta name="lumen-build" content="2026-12-30-lumen-night74">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -976,6 +976,35 @@ footer{padding:30px 6vw 84px}
 footer small.foot-terms{display:none}
 footer small.foot-operator{display:block}
 @media(max-width:980px){.hero{grid-template-columns:1fr}.builder{max-width:560px}}
+</style><style>
+.hero{grid-template-columns:1.08fr .92fr;min-height:0;row-gap:24px;padding-bottom:36px}
+.hero::after{background-image:linear-gradient(90deg,rgba(20,12,4,.90) 0%,rgba(20,12,4,.74) 46%,rgba(20,12,4,.58) 100%),var(--hero-photo,none);background-size:cover;background-position:50% 40%;filter:saturate(1.12) contrast(1.05) brightness(.82)}
+html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(20,12,4,.90) 0%,rgba(20,12,4,.74) 46%,rgba(20,12,4,.58) 100%),var(--hero-photo,none);background-position:50% 40%}
+.hero .proof-row{display:none!important}
+.builder{background:rgba(20,12,4,.58)}
+.hero-price{margin:16px 0 0}
+.hero-price a{color:#f3d894;font-weight:900;font-size:16.5px;text-decoration:underline;text-underline-offset:6px;text-decoration-color:rgba(232,200,126,.65)}
+.hero-price a:hover{color:#ffe9b8}
+.hero-showcase{grid-column:1/-1;position:relative;margin:0;border-radius:30px;overflow:hidden;height:clamp(300px,44svh,460px);border:1px solid rgba(232,200,126,.55);box-shadow:0 44px 110px rgba(0,0,0,.5);background:#1d1006}
+.hero-showcase img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;animation:showKen 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes showKen{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.5%)}}
+.hero-showcase figcaption{position:absolute;inset-inline-start:26px;bottom:26px;max-width:min(560px,calc(100% - 52px));background:rgba(20,12,4,.68);backdrop-filter:blur(16px);border:1px solid rgba(232,200,126,.5);border-radius:22px;padding:20px 24px;color:#fdf6e7;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.hero-showcase figcaption b{font-size:clamp(22px,2.4vw,30px);line-height:1.35}
+.hero-showcase figcaption span{font-size:15.5px;line-height:1.8;color:#f7ecd9}
+.hero-showcase button{background-image:none!important;background:linear-gradient(160deg,#f0cd7d,#c2922e);color:#241a05;border:2px solid #f0cd7d;font-weight:900;font-size:16px;padding:12px 26px;min-height:50px;border-radius:999px;cursor:pointer}
+.hero-showcase button:hover{filter:brightness(1.07)}
+.hero .specimen{grid-column:1/-1;margin-top:0}
+.hero .specimen figure{aspect-ratio:16/7.6}
+.legal-grid{padding:18px 6vw 2px}
+.legal-grid .legal{padding:16px 22px;border-radius:18px}
+.legal h2{font-size:22px;margin-bottom:8px}
+.legal p{font-size:14px;line-height:1.85}
+footer{padding:26px 6vw 78px}
+.foot-word{font-size:clamp(30px,3.4vw,46px)}
+.foot-tag{font-size:15px}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.hero-showcase{height:clamp(280px,52svh,420px)}}
+@media(max-width:760px){.hero-showcase figcaption{inset-inline:14px;bottom:14px;padding:16px 18px}.hero .specimen figure{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.hero-showcase img{animation:none}}
 </style></head>
 <body>
 <header>
@@ -996,6 +1025,7 @@ footer small.foot-operator{display:block}
     <h1 data-i18n-html="h1">Your brand name alone,<br>an <em>identity &amp; website</em> around it</h1>
     <p class="lead" data-i18n="lead">One sentence is enough: your name and sector, and LUMEN builds the identity and website. Dislike it? We rebuild from scratch.</p>
     <button type="button" class="hero-try" data-demo="ورد|أبيع وردًا طبيعيًا" data-i18n="heroTry">Try it live now: build “Ward” in front of you</button>
+    <p class="hero-price"><a href="#pricing" data-i18n="heroPrice">Starter $149/month — build and judge before any payment · see pricing</a></p>
     <div class="proof-row" aria-hidden="true"><span data-i18n="proof1">Identity from your name</span><span data-i18n="proof2">Website with calm, sector-fitted motion</span><span data-i18n="proof3">Edit by talking</span><span data-i18n="proof4">Your photos in place</span></div>
     </div>
     <form class="builder" id="builderForm">
@@ -1019,6 +1049,7 @@ footer small.foot-operator{display:block}
       <div class="smart-q" id="smartQ" aria-label="smart questions"></div>
       <button class="build-btn" type="submit" data-i18n="build">Build my identity and website</button>
     </form>
+    <figure class="hero-showcase"><img id="heroShowImg" alt=""><figcaption><b data-i18n="showH">Rumman — perfume from the meaning of the name</b><span data-i18n="showP">An example LUMEN built on this page, not a client: the identity and website come from the name itself. Build yours above, or watch this one being built.</span><button type="button" data-demo="رمان|براند عطور فاخرة" data-i18n="showBtn">Build “Rumman” in front of me</button></figcaption></figure>
     <div class="specimen" aria-label="identity specimen"><small data-i18n="proofSpecimen">Marks drawn from the meaning of the name itself</small>
       <div class="specimen-row">
         <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#232d1c"/><circle cx="100" cy="82" r="66" fill="#8fae5a" opacity=".14"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><path d="M40 94a60 60 0 0 1 120 0" fill="none" stroke="#f3ead9" stroke-width="4" stroke-linecap="round"/><path d="M54 94a46 46 0 0 1 92 0" fill="none" stroke="#d8a84e" stroke-width="3" stroke-linecap="round"/><path d="M68 94a32 32 0 0 1 64 0" fill="none" stroke="#a8c686" stroke-width="3" stroke-linecap="round"/><path d="M100 94v54M100 122 74 98M100 122l26-24" fill="none" stroke="#f3ead9" stroke-width="4" stroke-linecap="round"/><path d="M62 154h76" stroke="#d8a84e" stroke-width="4" stroke-linecap="round"/><g fill="#e8c87e"><circle cx="54" cy="60" r="4.5"/><circle cx="100" cy="36" r="4.5"/><circle cx="146" cy="60" r="4.5"/><circle cx="78" cy="76" r="3.5"/><circle cx="124" cy="76" r="3.5"/></g></svg><figcaption data-i18n="specSidra">Sidra: lote tree</figcaption></figure>
@@ -1138,7 +1169,7 @@ footer small.foot-operator{display:block}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night73</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night74</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -4291,7 +4322,7 @@ const I18N = {
     steps: ['بنفهم قصدك…', 'بنختار ألوانك وخطوطك…', 'بنرسم شعارك…', 'بنحط صورك وبنبني موقعك وحرّكته…', 'بنظبط اللمسات الأخيرة…'],
     identity: s => `هوية ${s.brand} · ${s.story?.meaning || ''}`,
     fullscreen: '⛶ ملء الشاشة — الموقع بس', exitFull: '✕ اخرج من ملء الشاشة',
-    valueLine: 'جرّب حيًا وابنِ براندك هنا أولًا واحكم بعينك قبل أي دفع — البداية 149 دولارًا شهريًا، والاشتراك للتنزيل وإعادة البناء وحفظ الإصدارات، لا للدفع قبل الرؤية.', heroTry: 'جرّب حيًا الآن: ابنِ «ورد» أمامك', hot: 'خطة الاستوديو', perMonth: 'شهريًا', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'الإمبراطورية',
+    valueLine: 'جرّب حيًا وابنِ براندك هنا أولًا واحكم بعينك قبل أي دفع — البداية 149 دولارًا شهريًا، والاشتراك للتنزيل وإعادة البناء وحفظ الإصدارات، لا للدفع قبل الرؤية.', heroTry: 'جرّب حيًا الآن: ابنِ «ورد» أمامك', heroPrice: 'البداية 149 دولارًا شهريًا — ابنِ واحكم قبل أي دفع · شوف الأسعار', showH: 'رمان — عطور من معنى الاسم', showP: 'مثال بناه LUMEN في هذه الصفحة، ليس عميلًا: الهوية والموقع يخرجان من معنى الاسم نفسه. ابنِ براندك فوق، أو شوف هذا وهو يُبنى أمامك.', showBtn: 'ابنِ «رمان» أمامي', hot: 'خطة الاستوديو', perMonth: 'شهريًا', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'الإمبراطورية',
     feat1: 'براند واحد: 8 أصول هوية قابلة للتنزيل', feat2: 'ملف موقع واحد بحركة هادئة وصور منتجك', feat3: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat4: 'حتى 5 براندات، لكلٍّ هويته وموقعه', feat5: '8 أصول هوية وملف موقع لكل براند', feat6: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat7: 'حتى 20 براندًا، لكلٍّ هويته وموقعه', feat8: '8 أصول هوية وملف موقع لكل براند', feat9: 'تواصل واتساب مباشر',
@@ -4351,7 +4382,7 @@ const I18N = {
     steps: ['Understanding what you mean…', 'Choosing your colors and fonts…', 'Drawing your logo…', 'Placing your photos, building your website and motion…', 'Final touches…'],
     identity: s => `${s.brand} identity · ${s.story?.meaning || ''}`,
     fullscreen: '⛶ Full screen — website only', exitFull: '✕ Exit full screen',
-    valueLine: 'Try it live and build your brand here first, judging with your own eye before any payment — Starter is $149 a month, and subscribing is for downloads, rebuilds and saved versions, not for paying before you see it.', heroTry: 'Try it live now: build “Ward” in front of you', hot: 'Studio plan', perMonth: ' / month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Empire',
+    valueLine: 'Try it live and build your brand here first, judging with your own eye before any payment — Starter is $149 a month, and subscribing is for downloads, rebuilds and saved versions, not for paying before you see it.', heroTry: 'Try it live now: build “Ward” in front of you', heroPrice: 'Starter $149/month — build and judge before any payment · see pricing', showH: 'Rumman — perfume from the meaning of the name', showP: 'An example LUMEN built on this page, not a client: the identity and website come from the meaning of the name itself. Build yours above, or watch this one being built.', showBtn: 'Build “Rumman” in front of me', hot: 'Studio plan', perMonth: ' / month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Empire',
     feat1: '1 brand: 8 downloadable identity assets', feat2: '1 website file with calm motion and your photos', feat3: 'Up to 12 saved versions per project',
     feat4: 'Up to 5 brands, each with its identity and website', feat5: '8 identity assets and 1 website file per brand', feat6: 'Up to 12 saved versions per project',
     feat7: 'Up to 20 brands, each with its identity and website', feat8: '8 identity assets and 1 website file per brand', feat9: 'Direct WhatsApp contact',
@@ -5420,6 +5451,8 @@ applyLang();
   const heroEl = document.querySelector('.hero');
   if (heroEl && (photos.__pomegranate || photos.__sidra || photos.__noor))
     heroEl.style.setProperty('--hero-photo', `url(${photos.__pomegranate || photos.__sidra || photos.__noor})`);
+  const showImg = document.getElementById('heroShowImg');
+  if (showImg && photos.__pomegranate) showImg.src = photos.__pomegranate;
   const demoPhoto = { 'ورد': photos.flowers, 'سدرة': photos.fashion, 'دار': photos.restaurant, 'قمر': photos.coffee, 'لمسة': photos.candles, 'رمان': photos.__pomegranate };
   document.querySelectorAll('[data-demo]').forEach(btn => {
     const src = demoPhoto[String(btn.dataset.demo || '').split('|')[0]];
