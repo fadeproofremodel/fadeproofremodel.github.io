@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night47">
+<meta name="lumen-build" content="2026-12-30-lumen-night48">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -705,6 +705,16 @@ html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,
 .kit-foot{margin-top:auto;background:rgba(23,17,6,.94);border-top:1px solid rgba(232,200,126,.38);padding:11px 14px}
 .kit-foot small{color:#f7ecd9}
 .kit-card[data-asset=palette] .kit-info{flex:1}
+.hero{grid-template-columns:1.18fr .82fr;padding-bottom:30px}
+.builder{max-width:500px}
+.hero-copy h1{font-size:clamp(48px,5.2vw,84px)}
+html[dir=rtl] .hero-copy h1{font-size:clamp(44px,4.8vw,76px)}
+.hero .lead{max-width:46ch;font-size:17.5px}
+.hero-try{border:1.5px solid #e8c87e;background:rgba(232,200,126,.18);padding:14px 28px;min-height:54px;text-decoration:none;font-size:16.5px;border-radius:999px}
+.hero-try:hover{background:#e8c87e;color:#2a1e0e}
+.hero .specimen{margin-top:12px;padding:10px 16px 11px;opacity:.96}
+.hero .specimen figure{aspect-ratio:16/6.2}
+.result{scroll-margin-top:12px}
 </style>
 </head>
 <body>
@@ -724,7 +734,7 @@ html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,
       <div class="hero-marquee"><div id="heroMarquee">LUMEN ✦ IDENTITY FROM YOUR NAME ✦ WEBSITE WITH MOTION ✦ EDIT BY TALKING ✦ ARABIC & ENGLISH ✦ YOUR PHOTOS, PREMIUM GRADE ✦ DOWNLOAD & PUBLISH ✦ LUMEN ✦ IDENTITY FROM YOUR NAME ✦ WEBSITE WITH MOTION ✦ EDIT BY TALKING ✦ ARABIC & ENGLISH ✦ YOUR PHOTOS, PREMIUM GRADE ✦ DOWNLOAD & PUBLISH ✦ </div></div></div>
     <div class="hero-copy"><div class="eyebrow">LUMEN</div>
     <h1 data-i18n-html="h1">Write your brand name,<br>get an <em>identity and website</em> only for&nbsp;you</h1>
-    <p class="lead" data-i18n="lead">One simple sentence is enough. LUMEN understands what you mean and builds a complete identity and a website with structure, motion and content built from your name, sector and answers — no complex settings. Dislike it? Tell us what to change and we rebuild from scratch.</p>
+    <p class="lead" data-i18n="lead">One sentence is enough: your name and sector, and LUMEN builds the identity and website. Dislike it? We rebuild from scratch.</p>
     <button type="button" class="hero-try" data-demo="ورد|أبيع وردًا طبيعيًا" data-i18n="heroTry">Try it live now: build “Ward” in front of you</button>
     <div class="proof-row" aria-hidden="true"><span data-i18n="proof1">Identity from your name</span><span data-i18n="proof2">Website with calm, sector-fitted motion</span><span data-i18n="proof3">Edit by talking</span><span data-i18n="proof4">Your photos in place</span></div>
     </div>
@@ -865,7 +875,7 @@ html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,
   <form class="ai-form" id="aiForm"><input type="text" id="aiInput" data-i18n-ph="aiPh" placeholder="Ask me anything…" autocomplete="off">
   <button type="submit" data-i18n="aiSend">Send</button></form>
 </section>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><nav class="foot-nav"><a href="#builderForm" data-i18n="navBuild">Build</a><a href="#proof" data-i18n="navProof">Proof</a><a href="#pricing" data-i18n="navPricing">Pricing</a><a href="#faq" data-i18n="navFaq">FAQ</a></nav><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="build-stamp">night47</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><nav class="foot-nav"><a href="#builderForm" data-i18n="navBuild">Build</a><a href="#proof" data-i18n="navProof">Proof</a><a href="#pricing" data-i18n="navPricing">Pricing</a><a href="#faq" data-i18n="navFaq">FAQ</a></nav><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="build-stamp">night48</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -2101,12 +2111,17 @@ function markSvgRaw(spec, fg, accent, variant = 'primary') {
       <path d="M86 76 L128 100 L86 124Z" fill="${accent}"/>
       <path d="M30 44 v-14 M170 44 v-14 M30 156 v14 M170 156 v14" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>`,
     candles: `
-      <path d="M100 14 C116 40 124 56 124 74 a24 26 0 1 1 -48 0 C76 56 84 40 100 14Z" fill="${accent}"/>
-      <path d="M100 44 C108 58 112 66 112 76 a12 13 0 1 1 -24 0 C88 66 92 58 100 44Z" fill="${fg}"/>
-      <path d="M100 96 v14" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>
-      <path d="M64 112 h72 v58 a10 10 0 0 1 -10 10 H74 a10 10 0 0 1 -10 -10Z" fill="${fg}"/>
-      <path d="M64 112 c12 10 24 -6 36 4 c12 10 24 -6 36 4 v-8 H64Z" fill="${accent}" opacity=".85"/>
-      <path d="M40 192 H160" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>`,
+      <circle cx="100" cy="66" r="58" fill="${accent}" opacity=".16"/>
+      <circle cx="100" cy="66" r="38" fill="${accent}" opacity=".14"/>
+      <path d="M100 8 C120 38 130 56 130 78 a30 32 0 1 1 -60 0 C70 56 80 38 100 8Z" fill="${accent}"/>
+      <path d="M100 38 C111 54 116 65 116 78 a16 17 0 1 1 -32 0 C84 65 89 54 100 38Z" fill="${fg}"/>
+      <path d="M100 62 C105 70 107 75 107 80 a7 8 0 1 1 -14 0 C93 75 95 70 100 62Z" fill="${accent}"/>
+      <path d="M100 102 v12" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>
+      <path d="M58 118 h84 v52 a12 12 0 0 1 -12 12 H70 a12 12 0 0 1 -12 -12Z" fill="${fg}"/>
+      <path d="M58 118 c14 12 24 -8 42 2 c18 10 28 -10 42 -2 v-6 H58Z" fill="${accent}"/>
+      <path d="M76 124 c0 16 -6 20 -6 30 a6 7 0 0 0 12 0 c0 -10 -6 -14 -6 -30Z M124 124 c0 13 5 16 5 24 a5 6 0 0 1 -10 0 c0 -8 5 -11 5 -24Z" fill="${accent}" opacity=".9"/>
+      <path d="M34 194 H166" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>
+      <path d="M52 186 C72 176 128 176 148 186" fill="none" stroke="${fg}" stroke-width="5" stroke-linecap="round" opacity=".65"/>`,
     pets: `<ellipse cx="100" cy="132" rx="44" ry="36" fill="${fg}"/>
       <ellipse cx="46" cy="92" rx="17" ry="24" fill="${accent}" transform="rotate(-18 46 92)"/>
       <ellipse cx="78" cy="66" rx="18" ry="26" fill="${accent}" transform="rotate(-6 78 66)"/>
@@ -2977,7 +2992,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       <div class="rail">${pieces.map((pc, i) => { const piecePool = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean);
         const pieceImg = photos.length > 1 ? photos[(i + 1) % photos.length] : (piecePool.length ? piecePool[[1, 2, 0][i] % piecePool.length] : sectorPhoto);
         return `<div class="piece">${pieceImg
-        ? `<div class="photo-frame scene-${i}" style="aspect-ratio:3/4"><img class="lumen-photo" style="object-position:${['50% 30%','50% 50%','50% 30%'][i]};transform:scale(${[1.02,1.06,1.02][i]});filter:${['contrast(1.07) saturate(1.08)','contrast(1.12) saturate(.94) sepia(.18)','contrast(1.14) brightness(1.04) sepia(.28)'][i]}" src="${esc(pieceImg)}" alt="${esc(pc[0])}"><span class="scene-tag">${esc(pc[0])}</span></div>`
+        ? `<div class="photo-frame scene-${i}" style="aspect-ratio:3/4"><img class="lumen-photo" style="object-position:50% 28%;transform:scale(1);filter:contrast(1.08) saturate(1.06)" src="${esc(pieceImg)}" alt="${esc(pc[0])}"><span class="scene-tag">${esc(pc[0])}</span></div>`
         : abaya(fills[i], p.accent, 'p' + i)}<h3>${esc(pc[0])}</h3><p>${esc(pc[1])}</p><div class="price">${esc(pc[2])}</div></div>`; }).join('')}</div></section>
     ${deepSections(spec, L, en, b, ICONS, p)}
     <section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
@@ -3341,6 +3356,11 @@ function askLine(spec) {
 
 function buildOutputHtml(spec, assets = {}) {
   let html = buildOutputHtmlInner(spec, assets);
+  const userText = String(spec.sentence || '') + ' ' + String(spec.intent?.feedback || '');
+  if (!/(ر\.س|SAR|﷼|\$)\s*[\d,]+|[\d,]+\s*(ر\.س|SAR|﷼)/.test(userText)) {
+    const askPrice = spec.lang === 'en' ? 'Price on request' : 'السعر عند الطلب';
+    html = html.replace(/(ر\.س|SAR|﷼)\s*[\d,]+/g, askPrice).replace(/[\d,]+\s*(ر\.س|SAR|﷼)/g, askPrice);
+  }
   const plan = spec.structure || { flow: SECTION_FLOWS[0], flowIndex: 0, hero: 'split-scene', cards: 'soft-layered' };
   const p = spec.palette;
   const sections = [...html.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/g)].map(m => m[0]);
@@ -4242,14 +4262,15 @@ async function drawIdentityAsset(spec, asset) {
     drawBlock(ctx, meanBlock, 540, stackTop + nameBlock.height + 14, 'center');
   } else if (asset.id === 'card') {
     ctx.fillStyle = p.surface; ctx.fillRect(0, 0, asset.w, asset.h);
-    ctx.strokeStyle = p.accent; ctx.globalAlpha = .55; ctx.lineWidth = 3;
+    ctx.fillStyle = p.deep; ctx.fillRect(rtl ? asset.w - 364 : 0, 0, 364, asset.h);
+    ctx.strokeStyle = p.accent; ctx.globalAlpha = .9; ctx.lineWidth = 5;
     ctx.strokeRect(26, 26, asset.w - 52, asset.h - 52); ctx.globalAlpha = 1;
     const colW = 300, colX = rtl ? asset.w - colW - 64 : 64;
-    const mark = await markImage(spec, textOn(p.surface, p.deep), textOn(p.surface, p.accent), 'card');
+    const mark = await markImage(spec, textOn(p.deep, '#ffffff'), textOn(p.deep, p.accent), 'card');
     if (mark) ctx.drawImage(mark, colX + 40, 64, 220, 220);
     ctx.fillStyle = p.accent; ctx.fillRect(colX + colW / 2 - 44, 316, 88, 6);
     const panelTag = String(spec.story?.meaning || '').split(/[.:—-]/)[0].trim();
-    ctx.fillStyle = textOn(p.surface, p.muted);
+    ctx.fillStyle = textOn(p.deep, '#ffffff');
     fitText(ctx, panelTag, colX + colW / 2, 452, colW - 16, 36, sans, 700, 2, 'center');
     const x = rtl ? asset.w - colW - 128 : colW + 128;
     const align = rtl ? 'right' : 'left';
@@ -4369,14 +4390,14 @@ async function drawIdentityAsset(spec, asset) {
     ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
   } else if (!img && asset.id === 'story') {
 
-    const storyLight = mixHex(mixHex(p.surface, '#fff3e0', 0.62), p.accent, 0.16);
-    const fgS = textOn(storyLight, p.ink);
+    const storyLight = p.deep;
+    const fgS = textOn(storyLight, '#ffffff');
     const bgG = ctx.createRadialGradient(540, 620, 80, 540, 960, 1250);
-    bgG.addColorStop(0, '#ffffff'); bgG.addColorStop(0.72, storyLight);
-    bgG.addColorStop(1, mixHex(storyLight, p.accent, 0.18));
+    bgG.addColorStop(0, mixHex(storyLight, p.accent, 0.34)); bgG.addColorStop(0.72, storyLight);
+    bgG.addColorStop(1, mixHex(storyLight, '#000000', 0.28));
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
 
-    const bigMark = await markImage(spec, textOn(storyLight, p.accent), p.accent, 'story');
+    const bigMark = await markImage(spec, fgS, textOn(storyLight, p.accent), 'story');
     if (bigMark) ctx.drawImage(bigMark, 220, 90, 640, 640);
 
     const brandBlkS = measureFit(ctx, spec.brand.toUpperCase(), 880, 124, serif, 700, 2);
@@ -4779,7 +4800,7 @@ async function applyVersion(v) {
     feedback: state.lastFeedback, round: state.round, langChoice: state.langChoice, photos: state.photos, answers: state.answers, contact: state.contact });
   await renderOutput(state.spec);
   $('#result').classList.add('show');
-  $('#result').scrollIntoView({ behavior: 'smooth' });
+  $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 async function build(feedback = '') {
@@ -4806,7 +4827,7 @@ async function build(feedback = '') {
   building.classList.remove('show');
   form.style.display = '';
   $('#result').classList.add('show');
-  $('#result').scrollIntoView({ behavior: 'smooth' });
+  $('#result').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function freshRound(brand) {
@@ -4916,7 +4937,7 @@ renderThumbs();
       if (sameBrand) state.round += 1; else { state.round = freshRound(a.brand); state.currentProjectId = null; }
 
       addMsg(state.lang === 'ar' ? '✓ تم — بنيت «' + a.brand + '» الآن، والنتيجة أمامك.' : '✓ Done — built “' + a.brand + '”, the result is in front of you.', false);
-      await new Promise(r => setTimeout(r, 1150));
+      await new Promise(r => setTimeout(r, 650));
       panel.classList.add('closing');
       await new Promise(r => setTimeout(r, 430));
       panel.classList.remove('open', 'closing');
@@ -4924,7 +4945,7 @@ renderThumbs();
     } else if (a.type === 'rebuild') {
       state.round += 1;
       addMsg(state.lang === 'ar' ? '✓ تم — أعدت البناء، والنتيجة الجديدة أمامك.' : '✓ Done — rebuilt, the new result is in front of you.', false);
-      await new Promise(r => setTimeout(r, 1150));
+      await new Promise(r => setTimeout(r, 650));
       panel.classList.add('closing');
       await new Promise(r => setTimeout(r, 430));
       panel.classList.remove('open', 'closing');
