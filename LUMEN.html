@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night150">
+<meta name="lumen-build" content="2026-12-30-lumen-night151">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang.v2');
@@ -2019,7 +2019,7 @@ body.has-result .result{padding-top:8px}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night150</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night151</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -4301,7 +4301,7 @@ function deepSections(spec, L, en, b, ICONS, p, visual = {}) {
     .filter((c, i, a) => { const rgb = h => { const m = /^#([0-9a-f]{6})$/i.exec(h || ''); return m ? [0,2,4].map(k => parseInt(m[1].slice(k, k+2), 16)) : null; };
       const v = rgb(c); if (!v) return true;
       return !a.slice(0, i).some(o => { const u = rgb(o); return u && Math.hypot(v[0]-u[0], v[1]-u[1], v[2]-u[2]) < 30; }); });
-  const deepImgs = (Array.isArray(visual.imgs) ? visual.imgs : []).filter(Boolean);
+  const deepImgs = (Array.isArray(visual.imgs) ? visual.imgs : []).filter(Boolean).slice(0, 6);
   const imgRadius = { 'editorial-magazine': '4px', 'organic-bloom': '34px', 'hearth-editorial': '18px',
     'cinematic-night': '16px', 'quiet-luxury': '2px', 'swiss-minimal': '0', 'bold-poster': '14px',
     'masonry-gallery': '10px' }[arch] || '18px';
@@ -4309,9 +4309,8 @@ function deepSections(spec, L, en, b, ICONS, p, visual = {}) {
   const imgStrip = (i, h = 210, show = true) => { if (!deepImgs.length || !show || i >= deepImgs.length) return idStrip(i, h);
     const di = i;
     const pos = ['50% 32%', '68% 58%', '32% 72%', '50% 50%', '42% 40%', '58% 62%', '24% 44%', '76% 40%', '50% 78%'][i % 9];
-    const whole = ['watch', 'coffee', 'fashion', 'perfume'].includes(spec.intent.sector);
-    const fit = whole ? `background-size:contain;background-repeat:no-repeat;background-color:${p.bg};` : 'background-size:cover;';
-    return `<span role="img" aria-label="${b}" style="position:relative;display:block;flex:none;height:${h}px;border-radius:${imgRadius};overflow:hidden;margin-bottom:20px;box-shadow:0 18px 42px rgba(0,0,0,.20);background-image:var(--lumen-di${di});${fit}background-position:${whole ? '50% 50%' : pos}">${visual.note ? `<span style="position:absolute;bottom:10px;inset-inline-start:10px;z-index:3;font-size:11.5px;font-weight:800;color:#fffaf0;background:rgba(18,11,5,.88);border:1px solid rgba(255,250,240,.35);padding:5px 11px;border-radius:999px">${en ? 'Illustrative photo' : 'صورة توضيحية'}</span>` : ''}</span>`; };
+    const fit = 'background-size:cover;';
+    return `<span role="img" aria-label="${b}" style="position:relative;display:block;flex:none;height:${h}px;border-radius:${imgRadius};overflow:hidden;margin-bottom:20px;box-shadow:0 18px 42px rgba(0,0,0,.20);background-image:var(--lumen-di${di});${fit}background-position:${pos}">${visual.note ? `<span style="position:absolute;bottom:10px;inset-inline-start:10px;z-index:3;font-size:11.5px;font-weight:800;color:#fffaf0;background:rgba(18,11,5,.88);border:1px solid rgba(255,250,240,.35);padding:5px 11px;border-radius:999px;white-space:nowrap">${en ? 'Illustrative photo' : 'صورة توضيحية'}</span>` : ''}</span>`; };
   const deepImgVars = deepImgs.map((src, i) => `--lumen-di${i}:url("${src}")`).join(';');
   const storyRadius = { 'editorial-magazine': '6px', 'organic-bloom': '44% 56% 36px 36px/30% 34% 36px 36px',
     'hearth-editorial': '150px 150px 24px 24px', 'cinematic-night': '22px', 'quiet-luxury': '2px' }[arch] || '24px';
@@ -4706,7 +4705,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
         `<div class="spec">${ICONS[i % ICONS.length]}<b>${v}</b>${L.watchSpecs[i]}</div>`).join('')}</div></section>
     ${photos.length ? `<section class="reveal"><div class="specs">${photos.map((src, i) =>
       `<div class="photo-frame" style="aspect-ratio:4/5"><img class="lumen-photo" src="${esc(src)}" alt="${b} ${i + 1}"></div>`).join('')}</div></section>` : ''}
-    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)[2] || sectorPhoto || '', imgs: [...new Set([...(photos.length ? photos.slice(1) : (() => { const s = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean); return [...s.slice(3)]; })())].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
+    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || (['coffee','restaurant'].includes(spec.intent.sector) ? '' : (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)[12] || ''), imgs: [...new Set([...(photos.length ? photos.slice(1) : (() => { const s = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean); return [...s.slice(3)]; })())].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
       <p class="sub" style="margin:18px auto 28px">${L.reserveSub}</p><a class="cta" href="#ask">${L.reserveNow}</a></section>
     ${foot}<script>
 
@@ -4851,11 +4850,11 @@ function buildOutputHtmlInner(spec, assets = {}) {
         : abaya(p.deep, p.accent)}</div></header>
     <section class="reveal"><h2 style="font-size:clamp(30px,4.4vw,54px);margin-bottom:28px">${en ? 'The collection' : 'التشكيلة'}</h2>
       <div class="rail">${pieces.map((pc, i) => { const piecePool = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean);
-        const pieceImg = photos.length > 1 ? photos[(i + 1) % photos.length] : (piecePool.length ? piecePool[[1, 3, 4][i] % piecePool.length] : sectorPhoto);
+        const pieceImg = photos.length > 1 ? photos[(i + 1) % photos.length] : (piecePool[(piecePool.length > 11 ? [9, 10, 11] : [1, 3, 4])[i]] || '');
         return `<div class="piece">${pieceImg
         ? `<div class="photo-frame scene-${i}" style="aspect-ratio:3/4"><img class="lumen-photo" style="object-position:50% 28%;transform:scale(1);filter:contrast(1.08) saturate(1.06)" src="${esc(pieceImg)}" alt="${esc(pc[0])}">${photos.length > 1 ? '' : `<span class="scene-tag">${en ? 'Illustrative photo' : 'صورة توضيحية'}</span>`}</div>`
         : abaya(fills[i], p.accent, 'p' + i)}<h3>${esc(pc[0])}</h3><p>${esc(pc[1])}</p><div class="price">${esc(pc[2])}</div></div>`; }).join('')}</div></section>
-    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)[2] || sectorPhoto || '', imgs: [...new Set([...(photos.length ? photos.slice(1) : (() => { const s = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean); return [...s.slice(3)]; })())].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}
+    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || (['coffee','restaurant'].includes(spec.intent.sector) ? '' : (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)[12] || ''), imgs: [...new Set([...(photos.length ? photos.slice(1) : (() => { const s = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean); return [...s.slice(3)]; })())].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}
     <section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
       <p class="sub" style="margin:18px auto 28px">${L.startSub}</p><a class="cta" href="#ask">${esc(spec.cta)}</a></section>
     ${foot}${revealJs}</body></html>`;
@@ -4946,11 +4945,11 @@ function buildOutputHtmlInner(spec, assets = {}) {
     <div class="calm-strip" aria-hidden="true">${[b, ...spec.sections.slice(0,3).map(esc), en ? 'identity from the name' : 'هوية من الاسم'].map(x=>`<span>${x}</span>`).join('<i>·</i>')}</div>
     <section class="reveal ${isNight ? 'menu-night' : 'menu-hearth'}"><div class="menu"><h1 style="font-size:44px;margin-bottom:12px">${esc(spec.sections[0])}</h1>
       <p class="menu-intro">${esc(spec.intent.sector === 'restaurant' ? (en ? 'Dishes, cuts, and prices change with the day — ask for today\u2019s menu before you book.' : 'الأطباق والقطع والأسعار تتغير مع اليوم — اسأل عن قائمة اليوم قبل الحجز.') : spec.intent.sector === 'coffee' ? (en ? 'Origin, roast, and grind — ask what is pouring and what is bagged today.' : 'المحصول والتحميص والطحن — اسأل عما يُسكب وما يُعبَّأ اليوم.') : spec.sub)}</p><div class="menu-grid">
-      ${menu.map(([n, pr], i) => { const poolAll = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean); const pool = poolAll.length > 4 ? [poolAll[1],poolAll[3],poolAll[4],poolAll[poolAll.length-1]].filter(Boolean) : poolAll; const thumb = pool.length ? pool[i % Math.min(4, pool.length)] : ''; const pos = ['50% 38%','68% 58%','32% 66%','50% 82%'][i % 4];
+      ${menu.map(([n, pr], i) => { const poolAll = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean); const pool = poolAll.length > 12 ? [poolAll[2],poolAll[11],poolAll[12],poolAll[13]].filter(Boolean) : poolAll.length > 9 ? [poolAll[2],poolAll[9],poolAll[10]].filter(Boolean) : poolAll.slice(1); const thumb = i < pool.length ? pool[i] : ''; const pos = ['50% 38%','68% 58%','32% 66%','50% 82%'][i % 4];
         return `<div class="row" style="align-items:center">${thumb ? `<span style="position:relative;flex:none;width:${isNight ? 124 : 118}px;height:${isNight ? 124 : 118}px;border-radius:${isNight ? '18px' : '50% 50% 20px 20px'};overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.20)"><img src="${esc(thumb)}" alt="${esc(n)}" style="width:100%;height:100%;object-fit:cover;object-position:${pos}">${photos.length ? '' : `<span style="position:absolute;bottom:6px;inset-inline:6px;text-align:center;font-size:10.5px;font-weight:800;color:#fffaf0;background:rgba(18,11,5,.72);padding:3px 8px;border-radius:999px">${en ? 'Illustrative' : 'توضيحية'}</span>`}</span>` : ''}<span style="flex:1"><b style="display:block;color:inherit;font-size:23px">${n}</b><span style="color:${p.accent};font-weight:800">${pr}</span></span></div>`; }).join('')}</div></div></section>
     <section class="story reveal"><p>${spec.intent.sector === 'coffee' ? (en ? 'Origin, roast, grind, and brew — ask how each choice reaches your cup.' : 'من المزرعة إلى فنجانك: أين نبتت حبة هذا الموسم، وكيف تُحمَّص.') : spec.intent.sector === 'tea' ? (en ? 'From the leaf to the majlis: where today\'s tea comes from, and how it is poured.' : 'من الورقة إلى المجلس: من أين يأتي شاي اليوم، وكيف يُسكب لضيوفك.') : spec.intent.sector === 'crafts' ? (en ? 'Clay, glaze, firing, and care — ask how each piece is made.' : 'طين وعجلة وأيدٍ تصنع: ما يُشكَّل في الورشة هذا الأسبوع.') : L.storyP}</p>
-      <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r2"></span><span class="scene-word" style="position:relative;order:2;font-size:clamp(40px,6vw,72px)">${b}</span><svg viewBox="0 0 200 200" style="width:46%;height:auto;order:1" aria-hidden="true">${markSvg(spec, '#fffaf0', p.accent)}</svg><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span></div></div>`}${storyImg && !photos.length ? `<span class="ph-note" style="position:absolute;top:18px;inset-inline-start:18px;z-index:5">${en ? 'Illustrative photo' : 'صورة توضيحية'}</span>` : ''}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
-    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)[2] || sectorPhoto || '', imgs: [...new Set([...(photos.length ? photos.slice(1) : (() => { const s = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean); return [...s.slice(3)]; })())].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><div class="hero-mark" style="margin:0 auto 16px" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><h1>${spec.intent.sector === 'coffee' ? (en ? 'Your cup is waiting' : 'فنجانك في انتظارك') : spec.intent.sector === 'tea' ? (en ? 'Your cup is waiting' : 'كوبك في انتظارك') : spec.intent.sector === 'crafts' ? (en ? 'Your piece is waiting' : 'قطعتك في انتظارك') : spec.intent.sector === 'restaurant' ? (en ? 'Your table is waiting' : 'طاولتك في انتظارك') : (en ? 'One question is enough to start' : 'سؤال واحد يكفي لتبدأ')}</h1>
+      <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r2"></span><span class="scene-word" style="position:relative;order:2;font-size:clamp(40px,6vw,72px)">${b}</span><svg viewBox="0 0 200 200" style="width:46%;height:auto;order:1" aria-hidden="true">${markSvg(spec, '#fffaf0', p.accent)}</svg><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span></div></div>`}${storyImg && !photos.length ? `<span class="ph-note" style="position:absolute;top:18px;inset-inline-start:18px;z-index:5;font-size:13px;font-weight:800;color:#fffaf0;background:rgba(18,11,5,.88);border:1px solid rgba(255,250,240,.38);padding:7px 14px;border-radius:999px;white-space:nowrap">${en ? 'Illustrative photo' : 'صورة توضيحية'}</span>` : ''}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
+    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || (['coffee','restaurant'].includes(spec.intent.sector) ? '' : (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)[12] || ''), imgs: [...new Set([...(photos.length ? photos.slice(1) : (() => { const s = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean); return [...s.slice(3)]; })())].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><div class="hero-mark" style="margin:0 auto 16px" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><h1>${spec.intent.sector === 'coffee' ? (en ? 'Your cup is waiting' : 'فنجانك في انتظارك') : spec.intent.sector === 'tea' ? (en ? 'Your cup is waiting' : 'كوبك في انتظارك') : spec.intent.sector === 'crafts' ? (en ? 'Your piece is waiting' : 'قطعتك في انتظارك') : spec.intent.sector === 'restaurant' ? (en ? 'Your table is waiting' : 'طاولتك في انتظارك') : (en ? 'One question is enough to start' : 'سؤال واحد يكفي لتبدأ')}</h1>
       <p class="sub" style="margin:18px auto 28px">${L.hours}</p><a class="cta" href="#ask">${en ? 'Ask us' : 'اسألنا'}</a></section>
     ${foot}${revealJs}</body></html>`;
   }
@@ -4999,7 +4998,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
            ['شاهد', 'اسألنا أن نريك مثالًا بأرقام تشبه أرقامك.'],
            ['قرر', 'اعرف السعر والشروط كتابةً قبل الاشتراك.']])
         .map(([h, d], i) => `<div class="card">${ICONS[(i + 1) % ICONS.length]}<h3>${h}</h3><p>${d}</p></div>`).join('')}</div></section>
-    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)[2] || sectorPhoto || '', imgs: [...new Set([...(photos.length ? photos.slice(1) : (() => { const s = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean); return [...s.slice(3)]; })())].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><div class="price">${en ? 'Start' : 'ابدأ'}<span style="font-size:18px;color:${p.muted}">${L.perMonth}</span></div>
+    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || (['coffee','restaurant'].includes(spec.intent.sector) ? '' : (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)[12] || ''), imgs: [...new Set([...(photos.length ? photos.slice(1) : (() => { const s = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean); return [...s.slice(3)]; })())].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><div class="price">${en ? 'Start' : 'ابدأ'}<span style="font-size:18px;color:${p.muted}">${L.perMonth}</span></div>
       <p class="sub">${L.saasSub}</p><a class="cta" href="#ask">${esc(spec.cta)}</a></section>
     ${foot}${revealJs}</body></html>`;
   }
@@ -5008,7 +5007,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     const perfumeSet = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean);
     const namePhoto = !photos.length ? cleanSrc(assets.namePhoto || '') : '';
     const heroImg = photos[0] || namePhoto || sectorPhoto || perfumeSet[0] || null;
-    const detailImg = photos[1] || perfumeSet[6] || perfumeSet[1] || photos[0] || sectorPhoto || null;
+    const detailImg = photos[1] || perfumeSet[12] || (perfumeSet.length <= 2 ? perfumeSet[1] : null) || null;
 
     const women = spec.intent.audience === 'women';
     const hasUserPhotos = photos.length > 0;
@@ -5028,7 +5027,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       ? photos.slice(0, 3).map((src, i) => [en ? 'From the products of ' + spec.brand : 'من منتجات ' + spec.brand,
           en ? 'Ask us' : (women ? 'اسألي' : 'اسألنا'), src])
       : (perfumeSet.length
-        ? [perfumeSet[1] || perfumeSet[0], namePhoto || perfumeSet[4] || perfumeSet[0], perfumeSet[7] || perfumeSet[0]].map((src, i) => [en ? ['Ask about the opening', 'Ask about the heart', 'Ask about the base'][i] : ['الافتتاح — نوتات البداية', 'القلب — ما يبقى بعدها', 'القاعدة — ثبات يدوم'][i],
+        ? [perfumeSet[1] || perfumeSet[0], namePhoto || perfumeSet[6] || perfumeSet[0], perfumeSet[13] || perfumeSet[1] || ''].map((src, i) => [en ? ['Ask about the opening', 'Ask about the heart', 'Ask about the base'][i] : ['الافتتاح — نوتات البداية', 'القلب — ما يبقى بعدها', 'القاعدة — ثبات يدوم'][i],
             en ? 'Ask for sizes and price' : (women ? 'اسألي عن الأحجام والسعر' : 'اسأل عن الأحجام والسعر'), src,
             ['object-position:18% 38%', namePhoto ? 'object-position:64% 50%' : 'object-position:50% 42%','object-position:50% 42%;filter:contrast(1.14) saturate(1.24) brightness(1.02)'][i]])
         : (en
@@ -5130,7 +5129,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       <div class="photo-frame" style="position:relative">${detailImg ? `<img class="lumen-photo" style="object-position:30% 18%;filter:brightness(1.14) saturate(1.2) contrast(1.06)" src="${esc(detailImg)}" alt="${b}">${hasUserPhotos ? '' : `<span style="position:absolute;top:12px;inset-inline-start:12px;z-index:5;font-size:11.5px;font-weight:800;color:#fffaf0;background:rgba(18,11,5,.74);padding:5px 11px;border-radius:999px">${en ? 'Illustrative photo' : 'صورة توضيحية'}</span>`}` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r3"></span><span class="scene-word" style="position:relative;font-size:clamp(40px,6vw,72px)">${b}</span><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span></div></div>`}</div>
       <div><div class="eyebrow">${T.ritualH}</div><p>${T.ritualP}</p><div class="sizes">${T.sizes}</div></div>
     </section>
-    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[1] || perfumeSet[6] || perfumeSet[2] || '', imgs: [...new Set(photos.length > 1 ? photos.slice(1) : perfumeSet.slice(4))], note: !photos.length, pos: '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
+    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[1] || perfumeSet[12] || perfumeSet[2] || '', imgs: [...new Set(photos.length > 1 ? photos.slice(1) : [4,7,8,9,10,11].map(i => perfumeSet[i]).filter(Boolean))], note: !photos.length, pos: '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
       <p class="sub" style="margin:18px auto 30px">${T.orderSub}</p><a class="cta" href="#ask">${esc(spec.cta)}</a></section>
     ${foot}<script>
     addEventListener('scroll',()=>{document.querySelectorAll('[data-parallax]').forEach(el=>{
@@ -5189,8 +5188,8 @@ function buildOutputHtmlInner(spec, assets = {}) {
 
     const set = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean);
     const heroSrc = photos[0] || sectorPhoto;
-    const pool = [...new Set(photos.length > 1 ? photos.slice(1) : set.filter(x => x !== heroSrc))];
-    const cardImg = pool.length ? pool[i % pool.length] : heroSrc;
+    const pool = [...new Set(photos.length > 1 ? photos.slice(1) : (set.length > 11 ? set.slice(9, 12) : set.filter(x => x !== heroSrc).slice(0, 3)))];
+    const cardImg = i < pool.length ? pool[i] : (set.length ? '' : heroSrc);
     const crops = (spec.intent?.sector === 'fashion' || spec.sector === 'fashion')
       ? [['50% 8%','scale(1)'],['50% 14%','scale(1.04)'],['50% 20%','scale(1.08)']][i % 3]
       : [['18% 30%','scale(1.05)'],['50% 62%','scale(1.2)'],['82% 88%','scale(1.35)']][i % 3];
@@ -5261,7 +5260,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       ? { flowers: ['By occasion & colors','Ask to confirm first','One message is enough'], candles: ['By scent & size','Ask burn time first','Ask about gifting'], perfume: ['By size','Ask about trying first','Ask for the notes first'], coffee: ['Ask origin & roast','Ask the roast date first','Brew method matched'], fashion: ['By fabric & size','Ask measurements first','Ask for details first'], restaurant: ["Ask for today's menu",'Ask prices first','Party size counted'], tea: ['By tea & majlis','Ask to confirm first','Guests counted'], crafts: ['By piece & clay','Glaze confirmed first','Ask about made-to-order'] }
       : { flowers: ['حسب المناسبة والألوان','يُؤكَّد قبل الطلب','رسالة واحدة تكفي'], candles: ['حسب الرائحة والحجم','مدة الاحتراق تُؤكَّد أولًا','جاهزة للإهداء عند الطلب'], perfume: ['حسب الحجم','جرّب قبل أن تلتزم','النوتات كتابةً أولًا'], coffee: ['حسب المحصول والتحميص','الطزاجة تُؤكَّد أولًا','على طريقة تحضيرك'], fashion: ['حسب الخامة والمقاس','القياس يُؤكَّد أولًا','التفاصيل كتابةً'], restaurant: ['اسأل عن قائمة اليوم','الأسعار قبل الحجز','ضيوفك محسوبون'], tea: ['حسب الشاي والمجلس','يُؤكَّد قبل الحجز','ضيوفك محسوبون'], crafts: ['حسب القطعة والطين','الطلاء يُؤكَّد أولًا','الطلب الخاص يُسأل عنه أولًا'] }
       )[spec.intent?.sector] || (en ? ['Price on request','Ask to confirm first','Ask before you decide'] : ['السعر عند الطلب','يُؤكَّد كتابةً','اسأل قبل أن تقرر']))[i % 3])}</span><a href="#ask" style="background:${p.accent};color:${p.bg};padding:12px 24px;min-height:48px;display:inline-flex;align-items:center;border-radius:999px;font-weight:800;text-decoration:none">${en ? ['Ask about ','Tell us about ','Details of '][i % 3] + esc(sec) : ['اسأل عن ','حدّثنا عن ','تفاصيل '][i % 3] + esc(sec)}</a></div></div>`; }).join('')}</div></section>
-  ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)[2] || sectorPhoto || '', imgs: [...new Set([...(photos.length ? photos.slice(1) : (() => { const s = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean); return [...s.slice(3)]; })())].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
+  ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || (['coffee','restaurant'].includes(spec.intent.sector) ? '' : (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)[12] || ''), imgs: [...new Set([...(photos.length ? photos.slice(1) : (() => { const s = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean); return [...s.slice(3)]; })())].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
     <p class="sub" style="margin:18px auto 28px">${L.startSub}</p><a class="cta" href="#ask">${L.start}</a></section>
   ${foot}${revealJs}</body></html>`;
 }
@@ -5335,7 +5334,7 @@ function photoHeroHtml(spec, assets = {}) {
     .lumen-photo-hero.open .ph-main{transform:scale(1.16)} [dir=ltr] .lumen-photo-hero[data-lumen-layout="atelier-bottle"].open .ph-main{transform:scale(1.18)}
     .lumen-photo-hero .ph-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 46%,${p.deep}66 92%)}
     [dir=ltr] .lumen-photo-hero .ph-shade{background:linear-gradient(270deg,transparent 46%,${p.deep}66 92%)}
-    .lumen-photo-hero .ph-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:7;white-space:nowrap;font-size:15.5px;font-weight:900;color:#fffaf0;background:rgba(18,11,5,.78);border:1px solid ${p.accent}99;padding:9px 20px;border-radius:999px;pointer-events:none}
+    .lumen-photo-hero .ph-hint{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);z-index:7;white-space:nowrap;font-size:15.5px;font-weight:900;color:#fffaf0;background:rgba(18,11,5,.78);border:1px solid ${p.accent}99;padding:9px 20px;border-radius:999px;pointer-events:none}
     .lumen-photo-hero .ph-note{position:absolute;top:18px;bottom:auto;inset-inline-start:20px;z-index:7;font-size:13px;font-weight:800;color:#fffaf0;background:rgba(18,11,5,.86);border:1px solid rgba(255,250,240,.38);padding:7px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
     .lumen-photo-hero[data-lumen-layout="watch-stage"] .ph-note{top:18px;bottom:auto;inset-inline-start:auto;inset-inline-end:20px}
     .hero:has(.lumen-photo-hero) .hero-copy{position:relative;z-index:6;max-width:min(39vw,560px);margin-inline-start:auto;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:none!important;border-radius:0!important;padding:0!important;box-shadow:none!important;color:${copyInk};animation:none!important;opacity:1!important}
@@ -5449,7 +5448,7 @@ function photoHeroHtml(spec, assets = {}) {
       .lumen-photo-hero{position:relative;inset:auto;width:100%;height:42svh;min-height:300px;border-radius:26px;overflow:hidden;order:1;flex:none;background:${p.bg}}
       .lumen-photo-hero .ph-main{width:100%!important;height:100%!important;left:0!important;right:0!important;border-radius:0!important;object-fit:${['fashion','perfume','watch'].includes(sector) ? 'contain' : 'cover'}!important;object-position:${sector === 'flowers' ? '30% 42%' : sector === 'fashion' ? '50% 100%' : focal}}
       .lumen-photo-hero .ph-note{top:12px;bottom:auto;inset-inline-start:12px;font-size:12px;padding:6px 11px}
-      .lumen-photo-hero .ph-hint{bottom:12px;font-size:13.5px;padding:7px 14px}
+      .lumen-photo-hero .ph-hint{bottom:84px;font-size:13.5px;padding:7px 14px}
       nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}.nav-links{flex:none}
       .hero:has(.lumen-photo-hero) .hero-copy{order:2;max-width:100%;width:100%;margin:0;padding:4px 2px 0!important;border:none;box-sizing:border-box;color:${mobileInk}}
       .hero:has(.lumen-photo-hero) .hero-copy h1{color:${mobileInk};font-size:clamp(32px,9vw,42px);text-shadow:none}
@@ -5472,18 +5471,18 @@ function photoHeroHtml(spec, assets = {}) {
     section[data-kind]{max-width:1520px;margin-inline:auto;width:100%;box-sizing:border-box}
     @media(min-width:861px) and (max-width:1500px){body:has(.lumen-photo-hero) nav{flex-wrap:nowrap!important;gap:14px}body:has(.lumen-photo-hero) nav .nav-links{flex-wrap:nowrap!important;justify-content:flex-end;overflow-x:auto!important;overflow-y:hidden!important;gap:6px!important;scrollbar-width:none}body:has(.lumen-photo-hero) nav .nav-links::-webkit-scrollbar{display:none}body:has(.lumen-photo-hero) nav .nav-links a{font-size:13.5px!important;padding-inline:10px!important;letter-spacing:.04em!important}body:has(.lumen-photo-hero) nav .brand{font-size:19px!important;white-space:nowrap}}
     .hero:has(.lumen-photo-hero) .sec-eyebrow{color:#f6e3bb!important;text-shadow:0 1px 10px rgba(0,0,0,.85);opacity:1!important}.lumen-photo-hero .eyebrow{color:#f6e3bb!important;text-shadow:0 1px 10px rgba(0,0,0,.8)}.lumen-photo-hero[data-lumen-layout="atelier-bottle"] .ph-note,.lumen-photo-hero[data-lumen-layout="watch-stage"] .ph-note{inset-inline-start:auto!important;inset-inline-end:20px!important;top:18px!important;bottom:auto!important;z-index:9!important}
-    section{scroll-margin-top:96px}@media(max-width:700px){.ph-note{font-size:11px!important;padding:6px 10px!important;max-width:72%}}
+    section{scroll-margin-top:96px}@media(max-width:700px){.ph-note{font-size:11px!important;padding:6px 10px!important;white-space:nowrap!important;max-width:none!important}}
     .lumen-photo-hero[data-lumen-layout="editorial-abaya"] .ph-second{position:absolute;top:12%;bottom:12%;left:45%;width:min(248px,16.5vw);height:76%;object-fit:cover;object-position:50% 30%;border-radius:999px 999px 18px 18px;border:6px solid #f7efdb;box-shadow:0 30px 70px rgba(74,56,28,.30);z-index:3;pointer-events:none}
     [dir=ltr] .lumen-photo-hero[data-lumen-layout="editorial-abaya"] .ph-second{left:auto;right:45%}
     .hero:has(.lumen-photo-hero[data-ph-single="1"][data-lumen-layout="editorial-abaya"])::after{display:none!important}
-    @media(max-width:860px){.hero:has(.lumen-photo-hero[data-lumen-layout="editorial-abaya"]) .hero-copy h1{font-size:34px!important;line-height:1.7!important}.lumen-photo-hero .ph-second{display:none!important}.hero:has(.lumen-photo-hero[data-lumen-layout="editorial-abaya"])::after{display:none!important}}
+    .lumen-photo-hero .ph-second-note{position:absolute;top:16%;left:calc(45% + 14px);z-index:6;font-size:12px;font-weight:800;color:#fffaf0;background:rgba(18,11,5,.88);border:1px solid rgba(255,250,240,.38);padding:6px 12px;border-radius:999px;white-space:nowrap;pointer-events:none}[dir=ltr] .lumen-photo-hero .ph-second-note{left:auto;right:calc(45% + 14px)}@media(max-width:860px){.hero:has(.lumen-photo-hero[data-lumen-layout="editorial-abaya"]) .hero-copy h1{font-size:34px!important;line-height:1.7!important}.lumen-photo-hero .ph-second,.lumen-photo-hero .ph-second-note{display:none!important}.hero:has(.lumen-photo-hero[data-lumen-layout="editorial-abaya"])::after{display:none!important}}
 
     .lumen-photo-hero[data-lumen-layout="watch-stage"]{background:radial-gradient(70% 90% at 72% 40%,#14532d 0%,#0b3520 55%,#06231a 100%)}
-    .lumen-photo-hero[data-lumen-layout="watch-stage"] .ph-main{width:56%;left:auto;right:0;object-fit:contain;object-position:50% 50%;background:radial-gradient(80% 90% at 60% 45%,#123528,#0a1f16 78%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%);mask-image:linear-gradient(90deg,transparent,#000 12%)}
+    .lumen-photo-hero[data-lumen-layout="watch-stage"] .ph-main{width:64%;left:auto;right:0;object-fit:contain;object-position:50% 50%;background:radial-gradient(80% 90% at 60% 45%,#123528,#0a1f16 78%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%);mask-image:linear-gradient(90deg,transparent,#000 12%)}
     [dir=ltr] .lumen-photo-hero[data-lumen-layout="watch-stage"] .ph-main{right:0;left:auto}
     .lumen-photo-hero[data-lumen-layout="watch-stage"] .ph-shade{background:linear-gradient(90deg,rgba(4,26,18,.88) 0%,rgba(4,26,18,.45) 42%,transparent 68%)}
     [dir=ltr] .lumen-photo-hero[data-lumen-layout="watch-stage"] .ph-shade{background:linear-gradient(90deg,rgba(4,26,18,.88) 0%,rgba(4,26,18,.45) 42%,transparent 68%)}
-    .hero:has(.lumen-photo-hero[data-lumen-layout="watch-stage"]) .hero-copy{align-self:center;margin:0 auto 0 0;max-width:min(40vw,560px)}
+    .hero:has(.lumen-photo-hero[data-lumen-layout="watch-stage"]) .hero-copy{align-self:center;margin:0 auto 0 0;max-width:min(46vw,660px)}
     [dir=ltr] .hero:has(.lumen-photo-hero[data-lumen-layout="watch-stage"]) .hero-copy{margin:0 auto 0 0}
     body:has(.lumen-photo-hero[data-lumen-layout="watch-stage"]) nav{background:#06231a!important;color:#f5ead6}
     body:has(.lumen-photo-hero[data-lumen-layout="watch-stage"]) nav .brand,body:has(.lumen-photo-hero[data-lumen-layout="watch-stage"]) nav .nav-links a{color:#f5ead6!important;background:transparent!important;border:none!important}
@@ -5533,7 +5532,8 @@ fig.addEventListener('click',function(){var open=!fig.classList.contains('open')
 var hero=fig.closest&&fig.closest('.hero');if(hero)hero.addEventListener('click',function(e){if(fig.contains(e.target)||(e.target.closest&&e.target.closest('a,button,input,textarea,select,label')))return;fig.click();});
 fig.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fig.click();}});})();`;
   const secondSrc = layout === 'editorial-abaya' ? (userPhotos[1] || (!userPhotos[0] ? set[2] : '')) : '';
-  return `<style>${css}</style><figure class="lumen-photo-hero" data-lumen-photo-hero="${esc(sector)}" data-lumen-layout="${esc(layout)}"${secondSrc ? '' : ' data-ph-single="1"'} role="button" tabindex="0" aria-pressed="false" aria-label="${esc(hint)}"><img class="ph-main" src="${esc(main)}" alt="${esc(spec.brand)}" fetchpriority="high">${secondSrc ? `<img class="ph-second" src="${esc(secondSrc)}" alt="" aria-hidden="true">` : ''}<span class="ph-shade"></span>${note}<span class="ph-hint">${esc(hint)}</span></figure><script>${js}<\/script>`;
+  const secondNote = secondSrc && !userPhotos[1] ? `<span class="ph-second-note">${en ? 'Illustrative photo' : 'صورة توضيحية'}</span>` : '';
+  return `<style>${css}</style><figure class="lumen-photo-hero" data-lumen-photo-hero="${esc(sector)}" data-lumen-layout="${esc(layout)}"${secondSrc ? '' : ' data-ph-single="1"'} role="button" tabindex="0" aria-pressed="false" aria-label="${esc(hint)}"><img class="ph-main" src="${esc(main)}" alt="${esc(spec.brand)}" fetchpriority="high">${secondSrc ? `<img class="ph-second" src="${esc(secondSrc)}" alt="" aria-hidden="true">${secondNote}` : ''}<span class="ph-shade"></span>${note}<span class="ph-hint">${esc(hint)}</span></figure><script>${js}<\/script>`;
 }
 
 function scene3dHtml(spec) {
@@ -5989,7 +5989,7 @@ function archetypeCss(spec) {
     @media(max-width:860px){nav .nav-links{overflow-x:auto!important;scrollbar-width:none}nav .nav-links::-webkit-scrollbar{display:none}}
     .grid .card,.rail .piece,.notes .note,.rail .edition{display:flex;flex-direction:column;height:100%}
     .grid .card>div:last-child{margin-top:auto!important;padding-top:18px}
-    section[data-kind] article{padding-top:24px!important}
+    section[data-kind]{max-width:1680px!important}section[data-kind] article{padding-top:24px!important}
     section[data-kind] div.lumen-deep-grid{display:grid!important;overflow:visible!important;grid-template-columns:var(--deep-cols,repeat(3,minmax(0,1fr)))!important}
     .lumen-story-grid,.lumen-craft-grid{grid-template-columns:var(--deep-cols,1fr)!important}
     section[data-kind] .lumen-deep-grid>article{display:block;grid-template-columns:var(--deep-cols,1fr);border-radius:${({ 'editorial-magazine': '0', 'quiet-luxury': '0', 'organic-bloom': '40px 40px 26px 26px' })[spec.archetypeV2] || '22px'}!important}
@@ -6027,7 +6027,7 @@ function buildOutputHtml(spec, assets = {}) {
   }
   {
     const claims = [
-      [/concentrated(?: and)?(?:,)? blended in small batches/gi, 'Ask about strength and how it is blended'],
+      [/crafted in small batches/gi, 'Ask how it is made'], [/handcrafted|hand-crafted|crafted by hand/gi, 'made — ask the owner how'], [/concentrated(?: and)?(?:,)? blended in small batches/gi, 'Ask about strength and how it is blended'],
       [/concentrated amber fragrance/gi, 'fragrance — ask about its notes and strength'],
       [/small[- ]batch(?:es)?/gi, 'batch size — ask the owner'], [/roasts? in small batches/gi, 'roast timing — ask the owner'], [/cut to order/gi, 'made for you — ask about timing'], [/\bautomatic movement\b/gi, 'movement — ask for the spec sheet'], [/notes of oud(?: and amber)?/gi, 'notes — ask the house'], [/oud and amber/gi, 'the notes — ask the house'], [/single-origin lots/gi, 'coffee lots — ask about origin'],
       [/roasted to order/gi, 'roast timing — ask the owner'], [/shipped on roast day/gi, 'ask about roast date and shipping'],
