@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night106">
+<meta name="lumen-build" content="2026-12-30-lumen-night107">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1468,6 +1468,21 @@ section[id]{scroll-margin-top:176px}
 iframe#output{height:min(86svh,920px)}
 @media(max-width:760px){html{scroll-padding-top:148px}section[id]{scroll-margin-top:148px}}
 </style>
+<style>
+.ai-fab{background:rgba(24,16,6,.88)!important;color:#f5d98c!important;border:1.5px solid rgba(232,200,126,.55)!important;box-shadow:0 14px 34px rgba(23,17,6,.4)!important;animation:none!important;bottom:calc(20px + env(safe-area-inset-bottom,0px))!important;inset-inline-end:20px!important;opacity:1!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ai-fab-label{color:#f5d98c!important}
+.ai-fab:hover,.ai-fab:focus-visible{background:rgba(40,27,9,.95)!important}
+.upload span{display:none}
+.upload{padding:14px 16px!important}
+.proof-row{display:none!important}
+.builder{gap:8px}
+.langbtn{border-color:rgba(232,200,126,.35)!important;background:transparent!important;box-shadow:none!important}
+.hero-showcase figcaption{border:none!important}
+.plan .price small{font-size:17px;font-weight:800;opacity:.85}
+.kit-swatches figcaption{font-size:15px!important}
+.kit-swatches figcaption small{font-size:13px!important}
+@media(min-width:981px){.plan.hot{transform:translateY(-12px) scale(1.03)!important;border:3px solid #b98a3e!important;box-shadow:0 48px 96px rgba(185,138,62,.4)!important;z-index:2}.plan:not(.hot){opacity:.94}.plan:not(.hot):hover{opacity:1}}
+</style>
 </head>
 <body>
 <header>
@@ -1637,7 +1652,7 @@ iframe#output{height:min(86svh,920px)}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night106</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night107</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -3627,7 +3642,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .sec-eyebrow{color:${contrastText(p.bg, p.accent)};letter-spacing:.3em;font-size:13.5px;font-weight:800;margin-bottom:14px;text-transform:uppercase}
     .icon{display:block;width:30px;height:30px;color:${p.accent};margin-bottom:14px;flex:none}
     .cta{display:inline-block;background:${p.accent};color:${p.bg};padding:15px 34px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .35s cubic-bezier(.16,1,.3,1),filter .35s}.cta:hover{transform:translateY(-3px);filter:brightness(1.07)}
-    nav{position:absolute;top:0;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:20px 6vw;background:linear-gradient(180deg,${p.bg}d9,transparent)}.nav-links{display:flex;gap:26px;flex-wrap:wrap;align-items:center}.nav-links a{color:${contrastText(p.bg, p.ink)};text-decoration:none;font-weight:800;font-size:15px;opacity:1;text-shadow:0 1px 10px ${p.bg}}.brand svg{overflow:hidden;flex:none}.nav-links a:hover{opacity:1}.nav-links .nav-cta{border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;opacity:1}.brand{font-weight:800;font-size:23px;letter-spacing:.04em}
+    nav{position:absolute;top:0;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:20px 6vw;background:linear-gradient(180deg,${p.bg}d9,transparent)}.nav-links{display:flex;gap:26px;flex-wrap:wrap;align-items:center}.nav-links a{color:${contrastText(p.bg, p.ink)};text-decoration:none;font-weight:800;font-size:16.5px;opacity:1;text-shadow:0 1px 10px ${p.bg}}.brand svg{overflow:hidden;flex:none}.nav-links a:hover{opacity:1}.nav-links .nav-cta{border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;opacity:1}.brand{font-weight:800;font-size:23px;letter-spacing:.04em}
     .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:none}
     .reveal.in>*:nth-child(2){transition-delay:.08s}.reveal.in>*:nth-child(3){transition-delay:.16s}.reveal.in>*:nth-child(4){transition-delay:.24s}
     @keyframes heroIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
