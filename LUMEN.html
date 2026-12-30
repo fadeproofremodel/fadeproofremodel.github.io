@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night21">
+<meta name="lumen-build" content="2026-12-30-lumen-night22">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>/* Language before first paint: the visitor's saved choice wins;
    otherwise an Arabic browser opens in Arabic RTL, anything else English. */
@@ -470,11 +470,25 @@ iframe#output{vertical-align:top}
 .faq h2{margin-bottom:22px}
 .result-head{margin-bottom:12px}
 .kit-head{margin:2px 0 12px}
+
+/* night22: fullscreen is the website alone. Root cause of the leaked parent
+   strip: .result>* max-width calc(100% - 8vw) also constrained the fixed
+   solo frame, exposing identity cards + AI fab in the leftover strip. */
+.frame-wrap:fullscreen,.frame-wrap.solo{max-width:none!important;width:100vw;height:100dvh;margin:0!important}
+.frame-wrap:fullscreen iframe#output,.frame-wrap.solo iframe#output{width:100%;height:100dvh}
+body.fs-on{overflow:hidden}
+.specimen{margin-inline:0}
+.specimen figure{background-size:cover;background-position:center}
+.version-toast{display:none;margin:0 0 14px;padding:12px 18px;border-radius:14px;font-weight:800;
+  background:linear-gradient(160deg,#86601f,#6b4d16);color:#fffaf0;box-shadow:0 18px 44px rgba(122,95,45,.30)}
+.version-toast.show{display:block;animation:toastIn .45s cubic-bezier(.16,1,.3,1)}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.version-toast.show{animation:none}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night21</sup><small data-i18n="tagline">An identity and website… only for you</small></span></div>
+  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night22</sup><small data-i18n="tagline">An identity and website… only for you</small></span></div>
   <nav class="topnav" aria-label="LUMEN">
     <a href="#journey" data-i18n="navJourney">How it works</a>
     <a href="#proof" data-i18n="navProof">Proof</a>
@@ -532,6 +546,7 @@ iframe#output{vertical-align:top}
       </div>
       <button class="chip" id="downloadBtn" data-i18n="download">Download your website HTML</button>
     </div>
+    <div class="version-toast" id="versionToast" role="status" aria-live="polite"></div>
     <div class="kit-head"><div><h3 data-i18n="kitH">Complete visual identity — A to Z</h3>
       <p data-i18n="kitSub">Logo and variants, profile picture, banner, social post, story and business card — generated together, download each as an image.</p></div>
       <span class="gate" id="gateBadge"></span></div>
@@ -650,33 +665,34 @@ function rng(seed) {
 const pick = (r, arr) => arr[Math.floor(r() * arr.length) % arr.length];
 
 const SECTORS = [
-  { id: 'fashion', archetype: 'fashion-editorial', words: ['عباي', 'ازياء', 'ملابس', 'فساتين', 'فستان', 'حجاب', 'طرح', 'بوتيك', 'موضه', 'تنوره', 'بلوزه', 'جلابيه', 'قفطان', 'abaya', 'fashion', 'clothing', 'boutique', 'dresses', 'modest wear'] },
-  { id: 'watch', archetype: 'cinematic-product', words: ['ساعه', 'ساعات', 'watch', 'watches', 'سويسر', 'swiss', 'horolog'] },
-  { id: 'restaurant', archetype: 'warm-editorial', words: ['مطعم', 'اكل', 'مطبخ', 'restaurant', 'food', 'شيف', 'وجبات', 'برجر', 'بيتزا', 'مشويات', 'ماكولات'] },
-  { id: 'coffee', archetype: 'warm-editorial', words: ['قهوه', 'كافيه', 'coffee', 'cafe', 'بن', 'محمصه', 'مقهي'] },
-  { id: 'sweets', archetype: 'bold-poster', words: ['حلويات', 'كيك', 'تورته', 'شوكولاته', 'مخبز', 'مخبوزات', 'معجنات', 'bakery', 'sweets', 'cake', 'dessert', 'chocolate'] },
-  { id: 'saas', archetype: 'tech-grid', words: ['برنامج', 'برامج', 'تطبيق', 'منصه', 'منصات', 'saas', 'software', 'داشبورد', 'dashboard', 'اداه', 'ذكاء اصطناعي', 'نظام اداره', 'fintech', 'payments', 'مدفوعات', 'محفظه الكترونيه', 'بوابه دفع'] },
-  { id: 'pets', archetype: 'calm-trust', words: ['حيوانات', 'قطط', 'كلاب', 'pets', 'بيطري'] },
-  { id: 'clinic', archetype: 'calm-trust', words: ['عياده', 'عيادات', 'طبيب', 'اسنان', 'clinic', 'dental', 'صحه', 'علاج', 'مستشفي', 'صيدليه'] },
-  { id: 'perfume', archetype: 'perfume-atelier', words: ['عطر', 'عطور', 'perfume', 'fragrance', 'parfum', 'عود', 'oud', 'مسك', 'musk', 'بخور', 'scent', 'عنبر', 'amber'] },
-  { id: 'furniture', archetype: 'calm-trust', words: ['اثاث', 'موبيليا', 'كنب', 'furniture', 'ديكور', 'interior', 'مفروشات'] },
-  { id: 'cars', archetype: 'bold-poster', words: ['سيارات', 'سياره', 'عربيات', 'معرض سيارات', 'cars', 'automotive', 'تأجير سيارات'] },
-  { id: 'education', archetype: 'calm-trust', words: ['تعليم', 'مدرسه', 'اكاديميه', 'كورسات', 'دورات', 'تدريب', 'education', 'academy', 'courses', 'حضانه'] },
-  { id: 'jewelry', archetype: 'calm-trust', words: ['مجوهرات', 'دهب', 'ذهب', 'الماس', 'jewelry', 'gold shop', 'خواتم'] },
-  { id: 'beauty', archetype: 'calm-trust', words: ['تجميل', 'كوافير', 'صالون', 'مكياج', 'عنايه بالبشره', 'beauty', 'salon', 'skincare', 'سبا', 'spa', 'حلاقه', 'حلاق', 'barber', 'grooming'] },
-  { id: 'electronics', archetype: 'bold-poster', words: ['الكترونيات', 'موبايلات', 'هواتف', 'لابتوب', 'electronics', 'phones', 'gadgets'] },
-  { id: 'hospitality', archetype: 'warm-editorial', words: ['فندق', 'فنادق', 'منتجع', 'اقامه', 'شاليه', 'hotel', 'resort', 'hospitality', 'suites'] },
-  { id: 'energy', archetype: 'tech-grid', words: ['طاقه شمسيه', 'الواح شمسيه', 'solar', 'بطاريات تخزين', 'شحن سيارات كهربائيه', 'ev charging'] },
-  { id: 'grocery', archetype: 'warm-editorial', words: ['بقاله', 'سوبر ماركت', 'سوبرماركت', 'grocery', 'خضار وفاكهه', 'منتجات عضويه'] },
-  { id: 'travel', archetype: 'calm-trust', words: ['سفر', 'سياحه', 'رحلات', 'travel', 'tourism', 'غوص', 'diving'] },
-  { id: 'flowers', archetype: 'calm-trust', words: ['ورد', 'زهور', 'بوكيه', 'flowers', 'florist'] },
-  { id: 'law', archetype: 'calm-trust', words: ['محاماه', 'محامي', 'قانون', 'law firm', 'استشارات قانونيه'] },
-  { id: 'construction', archetype: 'bold-poster', words: ['مقاولات', 'انشاءات', 'تشطيبات', 'construction', 'بناء'] },
-  { id: 'kids', archetype: 'bold-poster', words: ['اطفال', 'العاب اطفال', 'kids', 'toys'] },
-  { id: 'photography', archetype: 'bold-poster', words: ['تصوير', 'مصور', 'photography', 'فوتوغرافيا'] },
-  { id: 'cleaning', archetype: 'calm-trust', words: ['تنظيف', 'نظافه', 'cleaning'] },
-  { id: 'realestate', archetype: 'calm-trust', words: ['عقار', 'شقق', 'real estate', 'فلل', 'سكني'] },
-  { id: 'fitness', archetype: 'bold-poster', words: ['جيم', 'لياقه', 'fitness', 'gym', 'تمرين', 'كوتش'] },
+  { id: 'fashion', archetype: 'fashion-editorial', words: ['عباي', 'ازياء', 'ملابس', 'فساتين', 'فستان', 'حجاب', 'طرح', 'بوتيك', 'موضه', 'تنوره', 'بلوزه', 'جلابيه', 'قفطان', 'abaya', 'fashion', 'clothing', 'boutique', 'dresses', 'modest wear','dress','modest','hijab','shoes','sneakers','bags','handbags','احذيه','حقائب','فساتين سهره'] },
+  { id: 'watch', archetype: 'cinematic-product', words: ['ساعه', 'ساعات', 'watch', 'watches', 'سويسر', 'swiss', 'horolog','timepiece','ساعات يد'] },
+  { id: 'restaurant', archetype: 'warm-editorial', words: ['مطعم', 'اكل', 'مطبخ', 'restaurant', 'food', 'شيف', 'وجبات', 'برجر', 'بيتزا', 'مشويات', 'ماكولات','catering','food truck','meal prep','burger','pizza','sushi','grill','dining','eatery','وجبات صحيه','تموين حفلات'] },
+  { id: 'coffee', archetype: 'warm-editorial', words: ['قهوه', 'كافيه', 'coffee', 'cafe', 'بن', 'محمصه', 'مقهي','roastery','roasters','espresso','barista','قهوه مختصه','تحميص'] },
+  { id: 'sweets', archetype: 'bold-poster', words: ['حلويات', 'كيك', 'تورته', 'شوكولاته', 'مخبز', 'مخبوزات', 'معجنات', 'bakery', 'sweets', 'cake', 'dessert', 'chocolate','patisserie','donuts','ice cream','gelato','ايس كريم','دونات'] },
+  { id: 'saas', archetype: 'tech-grid', words: ['برنامج', 'برامج', 'تطبيق', 'منصه', 'منصات', 'saas', 'software', 'داشبورد', 'dashboard', 'اداه', 'ذكاء اصطناعي', 'نظام اداره', 'fintech', 'payments', 'مدفوعات', 'محفظه الكترونيه', 'بوابه دفع','platform','mobile app','automation','crm','اتمته','برمجيات'] },
+  { id: 'pets', archetype: 'calm-trust', words: ['حيوانات', 'قطط', 'كلاب', 'pets', 'بيطري','pet','dog','cat','veterinary','pet grooming','dog grooming','حيوانات اليفه','عياده بيطريه'] },
+  { id: 'clinic', archetype: 'calm-trust', words: ['عياده', 'عيادات', 'طبيب', 'اسنان', 'clinic', 'dental', 'صحه', 'علاج', 'مستشفي', 'صيدليه','dentist','dentistry','physiotherapy','physical therapy','nursing','home care','elderly care','mental health','تمريض','رعايه منزليه','علاج طبيعي','طب اسنان'] },
+  { id: 'perfume', archetype: 'perfume-atelier', words: ['عطر', 'عطور', 'perfume', 'fragrance', 'parfum', 'عود', 'oud', 'مسك', 'musk', 'بخور', 'scent', 'عنبر', 'amber','attar','cologne','عطور شرقيه'] },
+  { id: 'furniture', archetype: 'calm-trust', words: ['اثاث', 'موبيليا', 'كنب', 'furniture', 'ديكور', 'interior', 'مفروشات','sofa','interior design','home decor','curtains','ستائر','تصميم داخلي'] },
+  { id: 'cars', archetype: 'bold-poster', words: ['سيارات', 'سياره', 'عربيات', 'معرض سيارات', 'cars', 'automotive', 'تأجير سيارات','car','auto','detailing','car rental','car wash','mechanic','تاجير سيارات','غسيل سيارات','صيانه سيارات','ورشه سيارات'] },
+  { id: 'education', archetype: 'calm-trust', words: ['تعليم', 'مدرسه', 'اكاديميه', 'كورسات', 'دورات', 'تدريب', 'education', 'academy', 'courses', 'حضانه','tutoring','tutor','school','childcare','daycare','دروس خصوصيه','تقويه','تعليم لغات'] },
+  { id: 'jewelry', archetype: 'calm-trust', words: ['مجوهرات', 'دهب', 'ذهب', 'الماس', 'jewelry', 'gold shop', 'خواتم','diamond','necklace','ring','bracelet','قلائد','اساور'] },
+  { id: 'beauty', archetype: 'calm-trust', words: ['تجميل', 'كوافير', 'صالون', 'مكياج', 'عنايه بالبشره', 'beauty', 'salon', 'skincare', 'سبا', 'spa', 'حلاقه', 'حلاق', 'barber', 'grooming','hair','nails','makeup','lashes','brows','barbershop','اظافر','رموش','مكياج عرائس'] },
+  { id: 'electronics', archetype: 'bold-poster', words: ['الكترونيات', 'موبايلات', 'هواتف', 'لابتوب', 'electronics', 'phones', 'gadgets','smartphone','laptop','phone repair','صيانه هواتف','اكسسوارات هواتف'] },
+  { id: 'hospitality', archetype: 'warm-editorial', words: ['فندق', 'فنادق', 'منتجع', 'اقامه', 'شاليه', 'hotel', 'resort', 'hospitality', 'suites','vacation rental','guesthouse','airbnb','اجنحه فندقيه','بيت ضيافه'] },
+  { id: 'energy', archetype: 'tech-grid', words: ['طاقه شمسيه', 'الواح شمسيه', 'solar', 'بطاريات تخزين', 'شحن سيارات كهربائيه', 'ev charging','solar panels','solar panel','انظمه شمسيه'] },
+  { id: 'grocery', archetype: 'warm-editorial', words: ['بقاله', 'سوبر ماركت', 'سوبرماركت', 'grocery', 'خضار وفاكهه', 'منتجات عضويه','supermarket','farmers market','produce','خضار','فواكه'] },
+  { id: 'travel', archetype: 'calm-trust', words: ['سفر', 'سياحه', 'رحلات', 'travel', 'tourism', 'غوص', 'diving','tours','tour','flights','travel agency','حجوزات سفر','وكاله سفر'] },
+  { id: 'flowers', archetype: 'calm-trust', words: ['ورد', 'زهور', 'بوكيه', 'flowers', 'florist','flower','bouquet','floral','تنسيق ورد','بوكيهات'] },
+  { id: 'law', archetype: 'calm-trust', words: ['محاماه', 'محامي', 'قانون', 'law firm', 'استشارات قانونيه','attorney','lawyer','legal','محامون','استشاره قانونيه'] },
+  { id: 'construction', archetype: 'bold-poster', words: ['مقاولات', 'انشاءات', 'تشطيبات', 'construction', 'بناء','remodeling','remodeler','contractor','renovation','roofing','plumbing','plumber','hvac','landscaping','kitchen remodeling','سباكه','دهانات','ترميم','تنسيق حدائق'] },
+  { id: 'kids', archetype: 'bold-poster', words: ['اطفال', 'العاب اطفال', 'kids', 'toys','children','child','baby','kids clothing','ملابس اطفال','العاب تعليميه'] },
+  { id: 'photography', archetype: 'bold-poster', words: ['تصوير', 'مصور', 'photography', 'فوتوغرافيا','photographer','wedding photography','videography','تصوير اعراس'] },
+  { id: 'cleaning', archetype: 'calm-trust', words: ['تنظيف', 'نظافه', 'cleaning','maid','housekeeping','laundry','مغسله','تنظيف منازل'] },
+  { id: 'realestate', archetype: 'calm-trust', words: ['عقار', 'شقق', 'real estate', 'فلل', 'سكني','realtor','property','apartments','عقارات','اداره املاك'] },
+  { id: 'agency', archetype: 'brand-editorial', words: ['video editing','marketing agency','design studio','branding','social media','content creation','agency','مونتاج','وكاله تسويق','صناعه محتوى','تصميم شعارات','موشن جرافيك','اداره حسابات'] },
+  { id: 'fitness', archetype: 'bold-poster', words: ['جيم', 'لياقه', 'fitness', 'gym', 'تمرين', 'كوتش','personal training','personal trainer','workout','yoga','pilates','crossfit','تدريب شخصي','يوغا','تخسيس'] },
 ];
 const FEELINGS = [
   { id: 'luxury', words: ['فخم', 'فاخر', 'luxury', 'premium', 'راقي', 'ملكي', 'دهبي', 'ذهبي', 'gold'] },
@@ -721,10 +737,32 @@ function inferIntent({ brand = '', sentence = '', taps = [], feedback = '', roun
   const text = normalizeText(`${brand} ${sentence} ${taps.join(' ')}`).replace(/مدار الساعه/g, 'دائما');
   const fb = normalizeText(feedback);
   const tokens = text.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const hit = w => { const n = normalizeText(w).trim();
-    if (n.includes(' ')) return text.includes(n);
-    return tokens.some(t => t === n || t === 'ال' + n || (n.length >= 4 && (t.startsWith(n) || t.startsWith('ال' + n)))); };
-  let sector = SECTORS.find(s => s.words.some(hit));
+  /* night21 sector understanding: scored, not first-match. A phrase
+     («pet grooming», «kitchen remodeling») outweighs a lone word, exact
+     and stemmed English (flower/flowers, tutoring/tutor) outweigh a
+     prefix, and the best total wins — so a US business described in one
+     plain sentence lands in its real sector instead of generic brand. */
+  const stem = w => { if (!/^[a-z]+$/.test(w) || w.length < 4) return w;
+    if (w.endsWith('ies')) return w.slice(0, -3) + 'y';
+    if (w.endsWith('ing') && w.length > 5) return w.slice(0, -3).replace(/(.)\1$/, '$1');
+    if (w.endsWith('ed') && w.length > 4) return w.slice(0, -2).replace(/(.)\1$/, '$1');
+    if (/(sses|xes|ches|shes)$/.test(w)) return w.slice(0, -2);
+    if (w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
+    return w; };
+  const tokenStems = new Set(tokens.map(stem));
+  const wordScore = w => { const n = normalizeText(w).trim();
+    if (n.includes(' ')) return text.includes(n) ? 4 : 0;
+    if (tokens.some(t => t === n || t === 'ال' + n)) return 2;
+    if (tokenStems.has(stem(n))) return 2;
+    return (n.length >= 4 && tokens.some(t => t.startsWith(n) || t.startsWith('ال' + n))) ? 1 : 0; };
+  let sector = null, bestScore = 0, bestHits = 0;
+  for (const cand of SECTORS) {
+    let score = 0, hits = 0;
+    for (const w of cand.words) { const sc = wordScore(w); if (sc) { score += sc; hits++; } }
+    if (score > bestScore || (score === bestScore && hits > bestHits)) {
+      sector = cand; bestScore = score; bestHits = hits; }
+  }
+  if (!bestScore) sector = null;
   if (!sector && /بيع|متجر|shop|store/.test(text)) sector = { id: 'store', archetype: 'bold-poster' };
   if (!sector) sector = { id: 'brand', archetype: null };
   let feeling = FEELINGS.find(f => f.words.some(w => text.includes(normalizeText(w)) || fb.includes(normalizeText(w))));
@@ -734,7 +772,7 @@ function inferIntent({ brand = '', sentence = '', taps = [], feedback = '', roun
       education: 'calm', jewelry: 'luxury', beauty: 'calm', electronics: 'tech', travel: 'warm',
       flowers: 'warm', law: 'calm', construction: 'bold', kids: 'playful', pets: 'warm',
       photography: 'bold', cleaning: 'calm', realestate: 'calm', fitness: 'bold', store: 'bold',
-      hospitality: 'warm', energy: 'tech', grocery: 'warm',
+      hospitality: 'warm', energy: 'tech', grocery: 'warm', agency: 'bold',
       brand: 'calm' }[sector.id] || 'calm';
     feeling = FEELINGS.find(f => f.id === feeling);
   }
@@ -908,6 +946,12 @@ const SECTOR_PALETTES = {
     { bg: '#f2f4ea', surface: '#fbfcf4', ink: '#26301f', muted: '#5f6d52', accent: '#a85751', deep: '#33401f', family: 'flowers-garden', mood: 'sage' },
     { bg: '#1d1216', surface: '#2b1a20', ink: '#f7e8ea', muted: '#c9a3ab', accent: '#d98a97', deep: '#120a0d', family: 'flowers-night-rose', mood: 'night' },
     { bg: '#fdf6ec', surface: '#fffaf1', ink: '#38241c', muted: '#7d5f52', accent: '#c06a4d', deep: '#4a2c1e', family: 'flowers-peach', mood: 'warm' },
+  ],
+  agency: [
+    { bg: '#0b0b0f', surface: '#15151c', ink: '#f4f4f0', muted: '#a7a7b3', accent: '#c8f04a', deep: '#1d2a10', family: 'agency-ink-lime', mood: 'night' },
+    { bg: '#f7f2e7', surface: '#fffaf0', ink: '#1c1710', muted: '#776a58', accent: '#e4572e', deep: '#571f0d', family: 'agency-cream-signal', mood: 'light' },
+    { bg: '#140f24', surface: '#1f1836', ink: '#f1ecff', muted: '#b3a8d9', accent: '#8b5cf6', deep: '#2b1a52', family: 'agency-violet-cut', mood: 'deep' },
+    { bg: '#eef4f2', surface: '#ffffff', ink: '#12211d', muted: '#5f726c', accent: '#0e7a66', deep: '#0e3b2e', family: 'agency-studio-mint', mood: 'light' },
   ],
   jewelry: [
     { bg: '#0d0a07', surface: '#1a130c', ink: '#f5ead6', muted: '#c4b294', accent: '#d8a84e', deep: '#241708', family: 'jewelry-ink-gold', mood: 'night' },
@@ -1146,6 +1190,7 @@ const SECTOR_LAYOUTS = {
   energy: ['solar-split', 'grid-rail', 'power-center', 'calc-columns'],
   saas: ['console-split', 'workflow-rail', 'data-center', 'feature-columns'],
   store: ['shelf-split', 'drop-rail', 'shop-center', 'product-columns'],
+  agency: ['reel-split', 'frame-rail', 'studio-center', 'cut-columns'],
 };
 /* Structural plan: section flow + hero shape + card language, derived
    from sector + name root + seed. Two different brands must not share
@@ -1229,6 +1274,9 @@ const COPY = {
     cta: 'اطلب حساب احتياجك', sections: ['كيف يعمل', 'الحساب', 'التركيب', 'التفاصيل'] },
   grocery: { headline: ['مؤونة تُختار على مهل', 'مؤونة بيتك، بلا مشاوير'], sub: ['اسألنا عن المنتجات المتاحة وموعد التوصيل قبل الطلب.'],
     cta: 'اسألنا عن المنتجات', sections: ['المنتجات', 'التوصيل', 'التفاصيل', 'اطلب'] },
+  agency: { headline: ['محتوى يُوقِف الإصبع', 'قصّة تُروى في ثوانٍ', 'حضور يليق ببراندك'],
+    sub: ['اسألنا عن عملنا السابق وعن الباقة التي تناسب هدفك قبل أن تبدأ.'], cta: 'احجز مكالمة تعارف',
+    sections: ['الأعمال', 'الخدمات', 'الخطوات', 'تواصل'] },
   brand: { headline: ['حضور يُلاحَظ، ويُذكَر', 'صُنع ليكون مختلفًا', 'بداية تليق بك'],
     sub: ['حضورٌ يُبنى على اسمك، قسمًا بعد قسم.','من الاسم تبدأ الحكاية، وبها يكتمل الحضور.','هوية تتكلم بلغتك قبل أن تتكلم أنت.'], cta: 'ابدأ الآن',
     sections: ['القصة', 'الخدمات', 'الأعمال', 'تواصل'] },
@@ -1296,6 +1344,9 @@ const COPY_EN = {
     cta: 'Ask for an estimate', sections: ['How it works', 'The estimate', 'Installation', 'Ask us'] },
   grocery: { headline: ['Fresh, as you chose it', 'Your pantry, without the trips'], sub: ['Ask us what is available and when it can arrive, before you order.'],
     cta: 'Ask about products', sections: ['Products', 'Delivery', 'Ask us', 'Order'] },
+  agency: { headline: ['Content that stops the thumb', 'A story told in seconds', 'Presence worthy of your brand'],
+    sub: ['Ask us for previous work and the package that fits your goal, before you start.'], cta: 'Book an intro call',
+    sections: ['Work', 'Services', 'Process', 'Contact'] },
   brand: { headline: ['A presence noticed, and remembered', 'Made to be different', 'A beginning worthy of you'],
     sub: ['An identity and website made only for you, first letter to last motion.'], cta: 'Start now', sections: ['Story', 'Services', 'Work', 'Contact'] },
 };
@@ -1796,6 +1847,9 @@ function markSvg(spec, fg, accent, variant = 'primary') {
     cleaning: `<path d="M100 18 C112 52 142 66 142 98 a42 44 0 1 1 -84 0 C58 66 88 52 100 18Z" fill="${accent}"/>
       <path d="M76 104 a24 28 0 0 0 22 30" fill="none" stroke="${fg}" stroke-width="8" stroke-linecap="round"/>
       <circle cx="156" cy="52" r="13" fill="none" stroke="${fg}" stroke-width="6"/><circle cx="44" cy="44" r="9" fill="none" stroke="${fg}" stroke-width="5" opacity=".8"/>`,
+    agency: `<rect x="30" y="44" width="140" height="112" rx="16" fill="none" stroke="${fg}" stroke-width="11"/>
+      <path d="M86 76 L128 100 L86 124Z" fill="${accent}"/>
+      <path d="M30 44 v-14 M170 44 v-14 M30 156 v14 M170 156 v14" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>`,
     pets: `<ellipse cx="100" cy="132" rx="44" ry="36" fill="${fg}"/>
       <ellipse cx="46" cy="92" rx="17" ry="24" fill="${accent}" transform="rotate(-18 46 92)"/>
       <ellipse cx="78" cy="66" rx="18" ry="26" fill="${accent}" transform="rotate(-6 78 66)"/>
@@ -1828,11 +1882,11 @@ function markSvg(spec, fg, accent, variant = 'primary') {
   if (spec.story?.root === 'ورد' || sector === 'flowers') {
     const bloom = (cx, cy, s, o = 1) => `<g transform="translate(${cx} ${cy}) scale(${s}) translate(-100 -86)" opacity="${o}">${base}</g>`;
     if (variant === 'profile') return `<circle cx="100" cy="100" r="88" fill="none" stroke="${accent}" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>${bloom(100, 104, 0.86)}`;
-    if (variant === 'banner') return `${bloom(58, 92, 0.62, .75)}${bloom(142, 92, 0.62, .75)}${bloom(100, 84, 0.92)}<path d="M34 182 C70 168 130 168 166 182" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>`;
+    if (variant === 'banner') return `<circle cx="100" cy="92" r="80" fill="none" stroke="${accent}" stroke-width="3" opacity=".45"/>${bloom(100, 88, 0.98)}<path d="M34 182 C70 168 130 168 166 182" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>`;
     if (variant === 'story') return `<path d="M100 196 C60 150 52 96 78 40" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round" opacity=".65"/>${bloom(112, 92, 1.02)}`;
     if (variant === 'social') return `${bloom(72, 96, 0.78)}${bloom(138, 78, 0.52, .8)}`;
     if (variant === 'card') return `<path d="M100 190 C96 150 96 128 100 108" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>${bloom(100, 74, 0.58)}`;
-    if (variant === 'mono') return `<g fill="none" stroke="${fg}" stroke-width="5" stroke-linecap="round"><path d="M100 34 a40 40 0 1 1 -40 40 a29 29 0 1 0 29 -29 a19 19 0 1 1 -19 19"/><path d="M100 116 C97 142 97 164 101 188"/><path d="M100 156 C77 150 63 136 59 115 C80 118 95 132 100 156Z"/></g>`;
+    if (variant === 'mono') return `<g fill="none" stroke="${fg}" stroke-width="9" stroke-linecap="round"><path d="M100 34 a40 40 0 1 1 -40 40 a29 29 0 1 0 29 -29 a19 19 0 1 1 -19 19"/><path d="M100 116 C97 142 97 164 101 188"/><path d="M100 156 C77 150 63 136 59 115 C80 118 95 132 100 156Z"/></g>`;
     if (variant === 'light') return `${bloom(72, 96, 0.72)}${bloom(140, 70, 0.46, .65)}`;
     return base;
   }
@@ -2175,11 +2229,11 @@ function deepSections(spec, L, en, b, ICONS, p) {
   };
   Object.assign(sectorQuotes, moreSectorQuotes);
   const genericQuotes = en ? [
-    (spec.story?.meaning || 'A name with its own ring') + ' — that is where the presence begins, before any detail.',
+    spec.brand + ' begins with ' + (secs[0] || 'the details') + ' — clear from the first look.',
     'Ask about ' + (secs[0] || 'the details') + ' at ' + spec.brand + ', and know the answer before you decide.',
     'One question about ' + (secs[1] || secs[0] || 'starting') + ' is enough to begin — a clear answer, before any commitment.']
   : [
-    (spec.story?.meaning || 'اسمٌ له وقعُه الخاص') + ' — من هذا المعنى يبدأ الحضور، قبل أي تفاصيل.',
+    spec.brand + ' يبدأ من ' + (secs[0] || 'التفاصيل') + ' — واضح من أول نظرة.',
     'اسأل عن ' + (secs[0] || 'التفاصيل') + ' في ' + spec.brand + '، واعرف الإجابة قبل أن تقرر.',
     'سؤال واحد عن ' + (secs[1] || secs[0] || 'البداية') + ' يكفي لتبدأ — إجابة واضحة، قبل أي التزام.'];
   const quotes = (sectorQuotes[spec.intent.sector] || genericQuotes)
@@ -2208,7 +2262,7 @@ function deepSections(spec, L, en, b, ICONS, p) {
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
     ${T.quotes.map(([q, who], i) => {
       const styles = [
-        `background:linear-gradient(160deg,${p.deep},${p.surface});color:${readableOn(p.deep, p.ink)};border-radius:999px 999px 24px 24px;padding:44px 34px 32px`,
+        `background:radial-gradient(90% 70% at 50% 0%,${p.accent}33,transparent 70%),linear-gradient(160deg,${p.deep},${p.deep});color:${readableOn(p.deep, p.ink)};border-radius:999px 999px 24px 24px;padding:44px 34px 32px`,
         `background:${p.surface};border:1px solid ${p.accent}66;border-top:6px solid ${p.accent};border-radius:8px;padding:30px;transform:translateY(18px)`,
         `background:transparent;border:1.5px dashed ${p.accent}99;border-radius:28px;padding:30px`];
       const fg = i === 0 ? contrastText(p.deep, p.ink) : contrastText(p.surface, p.muted);
@@ -2940,7 +2994,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
   .card{background:${p.surface};border-radius:${bold ? '8px' : '22px'};padding:30px;position:relative;overflow:hidden}.card p{color:${p.muted};line-height:1.85;margin-top:8px}
   .grid .card:nth-child(1){border-radius:999px 999px 22px 22px;padding-top:48px}
-  .grid .card:nth-child(2){background:linear-gradient(160deg,${p.deep},${p.surface});color:${readableOn(p.deep, p.ink)};transform:translateY(16px)}
+  .grid .card:nth-child(2){background:radial-gradient(90% 70% at 50% 0%,${p.accent}33,transparent 70%),linear-gradient(160deg,${p.deep},${p.deep});color:${readableOn(p.deep, p.ink)};transform:translateY(16px)}
   .grid .card:nth-child(2) p{color:${readableOn(p.deep, p.ink)};opacity:1;font-weight:600}
   .grid .card:nth-child(3){border:1.5px dashed ${p.accent}99;background:transparent}
   </style></head><body>${nav}
@@ -2951,11 +3005,11 @@ function buildOutputHtmlInner(spec, assets = {}) {
     const cardImg = photos.length ? photos[i % photos.length] : ((assets.sectorPhotos || [])[i] || sectorPhoto);
     const crops = [['18% 30%','scale(1.05)'],['50% 62%','scale(1.55)'],['82% 88%','scale(2.1)']][i % 3];
     const copy = en ? [
-      (spec.story?.meaning || 'A name with its own ring') + ' — ' + sec + ' is where that meaning becomes visible.',
+      sec + ' at ' + spec.brand + ' — chosen for the occasion, and for the person receiving it.',
       'In ' + sec + ', small details carry the whole story.',
       'Tell us the occasion behind ' + sec + ', and ask which option fits it best.']
     : [
-      (spec.story?.meaning || 'اسمٌ له وقعُه الخاص') + ' — وفي ' + sec + ' يظهر هذا المعنى أمامك.',
+      sec + ' في ' + spec.brand + ' — تُختار على قدر المناسبة، وعلى قدر من تصل إليه.',
       'في ' + sec + ' تبدأ الحكاية: تفاصيل صغيرة تصنع الفرق كله.',
       'أخبرنا بالمناسبة خلف ' + sec + '، واسألنا عن الخيار الذي يليق بها أكثر.'];
     return `<div class="card">${cardImg ? `<div class="photo-frame" style="aspect-ratio:4/3;margin-bottom:18px"><img class="lumen-photo" style="object-position:${crops[0]};transform:${crops[1]}" src="${esc(cardImg)}" alt="${esc(sec)}"></div>` : ICONS[i % ICONS.length]}<h3>${esc(sec)}</h3><p>${esc(copy[i % 3])}</p></div>`; }).join('')}</div></section>
@@ -3060,7 +3114,7 @@ const NAME_IDEAS = {
   fashion: ['خيط','نور','دار','قوس','روح'], restaurant: ['دار','نار','قمر','فجر','باب'],
   watch: ['AURELLE','ORBIT','NOVA','VELORA','LUMEN'], perfume: ['عود','ليل','نور','قمر','روح'],
   saas: ['NOVA','ORBIT','LUMEN','ATLAS','PULSE'], coffee: ['فجر','بنّ','دار','نور','قمر'],
-  brand: ['نور','قوس','دار','NOVA','LUMEN'],
+  agency: ['إطار','نبض','قصّة','FRAME','CUT'], brand: ['نور','قوس','دار','NOVA','LUMEN'],
 };
 
 /* Explicit new-brand request: «ابنِ لي براند قمر لعطور فاخرة» while نور
@@ -3166,16 +3220,19 @@ function assistantReply(input = {}) {
     ? 'Plans: Starter $149/month (1 brand, 8 identity assets, 1 website file, up to 12 saved versions per project), Studio $349/month (up to 5 brands), Empire $899/month (up to 20 brands). Activate with an activation key on WhatsApp using the subscribe buttons below.'
     : 'الخطط: البداية بـ149 دولارًا شهريًا (براند واحد، 8 أصول هوية، ملف موقع واحد، حتى 12 إصدارًا محفوظًا لكل مشروع)، الاستوديو بـ349 (حتى 5 براندات)، الإمبراطورية بـ899 (حتى 20 براندًا). التفعيل بمفتاح التفعيل على واتساب من أزرار الاشتراك أسفل الصفحة.');
   if (/نشر|انشر|publish|host|domain|دومين|استضاف/.test(n)) return reply(publishGuide(lang).join(' '));
-  if (/هويه|identity|logo|شعار|الوان|colors/.test(n) && !/ابن|اعمل|build|make/.test(n)) return reply(en
-    ? 'Your identity is complete A to Z: logo (primary/light/mono), profile picture, banner, social post, story and business card — each downloadable, all from your brand name\u2019s story. I never invent your email or handle; you add your own.'
-    : 'هويتك كاملة: شعار (أساسي/فاتح/أحادي)، صورة بروفايل، بانر، منشور، ستوري وبطاقة أعمال — كل واحدة قابلة للتنزيل، وكلها من قصة اسم براندك. ولا أخترع بريدك أو حسابك أبدًا؛ أنت تضيف بياناتك.');
-  /* edit by talking */
-  if (/(اغمق|افتح|افخم|ابسط|اجرا|darker|lighter|luxur|simpler|bolder|new direction|اتجاه جديد)/.test(n)
-      && (input.hasSpec || /غير|عدل|خليه|خليها|make|change/.test(n))) {
+  /* edit by talking FIRST: «darker colors» / «غيّر الألوان لأخضر» is an
+     edit request, not a question about identity — it must rebuild. */
+  const editIntent = /(اغمق|افتح|افخم|ابسط|اجرا|darker|lighter|luxur|simpler|bolder|new direction|اتجاه جديد)/.test(n)
+    || /(غير|عدل|بدل|change|switch).*(لون|الوان|color|colour)/.test(n)
+    || /(لون|الوان|color|colour).*(اخضر|ازرق|احمر|اسود|ابيض|ذهبي|green|blue|red|black|white|gold)/.test(n);
+  if (editIntent && (input.hasSpec || /غير|عدل|بدل|change|switch|make/.test(n))) {
     return reply(en ? 'Done — rebuilding from scratch in that direction. Watch the result below.'
                     : 'حسنًا — أعيد البناء من الأول في هذا الاتجاه. انظر إلى النتيجة أسفل الصفحة.',
       { type: 'rebuild', feedback: msg });
   }
+  if (/هويه|identity|logo|شعار|الوان|colors/.test(n) && !/ابن|اعمل|build|make/.test(n)) return reply(en
+    ? 'Your identity is complete A to Z: logo (primary/light/mono), profile picture, banner, social post, story and business card — each downloadable, all from your brand name\u2019s story. I never invent your email or handle; you add your own.'
+    : 'هويتك كاملة: شعار (أساسي/فاتح/أحادي)، صورة بروفايل، بانر، منشور، ستوري وبطاقة أعمال — كل واحدة قابلة للتنزيل، وكلها من قصة اسم براندك. ولا أخترع بريدك أو حسابك أبدًا؛ أنت تضيف بياناتك.');
   /* name suggestion */
   const intentGuess = inferIntent({ sentence: msg });
   if (/اسم|name|سميني|اقترح/.test(n) && !/اسمه|اسمها|called|named/.test(n)) {
@@ -3876,7 +3933,7 @@ async function drawIdentityAsset(spec, asset) {
     const sw = focus ? img.naturalWidth * 0.60 : img.naturalWidth;
     const sh = focus ? img.naturalHeight * 0.545 : img.naturalHeight;
     const heroH = asset.h * 1.04;
-    const heroW = sw * (heroH / sh);
+    const heroW = Math.min(sw * (heroH / sh), asset.w * 0.54); /* one calm hero, never a crowded wall */
     const heroX = rtl ? asset.w * 0.04 : asset.w - heroW - asset.w * 0.04;
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = 60;
@@ -4025,7 +4082,10 @@ async function drawIdentityAsset(spec, asset) {
     const x = rtl ? asset.w - pad : pad;
     const align = rtl ? 'right' : 'left';
     const maxW = asset.w - pad * 2;
-    const fgPanel = textOn(p.deep, '#ffffff'); /* panel is solid deep: measured, full opacity */
+    /* night22: assets stop sharing one burgundy template — story sits on
+       the light surface, social on deep; text measured on its own panel. */
+    const panelBg = asset.id === 'story' ? p.surface : p.deep;
+    const fgPanel = textOn(panelBg, asset.id === 'story' ? p.ink : '#ffffff');
     const blocks = [];
     if (asset.id === 'social') {
       blocks.push({ ...measureFit(ctx, spec.headline, maxW, Math.round(asset.w * 0.085), serif, 700, 3), color: fgPanel });
@@ -4045,7 +4105,7 @@ async function drawIdentityAsset(spec, asset) {
     /* Designed ground for the whole asset; the panel caps it below. */
     const g2 = ctx.createRadialGradient(asset.w / 2, zone.y + zone.h * 0.42, 60,
       asset.w / 2, asset.h * 0.5, Math.max(asset.w, asset.h) * 0.85);
-    g2.addColorStop(0, p.deep); g2.addColorStop(1, p.bg);
+    g2.addColorStop(0, asset.id === 'story' ? p.bg : p.deep); g2.addColorStop(1, asset.id === 'story' ? p.surface : p.bg);
     ctx.fillStyle = g2; ctx.fillRect(0, 0, asset.w, asset.h);
     ctx.strokeStyle = p.accent; ctx.globalAlpha = .45; ctx.lineWidth = 3;
     const ar = Math.min(zone.w, zone.h) * 0.46, ax = asset.w / 2, ay = zone.y + zone.h * 0.52;
@@ -4086,9 +4146,9 @@ async function drawIdentityAsset(spec, asset) {
     }
     /* Text panel: exactly as tall as its measured content, hard against
        the bottom edge — no bottom void, nothing over the product. */
-    ctx.fillStyle = p.deep; ctx.fillRect(0, panelTop, asset.w, panelH);
+    ctx.fillStyle = panelBg; ctx.fillRect(0, panelTop, asset.w, panelH);
     ctx.fillStyle = p.accent; ctx.fillRect(0, panelTop, asset.w, 6);
-    ctx.fillStyle = textOn(p.deep, p.accent);
+    ctx.fillStyle = textOn(panelBg, p.accent);
     ctx.fillRect(rtl ? x - 84 : x, panelTop + panelPadY, 84, 6);
     let cursor = panelTop + panelPadY + ruleH;
     for (const b of blocks) {
@@ -4274,6 +4334,12 @@ function recordVersion() {
   state.currentVersionId = version.id;
   state.projects = upsertProject(state.projects, project);
   renderVersions(); renderProjects();
+  /* night22: immediate visible confirmation beside the result, not buried below the fold */
+  const toast = $('#versionToast');
+  if (toast) { const n = dedupeVersions(project.versions).length;
+    toast.textContent = (state.lang === 'ar' ? '✓ حُفظ إصدار جديد — إصدار ' : '✓ New version saved — version ') + n + ' / ' + n;
+    toast.classList.add('show'); clearTimeout(toast._t);
+    toast._t = setTimeout(() => toast.classList.remove('show'), 6000); }
   (window.requestIdleCallback || (fn => setTimeout(fn, 50)))(() => saveProjects());
 }
 function renderVersions() {
@@ -4391,6 +4457,14 @@ document.querySelectorAll('[data-demo]').forEach(btn => btn.onclick = () => {
 });
 loadProjects();
 applyLang();
+/* night22: hero specimen carries real sector photography behind the marks */
+(function specimenPhotos(){ const photos = window.__LUMEN_SECTOR_PHOTOS__ || {};
+  const order = ['fashion','perfume','flowers','restaurant','perfume'];
+  document.querySelectorAll('.specimen figure').forEach((fig, i) => {
+    const src = photos[order[i]]; if (!src) return;
+    fig.style.backgroundImage = `url(${src})`;
+    fig.style.backgroundSize = 'cover'; fig.style.backgroundPosition = 'center';
+    const svg = fig.querySelector('svg'); if (svg) svg.style.opacity = '.82'; }); })();
 renderThumbs();
 
 /* Full-screen preview: the generated website alone, no tool chrome. */
