@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night50">
+<meta name="lumen-build" content="2026-12-30-lumen-night51">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -741,6 +741,18 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(40px,4.3vw,68px)}
 .kit-card[data-asset=banner] .kit-media{aspect-ratio:16/9}
 .kit-card canvas{object-fit:cover}
 .kit{align-items:start}
+.kit-card{height:auto!important;align-self:start!important}
+.kit-card[data-asset=palette]{align-self:start!important}
+.kit-foot{margin-top:0!important}
+.kit-info{flex:none!important}
+.kit-media{flex:none!important}
+.hero-try{background:linear-gradient(160deg,#e3ac3f,#b97e1e);color:#2a1a05;border:2px solid #8a5f14;box-shadow:0 20px 48px rgba(185,126,30,.5)}
+.hero-try:hover{background:linear-gradient(160deg,#f0bc4e,#c98f24);color:#2a1a05}
+.proof-card{background:linear-gradient(165deg,#fffaf0,#f6ecd7);border-top:4px solid #c2922e}
+.proof-card p{color:#4a3a26;font-size:16px}
+.proof-card i{background:linear-gradient(160deg,#e3ac3f,#b97e1e);color:#2a1a05;width:52px;height:52px}
+.proof-demos button{min-height:172px;font-size:19px}
+.pricing-proof,.proof-metrics{display:none}
 </style>
 </head>
 <body>
@@ -901,7 +913,7 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(40px,4.3vw,68px)}
   <form class="ai-form" id="aiForm"><input type="text" id="aiInput" data-i18n-ph="aiPh" placeholder="Ask me anything…" autocomplete="off">
   <button type="submit" data-i18n="aiSend">Send</button></form>
 </section>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="build-stamp">night50</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="build-stamp">night51</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -2189,9 +2201,9 @@ function markSvgRaw(spec, fg, accent, variant = 'primary') {
   if (sector === 'candles') {
     const flame = `<path d="M100 18 C122 52 134 72 134 96 a34 37 0 1 1 -68 0 C66 72 78 52 100 18Z" fill="none" stroke="${accent}" stroke-width="8" stroke-linejoin="round"/><path d="M100 64 C112 80 118 90 118 102 a18 19 0 1 1 -36 0 C82 90 88 80 100 64Z" fill="${accent}"/><path d="M52 188 H148" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>`;
     if (variant === 'profile') return `<g transform="translate(100 102) scale(.94) translate(-100 -100)">${base}</g>`;
-    if (variant === 'banner') return `<circle cx="100" cy="96" r="86" fill="none" stroke="${accent}" stroke-width="3" opacity=".4"/><g transform="translate(100 100) scale(.92) translate(-100 -100)">${base}</g>`;
+    if (variant === 'banner') return `<g transform="translate(38 118) scale(.6) translate(-100 -100)" opacity=".75">${base}</g><g transform="translate(100 100) scale(.92) translate(-100 -100)">${base}</g><g transform="translate(162 118) scale(.6) translate(-100 -100)" opacity=".75">${base}</g>`;
     if (variant === 'story') return `<path d="M36 190 V92 a64 64 0 0 1 128 0 V190" fill="none" stroke="${accent}" stroke-width="4" opacity=".55"/><g transform="translate(100 104) scale(.86) translate(-100 -100)">${base}</g>`;
-    if (variant === 'social') return `<g transform="translate(8 34) scale(.78)">${base}</g><circle cx="158" cy="52" r="9" fill="${accent}"/>`;
+    if (variant === 'social') return `<circle cx="100" cy="92" r="84" fill="none" stroke="${accent}" stroke-width="3" opacity=".35"/><g transform="translate(84 104) scale(.8) translate(-100 -100)">${base}</g><g transform="translate(158 132) scale(.44) translate(-100 -100)" opacity=".8">${base}</g>`;
     if (variant === 'card') return `<g transform="translate(100 96) scale(.72) translate(-100 -100)">${base}</g>`;
     if (variant === 'light') return `<g transform="translate(100 100) scale(.9) translate(-100 -100)">${base}</g>`;
   }
@@ -2988,15 +3000,15 @@ function buildOutputHtmlInner(spec, assets = {}) {
         : [[pieceNames[0], 'قصّة هادئة لليوم كله — اسألنا عن المقاس واللون والخامة والسعر', 'السعر عند الطلب'], [pieceNames[1], 'تطريز وانسدال يليقان بالمناسبة — حدّثنا عن المناسبة واسألنا عن المتاح', 'السعر عند الطلب'], [pieceNames[2], 'حضور يليق بالمساء، بالخامة التي تختارها — اسألنا عن الألوان والمقاسات', 'السعر عند الطلب']]);
     const fills = [p.deep, '#3a2a3f', '#24382c'];
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{min-height:78svh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:3vw;padding:3vh 5vw 3vh;
+    .hero{min-height:88svh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:3vw;padding:3vh 5vw 3vh;
       background:radial-gradient(54% 78% at 80% 46%,${p.accent}2e,transparent 70%),linear-gradient(180deg,${p.surface},${p.bg} 88%)}
     [dir=rtl] .hero{background:radial-gradient(54% 78% at 20% 46%,${p.accent}2e,transparent 70%),linear-gradient(180deg,${p.surface},${p.bg} 88%)}
     h1{font-size:clamp(38px,5.4vw,82px);max-width:12ch;overflow-wrap:break-word;text-wrap:balance;line-height:1.28}.hero-copy{min-width:0}
     .sub{color:${p.muted};font-size:20px;line-height:1.95;margin:22px 0 32px;max-width:44ch}
-    .stage{position:relative;display:grid;place-items:center;min-height:62svh}
-    .stage::before{content:'';position:absolute;width:min(440px,88vw);aspect-ratio:3/4.35;max-height:72svh;border:1px solid ${p.accent}66;border-radius:999px 999px 28px 28px;transform:translate(16px,16px)}
-    .fashion-hero{width:min(440px,88vw);aspect-ratio:3/4.35;max-height:72svh;border-radius:999px 999px 28px 28px}
-    .fashion-hero img{height:100%;object-position:50% 18%}
+    .stage{position:relative;display:grid;place-items:center;min-height:0}.stage::after{content:'';position:absolute;inset:6% 2%;border-radius:50%;background:radial-gradient(50% 50% at 50% 42%,${p.accent}40,transparent 72%);z-index:-1}
+    .stage::before{content:'';position:absolute;width:min(520px,92vw);aspect-ratio:3/4.15;max-height:80svh;border:1px solid ${p.accent}66;border-radius:999px 999px 28px 28px;transform:translate(16px,16px)}
+    .fashion-hero{width:min(520px,92vw);aspect-ratio:3/4.15;max-height:80svh;border-radius:999px 999px 28px 28px}
+    .fashion-hero img{height:100%;object-position:50% 12%}
     .abaya{height:min(76svh,720px);filter:drop-shadow(0 44px 70px rgba(20,14,6,.35));transform-origin:50% 8%;
       animation:fabricSway 7s cubic-bezier(.37,0,.23,1) infinite alternate}
     @keyframes fabricSway{from{transform:rotate(-1.1deg) translateY(0)}to{transform:rotate(1.1deg) translateY(-10px)}}
@@ -3304,6 +3316,11 @@ function buildOutputHtmlInner(spec, assets = {}) {
   .hero:has(.hero-photo) .hero-copy h1{color:${contrastText(p.bg, p.ink)}}
   @media(max-width:860px){.hero-copy{max-width:100%}.hero-scene{opacity:.34}}
   .hero-scene{position:absolute;inset-inline-end:4vw;top:50%;transform:translateY(-50%);z-index:1}
+  .hero-candles{background:radial-gradient(46% 72% at 22% 48%,${p.accent}38,transparent 70%)}
+  [dir=rtl] .hero-candles{background:radial-gradient(46% 72% at 78% 48%,${p.accent}38,transparent 70%)}
+  .hero-candles .hero-scene{inset-inline-end:8vw}
+  .hero-candles .scene-art{width:min(30vw,380px)}
+  .hero-candles .hero-copy{max-width:min(50vw,620px)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
   .card{background:${p.surface};border-radius:${bold ? '8px' : '22px'};padding:30px;position:relative;overflow:hidden}.card p{color:${p.muted};line-height:1.85;margin-top:8px}
   .grid .card:nth-child(1){border-radius:28px;padding-top:30px}
@@ -3313,7 +3330,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
   .grid .card:nth-child(2) p{color:${readableOn(p.deep, p.ink)};opacity:1;font-weight:600}
   .grid .card:nth-child(3){border:1.5px dashed ${p.accent}99;background:transparent}
   </style></head><body>${nav}
-  <header class="hero">${(photos[0] || sectorPhoto) ? `<img class="hero-photo lumen-photo" data-parallax="0.12" src="${esc(photos[0] || sectorPhoto)}" alt="${b}"><div class="hero-veil"></div>${photos[0] ? '' : `<span class="photo-note">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>`}` : '<div class="blob"></div>'}${photos[0] || sectorPhoto ? '' : `<div class="hero-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg><span class="scene-word" style="color:${p.ink}">${b}</span></div></div>`}<div class="hero-copy"><div class="sec-eyebrow"><svg viewBox="0 0 200 200" style="width:52px;height:52px;vertical-align:middle;margin-inline-end:12px" aria-hidden="true">${markSvg(spec, p.ink, p.accent)}</svg>${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
+  <header class="hero${spec.intent.sector === 'candles' ? ' hero-candles' : '' }">${(photos[0] || sectorPhoto) ? `<img class="hero-photo lumen-photo" data-parallax="0.12" src="${esc(photos[0] || sectorPhoto)}" alt="${b}"><div class="hero-veil"></div>${photos[0] ? '' : `<span class="photo-note">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>`}` : '<div class="blob"></div>'}${photos[0] || sectorPhoto ? '' : `<div class="hero-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg><span class="scene-word" style="color:${p.ink}">${b}</span></div></div>`}<div class="hero-copy"><div class="sec-eyebrow"><svg viewBox="0 0 200 200" style="width:52px;height:52px;vertical-align:middle;margin-inline-end:12px" aria-hidden="true">${markSvg(spec, p.ink, p.accent)}</svg>${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
     <div><a class="cta" href="#go">${esc(spec.cta)}</a></div></div>
     ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;max-width:860px;margin-top:44px"><img class="lumen-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}</header>
   <section class="reveal"><div class="grid">${spec.sections.slice(0, 3).map((sec, i) => {
@@ -3977,7 +3994,7 @@ function sectorImage(spec, assetId) {
   if (state.photos[0]) return state.photos[0].dataUrl;
   const bank = window.__LUMEN_SECTOR_PHOTOS__ || {};
   const set = (bank.__sets || {})[spec.sector] || [];
-  return set.length ? set[((spec.round || 0) + offset) % set.length] : (bank[spec.sector] || null);
+  return set.length ? set[offset % set.length] : (bank[spec.sector] || null);
 }
 
 const __imgCache = new Map();
@@ -4694,7 +4711,7 @@ async function renderOutput(spec) {
   state.outputHtml = buildOutputHtml(spec, { frames, video: window.__LUMEN_WATCH_VIDEO__ || '', idleVideo: window.__LUMEN_WATCH_IDLE__ || '',
     photos: state.photos.map(x => x.dataUrl),
     sectorPhoto: (() => { const set = ((window.__LUMEN_SECTOR_PHOTOS__ || {}).__sets || {})[spec.sector] || [];
-      return set.length ? set[(spec.round || 0) % set.length] : ((window.__LUMEN_SECTOR_PHOTOS__ || {})[spec.sector] || ''); })(),
+      return set.length ? set[0] : ((window.__LUMEN_SECTOR_PHOTOS__ || {})[spec.sector] || ''); })(),
     sectorPhotos: ((window.__LUMEN_SECTOR_PHOTOS__ || {}).__sets || {})[spec.sector] || [] });
   $('#logoMark').innerHTML = logoSvg(spec);
   $('#identityName').textContent = spec.brand;
