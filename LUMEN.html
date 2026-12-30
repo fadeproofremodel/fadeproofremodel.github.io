@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night5">
+<meta name="lumen-build" content="2026-12-30-lumen-night6">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LUMEN — Write your brand name, get an identity and website only for you</title>
 <style>
@@ -16,8 +16,8 @@ header{display:flex;justify-content:space-between;align-items:center;padding:18p
 html[dir=rtl] .logo{text-align:right}
 .langbtn{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;
   padding:9px 18px;cursor:pointer;font-family:var(--font);min-height:44px}
-.hero{position:relative;min-height:82svh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;max-width:1480px;margin-inline:auto;align-items:center;
-  padding:clamp(24px,4vh,44px) 6vw 76px;text-align:start;overflow:hidden;
+.hero{position:relative;min-height:78svh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;max-width:1480px;margin-inline:auto;align-items:center;
+  padding:clamp(18px,3vh,34px) 6vw 64px;text-align:start;overflow:hidden;
   background:radial-gradient(58% 80% at 84% 42%,rgba(185,138,62,.22),transparent 68%),
              radial-gradient(42% 60% at 6% 88%,rgba(185,138,62,.12),transparent 65%),
              linear-gradient(180deg,#fdfaf3,#faf6ef 82%)}
@@ -37,8 +37,8 @@ html[dir=rtl] h1{font-size:clamp(38px,4.6vw,68px);line-height:1.38;text-wrap:bal
    motion websites must itself move like one. Pure CSS 3D, GPU-cheap,
    paused for reduced-motion. */
 .hero-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;perspective:1200px}
-.orb{position:absolute;width:min(9vw,128px);aspect-ratio:1;border-radius:50%;opacity:.6;
-  inset-inline-start:47%;top:1.5vh;
+.orb{position:absolute;width:min(7vw,104px);aspect-ratio:1;border-radius:50%;opacity:.6;
+  inset-inline-start:42.5%;top:1.5vh;
   background:radial-gradient(circle at 34% 30%,#fff8e6,#f3d894 38%,#c8a24a 62%,#8a6420 100%);
   box-shadow:0 60px 140px rgba(185,138,62,.45),inset -30px -40px 80px rgba(90,60,10,.35);
   animation:fabFloat 5s ease-in-out infinite alternate}
@@ -47,9 +47,9 @@ html[dir=rtl] h1{font-size:clamp(38px,4.6vw,68px);line-height:1.38;text-wrap:bal
 .orb::after{content:'';position:absolute;inset:-12%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,248,220,.75) 82%,transparent 94%);animation:orbShine 6s linear infinite}
 @keyframes orbShine{to{transform:rotate(360deg)}}
 .ring3d{position:absolute;border:1.5px solid rgba(185,138,62,.34);border-radius:50%;
-  inset-inline-start:44.5%;top:-2vh;width:min(13vw,186px);aspect-ratio:1;
+  inset-inline-start:40%;top:-2vh;width:min(11vw,158px);aspect-ratio:1;
   transform-style:preserve-3d;animation:ringSpin 15s linear infinite}
-.ring3d.r2{inset-inline-start:47.5%;top:6vh;width:min(9.5vw,136px);border-color:rgba(185,138,62,.35);animation-duration:22s;animation-direction:reverse}
+.ring3d.r2{inset-inline-start:43.5%;top:6vh;width:min(8vw,116px);border-color:rgba(185,138,62,.35);animation-duration:22s;animation-direction:reverse}
 @keyframes ringSpin{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
 .hero-marquee{position:absolute;left:0;right:0;bottom:0;overflow:hidden;border-top:1px solid rgba(185,138,62,.35);
   padding:13px 0;white-space:nowrap;background:rgba(250,246,239,.7);backdrop-filter:blur(8px)}
@@ -64,11 +64,11 @@ h1 em{color:var(--accent);font-style:normal}
 .lead{color:#5d5340;font-size:clamp(15.5px,1.5vw,18px);line-height:1.85;margin:18px auto 0;max-width:52ch}
 .builder{position:relative;z-index:1;width:100%;max-width:640px;margin:0;justify-self:end;
   background:rgba(255,253,248,.88);border:1px solid rgba(185,138,62,.35);backdrop-filter:blur(14px);
-  border-radius:26px;padding:22px 24px;text-align:start;box-shadow:0 44px 110px rgba(122,95,45,.20)}
+  border-radius:26px;padding:18px 22px;text-align:start;box-shadow:0 44px 110px rgba(122,95,45,.20)}
 @media(max-width:980px){.builder{justify-self:center;margin-top:36px}}
-.builder label{display:block;font-size:13px;color:var(--muted);margin:0 0 8px}
+.builder label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
 .builder input[type=text]{width:100%;background:#f7f1e3;border:1px solid var(--line);color:var(--text);
-  border-radius:14px;padding:13px 15px;font-family:var(--font);font-size:16px;margin-bottom:12px}
+  border-radius:14px;padding:11px 14px;font-family:var(--font);font-size:16px;margin-bottom:9px}
 .builder input:focus{outline:none;border-color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .chip{background:#f7f1e3;border:1px solid var(--line);color:var(--text);border-radius:999px;
@@ -114,17 +114,14 @@ iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}
 /* Identity board: one designed grid. Every asset sits complete inside its
    media area (contained, never cropped, never lost in a void); label and
    download live in a static footer bar — nothing floats over the artwork. */
-.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 22px;max-width:100%;align-items:start}
-.kit-card[data-asset=banner]{grid-column:span 2}
-.kit-card[data-asset=card]{grid-column:span 2}
-@media(max-width:900px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.kit{grid-template-columns:1fr}
-  .kit-card[data-asset=banner],.kit-card[data-asset=card]{grid-column:auto}
-}
-.kit-card{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+.kit{columns:4;column-gap:14px;margin:0 0 22px;max-width:100%}
+@media(max-width:1100px){.kit{columns:3}}
+@media(max-width:800px){.kit{columns:2}}
+@media(max-width:520px){.kit{columns:1}}
+.kit-card{break-inside:avoid;margin-bottom:14px;position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
   display:flex;flex-direction:column;min-width:0;
   background:radial-gradient(90% 120% at 50% 0%,#f3e9d2,#e9dfc9 70%)}
-.kit-media{position:relative;min-height:0;min-width:0;padding:12px;overflow:hidden;aspect-ratio:1}
+.kit-media{position:relative;min-height:0;min-width:0;padding:8px;overflow:hidden;aspect-ratio:1}
 .kit-card[data-asset=banner] .kit-media{aspect-ratio:16/8.2}
 .kit-card[data-asset=card] .kit-media{aspect-ratio:16/8.6}
 .kit-card[data-asset=social] .kit-media{aspect-ratio:4/4.6}
@@ -186,7 +183,7 @@ iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}
 .faq details[open] summary::after{content:'–'}
 .faq details p{color:var(--muted);line-height:1.9;margin-top:12px}
 footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text-align:center;font-size:13.5px;line-height:2}
-.upload{border:1.5px dashed var(--line);border-radius:16px;padding:13px 16px;text-align:center;cursor:pointer;margin-bottom:14px;transition:border-color .2s}
+.upload{border:1.5px dashed var(--line);border-radius:16px;padding:10px 14px;text-align:center;cursor:pointer;margin-bottom:10px;transition:border-color .2s}
 .upload:hover,.upload.drag{border-color:var(--accent)}
 .upload b{display:block;font-size:16px;margin-bottom:6px}.upload span{color:var(--muted);font-size:13.5px;line-height:1.7}
 .thumbs{display:flex;gap:10px;flex-wrap:wrap;margin:-8px 0 22px}
@@ -220,10 +217,10 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 
 .proof-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .proof-row span{border:1px solid rgba(185,138,62,.45);background:rgba(255,253,248,.72);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;color:var(--text)}
-.smart-q{margin:2px 0 14px;display:grid;gap:8px}
+.smart-q{margin:2px 0 10px;display:grid;gap:6px}
 .smart-q .sq-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .smart-q .sq-label{font-size:13px;color:var(--muted);min-width:92px}
-.smart-q .chip{padding:6px 12px;min-height:36px;font-size:13px}
+.smart-q .chip{padding:5px 11px;min-height:32px;font-size:13px}
 .hero-scene{transform:translate(calc(var(--mx,0)*16px),calc(var(--my,0)*11px));transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .builder{transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}
 .builder:focus-within{box-shadow:0 54px 130px rgba(122,95,45,.30)}
@@ -263,7 +260,7 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 <main id="home">
   <section class="hero">
     <div class="hero-scene" aria-hidden="true"><div class="hero-word">LUMEN</div><div class="orb"></div><div class="ring3d"></div><div class="ring3d r2"></div>
-      <div class="hero-marquee"><div>LUMEN ✦ IDENTITY ✦ WEBSITE ✦ MOTION ✦ 3D ✦ LUMEN ✦ IDENTITY ✦ WEBSITE ✦ MOTION ✦ 3D ✦ LUMEN ✦ IDENTITY ✦ WEBSITE ✦ MOTION ✦ 3D ✦ LUMEN ✦ IDENTITY ✦ WEBSITE ✦ MOTION ✦ 3D ✦ </div></div></div>
+      <div class="hero-marquee"><div>LUMEN ✦ IDENTITY FROM YOUR NAME ✦ WEBSITE WITH MOTION ✦ EDIT BY TALKING ✦ ARABIC & ENGLISH ✦ YOUR PHOTOS, PREMIUM GRADE ✦ DOWNLOAD & PUBLISH ✦ LUMEN ✦ IDENTITY FROM YOUR NAME ✦ WEBSITE WITH MOTION ✦ EDIT BY TALKING ✦ ARABIC & ENGLISH ✦ YOUR PHOTOS, PREMIUM GRADE ✦ DOWNLOAD & PUBLISH ✦ </div></div></div>
     <div class="hero-copy"><div class="eyebrow">LUMEN</div>
     <h1 data-i18n-html="h1">Write your brand name,<br>get an <em>identity and website</em> only for&nbsp;you</h1>
     <p class="lead" data-i18n="lead">One simple sentence is enough. LUMEN understands what you mean and builds a complete identity and a website with structure, motion and content made for you — no ready template, no complex settings. Dislike it? Tell us what to change and we rebuild from scratch.</p>
@@ -329,7 +326,7 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
     <h2 data-i18n="journeyH">From subscription to a live brand</h2>
     <p class="sub" data-i18n="journeySub">No template, no complex settings, no side editor. You talk, LUMEN builds — and rebuilds until it feels like you.</p>
     <div class="steps">
-      <div class="step"><i>1</i><h3 data-i18n="j1h">Subscribe</h3><p data-i18n="j1p">Choose a plan below and activate with your VIP key on WhatsApp.</p></div>
+      <div class="step"><i>1</i><h3 data-i18n="j1h">Subscribe</h3><p data-i18n="j1p">Choose a plan below and activate with your activation key on WhatsApp.</p></div>
       <div class="step"><i>2</i><h3 data-i18n="j2h">Name + one sentence</h3><p data-i18n="j2p">Write your brand name and one simple sentence. Drop your product photos if you have them.</p></div>
       <div class="step"><i>3</i><h3 data-i18n="j3h">Receive your brand</h3><p data-i18n="j3p">A complete identity and a website with structure, motion and content made only for you.</p></div>
       <div class="step"><i>4</i><h3 data-i18n="j4h">Edit by talking</h3><p data-i18n="j4p">Say “darker, more luxurious” and LUMEN rebuilds from scratch. Every version is saved.</p></div>
@@ -357,20 +354,20 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
     <details><summary data-i18n="fq2">Is it a ready template with my name on it?</summary><p data-i18n="fa2">No. LUMEN reads the meaning and story of your name, your sector and your answers, then builds the identity and website around them. A restaurant, an abaya atelier and a watch each come out with a different story, shape and motion — and if you dislike the result, you say what to change and it rebuilds from scratch.</p></details>
     <details><summary data-i18n="fq3">How do I edit and publish my website?</summary><p data-i18n="fa3">Edit by talking to the assistant inside this page or the feedback box — every version is saved. To publish, download the single HTML file, upload it to any static host as index.html, connect your domain and enable HTTPS. The step-by-step path is shown in the tool after you build.</p></details>
     <details><summary data-i18n="fq4">Does LUMEN invent my prices, clients or contact details?</summary><p data-i18n="fa4">Never. Where your real data belongs — menu, products, prices, email, handle — LUMEN leaves a clear place for you to add it. We do not invent testimonials, client counts or claims for your brand, and we show no invented proof for LUMEN either.</p></details>
-    <details><summary data-i18n="fq5">How does the subscription work?</summary><p data-i18n="fa5">Choose Starter ($149/month, one brand), Studio ($349/month, several brands) or Empire ($899/month, unlimited) and activate with a VIP key on WhatsApp. The assistant inside this page is local — it runs in your browser with no external model — and it can build, edit, write captions and help you price and sell.</p></details>
+    <details><summary data-i18n="fq5">How does the subscription work?</summary><p data-i18n="fa5">Choose Starter ($149/month, one brand), Studio ($349/month, several brands) or Empire ($899/month, unlimited) and activate with an activation key on WhatsApp. The assistant inside this page is local — it runs in your browser with no external model — and it can build, edit, write captions and help you price and sell.</p></details>
   </section>
   <section class="pricing" id="pricing">
     <h2 data-i18n="pricingH">One subscription… a complete brand</h2>
-    <p class="sub" data-i18n="pricingSub">Pay monthly and activate with a VIP key. Starter covers one brand; Studio and Empire grow with you.</p>
+    <p class="sub" data-i18n="pricingSub">Pay monthly and activate with an activation key. Starter covers one brand; Studio and Empire grow with you.</p>
     <div class="plans">
       <div class="plan"><h3>Starter</h3><div class="price">$149<small data-i18n="perMonth">/month</small></div>
         <ul><li data-i18n="feat1">Complete identity for one brand</li><li data-i18n="feat2">3D website with designed motion</li><li data-i18n="feat3">Rebuilds from your feedback</li></ul>
         <a href="https://wa.me/201042249255?text=LUMEN%20Starter%20%24149" target="_blank" rel="noopener"><span data-i18n="subscribe">Subscribe</span><bdi>Starter</bdi></a></div>
-      <div class="plan hot"><h3>Studio · <span data-i18n="hot">Most chosen</span></h3><div class="price">$349<small data-i18n="perMonth">/month</small></div>
+      <div class="plan hot"><h3>Studio</h3><div class="price">$349<small data-i18n="perMonth">/month</small></div>
         <ul><li data-i18n="feat4">Identities and websites for several brands</li><li data-i18n="feat5">Full Arabic/English font library</li><li data-i18n="feat6">Priority building and support</li></ul>
         <a href="https://wa.me/201042249255?text=LUMEN%20Studio%20%24349" target="_blank" rel="noopener"><span data-i18n="subscribe">Subscribe</span><bdi>Studio</bdi></a></div>
       <div class="plan"><h3>Empire</h3><div class="price">$899<small data-i18n="perMonth">/month</small></div>
-        <ul><li data-i18n="feat7">Unlimited brands</li><li data-i18n="feat8">Custom creative directions</li><li data-i18n="feat9">Direct VIP support</li></ul>
+        <ul><li data-i18n="feat7">Highest brand capacity</li><li data-i18n="feat8">Custom creative directions</li><li data-i18n="feat9">Direct WhatsApp contact</li></ul>
         <a href="https://wa.me/201042249255?text=LUMEN%20Empire%20%24899" target="_blank" rel="noopener"><span data-i18n="subscribe">Subscribe</span><bdi>Empire</bdi></a></div>
     </div>
   </section>
@@ -1139,19 +1136,15 @@ function markSvg(spec, fg, accent) {
     realestate: `<path d="M26 104 L100 36 L174 104" fill="none" stroke="${fg}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M52 172 V104 H148 V172" fill="none" stroke="${accent}" stroke-width="11"/>
       <path d="M84 172 V132 a16 16 0 0 1 32 0 V172Z" fill="${fg}"/>`,
-    fashion: `<!-- abaya: hijab drape over scoop neckline, wide bell sleeves,
-         flowing A-line with waved hem — a garment, never a bell/ghost -->
-      <path d="M100 6 C124 6 136 24 134 44 C133 58 126 68 118 74 L82 74 C74 68 67 58 66 44 C64 24 76 6 100 6Z" fill="${fg}"/>
-      <path d="M100 16 C114 16 122 28 121 42 C120 54 114 62 108 66 L92 66 C86 62 80 54 79 42 C78 28 86 16 100 16Z" fill="${accent}" opacity=".22"/>
-      <path d="M84 70 Q100 84 116 70 C132 76 146 90 154 112 C164 140 172 166 184 184 Q142 198 100 194 Q58 198 16 184 C28 166 36 140 46 112 C54 90 68 76 84 70Z" fill="${fg}"/>
-      <path d="M46 112 C36 140 28 166 16 184 Q34 190 52 192 C44 166 42 138 46 112Z" fill="${accent}" opacity=".20"/>
-      <path d="M154 112 C164 140 172 166 184 184 Q166 190 148 192 C156 166 158 138 154 112Z" fill="${accent}" opacity=".20"/>
-      <path d="M86 72 L100 96 L114 72" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M100 96 C98 128 98 160 100 190" fill="none" stroke="${accent}" stroke-width="3" opacity=".55"/>
-      <path d="M30 178 Q52 166 74 178 Q96 190 118 178 Q140 166 170 178" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
-      <path d="M52 150 C78 128 104 162 132 132" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 13"/>
-      <path d="M132 132 L146 116" stroke="${accent}" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="143" cy="119" rx="6" ry="3" fill="none" stroke="${accent}" stroke-width="2.6" transform="rotate(-49 143 119)"/>`,
+    fashion: `<!-- abaya garment: open front, long sleeves, sash and folds — no head, never a ghost -->
+      <path d="M78 28 Q100 44 122 28 C140 34 152 52 158 78 L172 150 Q174 164 160 166 L146 168 C142 140 140 112 142 88 L136 182 Q100 194 64 182 L58 88 C60 112 58 140 54 168 L40 166 Q26 164 28 150 L42 78 C48 52 60 34 78 28Z" fill="${fg}"/>
+      <path d="M82 34 L100 84 L118 34 L112 176 Q100 180 88 176Z" fill="${accent}" opacity=".34"/>
+      <path d="M78 28 Q100 44 122 28" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round"/>
+      <path d="M82 34 L100 84 L118 34" fill="none" stroke="${accent}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M64 106 Q100 117 136 106 L137 119 Q100 130 63 119Z" fill="${accent}" opacity=".88"/>
+      <path d="M72 128 C70 146 70 162 72 178 M128 128 C130 146 130 162 128 178" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+      <path d="M48 84 C52 112 54 140 52 164 M152 84 C148 112 146 140 148 164" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+      <path d="M66 184 Q84 174 100 184 Q116 194 134 184" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 11"/>`,
     sweets: `<path d="M52 96 h96 l-12 78 a10 10 0 0 1 -10 8 H74 a10 10 0 0 1 -10 -8Z" fill="${accent}"/>
       <path d="M44 96 a20 20 0 0 1 18-34 a24 24 0 0 1 38-16 a24 24 0 0 1 38 16 a20 20 0 0 1 18 34Z" fill="${fg}"/>
       <circle cx="100" cy="30" r="11" fill="${accent}"/>`,
@@ -1287,7 +1280,8 @@ function logoVariantSvg(spec, variant = 'primary', size = 800) {
   const p = spec.palette;
   const bg = variant === 'light' ? p.ink : variant === 'mono' ? '#ffffff' : p.deep;
   const fg = variant === 'mono' ? '#111111' : readableOn(bg, variant === 'light' ? p.deep : p.ink);
-  const accent = variant === 'mono' ? '#111111' : p.accent;
+  const accent = variant === 'mono' ? '#ffffff' : p.accent;
+  const trim = variant === 'mono' ? '#111111' : accent;
   const rawName = String(spec.brand || '');
   const isArabic = /[\u0600-\u06FF]/.test(rawName);
   const name = esc(isArabic ? rawName : rawName.toUpperCase());
@@ -1300,7 +1294,7 @@ function logoVariantSvg(spec, variant = 'primary', size = 800) {
   const fs = n <= 4 ? 30 : n <= 7 ? 24 : n <= 11 ? 19 : n <= 16 ? 15 : 12;
   const cap = Math.min(168, Math.max(56, n * fs * 0.72));
   const tag = esc(spec.story?.meaning ? String(spec.story.meaning).split(/[.:—-]/)[0].slice(0, 42) : (spec.headline || ''));
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="${bg}"/><rect x="10" y="10" width="180" height="180" rx="28" fill="none" stroke="${accent}" stroke-width="1.6" opacity=".55"/><g transform="translate(100 74) scale(0.68) translate(-100 -100)">${markSvg(spec, fg, accent)}</g><text x="100" y="158" text-anchor="middle" font-family="'${spec.fonts.display}',Georgia,serif" font-size="${fs}" font-weight="700" letter-spacing="${spacing}" textLength="${cap}" lengthAdjust="spacingAndGlyphs" fill="${fg}">${name}</text><rect x="72" y="166" width="56" height="2.4" rx="1.2" fill="${accent}"/><text x="100" y="184" text-anchor="middle" font-family="'${spec.fonts.body}',system-ui,sans-serif" font-size="9.5" fill="${fg}" opacity=".78">${tag}</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="${bg}"/><rect x="10" y="10" width="180" height="180" rx="28" fill="none" stroke="${trim}" stroke-width="1.6" opacity=".55"/><g transform="translate(100 70) scale(0.62) translate(-100 -100)">${markSvg(spec, fg, accent)}</g><text x="100" y="150" text-anchor="middle" font-family="'${spec.fonts.display}',Georgia,serif" font-size="${fs}" font-weight="700" letter-spacing="${spacing}" textLength="${cap}" lengthAdjust="spacingAndGlyphs" fill="${fg}">${name}</text><rect x="72" y="168" width="56" height="2.4" rx="1.2" fill="${trim}"/><text x="100" y="187" text-anchor="middle" font-family="'${spec.fonts.body}',system-ui,sans-serif" font-size="9.5" fill="${fg}" opacity=".78">${tag}</text></svg>`;
 }
 
 /* ---- laqta.pro quality gate: the literal floor, never below it ----
@@ -1479,12 +1473,12 @@ function deepSections(spec, L, en, b, ICONS, p) {
     craftP: (sentence ? sentence + ' — ' : '') + 'كل قسم في هذا الموقع، من ' +
       (secs[0] || 'الأول') + ' إلى ' + (secs[secs.length - 1] || 'الأخير') +
       '، رُكّب حول هذه الفكرة الواحدة: هيكل وحركة وخط ولون اختيروا لهذا البراند وحده.' };
-  return `<section class="reveal"><div class="sec-eyebrow">${b}</div><h2 style="font-size:clamp(28px,4.2vw,50px);line-height:1.35;max-width:26ch">${esc(spec.story?.story || T.craft)}</h2></section><section class="reveal"><div class="sec-eyebrow">${T.voices}</div>
+  return `<section class="reveal"><div class="sec-eyebrow">${esc(secs[0] || T.voices)}</div><h2 style="font-size:clamp(28px,4.2vw,50px);line-height:1.35;max-width:26ch">${esc(spec.story?.story || T.craft)}</h2></section><section class="reveal"><div class="sec-eyebrow">${T.voices}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
     ${T.quotes.map(([q, who], i) => `<article style="background:${p.surface};border-radius:20px;padding:28px">${ICONS[i % ICONS.length]}<p style="font-size:19px;line-height:1.8">${esc(q)}</p><p style="color:${p.muted};margin-top:14px;font-size:14px">${esc(who)}</p></article>`).join('')}
     </div></section>
     <section class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start">
-    <div><div class="sec-eyebrow">${b}</div><h2 style="font-size:clamp(32px,4.6vw,56px);line-height:1.25">${T.craft}</h2>
+    <div><div class="sec-eyebrow">${esc(secs[1] || T.faq)}</div><h2 style="font-size:clamp(32px,4.6vw,56px);line-height:1.25">${T.craft}</h2>
     <p style="color:${p.muted};font-size:19px;line-height:1.95;margin-top:18px;max-width:44ch">${esc(T.craftP)}</p></div>
     <div><div class="sec-eyebrow">${T.faq}</div>
     ${T.items.map(([q, a]) => `<details style="border-bottom:1px solid ${p.muted}44;padding:20px 2px"><summary style="cursor:pointer;font-size:19px;font-weight:700">${q}</summary><p style="color:${p.muted};line-height:1.9;margin-top:10px">${esc(a)}</p></details>`).join('')}
@@ -1493,6 +1487,7 @@ function deepSections(spec, L, en, b, ICONS, p) {
 
 /* The generated website: structure, motion and content differ by archetype,
    not text swapped on one template. assets.frames = watch frame data URIs. */
+const marqueeSeq = items => { const seq = [...new Set(items.filter(Boolean).map(String))].join(' ✦ ') + ' ✦ '; return seq + seq; };
 function buildOutputHtml(spec, assets = {}) {
   const p = spec.palette, b = esc(spec.brand);
   const cleanSrc = x => (typeof x === 'string' && (x.startsWith('data:image/') || x.startsWith('https://'))) ? x : null;
@@ -1881,7 +1876,7 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="stage" data-tilt>${(photos[0] || assets.abaya)
         ? `<div class="photo-frame fashion-hero"><img class="lumen-photo" data-parallax="0.07" src="${esc(photos[0] || assets.abaya)}" alt="${b}"></div>`
         : abaya(p.deep, p.accent)}</div></header>
-    <div class="marquee"><div>${[b, ...spec.sections, esc(spec.story?.meaning || ''), esc(spec.cta)].filter(Boolean).join(' ✦ ') + ' ✦ '}${[esc(spec.headline), b, ...spec.sections].join(' ✦ ') + ' ✦ '}</div></div>
+    <div class="marquee"><div>${marqueeSeq([b, ...spec.sections.map(esc), esc(spec.story?.meaning || ''), esc(spec.cta)])}</div></div>
     <section class="reveal"><h2 style="font-size:clamp(30px,4.4vw,54px);margin-bottom:28px">${esc(spec.sections[0])}</h2>
       <div class="rail">${pieces.map((pc, i) => `<div class="piece">${(photos.length > 1 || assets.abaya)
         ? `<div class="photo-frame scene-${i}" style="aspect-ratio:3/4"><img class="lumen-photo" style="object-position:${['50% 10%','34% 46%','64% 90%'][i]};transform:scale(${[1.02,1.6,2.15][i]});filter:${['contrast(1.07) saturate(1.1)','contrast(1.12) saturate(.92) sepia(.22)','contrast(1.15) brightness(1.06) sepia(.34)'][i]}" src="${esc(photos.length > 1 ? photos[(i + 1) % photos.length] : assets.abaya)}" alt="${esc(pc[0])}"><span class="scene-tag">${esc(pc[0])}</span></div>`
@@ -1958,7 +1953,7 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="hero-copy"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg></div><div class="sec-eyebrow">${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
       <a class="cta" href="#go">${esc(spec.cta)}</a></div></header>
-    <div class="marquee"><div>${[b, L.fresh, ...spec.sections, esc(spec.story?.meaning || '')].filter(Boolean).join(' ✦ ') + ' ✦ '}${[esc(spec.headline), b, esc(spec.cta), ...spec.sections].join(' ✦ ') + ' ✦ '}</div></div>
+    <div class="marquee"><div>${marqueeSeq([b, L.fresh, ...spec.sections.map(esc), esc(spec.story?.meaning || ''), esc(spec.cta)])}</div></div>
     <section class="reveal"><div class="menu"><h1 style="font-size:44px;margin-bottom:12px">${esc(spec.sections[0])}</h1>
       <p class="menu-intro">${esc(spec.story?.story || spec.sub)}</p><div class="menu-grid">
       ${menu.map(([n, pr]) => `<div class="row"><span>${n}</span><b>${pr}</b></div>`).join('')}</div></div></section>
@@ -2105,7 +2100,7 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="hero-media">${heroImg ? `<img class="hero-bg" src="${esc(heroImg)}" alt="" aria-hidden="true"><img class="hero-img lumen-photo" src="${esc(heroImg)}" alt="${b}">` : ''}
       <div class="hero-shade"></div></div>
       <div class="scroll-hint">${T.scroll} ↓</div></header>
-    <div class="marquee"><div>${(b + ' ✦ ' + spec.sections.join(' ✦ ') + ' ✦ ').repeat(4)}</div></div>
+    <div class="marquee"><div>${marqueeSeq([b, ...spec.sections.map(esc), esc(spec.story?.meaning || ''), esc(spec.cta)])}</div></div>
     <section class="reveal"><div class="sec-eyebrow">01 · ${b}</div><h2 class="sec">${T.notesH}</h2><div class="notes">
       ${notes.map(([k, h, d], i) => `<div class="note">${ICONS[i % ICONS.length]}<small>${k}</small><h3>${h}</h3><p>${d}</p></div>`).join('')}
     </div></section>
@@ -2211,8 +2206,8 @@ function assistantReply(input = {}) {
       : `بايو لـ${who}: سطر1 ماذا تفعل ولمن. سطر2 ${story.meaning}. سطر3 فعل واحد: «للطلب DM». وحط حسابك/رابطك الحقيقي — لا أخترعهما أبدًا.`);
   }
   if (/سعر|اسعار|اشتراك|بكام|price|pricing|cost|plan/.test(n)) return reply(en
-    ? 'Plans: Starter $149/month (one brand), Studio $349/month (several brands), Empire $899/month (unlimited). Activate with a VIP key on WhatsApp using the subscribe buttons below.'
-    : 'الخطط: Starter بـ149 دولارًا شهريًا (براند واحد)، Studio بـ349 (عدة براندات)، Empire بـ899 (بلا حدود). التفعيل بمفتاح VIP على واتساب من أزرار الاشتراك تحت.');
+    ? 'Plans: Starter $149/month (one brand), Studio $349/month (several brands), Empire $899/month (highest brand capacity). Activate with an activation key on WhatsApp using the subscribe buttons below.'
+    : 'الخطط: Starter بـ149 دولارًا شهريًا (براند واحد)، Studio بـ349 (عدة براندات)، Empire بـ899 (أعلى سعة براندات). التفعيل بمفتاح التفعيل على واتساب من أزرار الاشتراك تحت.');
   if (/نشر|انشر|publish|host|domain|دومين|استضاف/.test(n)) return reply(publishGuide(lang).join(' '));
   if (/هويه|identity|logo|شعار|الوان|colors/.test(n) && !/ابن|اعمل|build|make/.test(n)) return reply(en
     ? 'Your identity is complete A to Z: logo (primary/light/mono), profile picture, banner, social post, story and business card — each downloadable, all from your brand name\u2019s story. I never invent your email or handle; you add your own.'
@@ -2308,21 +2303,21 @@ const I18N = {
     versionsH: 'إصداراتك — اضغط أي إصدار لترجع له',
     publishH: 'خذ موقعك وانشره', publishSub: 'اشتراكك يديك الهوية الكاملة، وملف الموقع بصورك جواه، وإعادة بناء بالكلام، وإصدارات ومشاريع محفوظة — وطريق النشر البسيط ده:',
     journeyH: 'من الاشتراك لبراند حي', journeySub: 'لا قالب، لا إعدادات معقدة، لا لوحة تعديل جانبية. إنت تتكلم، وLUMEN تبني — وتعيد البناء لحد ما تحس إنه إنت.',
-    j1h: 'اشترك', j1p: 'اختار خطة تحت وفعّل بمفتاح VIP على واتساب.',
+    j1h: 'اشترك', j1p: 'اختار خطة تحت وفعّل بمفتاح التفعيل على واتساب.',
     j2h: 'الاسم + جملة واحدة', j2p: 'اكتب اسم براندك وجملة بسيطة، وارفع صور منتجك إن وُجدت.',
     j3h: 'استلم براندك', j3p: 'هوية كاملة وموقع بهيكل وحركة ومحتوى صُنعا لك وحدك.',
     j4h: 'عدّل بالكلام', j4p: 'قل «أغمق وأفخم» وLUMEN تعيد البناء من الأول. وكل إصدار محفوظ.',
     j5h: 'نزّل وانشر', j5p: 'خذ ملف HTML واحدًا كاملًا، ارفعه على أي استضافة، اربط دومينك — وبقيت حي.',
     projectsH: 'مشاريعي (محفوظة على جهازك)',
     pricingH: 'اشتراك واحد… وبراند كامل',
-    pricingSub: 'ادفع باشتراك شهري، فعّل بمفتاح VIP، وابنِ هويات ومواقع بصورك، عدّل بالكلام، وخذ ملفك وانشره.',
+    pricingSub: 'ادفع باشتراك شهري، فعّل بمفتاح التفعيل، وابنِ هويات ومواقع بصورك، عدّل بالكلام، وخذ ملفك وانشره.',
     steps: ['بنفهم قصدك…', 'بنختار ألوانك وخطوطك…', 'بنرسم شعارك…', 'بنحط صورك وبنبني موقعك وحرّكته…', 'بنظبط اللمسات الأخيرة…'],
     identity: s => `هوية ${s.brand} · ${s.story?.meaning || ''} · خط العناوين ${s.fonts?.display || '—'}`,
     fullscreen: '⛶ ملء الشاشة — الموقع بس', exitFull: '✕ اخرج من ملء الشاشة',
-    hot: 'الأكثر اختيارًا', perMonth: '/شهر', subscribe: 'اشترك',
+    hot: 'خطة الاستوديو', perMonth: '/شهر', subscribe: 'اشترك',
     feat1: 'هوية كاملة لبراند واحد', feat2: 'موقع 3D/حركة بصور منتجك', feat3: 'إعادة بناء بالتعديلات وإصدارات محفوظة',
     feat4: 'هويات ومواقع لعدة براندات', feat5: 'مكتبة خطوط عربي/إنجليزي كاملة', feat6: 'مشاريع محفوظة وتنزيل ونشر',
-    feat7: 'براندات بلا حدود', feat8: 'اتجاهات إبداعية مخصصة', feat9: 'دعم مباشر VIP',
+    feat7: 'أعلى سعة براندات', feat8: 'اتجاهات إبداعية مخصصة', feat9: 'تواصل واتساب مباشر',
     footer: 'LUMEN — اكتب اسم براندك، جاوب بجملة، واستلم هوية وموقعًا لك وحدك.',
     appProfile: 'صورة البروفايل', appSocial: 'منشور سوشيال', appBiz: 'بطاقة أعمال',
     appTag: 'هوية صُنعت لك وحدك', version: n => `إصدار ${n}`,
@@ -2339,7 +2334,7 @@ const I18N = {
     fq2: 'هل هو قالب جاهز وعليه اسمي؟', fa2: 'لا. LUMEN تقرأ معنى اسمك وقصته وقطاعك وإجاباتك، ثم تبني الهوية والموقع حولها. المطعم ومشغل العبايات والساعة يخرج كلٌّ منها بقصة وشكل وحركة مختلفة — ولو لم يعجبك، تقول ما نغيّره فتعيد البناء من الأول.',
     fq3: 'كيف أعدّل موقعي وأنشره؟', fa3: 'عدّل بالكلام مع المساعد داخل هذه الصفحة أو من صندوق التعديل — وكل إصدار محفوظ. وللنشر، نزّل ملف HTML الواحد وارفعه على أي استضافة ثابتة باسم index.html، واربط دومينك وفعّل HTTPS. الطريق خطوة بخطوة يظهر داخل الأداة بعد البناء.',
     fq4: 'هل تخترع LUMEN أسعاري أو عملائي أو بياناتي؟', fa4: 'أبدًا. حيث تخص بياناتك الحقيقية — قائمتك ومنتجاتك وأسعارك وبريدك وحسابك — تترك LUMEN مكانًا واضحًا تضيفها فيه. لا نخترع شهادات ولا أعداد عملاء ولا ادعاءات لبراندك، ولا نعرض إثباتًا مخترعًا لـLUMEN نفسها.',
-    fq5: 'كيف يعمل الاشتراك؟', fa5: 'اختر Starter بـ149 دولارًا شهريًا (براند واحد) أو Studio بـ349 (عدة براندات) أو Empire بـ899 (بلا حدود) وفعّل بمفتاح VIP على واتساب. والمساعد داخل هذه الصفحة محلي — يعمل في متصفحك بلا نموذج خارجي — ويبني ويعدّل ويكتب الكابشن ويساعدك في التسعير والبيع.',
+    fq5: 'كيف يعمل الاشتراك؟', fa5: 'اختر Starter بـ149 دولارًا شهريًا (براند واحد) أو Studio بـ349 (عدة براندات) أو Empire بـ899 (بلا حدود) وفعّل بمفتاح التفعيل على واتساب. والمساعد داخل هذه الصفحة محلي — يعمل في متصفحك بلا نموذج خارجي — ويبني ويعدّل ويكتب الكابشن ويساعدك في التسعير والبيع.',
     aiSub: 'مساعد محلي — بلا إنترنت وبلا نموذج خارجي', aiPh: 'اسألني أي شيء…', aiSend: 'أرسل',
     fc1: 'الهوية', fc1s: 'شعار · ألوان · خطوط', fc2: 'الموقع', fc2s: '3D · حركة · قصة', fc3: 'لك وحدك', fc3s: 'لا قالب جاهز',
     kitH: 'هوية بصرية كاملة — من الألف للياء',
@@ -2360,21 +2355,21 @@ const I18N = {
     versionsH: 'Your versions — tap any version to bring it back',
     publishH: 'Take your website live', publishSub: 'Your subscription gives you the complete identity, the website file with your photos inside it, rebuilds by talking, saved versions and projects — and this simple path to publish:',
     journeyH: 'From subscription to a live brand', journeySub: 'No template, no complex settings, no side editor. You talk, LUMEN builds — and rebuilds until it feels like you.',
-    j1h: 'Subscribe', j1p: 'Choose a plan below and activate with your VIP key on WhatsApp.',
+    j1h: 'Subscribe', j1p: 'Choose a plan below and activate with your activation key on WhatsApp.',
     j2h: 'Name + one sentence', j2p: 'Write your brand name and one simple sentence. Drop your product photos if you have them.',
     j3h: 'Receive your brand', j3p: 'A complete identity and a website with structure, motion and content made only for you.',
     j4h: 'Edit by talking', j4p: 'Say “darker, more luxurious” and LUMEN rebuilds from scratch. Every version is saved.',
     j5h: 'Download & publish', j5p: 'Take one complete HTML file, upload it to any host, connect your domain — you are live.',
     projectsH: 'My projects (saved on this device)',
     pricingH: 'One subscription… a complete brand',
-    pricingSub: 'Pay monthly, activate with a VIP key, and build identities and websites with your photos, edit by talking, download and publish.',
+    pricingSub: 'Pay monthly, activate with an activation key, and build identities and websites with your photos, edit by talking, download and publish.',
     steps: ['Understanding what you mean…', 'Choosing your colors and fonts…', 'Drawing your logo…', 'Placing your photos, building your website and motion…', 'Final touches…'],
     identity: s => `${s.brand} identity · ${s.story?.meaning || ''} · display font ${s.fonts?.display || '—'}`,
     fullscreen: '⛶ Full screen — website only', exitFull: '✕ Exit full screen',
-    hot: 'Most chosen', perMonth: '/month', subscribe: 'Subscribe',
+    hot: 'Studio plan', perMonth: '/month', subscribe: 'Subscribe',
     feat1: 'Complete identity for one brand', feat2: '3D/motion website with your product photos', feat3: 'Rebuilds from feedback, saved versions',
     feat4: 'Identities and websites for several brands', feat5: 'Full Arabic/English font library', feat6: 'Saved projects, download & publish',
-    feat7: 'Unlimited brands', feat8: 'Custom creative directions', feat9: 'Direct VIP support',
+    feat7: 'Highest brand capacity', feat8: 'Custom creative directions', feat9: 'Direct WhatsApp contact',
     footer: 'LUMEN — write your brand name, answer in one sentence, receive an identity and website only for you.',
     appProfile: 'Profile picture', appSocial: 'Social post', appBiz: 'Business card',
     appTag: 'An identity made only for you', version: n => `Version ${n}`,
@@ -2391,7 +2386,7 @@ const I18N = {
     fq2: 'Is it a ready template with my name on it?', fa2: 'No. LUMEN reads the meaning and story of your name, your sector and your answers, then builds the identity and website around them. A restaurant, an abaya atelier and a watch each come out with a different story, shape and motion — and if you dislike the result, you say what to change and it rebuilds from scratch.',
     fq3: 'How do I edit and publish my website?', fa3: 'Edit by talking to the assistant inside this page or the feedback box — every version is saved. To publish, download the single HTML file, upload it to any static host as index.html, connect your domain and enable HTTPS. The step-by-step path is shown in the tool after you build.',
     fq4: 'Does LUMEN invent my prices, clients or contact details?', fa4: 'Never. Where your real data belongs — menu, products, prices, email, handle — LUMEN leaves a clear place for you to add it. We do not invent testimonials, client counts or claims for your brand, and we show no invented proof for LUMEN either.',
-    fq5: 'How does the subscription work?', fa5: 'Choose Starter ($149/month, one brand), Studio ($349/month, several brands) or Empire ($899/month, unlimited) and activate with a VIP key on WhatsApp. The assistant inside this page is local — it runs in your browser with no external model — and it can build, edit, write captions and help you price and sell.',
+    fq5: 'How does the subscription work?', fa5: 'Choose Starter ($149/month, one brand), Studio ($349/month, several brands) or Empire ($899/month, unlimited) and activate with an activation key on WhatsApp. The assistant inside this page is local — it runs in your browser with no external model — and it can build, edit, write captions and help you price and sell.',
     aiSub: 'Local assistant — no internet, no external model', aiPh: 'Ask me anything…', aiSend: 'Send',
     fc1: 'Identity', fc1s: 'LOGO · COLORS · TYPE', fc2: 'Website', fc2s: '3D · MOTION · STORY', fc3: 'Only for you', fc3s: 'NO READY TEMPLATE',
     kitH: 'Complete visual identity — A to Z',
@@ -2519,7 +2514,7 @@ function renderIdentityApps(spec) {
       <div class="app-biz" style="background:${p.surface};color:${p.ink};border:1px solid ${p.accent}55">
       <div class="row"><b>${spec.brand}</b><span style="width:44px;height:44px;display:block">${logo}</span></div>
       <span style="font-size:14px;line-height:1.7">${spec.story?.meaning || spec.headline}</span>
-      <span style="color:${p.muted};font-size:13px">${kit.email}<br>${kit.domain} · ${kit.handle}</span></div></div>`;
+      <span style="color:${p.muted};font-size:13px">${kit.email}<br>${kit.domain} · ${kit.handle}</span><span class="palette">${[p.accent,p.deep,p.ink,p.muted].map(c=>`<i style="background:${c}"></i>`).join('')}</span></div></div>`;
 }
 
 /* ---- complete identity kit: real canvases, downloadable PNG/SVG ---- */
@@ -2612,30 +2607,35 @@ async function drawIdentityAsset(spec, asset) {
     ctx.fillStyle = p.accent;
     fitText(ctx, spec.story?.meaning || kit.handle, 540, 946, 860, 42, sans, 600, 1, 'center');
   } else if (asset.id === 'card') {
-    const cg = ctx.createLinearGradient(0, 0, asset.w, asset.h);
-    cg.addColorStop(0, p.surface); cg.addColorStop(1, p.accent + '30');
-    ctx.fillStyle = cg; ctx.fillRect(0, 0, asset.w, asset.h);
-    ctx.fillStyle = p.accent; ctx.fillRect(0, 0, 18, asset.h);
-    const wm = await markImage(spec, p.accent, p.accent);
-    if (wm) { ctx.globalAlpha = .10; ctx.drawImage(wm, rtl ? -90 : asset.w - 330, asset.h - 330, 420, 420); ctx.globalAlpha = 1; }
-    const mark = await markImage(spec, readableOn(p.surface, p.ink), p.accent);
-    if (mark) ctx.drawImage(mark, rtl ? 64 : asset.w - 304, 56, 240, 240);
-    /* Text column stays inside safe margins and clear of the mark on
-       both sides (RTL/LTR): width is the card minus mark and padding. */
-    const x = rtl ? asset.w - 72 : 72;
+    /* Designed card: deep panel with the mark fully contained on one side,
+       filled text column on the other — no clipped watermark, no half void. */
+    ctx.fillStyle = p.surface; ctx.fillRect(0, 0, asset.w, asset.h);
+    const panelW = 360, panelX = rtl ? asset.w - panelW : 0;
+    const pg = ctx.createLinearGradient(panelX, 0, panelX + panelW, asset.h);
+    pg.addColorStop(0, p.deep); pg.addColorStop(1, p.bg);
+    ctx.fillStyle = pg; ctx.fillRect(panelX, 0, panelW, asset.h);
+    ctx.fillStyle = p.accent; ctx.fillRect(rtl ? panelX : panelW - 10, 0, 10, asset.h);
+    const mark = await markImage(spec, readableOn(p.deep, p.ink), p.accent);
+    if (mark) ctx.drawImage(mark, panelX + 70, 92, 220, 220);
+    [p.accent, p.ink, p.muted, p.bg].forEach((c, i) => {
+      ctx.fillStyle = c; ctx.beginPath();
+      ctx.arc(panelX + 126 + i * 38, 392, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.stroke(); });
+    fitText(ctx, spec.story?.meaning || '', panelX + panelW / 2, 486, panelW - 72, 30, sans, 600, 2, 'center');
+    const x = rtl ? asset.w - panelW - 64 : panelW + 64;
     const align = rtl ? 'right' : 'left';
-    const colW = asset.w - 240 - 72 * 2 - 32;
+    const colW = asset.w - panelW - 128;
     ctx.fillStyle = readableOn(p.surface, p.ink);
-    fitText(ctx, spec.brand, x, 156, colW, 72, serif, 700, 1, align);
+    fitText(ctx, spec.brand, x, 150, colW, 76, serif, 700, 1, align);
     ctx.fillStyle = p.muted;
-    fitText(ctx, spec.headline, x, 244, colW, 36, sans, 400, 2, align);
-    ctx.fillStyle = p.accent;
-    fitText(ctx, spec.story?.meaning || '', x, 332, colW, 32, sans, 600, 2, align);
+    fitText(ctx, spec.headline, x, 238, colW, 36, sans, 400, 2, align);
+    ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 262, 96, 6);
     ctx.fillStyle = readableOn(p.surface, p.ink);
-    fitText(ctx, kit.email, x, 438, colW, 38, sans, 600, 1, align);
+    fitText(ctx, kit.email, x, 356, colW, 38, sans, 600, 1, align);
     ctx.fillStyle = p.muted;
-    fitText(ctx, `${kit.domain} · ${kit.handle}`, x, 500, colW, 36, sans, 400, 1, align);
-    ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 26, asset.w, 26);
+    fitText(ctx, kit.domain, x, 420, colW, 36, sans, 400, 1, align);
+    fitText(ctx, kit.handle, x, 482, colW, 36, sans, 400, 1, align);
+    ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 18, asset.w, 18);
   } else if (asset.id === 'banner' && img) {
     /* Full-bleed banner scene: the bottle is the hero, standing at full
        banner height on the inline-end side over its own blurred backdrop;
@@ -2699,10 +2699,6 @@ async function drawIdentityAsset(spec, asset) {
       const bigMark = await markImage(spec, readableOn(p.deep, p.ink), p.accent);
       if (bigMark) { const ms2 = Math.min(asset.w, asset.h) * .72;
         ctx.drawImage(bigMark, ax - ms2 / 2, ay - ms2 * .62, ms2, ms2); }
-      ctx.strokeStyle = p.accent; ctx.lineWidth = 5; ctx.setLineDash([2, 16]); ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(asset.w * .06, asset.h * .78);
-      ctx.bezierCurveTo(asset.w * .34, asset.h * .62, asset.w * .62, asset.h * .92, asset.w * .94, asset.h * .74);
-      ctx.stroke(); ctx.setLineDash([]);
     }
     if (img) {
       ctx.save();
@@ -2718,7 +2714,7 @@ async function drawIdentityAsset(spec, asset) {
          crop) stays complete, cap to base, with no black void above it.
          Width is capped so a user photo is never butchered. */
       /* Each asset gets its own scene: different crop window + grade. */
-      const crop = { social: [0.08, 0.02, 0.84, 0.72], story: [0.18, 0.22, 0.64, 0.76],
+      const crop = { social: [0.08, 0.02, 0.84, 0.72], story: [0.18, 0, 0.64, 0.86],
         banner: [0, 0.3, 1, 0.7] }[asset.id];
       let csx = sx, csy = sy, csw = sw, csh = sh;
       if (crop && !focus) { csx = sx + sw * crop[0]; csy = sy + sh * crop[1]; csw = sw * crop[2]; csh = sh * crop[3]; }
@@ -2751,9 +2747,9 @@ async function drawIdentityAsset(spec, asset) {
     fitText(ctx, spec.brand.toUpperCase(), x, asset.h - pad - 30 - asset.w * 0.075 - headH - asset.w * 0.035,
       maxW, Math.round(asset.w * 0.034), sans, 600, 1, align);
     const mark = await markImage(spec, '#ffffff', p.accent);
-    const ms = Math.round(asset.w * (asset.id === 'story' ? 0.34 : 0.30));
+    const ms = Math.round(asset.w * (asset.id === 'story' ? 0.24 : 0.30));
     if (mark) ctx.drawImage(mark, asset.id === 'story' ? (asset.w - ms) / 2 : (rtl ? asset.w - pad - ms : pad),
-      asset.id === 'story' ? Math.round(asset.h * 0.10) : pad, ms, ms);
+      asset.id === 'story' ? pad : pad, ms, ms);
   }
   return canvas;
 }
