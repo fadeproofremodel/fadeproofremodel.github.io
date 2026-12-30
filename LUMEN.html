@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night11">
+<meta name="lumen-build" content="2026-12-30-lumen-night13">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>/* Language before first paint: the visitor's saved choice wins;
    otherwise an Arabic browser opens in Arabic RTL, anything else English. */
@@ -16,20 +16,20 @@ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl
   --font:'IBM Plex Sans Arabic','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{padding-bottom:104px;background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden}
-header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:18px 6vw;position:relative;z-index:5}
+header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:10px 6vw;position:relative;z-index:5}
 .topnav{display:flex;gap:6px;flex-wrap:wrap;justify-self:center}
 html[dir=rtl] .topnav{display:flex;visibility:visible}
-.topnav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.topnav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14.5px;padding:8px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
 .topnav a:hover{color:var(--accent);background:rgba(185,138,62,.10)}
 @media(max-width:760px){header{grid-template-columns:1fr auto}.topnav{grid-column:1/-1;order:3;width:100%;justify-content:center}}
-.logo{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:600;letter-spacing:.34em;font-size:22px;line-height:1.05;direction:ltr;text-align:start}.logo svg{width:44px;height:44px;flex:none}.logo sup{color:var(--accent);font-size:10px}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:600;letter-spacing:.34em;font-size:22px;line-height:1.05;direction:ltr;text-align:start}.logo svg{width:40px;height:40px;flex:none}.logo sup{color:var(--accent);font-size:10px}
 .logo small{display:block;letter-spacing:0;font-weight:400;color:var(--muted);font-size:11px;line-height:1.6;margin-top:6px;unicode-bidi:plaintext}
 html[dir=rtl] .logo{text-align:right}
 .langbtn{background:var(--panel);border:1.5px solid var(--accent);color:var(--text);border-radius:999px;
-  padding:12px 30px;cursor:pointer;font-family:var(--font);min-height:52px;min-width:148px;
-  font-size:18px;font-weight:800;box-shadow:0 10px 28px rgba(122,95,45,.16)}
+  padding:10px 26px;cursor:pointer;font-family:var(--font);min-height:48px;min-width:136px;
+  font-size:17px;font-weight:800;box-shadow:0 10px 28px rgba(122,95,45,.16)}
 .langbtn:hover{background:rgba(185,138,62,.12)}
-.hero{position:relative;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:4vw;max-width:1480px;margin-inline:auto;align-items:center;
+.hero{position:relative;min-height:0;display:grid;grid-template-columns:1.08fr .92fr;gap:3vw;max-width:1480px;margin-inline:auto;align-items:center;
   padding:clamp(10px,2vh,22px) 6vw 58px;text-align:start;overflow:hidden;
   background:radial-gradient(58% 80% at 84% 42%,rgba(185,138,62,.22),transparent 68%),
              radial-gradient(42% 60% at 6% 88%,rgba(185,138,62,.12),transparent 65%),
@@ -72,24 +72,24 @@ html[dir=rtl] h1{font-size:clamp(38px,4.6vw,68px);line-height:1.38;text-wrap:bal
 @keyframes heroMarq{to{transform:translateX(-50%)}}
 @media(max-width:980px){.orb{opacity:.45}.hero-word{display:none}}
 @media(prefers-reduced-motion:reduce){.orb,.ring3d,.hero-marquee div{animation:none!important}}
-.eyebrow{color:var(--accent);letter-spacing:.3em;font-size:12px;margin-bottom:18px}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,4.9vw,74px);line-height:1.16;text-wrap:balance;letter-spacing:.01em}
+.eyebrow{color:var(--accent);letter-spacing:.3em;font-size:12px;margin-bottom:14px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,3.9vw,60px);line-height:1.15;text-wrap:balance;letter-spacing:.01em}
 h1 em{color:var(--accent);font-style:normal}
-.lead{color:#5d5340;font-size:clamp(15.5px,1.5vw,18px);line-height:1.85;margin:18px auto 0;max-width:52ch}
+.lead{color:#5d5340;font-size:clamp(15.5px,1.15vw,16.5px);line-height:1.8;margin:14px auto 0;max-width:62ch}
 .builder{position:relative;z-index:1;width:100%;max-width:640px;margin:0;justify-self:end;
   background:rgba(255,253,248,.97);border:1px solid rgba(185,138,62,.35);backdrop-filter:blur(14px);
-  border-radius:26px;padding:18px 22px;text-align:start;box-shadow:0 44px 110px rgba(122,95,45,.20)}
+  border-radius:26px;padding:18px 20px;text-align:start;box-shadow:0 44px 110px rgba(122,95,45,.20)}
 @media(max-width:980px){.builder{justify-self:center;margin-top:36px}}
-.builder label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+.builder label{display:block;font-size:13px;color:var(--muted);margin:0 0 5px}
 .builder input[type=text]{width:100%;background:#f7f1e3;border:1px solid var(--line);color:var(--text);
-  border-radius:14px;padding:11px 14px;font-family:var(--font);font-size:16px;margin-bottom:9px}
+  border-radius:14px;padding:11px 14px;font-family:var(--font);font-size:16px;margin-bottom:8px}
 .builder input:focus{outline:none;border-color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .chip{background:#f7f1e3;border:1px solid var(--line);color:var(--text);border-radius:999px;
   padding:10px 18px;cursor:pointer;font-family:var(--font);font-size:14px;min-height:44px}
 .chip.on{background:var(--accent);color:#fffaf0;border-color:var(--accent);font-weight:700}
-.build-btn{width:100%;background:var(--accent);color:#fffaf0;border:none;border-radius:16px;padding:15px;
-  font-size:18px;font-weight:800;cursor:pointer;font-family:var(--font);min-height:56px}
+.build-btn{width:100%;background:var(--accent);color:#fffaf0;border:none;border-radius:16px;padding:14px;
+  font-size:17.5px;font-weight:800;cursor:pointer;font-family:var(--font);min-height:54px}
 .build-btn:hover{filter:brightness(1.08)}
 .building{display:none;max-width:760px;margin:44px auto 0;background:var(--panel);border:1px solid var(--line);
   border-radius:26px;padding:38px;text-align:center}
@@ -207,9 +207,9 @@ iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}
 .faq details[open] summary::after{content:'–'}
 .faq details p{color:var(--muted);line-height:1.9;margin-top:12px}
 footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text-align:center;font-size:13.5px;line-height:2}
-.upload{border:1.5px dashed var(--line);border-radius:16px;padding:10px 14px;text-align:center;cursor:pointer;margin-bottom:10px;transition:border-color .2s}
+.upload{border:1.5px dashed var(--line);border-radius:16px;padding:12px 14px;text-align:center;cursor:pointer;margin-bottom:9px;transition:border-color .2s}
 .upload:hover,.upload.drag{border-color:var(--accent)}
-.upload b{display:block;font-size:16px;margin-bottom:6px}.upload span{color:var(--muted);font-size:13.5px;line-height:1.7}
+.upload b{display:block;font-size:15px;margin-bottom:4px}.upload span{color:var(--muted);font-size:13px;line-height:1.6}
 .thumbs{display:flex;gap:10px;flex-wrap:wrap;margin:-8px 0 22px}
 .thumb{position:relative;width:76px;height:76px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -240,15 +240,51 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 .projects{display:none}.projects.show{display:block}
 @media(max-width:640px){.feedback .row{flex-direction:column}iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}}
 
-.specimen{margin-top:22px;max-width:680px;background:rgba(255,253,248,.72);border:1px solid rgba(185,138,62,.40);border-radius:24px;padding:18px 18px 14px;box-shadow:0 24px 60px rgba(122,95,45,.14)}
-.specimen small{color:var(--text);font-size:13.5px;font-weight:800;letter-spacing:.04em}
-.specimen-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
-.specimen figure{min-width:0}.specimen svg{width:100%;aspect-ratio:1;display:block;border-radius:18px;box-shadow:0 18px 44px rgba(60,44,16,.26);transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.specimen figure:hover svg{transform:translateY(-6px) rotate(-1deg)}
-.specimen figcaption{text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;margin-top:8px}
-@media(max-width:560px){.specimen{padding:14px 12px 10px}.specimen-row{gap:8px}.specimen figcaption{font-size:11px}}
-.proof-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.proof-row span{border:1px solid rgba(185,138,62,.45);background:rgba(255,253,248,.72);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;color:var(--text)}
+/* night13 specimen: a full-width showcase strip under copy+builder —
+   five large designed mark cards filling the panel edge to edge,
+   staggered with a gentle float, caption on a gradient inside the card.
+   No small icons lost in a void. */
+.specimen{position:relative;z-index:1;grid-column:1/-1;margin-top:16px;padding:18px 20px 20px;border-radius:28px;
+  background:radial-gradient(60% 130% at 85% 0%,rgba(216,168,78,.30),transparent 60%),
+             radial-gradient(50% 120% at 8% 100%,rgba(185,138,62,.22),transparent 60%),
+             linear-gradient(160deg,#fffaf0,#f6ecd7 72%);
+  border:1px solid rgba(185,138,62,.45);box-shadow:0 34px 84px rgba(122,95,45,.20)}
+.specimen small{display:flex;align-items:center;gap:16px;color:var(--text);font-size:14px;font-weight:800;letter-spacing:.03em}
+.specimen small::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(185,138,62,.65),transparent)}
+html[dir=rtl] .specimen small::after{background:linear-gradient(270deg,rgba(185,138,62,.65),transparent)}
+.specimen-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:14px;padding-bottom:10px}
+.specimen figure{position:relative;min-width:0;aspect-ratio:1;border-radius:22px;overflow:hidden;
+  border:1px solid rgba(185,138,62,.38);box-shadow:0 24px 52px rgba(60,44,16,.30);
+  animation:specFloat 6.5s ease-in-out infinite alternate}
+.specimen figure:nth-child(2){animation-name:specFloatB;animation-delay:-1.3s}
+.specimen figure:nth-child(3){animation-delay:-2.6s}
+.specimen figure:nth-child(4){animation-name:specFloatB;animation-delay:-3.9s}
+.specimen figure:nth-child(5){animation-delay:-5.2s}
+@keyframes specFloat{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+@keyframes specFloatB{from{transform:translateY(10px)}to{transform:translateY(4px)}}
+.specimen figure:hover{animation-play-state:paused;box-shadow:0 34px 68px rgba(60,44,16,.38)}
+.specimen svg{width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.specimen figure:hover svg{transform:scale(1.05)}
+.specimen figure::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,246,220,.26) 48%,transparent 62%);
+  transform:translateX(-120%);transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.specimen figure:hover::after{transform:translateX(120%)}
+.specimen figcaption{position:absolute;inset-inline:0;bottom:0;z-index:1;padding:30px 14px 12px;
+  background:linear-gradient(180deg,transparent,rgba(20,14,6,.80));color:#fff6e3;
+  font-size:13.5px;font-weight:800;text-align:start}
+.specimen figcaption::before{content:'✦ ';color:#e8c87e}
+@media(prefers-reduced-motion:reduce){.specimen figure{animation:none}
+  .specimen figure:nth-child(even){transform:translateY(10px)}
+  .specimen figure::after{transition:none}.specimen svg{transition:none}}
+/* night13 fold fit: hero top/bottom trimmed so the build button (and on
+   desktop the whole specimen strip) sit above the fold; empty thumbs
+   take no space; Arabic h1 slightly tighter than the old clamp. */
+.hero{padding:6px 6vw 60px}
+html[dir=rtl] h1{font-size:clamp(36px,3.6vw,60px);line-height:1.34}
+.thumbs:empty{display:none}
+.building{grid-column:2;grid-row:1;align-self:center;margin:0;width:100%}
+.proof-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.proof-row span{border:1px solid rgba(185,138,62,.45);background:rgba(255,253,248,.72);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--text)}
 .smart-q{margin:2px 0 10px;display:grid;gap:6px}
 .smart-toggle{width:100%;background:transparent;border:1px dashed rgba(185,138,62,.55);color:var(--muted);
   border-radius:12px;padding:9px 12px;cursor:pointer;font-family:var(--font);font-size:13.5px;min-height:40px;text-align:start}
@@ -285,6 +321,49 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 .ai-form input{flex:1;background:#f7f1e3;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:var(--font);font-size:15px;min-width:0}
 .ai-form button{background:var(--accent);color:#fffaf0;border:none;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;font-family:var(--font)}
 @media(prefers-reduced-motion:reduce){.ai-fab{animation:none}.hero-scene{transition:none}}
+
+/* night13 responsive: one column — copy, then the builder with its build
+   button above the fold, then the specimen showcase, then proof chips.
+   display:contents lets the copy children reorder around the form. */
+@media(max-width:980px){
+  .hero{display:flex;flex-direction:column;align-items:stretch;text-align:start;padding:12px 5vw 64px;gap:0}
+  .hero-copy{display:contents}
+  .hero-copy>*{position:relative;z-index:1}
+  .eyebrow{order:1}.hero h1{order:2}.hero .lead{order:3;margin-inline:0}
+  .builder{order:4;margin:18px auto 0;width:100%}
+  .specimen{order:5}.proof-row{order:6}.building{order:4;margin:18px auto 0;width:100%}
+}
+@media(max-width:640px){
+  header{padding:8px 16px;gap:6px 12px}
+  .logo{font-size:19px;gap:9px}.logo svg{width:38px;height:38px}.logo small{font-size:10px}
+  .langbtn{min-height:46px;min-width:116px;padding:9px 18px;font-size:16px}
+  .topnav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{padding:7px 12px;min-height:36px;font-size:13.5px;white-space:nowrap}
+  .hero{padding:10px 18px 64px}
+  .eyebrow{display:none}
+  .hero h1{font-size:34px;line-height:1.18}
+  html[dir=rtl] .hero h1{font-size:33px;line-height:1.4}
+  .hero .lead{font-size:14.5px;line-height:1.65;margin-top:10px}
+  .builder{margin-top:14px;padding:14px 16px;border-radius:22px}
+  .builder label{font-size:12px;margin-bottom:3px}
+  .builder input[type=text]{padding:10px 12px;margin-bottom:7px;border-radius:12px}
+  .upload{padding:10px 12px;margin-bottom:8px;border-radius:14px}
+  .upload b{font-size:14.5px;margin-bottom:3px}
+  .upload span{font-size:12.5px;line-height:1.5}
+  .smart-q{margin-bottom:8px}
+  .smart-toggle{min-height:36px;padding:7px 11px;font-size:13px}
+  .build-btn{min-height:52px;padding:12px;font-size:16.5px}
+  .specimen{margin-top:18px;padding:14px 14px 16px;border-radius:24px}
+  .specimen small{font-size:13px;gap:12px}
+  .specimen-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px;padding-bottom:6px}
+  .specimen figure{grid-column:span 2;border-radius:18px}
+  .specimen figure:nth-child(4),.specimen figure:nth-child(5){grid-column:span 3}
+  .specimen figcaption{font-size:12px;padding:22px 10px 9px}
+  .proof-row{margin-top:16px}
+  .ai-fab{width:50px;height:50px;font-size:13px;
+    bottom:calc(14px + env(safe-area-inset-bottom,0px));inset-inline-end:14px}
+}
 </style>
 </head>
 <body>
@@ -306,14 +385,7 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
     <h1 data-i18n-html="h1">Write your brand name,<br>get an <em>identity and website</em> only for&nbsp;you</h1>
     <p class="lead" data-i18n="lead">One simple sentence is enough. LUMEN understands what you mean and builds a complete identity and a website with structure, motion and content made for you — no ready template, no complex settings. Dislike it? Tell us what to change and we rebuild from scratch.</p>
     <div class="proof-row" aria-hidden="true"><span data-i18n="proof1">Complete identity A–Z</span><span data-i18n="proof2">Website with designed motion</span><span data-i18n="proof3">Edit by talking</span><span data-i18n="proof4">Your photos, premium grade</span></div>
-    <div class="specimen" aria-label="identity specimen"><small data-i18n="proofSpecimen">Marks drawn from the meaning of the name itself, not a sector template</small>
-      <div class="specimen-row">
-        <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="#26301f"/><path d="M100 184 V118 M100 132 C82 118 68 104 62 84 M100 124 C118 110 132 96 138 76" fill="none" stroke="#f3ead9" stroke-width="10" stroke-linecap="round"/><g fill="#8fae5a"><circle cx="62" cy="72" r="30"/><circle cx="100" cy="50" r="36"/><circle cx="140" cy="72" r="30"/><circle cx="80" cy="88" r="26"/><circle cx="122" cy="88" r="26"/></g><g fill="#f3ead9"><circle cx="74" cy="62" r="6"/><circle cx="108" cy="42" r="6"/><circle cx="136" cy="76" r="6"/></g><path d="M54 184 C72 192 128 192 146 184" fill="none" stroke="#d8a84e" stroke-width="7" stroke-linecap="round"/></svg><figcaption data-i18n="specSidra">Sidra: lote tree</figcaption></figure>
-        <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="#2b2118"/><circle cx="100" cy="100" r="34" fill="#d8a84e"/><path d="M100 66 a34 34 0 0 1 0 68Z" fill="#fff4dc"/><g stroke="#fff4dc" stroke-width="9" stroke-linecap="round"><path d="M100 18 V42 M100 158 V182 M18 100 H42 M158 100 H182 M42 42 L59 59 M141 141 L158 158 M158 42 L141 59 M59 141 L42 158"/></g><circle cx="100" cy="100" r="52" fill="none" stroke="#d8a84e" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/></svg><figcaption data-i18n="specNoor">Noor: light</figcaption></figure>
-        <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="#33231f"/><path d="M66 34 H134 M66 166 H134" stroke="#f3ead9" stroke-width="13" stroke-linecap="round"/><path d="M78 34 V166 M122 34 V166" stroke="#f3ead9" stroke-width="9"/><path d="M78 62 C96 48 104 76 122 62 M78 92 C96 78 104 106 122 92 M78 122 C96 108 104 136 122 122" fill="none" stroke="#d8a84e" stroke-width="8" stroke-linecap="round"/><path d="M122 148 C152 164 166 138 158 104" fill="none" stroke="#d8a84e" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 13"/><ellipse cx="158" cy="88" rx="10" ry="20" fill="none" stroke="#f3ead9" stroke-width="7" transform="rotate(18 158 88)"/></svg><figcaption data-i18n="specKhait">Khait: spool and needle</figcaption></figure>
-        <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="#26301f"/><path d="M42 184 V86 a58 58 0 0 1 116 0 V184" fill="none" stroke="#f7efe3" stroke-width="12"/><path d="M100 52 V184 L142 168 V86 a42 42 0 0 0 -42 -34Z" fill="#d8a84e"/><path d="M100 52 a42 42 0 0 0 -42 34 V184 H100Z" fill="#f7efe3" opacity=".22"/><circle cx="128" cy="122" r="7" fill="#26301f"/><path d="M24 188 H176" stroke="#d8a84e" stroke-width="9" stroke-linecap="round"/></svg><figcaption data-i18n="specDar">Dar: open door</figcaption></figure>
-        <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="#1d2436"/><path d="M132 20 a82 82 0 1 0 48 124 a64 64 0 0 1 -48 -124Z" fill="#d8c58a"/><path d="M150 38 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5Z" fill="#fff4dc"/><circle cx="62" cy="150" r="6" fill="#fff4dc"/></svg><figcaption data-i18n="specQamar">Qamar: crescent</figcaption></figure>
-      </div></div></div>
+    </div>
     <form class="builder" id="builderForm">
       <label for="brand" data-i18n="brandLabel">Brand name</label>
       <input type="text" id="brand" data-i18n-ph="brandPh" placeholder="Your brand name" autocomplete="off">
@@ -329,7 +401,14 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
       <div class="smart-q" id="smartQ" aria-label="smart questions"></div>
       <button class="build-btn" type="submit" data-i18n="build">Build my identity and website</button>
     </form>
-    <div class="building" id="building">
+    <div class="specimen" aria-label="identity specimen"><small data-i18n="proofSpecimen">Marks drawn from the meaning of the name itself, not a sector template</small>
+      <div class="specimen-row">
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#26301f"/><path d="M100 184 V118 M100 132 C82 118 68 104 62 84 M100 124 C118 110 132 96 138 76" fill="none" stroke="#f3ead9" stroke-width="10" stroke-linecap="round"/><g fill="#8fae5a"><circle cx="62" cy="72" r="30"/><circle cx="100" cy="50" r="36"/><circle cx="140" cy="72" r="30"/><circle cx="80" cy="88" r="26"/><circle cx="122" cy="88" r="26"/></g><g fill="#f3ead9"><circle cx="74" cy="62" r="6"/><circle cx="108" cy="42" r="6"/><circle cx="136" cy="76" r="6"/></g><path d="M54 184 C72 192 128 192 146 184" fill="none" stroke="#d8a84e" stroke-width="7" stroke-linecap="round"/></svg><figcaption data-i18n="specSidra">Sidra: lote tree</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#2b2118"/><circle cx="100" cy="100" r="34" fill="#d8a84e"/><path d="M100 66 a34 34 0 0 1 0 68Z" fill="#fff4dc"/><g stroke="#fff4dc" stroke-width="9" stroke-linecap="round"><path d="M100 18 V42 M100 158 V182 M18 100 H42 M158 100 H182 M42 42 L59 59 M141 141 L158 158 M158 42 L141 59 M59 141 L42 158"/></g><circle cx="100" cy="100" r="52" fill="none" stroke="#d8a84e" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/></svg><figcaption data-i18n="specNoor">Noor: light</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#33231f"/><path d="M66 34 H134 M66 166 H134" stroke="#f3ead9" stroke-width="13" stroke-linecap="round"/><path d="M78 34 V166 M122 34 V166" stroke="#f3ead9" stroke-width="9"/><path d="M78 62 C96 48 104 76 122 62 M78 92 C96 78 104 106 122 92 M78 122 C96 108 104 136 122 122" fill="none" stroke="#d8a84e" stroke-width="8" stroke-linecap="round"/><path d="M122 148 C152 164 166 138 158 104" fill="none" stroke="#d8a84e" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 13"/><ellipse cx="158" cy="88" rx="10" ry="20" fill="none" stroke="#f3ead9" stroke-width="7" transform="rotate(18 158 88)"/></svg><figcaption data-i18n="specKhait">Khait: spool and needle</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#26301f"/><path d="M42 184 V86 a58 58 0 0 1 116 0 V184" fill="none" stroke="#f7efe3" stroke-width="12"/><path d="M100 52 V184 L142 168 V86 a42 42 0 0 0 -42 -34Z" fill="#d8a84e"/><path d="M100 52 a42 42 0 0 0 -42 34 V184 H100Z" fill="#f7efe3" opacity=".22"/><circle cx="128" cy="122" r="7" fill="#26301f"/><path d="M24 188 H176" stroke="#d8a84e" stroke-width="9" stroke-linecap="round"/></svg><figcaption data-i18n="specDar">Dar: open door</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#1d2436"/><path d="M132 20 a82 82 0 1 0 48 124 a64 64 0 0 1 -48 -124Z" fill="#d8c58a"/><path d="M150 38 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5Z" fill="#fff4dc"/><circle cx="62" cy="150" r="6" fill="#fff4dc"/></svg><figcaption data-i18n="specQamar">Qamar: crescent</figcaption></figure>
+      </div></div>    <div class="building" id="building">
       <div class="ring"></div>
       <p id="buildingStep">Understanding what you mean…</p>
       <small data-i18n="buildingSub">LUMEN builds your identity and website from zero, made only for you.</small>
@@ -468,7 +547,7 @@ const SECTORS = [
   { id: 'restaurant', archetype: 'warm-editorial', words: ['مطعم', 'اكل', 'مطبخ', 'restaurant', 'food', 'شيف', 'وجبات', 'برجر', 'بيتزا', 'مشويات', 'ماكولات'] },
   { id: 'coffee', archetype: 'warm-editorial', words: ['قهوه', 'كافيه', 'coffee', 'cafe', 'بن', 'محمصه', 'مقهي'] },
   { id: 'sweets', archetype: 'bold-poster', words: ['حلويات', 'كيك', 'تورته', 'شوكولاته', 'مخبز', 'مخبوزات', 'معجنات', 'bakery', 'sweets', 'cake', 'dessert', 'chocolate'] },
-  { id: 'saas', archetype: 'tech-grid', words: ['برنامج', 'برامج', 'تطبيق', 'منصه', 'منصات', 'saas', 'software', 'داشبورد', 'dashboard', 'اداه', 'ذكاء اصطناعي', 'نظام اداره'] },
+  { id: 'saas', archetype: 'tech-grid', words: ['برنامج', 'برامج', 'تطبيق', 'منصه', 'منصات', 'saas', 'software', 'داشبورد', 'dashboard', 'اداه', 'ذكاء اصطناعي', 'نظام اداره', 'fintech', 'payments', 'مدفوعات', 'محفظه الكترونيه', 'بوابه دفع'] },
   { id: 'pets', archetype: 'calm-trust', words: ['حيوانات', 'قطط', 'كلاب', 'pets', 'بيطري'] },
   { id: 'clinic', archetype: 'calm-trust', words: ['عياده', 'عيادات', 'طبيب', 'اسنان', 'clinic', 'dental', 'صحه', 'علاج', 'مستشفي', 'صيدليه'] },
   { id: 'perfume', archetype: 'perfume-atelier', words: ['عطر', 'عطور', 'perfume', 'fragrance', 'parfum', 'عود', 'oud', 'مسك', 'musk', 'بخور', 'scent', 'عنبر', 'amber'] },
@@ -476,9 +555,12 @@ const SECTORS = [
   { id: 'cars', archetype: 'bold-poster', words: ['سيارات', 'سياره', 'عربيات', 'معرض سيارات', 'cars', 'automotive', 'تأجير سيارات'] },
   { id: 'education', archetype: 'calm-trust', words: ['تعليم', 'مدرسه', 'اكاديميه', 'كورسات', 'دورات', 'تدريب', 'education', 'academy', 'courses', 'حضانه'] },
   { id: 'jewelry', archetype: 'calm-trust', words: ['مجوهرات', 'دهب', 'ذهب', 'الماس', 'jewelry', 'gold shop', 'خواتم'] },
-  { id: 'beauty', archetype: 'calm-trust', words: ['تجميل', 'كوافير', 'صالون', 'مكياج', 'عنايه بالبشره', 'beauty', 'salon', 'skincare', 'سبا', 'spa'] },
+  { id: 'beauty', archetype: 'calm-trust', words: ['تجميل', 'كوافير', 'صالون', 'مكياج', 'عنايه بالبشره', 'beauty', 'salon', 'skincare', 'سبا', 'spa', 'حلاقه', 'حلاق', 'barber', 'grooming'] },
   { id: 'electronics', archetype: 'bold-poster', words: ['الكترونيات', 'موبايلات', 'هواتف', 'لابتوب', 'electronics', 'phones', 'gadgets'] },
-  { id: 'travel', archetype: 'calm-trust', words: ['سفر', 'سياحه', 'فندق', 'فنادق', 'رحلات', 'travel', 'hotel', 'tourism'] },
+  { id: 'hospitality', archetype: 'warm-editorial', words: ['فندق', 'فنادق', 'منتجع', 'اقامه', 'شاليه', 'hotel', 'resort', 'hospitality', 'suites'] },
+  { id: 'energy', archetype: 'tech-grid', words: ['طاقه شمسيه', 'الواح شمسيه', 'solar', 'بطاريات تخزين', 'شحن سيارات كهربائيه', 'ev charging'] },
+  { id: 'grocery', archetype: 'warm-editorial', words: ['بقاله', 'سوبر ماركت', 'سوبرماركت', 'grocery', 'خضار وفاكهه', 'منتجات عضويه'] },
+  { id: 'travel', archetype: 'calm-trust', words: ['سفر', 'سياحه', 'رحلات', 'travel', 'tourism', 'غوص', 'diving'] },
   { id: 'flowers', archetype: 'calm-trust', words: ['ورد', 'زهور', 'بوكيه', 'flowers', 'florist'] },
   { id: 'law', archetype: 'calm-trust', words: ['محاماه', 'محامي', 'قانون', 'law firm', 'استشارات قانونيه'] },
   { id: 'construction', archetype: 'bold-poster', words: ['مقاولات', 'انشاءات', 'تشطيبات', 'construction', 'بناء'] },
@@ -519,7 +601,7 @@ const SMART_QUESTIONS = {
 };
 function normalizeAnswers(answers = {}) {
   const ok = { feeling:['luxury','warm','bold','calm','tech','playful'],
-    audience:['women','families','youth','businesses','general'],
+    audience:['women','men','families','youth','businesses','general'],
     goal:['sales','booking','prestige','subscription'],
     level:['premium','accessible','signature'] };
   const out = {};
@@ -544,13 +626,15 @@ function inferIntent({ brand = '', sentence = '', taps = [], feedback = '', roun
       education: 'calm', jewelry: 'luxury', beauty: 'calm', electronics: 'tech', travel: 'warm',
       flowers: 'warm', law: 'calm', construction: 'bold', kids: 'playful', pets: 'warm',
       photography: 'bold', cleaning: 'calm', realestate: 'calm', fitness: 'bold', store: 'bold',
+      hospitality: 'warm', energy: 'tech', grocery: 'warm',
       brand: 'calm' }[sector.id] || 'calm';
     feeling = FEELINGS.find(f => f.id === feeling);
   }
   /* Unknown sector: a designed generic brand editorial — never the watch,
      perfume bottle, restaurant menu or SaaS dashboard by default. */
   const archetype = sector.archetype || 'brand-editorial';
-  const audience = /نساء|نسائي|للمراه|للمرأة|بنات|سيدات|women|ladies|for her/.test(text) ? 'women'
+  const audience = /رجالي|للرجال|رجال فقط|\bmen\b|for him|gentlemen/.test(text) ? 'men'
+    : /نساء|نسائي|للمراه|للمرأة|بنات|سيدات|women|ladies|for her/.test(text) ? 'women'
     : /شركات|business|b2b|فرق/.test(text) ? 'businesses'
     : /شباب|gen z|طلاب/.test(text) ? 'youth'
     : /عائل|اسر/.test(text) ? 'families' : 'general';
@@ -582,17 +666,24 @@ const PALETTES = {
     { bg: '#0c100e', surface: '#151b17', ink: '#f2ead9', muted: '#a9b3a4', accent: '#c8a24a', deep: '#173528' },
     { bg: '#0a0f0d', surface: '#131a16', ink: '#eef3ea', muted: '#9db3a4', accent: '#d8b36a', deep: '#0e3b2e' },
     { bg: '#101210', surface: '#191c18', ink: '#f4efe2', muted: '#aca894', accent: '#b98a3e', deep: '#24382c' },
+    { bg: '#0d1117', surface: '#161c24', ink: '#eef2f5', muted: '#9fb0bd', accent: '#c8a24a', deep: '#173528' },
+    { bg: '#14100c', surface: '#201912', ink: '#f5ead6', muted: '#b8a586', accent: '#d8b36a', deep: '#0e3b2e' },
   ],
   /* matched to the embedded food photo: deep green, saffron, brass */
   'warm-editorial': [
     { bg: '#f7efe3', surface: '#fffaf0', ink: '#26301f', muted: '#6d7560', accent: '#b3541e', deep: '#26301f' },
     { bg: '#f3ead9', surface: '#fbf5e8', ink: '#26301f', muted: '#6d7560', accent: '#8a6d1f', deep: '#33401f' },
     { bg: '#14211a', surface: '#1d2f24', ink: '#f7efe3', muted: '#b3bda6', accent: '#d8a84e', deep: '#0e3b2e' },
+    { bg: '#fbf3e4', surface: '#fffdf6', ink: '#33241a', muted: '#7d675c', accent: '#9c3d1e', deep: '#4a2410' },
+    { bg: '#1d1712', surface: '#2a211a', ink: '#f7efe3', muted: '#bfae94', accent: '#e0a44e', deep: '#120d08' },
+    { bg: '#eef0e6', surface: '#fbfcf6', ink: '#26301f', muted: '#6d7560', accent: '#7d5a1e', deep: '#33401f' },
   ],
   'tech-grid': [
     { bg: '#f6f8fb', surface: '#ffffff', ink: '#0d1526', muted: '#5b6b82', accent: '#2563eb', deep: '#0d2a5c' },
     { bg: '#07131a', surface: '#0d1f29', ink: '#e6f6f2', muted: '#8fb3ad', accent: '#1fd6b5', deep: '#0a3d34' },
     { bg: '#faf7ff', surface: '#ffffff', ink: '#1c1233', muted: '#6a5f8a', accent: '#7c3aed', deep: '#3b1d7a' },
+    { bg: '#0b1020', surface: '#141b30', ink: '#eef2ff', muted: '#9db4cc', accent: '#ffb02e', deep: '#081426' },
+    { bg: '#f2fbf7', surface: '#ffffff', ink: '#12302a', muted: '#5f7a72', accent: '#0e9f6e', deep: '#0e3b2e' },
   ],
   'calm-trust': [
     { bg: '#f4f7f5', surface: '#ffffff', ink: '#17302a', muted: '#5f7a72', accent: '#1e7a66', deep: '#0e3b2e' },
@@ -608,16 +699,23 @@ const PALETTES = {
     { bg: '#0f0b07', surface: '#1a130c', ink: '#f7ecd9', muted: '#bfae94', accent: '#c98f3d', deep: '#2e1c0d' },
     { bg: '#140f0a', surface: '#211810', ink: '#f5ead6', muted: '#b8a586', accent: '#e0b45e', deep: '#453014' },
     { bg: '#0d0a08', surface: '#181310', ink: '#f3ead9', muted: '#aa9c86', accent: '#c8a24a', deep: '#33220f' },
+    { bg: '#16121a', surface: '#221a2a', ink: '#f3ecf7', muted: '#b3a4c2', accent: '#c9a0c8', deep: '#2e2140' },
+    { bg: '#0f1714', surface: '#182420', ink: '#eef3ea', muted: '#9db3a4', accent: '#d8b36a', deep: '#0e3b2e' },
+    { bg: '#f7f1e7', surface: '#fffaf1', ink: '#2b2118', muted: '#7a6f60', accent: '#a67c37', deep: '#3a2410' },
   ],
   'fashion-editorial': [
     { bg: '#f6f1e7', surface: '#fffaf1', ink: '#211a14', muted: '#7a6f60', accent: '#a67c37', deep: '#2b2118' },
     { bg: '#171310', surface: '#241c16', ink: '#f3ead9', muted: '#b3a48c', accent: '#c8a24a', deep: '#4a3421' },
     { bg: '#eef0e6', surface: '#fbfcf6', ink: '#26301f', muted: '#6d7560', accent: '#7d8450', deep: '#46543a' },
+    { bg: '#f8ecec', surface: '#fff7f7', ink: '#3a241c', muted: '#8a6f63', accent: '#b04a5a', deep: '#4a2430' },
+    { bg: '#eceff4', surface: '#fbfcfe', ink: '#1b2740', muted: '#64708a', accent: '#8a6d1f', deep: '#16263f' },
   ],
   'brand-editorial': [
     { bg: '#f7f2e7', surface: '#fffaf0', ink: '#221c14', muted: '#7a6f60', accent: '#a67c37', deep: '#2b2118' },
     { bg: '#101418', surface: '#171d24', ink: '#eef2f5', muted: '#9fb0bd', accent: '#d8a84e', deep: '#0a0e12' },
     { bg: '#eef2ee', surface: '#ffffff', ink: '#17302a', muted: '#5f7a72', accent: '#1e7a66', deep: '#0e3b2e' },
+    { bg: '#fdf0ec', surface: '#fffaf6', ink: '#3a241c', muted: '#8a6f63', accent: '#c22f4e', deep: '#571426' },
+    { bg: '#141a12', surface: '#1e281b', ink: '#f0f7ee', muted: '#a9c2ab', accent: '#d8e04a', deep: '#0a1a12' },
   ],
   'bold-poster': [
     { bg: '#101014', surface: '#1a1a20', ink: '#ffffff', muted: '#b9b9c4', accent: '#ff4d2e', deep: '#5c1508' },
@@ -632,7 +730,7 @@ const FONT_PAIRS = {
   'cinematic-product': [['El Messiri', 'Cormorant Garamond'], ['Amiri', 'EB Garamond'], ['Tajawal', 'Bodoni Moda']],
   'warm-editorial': [['Amiri', 'Fraunces'], ['El Messiri', 'Playfair Display'], ['Tajawal', 'Fraunces']],
   'tech-grid': [['Alexandria', 'Sora'], ['IBM Plex Sans Arabic', 'Space Grotesk'], ['Readex Pro', 'Inter']],
-  'calm-trust': [['IBM Plex Sans Arabic', 'Manrope'], ['Tajawal', 'Outfit']],
+  'calm-trust': [['IBM Plex Sans Arabic', 'Manrope'], ['Tajawal', 'Outfit'], ['Alexandria', 'Figtree'], ['Readex Pro', 'Public Sans']],
   'perfume-atelier': [['El Messiri', 'Cormorant Garamond'], ['Amiri', 'Italiana'], ['Tajawal', 'Marcellus']],
   'bold-poster': [['Cairo', 'Archivo'], ['Changa', 'Anton'], ['Alexandria', 'Sora']],
   'fashion-editorial': [['El Messiri', 'Bodoni Moda'], ['Tajawal', 'Playfair Display'], ['Amiri', 'Cormorant Garamond']],
@@ -799,15 +897,29 @@ const EN_FONT_POOL = {
 EN_FONT_POOL['fashion-editorial'] = ['Bodoni Moda','Playfair Display','Cormorant Garamond','Italiana','Marcellus','Prata','Fraunces','Cinzel','Libre Caslon Text','Vidaloka'];
 EN_FONT_POOL['brand-editorial'] = ['Fraunces','Sora','Manrope','Playfair Display','Space Grotesk','Archivo','Cormorant Garamond','Outfit','Libre Caslon Text','Inter'];
 const LAYOUTS = {
-  'cinematic-product': ['fullbleed-scrub', 'split-cinema', 'center-stage'],
-  'warm-editorial': ['editorial-menu', 'story-columns', 'big-type-table'],
-  'tech-grid': ['dashboard-hero', 'grid-features', 'split-product'],
-  'calm-trust': ['quiet-split', 'centered-calm'],
-  'perfume-atelier': ['mist-hero', 'notes-rail', 'atelier-split'],
-  'bold-poster': ['poster-type', 'sticker-grid'],
-  'fashion-editorial': ['atelier-hero', 'collection-rail', 'fabric-split'],
-  'brand-editorial': ['editorial-hero', 'type-monolith', 'quiet-grid'],
+  'cinematic-product': ['fullbleed-scrub', 'split-cinema', 'center-stage', 'editorial-offset'],
+  'warm-editorial': ['editorial-menu', 'story-columns', 'big-type-table', 'center-stage'],
+  'tech-grid': ['dashboard-hero', 'grid-features', 'split-product', 'editorial-offset'],
+  'calm-trust': ['quiet-split', 'centered-calm', 'editorial-offset', 'split-scene'],
+  'perfume-atelier': ['mist-hero', 'notes-rail', 'atelier-split', 'center-stage'],
+  'bold-poster': ['poster-type', 'sticker-grid', 'fullbleed-type', 'center-stage'],
+  'fashion-editorial': ['atelier-hero', 'collection-rail', 'fabric-split', 'center-stage'],
+  'brand-editorial': ['editorial-hero', 'type-monolith', 'quiet-grid', 'center-stage'],
 };
+/* Structural plan: section flow + hero shape + card language, derived
+   from sector + name root + seed. Two different brands must not share
+   one page skeleton — the flow is applied to the real section order
+   in buildOutputHtml and stamped on <body> so it is measurable. */
+const SECTION_FLOWS = [
+  ['offer', 'story', 'principles', 'craft-faq'],
+  ['story', 'offer', 'craft-faq', 'principles'],
+  ['principles', 'offer', 'story', 'craft-faq'],
+  ['offer', 'craft-faq', 'story', 'principles'],
+  ['story', 'principles', 'offer', 'craft-faq'],
+  ['craft-faq', 'offer', 'principles', 'story'],
+];
+const HERO_VARIANTS = ['split-scene', 'center-stage', 'editorial-offset', 'fullbleed-type'];
+const CARD_STYLES = ['arch-cards', 'sharp-editorial', 'soft-layered', 'outline-index'];
 
 const COPY = {
   watch: { headline: ['الوقت، كما يُرى من الداخل', 'حركة تنفتح أمامك', 'ثوانٍ تحمل توقيعك'],
@@ -827,7 +939,7 @@ const COPY = {
     sections: ['الخدمات', 'الفريق', 'المواعيد', 'تواصل'] },
   perfume: { headline: ['ماءٌ من ذهب، وأثرٌ لا يُنسى', 'عطر يسبق حضورك ويبقى بعدك', 'اسم يتحول إلى توقيع'],
     sub: ['عطرٌ يُقدَّم كما يُقدَّم الاسم: بهدوء، وبأثرٍ يبقى.', 'حضورٌ يسبقك بخطوة، ويبقى بعدك.'],
-    cta: 'اسألي عن التفاصيل', sections: ['الحكاية', 'المنتجات', 'التفاصيل', 'الطلب'] },
+    cta: 'اسألنا عن التفاصيل', sections: ['الحكاية', 'المنتجات', 'التفاصيل', 'الطلب'] },
   realestate: { headline: ['بيت يبدأ منه العمر', 'سكن يليق بطموحك'],
     sub: ['اسألنا عن الوحدات المتاحة ومواقعها قبل المعاينة.'], cta: 'احجز معاينة',
     sections: ['الوحدات', 'الموقع', 'اسألنا', 'تواصل'] },
@@ -836,7 +948,7 @@ const COPY = {
     sections: ['البرامج', 'المدربون', 'الاشتراك', 'ابدأ'] },
   fashion: { headline: ['عباية تليق بحضورك', 'أناقة هادئة، بخيط واحد', 'قطعة تليق بوقارك'],
     sub: ['قصّات وانسياب يليقان بحضورك، وقطع تُقدَّم حولك لا حول الموسم.', 'عبايات وأزياء محتشمة تُقدَّم حول حضورك، قطعة بعد قطعة.'],
-    cta: 'اسألي عن القطعة', sections: ['المجموعة', 'الخامات', 'التفاصيل', 'الطلب'] },
+    cta: 'اسألنا عن القطعة', sections: ['المجموعة', 'الخامات', 'التفاصيل', 'الطلب'] },
   sweets: { headline: ['حلوى تُشبه المناسبة', 'مناسبة لها طعمها'], sub: ['اسألنا عن أصنافنا، واختر ما يليق بمناسبتك.'],
     cta: 'اسألنا عن الأصناف', sections: ['الأصناف', 'طلبات المناسبات', 'التوصيل', 'اطلب'] },
   furniture: { headline: ['بيت يُشبهك، قطعة قطعة', 'راحة تليق ببيتك'], sub: ['أثاث وديكور يُقدَّمان حول ذوقك، واسألنا عن الخامة والتفاصيل.'],
@@ -846,9 +958,9 @@ const COPY = {
   education: { headline: ['تعلّم يفتح أبوابًا', 'خطوة اليوم، مستقبل الغد'], sub: ['اسألنا عن الدورة التي تناسب هدفك ومستواك.'],
     cta: 'اسألنا عن الدورات', sections: ['الدورات', 'المدربون', 'المواعيد', 'سجّل'] },
   jewelry: { headline: ['لمعة تليق باسمك', 'قطعة تُحفظ، ولا تُنسى'], sub: ['مجوهرات تُقدَّم حول اسمك ومناسبتك، واسألنا عن التفاصيل.'],
-    cta: 'احجز موعدك', sections: ['المجموعة', 'التصميم الخاص', 'العناية', 'تواصل'] },
+    cta: 'اسألنا عن قطعة', sections: ['المجموعة', 'التصميم الخاص', 'العناية', 'تواصل'] },
   beauty: { headline: ['جمالك، بعناية هادئة', 'إطلالة تُشبهك'], sub: ['عناية وتجميل في مكان يليق بك، وخدمة تُختار على مقاسك.'],
-    cta: 'احجزي موعدك', sections: ['الخدمات', 'الفريق', 'التفاصيل', 'الحجز'] },
+    cta: 'احجز موعدك', sections: ['الخدمات', 'الفريق', 'التفاصيل', 'الحجز'] },
   electronics: { headline: ['تقنية تسبق يومك', 'أجهزة تُشبه طموحك'], sub: ['اسألنا عن الجهاز الذي يناسبك، وعن الضمان والدعم قبل الشراء.'],
     cta: 'اسألنا عن الأجهزة', sections: ['الأجهزة', 'التفاصيل', 'اسألنا', 'اطلب'] },
   travel: { headline: ['رحلة تُروى طويلًا', 'وجهتك القادمة تبدأ هنا'], sub: ['اسألنا عن الوجهة والإقامة اللتين تناسبان رحلتك.'],
@@ -870,6 +982,12 @@ const COPY = {
   store: { headline: ['اختيارات تُشبهك', 'منتجات تصل لبابك'],
     sub: ['اسألنا عن المنتج والتوصيل والدفع قبل الطلب.'], cta: 'اسألنا عن المنتجات',
     sections: ['المنتجات', 'حكايتنا', 'التوصيل', 'اطلب'] },
+  hospitality: { headline: ['إقامة تُروى، لا تُنسى', 'ضيافة تليق بوصولك'], sub: ['اسألنا عن الغرف والمواعيد المتاحة قبل أن تحجز إقامتك.'],
+    cta: 'احجز إقامتك', sections: ['الغرف', 'المكان', 'اسألنا', 'احجز'] },
+  energy: { headline: ['شمس بيتك، طاقة بيتك', 'طاقة تُحسب قبل أن تُركَّب'], sub: ['اسألنا أن نحسب احتياج بيتك الحقيقي قبل أي قرار.'],
+    cta: 'اطلب حساب احتياجك', sections: ['كيف يعمل', 'الحساب', 'التركيب', 'اسألنا'] },
+  grocery: { headline: ['مؤونة تُختار على مهل', 'مؤونة بيتك، بلا مشاوير'], sub: ['اسألنا عن المنتجات المتاحة وموعد التوصيل قبل الطلب.'],
+    cta: 'اسألنا عن المنتجات', sections: ['المنتجات', 'التوصيل', 'اسألنا', 'اطلب'] },
   brand: { headline: ['حضور يُلاحَظ، ويُذكَر', 'صُنع ليكون مختلفًا', 'بداية تليق بك'],
     sub: ['حضورٌ يُبنى على اسمك، قسمًا بعد قسم.','من الاسم تبدأ الحكاية، وبها يكتمل الحضور.','هوية تتكلم بلغتك قبل أن تتكلم أنت.'], cta: 'ابدأ الآن',
     sections: ['القصة', 'الخدمات', 'الأعمال', 'تواصل'] },
@@ -908,7 +1026,7 @@ const COPY_EN = {
   education: { headline: ['Learning that opens doors', 'Today\'s step, tomorrow\'s future'], sub: ['Ask us which course fits your goal and level.'],
     cta: 'Ask about courses', sections: ['Courses', 'Instructors', 'Schedule', 'Enroll'] },
   jewelry: { headline: ['A shine worthy of your name', 'A piece to keep, never forget'], sub: ['Jewelry presented around your name and occasion. Ask us for details.'],
-    cta: 'Book an appointment', sections: ['Collection', 'Bespoke', 'Care', 'Contact'] },
+    cta: 'Ask about a piece', sections: ['Collection', 'Bespoke', 'Care', 'Contact'] },
   beauty: { headline: ['Your beauty, gently cared for', 'A look that resembles you'], sub: ['Beauty and care in a place worthy of you. Ask us which service fits you.'],
     cta: 'Book your visit', sections: ['Services', 'Team', 'Ask us', 'Book'] },
   electronics: { headline: ['Tech ahead of your day', 'Devices that match your ambition'], sub: ['Ask us which device fits you, and about warranty and support before you buy.'],
@@ -931,6 +1049,12 @@ const COPY_EN = {
     cta: 'Book now', sections: ['Services', 'Pricing', 'Schedule', 'Book'] },
   store: { headline: ['Choices that resemble you', 'Products at your door'],
     sub: ['Ask us about the product, delivery and payment before you order.'], cta: 'Ask about products', sections: ['Products', 'Our story', 'Delivery', 'Order'] },
+  hospitality: { headline: ['A stay told, not forgotten', 'Hospitality worthy of your arrival'], sub: ['Ask us which rooms and dates are available before you book your stay.'],
+    cta: 'Book your stay', sections: ['Rooms', 'The place', 'Ask us', 'Book'] },
+  energy: { headline: ['Your roof, your power', 'Energy calculated before it is installed'], sub: ['Ask us to calculate your home\'s real need before any decision.'],
+    cta: 'Ask for an estimate', sections: ['How it works', 'The estimate', 'Installation', 'Ask us'] },
+  grocery: { headline: ['Fresh, as you chose it', 'Your pantry, without the trips'], sub: ['Ask us what is available and when it can arrive, before you order.'],
+    cta: 'Ask about products', sections: ['Products', 'Delivery', 'Ask us', 'Order'] },
   brand: { headline: ['A presence noticed, and remembered', 'Made to be different', 'A beginning worthy of you'],
     sub: ['An identity and website made only for you, first letter to last motion.'], cta: 'Start now', sections: ['Story', 'Services', 'Work', 'Contact'] },
 };
@@ -1077,36 +1201,66 @@ function nameStory(brand = '', sentence = '', lang = 'ar') {
    the same stamp. Sector marks remain only for names with no known root. */
 function nameMarkSvg(root, fg, accent) {
   const M = {
-    'سدر': `<path d="M100 184 V118 M100 132 C82 118 68 104 62 84 M100 124 C118 110 132 96 138 76 M100 140 C88 132 78 124 72 112 M100 140 C112 132 122 124 128 112" fill="none" stroke="${fg}" stroke-width="10" stroke-linecap="round"/>
-      <g fill="${accent}"><circle cx="62" cy="72" r="30"/><circle cx="100" cy="50" r="36"/><circle cx="140" cy="72" r="30"/><circle cx="80" cy="88" r="26"/><circle cx="122" cy="88" r="26"/></g>
-      <g fill="${fg}"><circle cx="74" cy="62" r="6"/><circle cx="108" cy="42" r="6"/><circle cx="136" cy="76" r="6"/><circle cx="94" cy="80" r="5"/></g>
-      <path d="M100 184 C86 190 70 190 54 184 M100 184 C114 190 130 190 146 184 M100 184 V196" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>`,
-    'نور': `<circle cx="100" cy="100" r="34" fill="${accent}"/><path d="M100 66 a34 34 0 0 1 0 68Z" fill="${fg}"/>
-      <g stroke="${fg}" stroke-width="9" stroke-linecap="round"><path d="M100 18 V42 M100 158 V182 M18 100 H42 M158 100 H182 M42 42 L59 59 M141 141 L158 158 M158 42 L141 59 M59 141 L42 158"/></g>
-      <circle cx="100" cy="100" r="52" fill="none" stroke="${accent}" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>`,
+    'سدر': `<path d="M26 98 C26 50 57 22 100 22 C143 22 174 50 174 98 C149 83 124 90 100 79 C76 90 51 83 26 98Z" fill="${accent}"/>
+      <path d="M47 91 C49 58 70 39 100 39 C130 39 151 58 153 91 C135 80 118 84 100 76 C82 84 65 80 47 91Z" fill="${fg}" opacity=".26"/>
+      <path d="M100 152 V82 M100 106 C85 96 71 85 61 71 M100 102 C115 92 129 81 139 67" fill="none" stroke="${fg}" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M91 186 L97 118 H103 L109 186Z" fill="${fg}"/>
+      <g fill="${fg}"><circle cx="66" cy="58" r="4.5"/><circle cx="104" cy="48" r="4.5"/><circle cx="138" cy="62" r="4.5"/></g>
+      <path d="M100 186 C84 192 66 192 50 186 M100 186 C116 192 134 192 150 186" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>`,
+    'نور': `<circle cx="100" cy="100" r="70" fill="none" stroke="${fg}" stroke-width="6" stroke-dasharray="168 72 120 80" stroke-linecap="round" transform="rotate(-38 100 100)"/>
+      <path d="M100 26 C126 60 126 140 100 174 C74 140 74 60 100 26Z" fill="${accent}"/>
+      <path d="M100 26 C126 60 126 140 100 174Z" fill="${fg}" opacity=".34"/>
+      <circle cx="100" cy="100" r="13" fill="${fg}"/>
+      <g fill="${accent}"><path d="M100 4 L107 22 H93Z"/><path d="M100 196 L93 178 H107Z"/><path d="M4 100 L22 93 V107Z"/><path d="M196 100 L178 107 V93Z"/></g>`,
     'lumen': `<circle cx="100" cy="100" r="58" fill="none" stroke="${accent}" stroke-width="9"/><path d="M100 42 a58 58 0 0 1 0 116Z" fill="${accent}"/><g stroke="${fg}" stroke-width="8" stroke-linecap="round"><path d="M100 8 V28 M34 34 L48 48 M166 34 L152 48"/></g>`,
-    'خيط': `<path d="M66 34 H134 M66 166 H134" stroke="${fg}" stroke-width="13" stroke-linecap="round"/>
-      <path d="M78 34 V166 M122 34 V166" stroke="${fg}" stroke-width="9"/>
-      <path d="M78 62 C96 48 104 76 122 62 M78 92 C96 78 104 106 122 92 M78 122 C96 108 104 136 122 122 M78 148 C96 136 104 160 122 148" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>
-      <path d="M122 148 C152 164 166 138 158 104" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 13"/>
-      <ellipse cx="158" cy="88" rx="10" ry="20" fill="none" stroke="${fg}" stroke-width="7" transform="rotate(18 158 88)"/>`,
+    'خيط': `<rect x="38" y="34" width="78" height="17" rx="8.5" fill="${fg}"/><rect x="38" y="149" width="78" height="17" rx="8.5" fill="${fg}"/>
+      <path d="M50 51 H104 L96 149 H58Z" fill="${accent}"/>
+      <path d="M52 78 C68 66 86 88 102 76 M54 104 C70 92 86 114 100 102 M56 130 C70 119 84 138 98 128" fill="none" stroke="${fg}" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M98 128 C126 126 140 98 145 66 C148 92 162 108 156 136 C151 160 128 172 108 162" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M141 22 C152 18 161 27 159 41 L148 108 C147 118 137 118 136 108 L133 40 C133 31 136 25 141 22Z" fill="${fg}"/>
+      <ellipse cx="146" cy="48" rx="4.6" ry="11" fill="${accent}"/>`,
     'دار': `<path d="M42 184 V86 a58 58 0 0 1 116 0 V184" fill="none" stroke="${fg}" stroke-width="12"/>
       <path d="M100 52 V184 L142 168 V86 a42 42 0 0 0 -42 -34Z" fill="${accent}"/>
       <path d="M100 52 a42 42 0 0 0 -42 34 V184 H100Z" fill="${fg}" opacity=".22"/>
       <circle cx="128" cy="122" r="7" fill="${fg}"/><path d="M24 188 H176" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>`,
     'باب': `<rect x="58" y="24" width="84" height="152" rx="42" fill="none" stroke="${fg}" stroke-width="12"/><path d="M100 24 V176" stroke="${accent}" stroke-width="7"/><circle cx="122" cy="104" r="8" fill="${accent}"/><path d="M34 188 H166" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>`,
-    'قمر': `<path d="M132 20 a82 82 0 1 0 48 124 a64 64 0 0 1 -48 -124Z" fill="${accent}"/><path d="M150 38 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5Z" fill="${fg}"/><circle cx="62" cy="150" r="6" fill="${fg}"/>`,
-    'ليل': `<path d="M126 26 a76 76 0 1 0 42 114 a58 58 0 0 1 -42 -114Z" fill="${fg}"/><g fill="${accent}"><circle cx="150" cy="52" r="6"/><circle cx="168" cy="88" r="4"/><circle cx="138" cy="122" r="5"/></g>`,
-    'شمس': `<circle cx="100" cy="100" r="38" fill="${accent}"/><circle cx="100" cy="100" r="58" fill="none" stroke="${fg}" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/><g stroke="${fg}" stroke-width="10" stroke-linecap="round"><path d="M100 14 V36 M100 164 V186 M14 100 H36 M164 100 H186 M40 40 L55 55 M145 145 L160 160 M160 40 L145 55 M55 145 L40 160"/></g>`,
-    'فجر': `<path d="M34 142 a66 66 0 0 1 132 0Z" fill="${accent}"/><g stroke="${fg}" stroke-width="9" stroke-linecap="round"><path d="M100 28 V52 M48 52 L64 72 M152 52 L136 72 M22 142 H178 M48 170 H152"/></g>`,
-    'بحر': `<circle cx="142" cy="48" r="20" fill="${accent}"/><path d="M18 92 C48 62 78 122 108 92 C132 68 156 76 182 98 M18 136 C48 106 78 166 108 136 C132 112 156 120 182 142" fill="none" stroke="${fg}" stroke-width="13" stroke-linecap="round"/><path d="M18 176 C48 150 78 198 108 176" fill="none" stroke="${accent}" stroke-width="10" stroke-linecap="round"/>`,
-    'موج': `<path d="M20 76 C52 42 84 112 116 76 C138 52 162 60 182 84 M20 128 C52 94 84 164 116 128 C138 104 162 112 182 136" fill="none" stroke="${fg}" stroke-width="14" stroke-linecap="round"/><circle cx="154" cy="40" r="12" fill="${accent}"/>`,
-    'ورد': `<g fill="${accent}"><ellipse cx="100" cy="48" rx="24" ry="36"/><ellipse cx="100" cy="48" rx="24" ry="36" transform="rotate(72 100 88)"/><ellipse cx="100" cy="48" rx="24" ry="36" transform="rotate(144 100 88)"/><ellipse cx="100" cy="48" rx="24" ry="36" transform="rotate(216 100 88)"/><ellipse cx="100" cy="48" rx="24" ry="36" transform="rotate(288 100 88)"/></g><circle cx="100" cy="88" r="17" fill="${fg}"/><path d="M100 112 C96 142 96 164 102 188 M100 150 C76 146 60 132 56 112 C78 114 94 128 100 150Z" fill="${fg}"/>`,
-    'عود': `<path d="M64 186 C76 130 92 84 132 34 M84 150 C104 146 120 134 130 116 M76 116 C94 116 108 108 118 94" fill="none" stroke="${fg}" stroke-width="11" stroke-linecap="round"/><path d="M132 34 C122 58 146 66 136 92 C128 112 148 120 142 142" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round"/><g fill="${accent}"><ellipse cx="112" cy="132" rx="18" ry="10" transform="rotate(-28 112 132)"/><ellipse cx="96" cy="102" rx="16" ry="9" transform="rotate(-28 96 102)"/></g>`,
-    'ذهب': `<path d="M58 142 L78 82 H122 L142 142Z" fill="${accent}"/><path d="M78 82 L100 142 L122 82 M58 142 H142" fill="none" stroke="${fg}" stroke-width="7" stroke-linejoin="round"/><path d="M38 168 H162" stroke="${fg}" stroke-width="10" stroke-linecap="round"/><path d="M150 34 l4 13 13 4 -13 4 -4 13 -4 -13 -13 -4 13 -4Z" fill="${fg}"/>`,
+    'قمر': `<ellipse cx="100" cy="104" rx="84" ry="31" fill="none" stroke="${fg}" stroke-width="5" opacity=".62" transform="rotate(-18 100 104)"/>
+      <path d="M128 20 a82 82 0 1 0 50 130 a64 64 0 0 1 -50 -130Z" fill="${accent}"/>
+      <path d="M116 36 a66 66 0 1 0 38 104 a51 51 0 0 1 -38 -104Z" fill="${fg}" opacity=".2"/>
+      <path d="M154 30 l4.5 13.5 L172 48 l-13.5 4.5 L154 66 l-4.5 -13.5 L136 48 l13.5 -4.5Z" fill="${fg}"/>
+      <path d="M34 186 H166" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>`,
+    'ليل': `<ellipse cx="100" cy="100" rx="80" ry="80" fill="none" stroke="${fg}" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round" opacity=".7"/>
+      <path d="M124 28 a74 74 0 1 0 44 118 a57 57 0 0 1 -44 -118Z" fill="${fg}"/>
+      <path d="M138 62 L158 84 L146 112 M158 84 H176" fill="none" stroke="${accent}" stroke-width="4.5" stroke-linecap="round"/>
+      <g fill="${accent}"><circle cx="138" cy="62" r="6"/><circle cx="158" cy="84" r="5"/><circle cx="146" cy="112" r="5.5"/><circle cx="176" cy="84" r="4"/></g>`,
+    'شمس': `<circle cx="100" cy="100" r="66" fill="none" stroke="${fg}" stroke-width="6" stroke-dasharray="150 64 110 90" stroke-linecap="round" transform="rotate(24 100 100)"/>
+      <circle cx="100" cy="100" r="40" fill="${accent}"/><path d="M100 60 a40 40 0 0 1 0 80Z" fill="${fg}" opacity=".3"/>
+      <g fill="${fg}"><path d="M100 8 L108 30 H92Z"/><path d="M100 192 L92 170 H108Z"/><path d="M8 100 L30 92 V108Z"/><path d="M192 100 L170 108 V92Z"/></g>`,
+    'فجر': `<path d="M36 140 a64 64 0 0 1 128 0Z" fill="${accent}"/><path d="M100 76 a64 64 0 0 1 64 64 H100Z" fill="${fg}" opacity=".26"/>
+      <path d="M24 140 a76 76 0 0 1 152 0" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round" stroke-dasharray="120 40 90 60"/>
+      <path d="M18 162 H182 M52 184 H148" stroke="${fg}" stroke-width="9" stroke-linecap="round"/>`,
+    'بحر': `<circle cx="146" cy="42" r="19" fill="${accent}"/><path d="M146 23 a19 19 0 0 1 0 38Z" fill="${fg}" opacity=".28"/>
+      <path d="M14 92 C44 62 74 118 104 92 C130 70 156 74 186 96 L186 118 C156 96 130 92 104 114 C74 140 44 84 14 114Z" fill="${fg}"/>
+      <path d="M14 140 C44 112 74 166 104 140 C130 118 156 122 186 142 L186 162 C156 142 130 138 104 160 C74 186 44 132 14 160Z" fill="${accent}"/>`,
+    'موج': `<path d="M16 78 C48 42 82 112 114 76 C136 52 160 58 184 84 L184 106 C160 80 136 74 114 98 C82 134 48 64 16 100Z" fill="${fg}"/>
+      <path d="M16 132 C48 98 82 166 114 132 C136 110 160 114 184 138 L184 158 C160 134 136 130 114 152 C82 186 48 118 16 152Z" fill="${accent}"/>
+      <circle cx="156" cy="38" r="11" fill="${accent}"/>`,
+    'ورد': `<path d="M100 30 a46 46 0 1 1 -46 46 a34 34 0 1 0 34 -34 a23 23 0 1 1 -23 23 a13 13 0 1 0 13 -13" fill="none" stroke="${accent}" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="100" cy="76" r="8" fill="${fg}"/>
+      <path d="M100 124 C97 148 97 166 101 188 M100 158 C76 152 62 138 59 118 C80 121 95 134 100 158Z" fill="${fg}"/>`,
+    'عود': `<path d="M62 188 C74 132 92 84 134 32" fill="none" stroke="${fg}" stroke-width="11" stroke-linecap="round"/>
+      <path d="M84 148 C104 144 122 132 132 112 C112 112 94 124 84 148Z M76 112 C94 112 110 102 120 86 C102 84 86 94 76 112Z" fill="${accent}"/>
+      <path d="M134 32 C124 56 150 64 140 90 C132 110 154 118 146 142" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round" opacity=".85"/>`,
+    'ذهب': `<path d="M54 140 L76 78 H124 L146 140Z" fill="${accent}"/>
+      <path d="M76 78 L100 140 L124 78 M54 140 H146 M76 78 H124" fill="none" stroke="${fg}" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="M100 78 L124 140 H146 L124 78Z" fill="${fg}" opacity=".22"/>
+      <path d="M36 168 H164" stroke="${fg}" stroke-width="10" stroke-linecap="round"/>
+      <path d="M154 26 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4Z" fill="${fg}"/>`,
     'aur': `<path d="M34 142 a66 66 0 0 1 132 0Z" fill="${accent}"/><path d="M22 160 H178 M52 182 H148" stroke="${fg}" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="96" r="18" fill="${fg}"/>`,
     'aurelle': `<circle cx="100" cy="92" r="42" fill="${accent}"/><path d="M100 50 L122 92 L100 134 L78 92Z" fill="${fg}" opacity=".55"/><g stroke="${fg}" stroke-width="8" stroke-linecap="round"><path d="M100 16 V36 M34 92 H54 M146 92 H166 M48 40 L62 54 M152 40 L138 54"/></g><path d="M44 176 H156" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>`,
-    'روح': `<path d="M100 20 C126 58 148 82 148 116 a48 48 0 1 1 -96 0 C52 82 74 58 100 20Z" fill="${accent}"/><path d="M100 66 C114 88 124 102 124 118 a24 24 0 1 1 -48 0 C76 102 86 88 100 66Z" fill="${fg}"/>`,
+    'روح': `<path d="M100 18 C128 56 150 82 150 116 a50 50 0 1 1 -100 0 C50 82 72 56 100 18Z" fill="${accent}"/>
+      <path d="M100 18 C128 56 150 82 150 116 a50 50 0 0 1 -50 50Z" fill="${fg}" opacity=".24"/>
+      <path d="M100 64 C115 87 125 101 125 118 a25 25 0 1 1 -50 0 C75 101 85 87 100 64Z" fill="${fg}"/>`,
     'قوس': `<path d="M36 184 V96 a64 64 0 0 1 128 0 V184" fill="none" stroke="${fg}" stroke-width="14"/><path d="M64 184 V104 a36 36 0 0 1 72 0 V184" fill="none" stroke="${accent}" stroke-width="9"/><path d="M20 188 H180" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>`,
     'حرير': `<path d="M30 38 C72 72 128 8 170 44 V162 C128 126 72 190 30 156Z" fill="${fg}"/><path d="M30 86 C72 120 128 56 170 92 M30 126 C72 160 128 96 170 132" fill="none" stroke="${accent}" stroke-width="9"/>`,
     'vel': `<path d="M34 42 C76 76 124 14 166 50 V158 C124 122 76 184 34 150Z" fill="${accent}"/><path d="M34 92 C76 126 124 64 166 100" fill="none" stroke="${fg}" stroke-width="9"/>`,
@@ -1131,7 +1285,9 @@ function nameMarkSvg(root, fg, accent) {
     'رمل': `<path d="M14 150 C58 92 104 92 142 126 C162 144 178 146 190 140 L190 184 H14Z" fill="${accent}"/><circle cx="146" cy="52" r="24" fill="${fg}"/><path d="M24 118 C62 82 104 82 140 108" fill="none" stroke="${fg}" stroke-width="8" stroke-linecap="round"/>`,
     'سكر': `<path d="M100 30 L158 64 V132 L100 170 L42 132 V64Z" fill="none" stroke="${fg}" stroke-width="11" stroke-linejoin="round"/><path d="M42 64 L100 98 L158 64 M100 98 V170" fill="none" stroke="${accent}" stroke-width="8" stroke-linejoin="round"/><circle cx="100" cy="64" r="9" fill="${accent}"/>`,
     'نجم': `<path d="M100 18 L122 78 L186 80 L136 118 L154 182 L100 146 L46 182 L64 118 L14 80 L78 78Z" fill="${accent}"/><circle cx="100" cy="104" r="17" fill="${fg}"/>`,
-    'حلم': `<path d="M126 28 a72 72 0 1 0 40 110 a56 56 0 0 1 -40 -110Z" fill="${accent}"/><path d="M150 44 l4 13 13 4 -13 4 -4 13 -4 -13 -13 -4 13 -4Z" fill="${fg}"/>`,
+    'حلم': `<path d="M122 30 a70 70 0 1 0 42 112 a54 54 0 0 1 -42 -112Z" fill="${accent}"/>
+      <path d="M150 38 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4Z" fill="${fg}"/>
+      <path d="M132 96 C146 112 146 132 134 148 M108 122 C120 134 120 150 110 162" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round" opacity=".75"/>`,
     'سفر': `<circle cx="100" cy="104" r="68" fill="none" stroke="${fg}" stroke-width="10"/><path d="M32 104 H168 M100 36 C66 70 66 138 100 172 C134 138 134 70 100 36Z" fill="none" stroke="${accent}" stroke-width="7"/><path d="M138 42 l36 -20 -10 38 -13 -9 -15 11 7 -15Z" fill="${accent}"/>`,
     'atelier': `<path d="M40 184 V96 a60 60 0 0 1 120 0 V184" fill="none" stroke="${fg}" stroke-width="13"/><path d="M70 184 C64 132 72 84 92 48 M130 184 C136 132 128 84 108 48" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>`,
     'maison': `<path d="M34 150 a66 58 0 0 1 132 0Z" fill="${fg}"/><path d="M84 150 V112 a16 16 0 0 1 32 0 V150Z" fill="${accent}"/><path d="M22 168 H178" stroke="${accent}" stroke-width="10" stroke-linecap="round"/>`,
@@ -1171,6 +1327,16 @@ function buildSpec(input = {}) {
   const lang = (input.langChoice === 'ar' || input.langChoice === 'en') ? input.langChoice
     : detected || (input.lang === 'en' ? 'en' : 'ar');
   const copy = (lang === 'en' ? COPY_EN : COPY)[intent.sector] || (lang === 'en' ? COPY_EN.brand : COPY.brand);
+  /* A men's barber never speaks in the feminine: clone before adjusting. */
+  let copyAdj = intent.audience === 'men' && intent.sector === 'beauty'
+    ? { ...copy, cta: lang === 'en' ? 'Book your chair' : 'احجز موعدك',
+        headline: lang === 'en' ? ['A cut that resembles you', 'Sharp, without noise'] : ['قصّة تُشبهك، بلا ضجيج', 'إطلالة حادة، بهدوء'],
+        sub: lang === 'en' ? ['Ask us which service fits you before you book.'] : ['اسألنا عن الخدمة التي تناسبك قبل أن تحجز موعدك.'] }
+    : copy;
+  if (intent.audience === 'women' && lang === 'ar' && copyAdj === copy) {
+    const fem = { perfume: 'اسألي عن التفاصيل', fashion: 'اسألي عن القطعة', beauty: 'احجزي موعدك' }[intent.sector];
+    if (fem) copyAdj = { ...copy, cta: fem };
+  }
   const story = nameStory(brand, input.sentence || '', lang);
   /* The name leads the whole system: layout, type, sections and sub-copy
      differ by root, so سدرة and نور in one sector never read as one template. */
@@ -1215,16 +1381,17 @@ function buildSpec(input = {}) {
   }
   if (rootIdentity && lang === 'ar' && !intent.adjust.serif && !intent.adjust.sans) arFont = rootIdentity.arFont;
   const isGoldenWater = /ماء الذهب|al dhahab|maa althahab|golden water/i.test(`${brand} ${input.sentence || ''}`);
-  let headline = isGoldenWater && intent.sector === 'perfume' ? copy.headline[0]
+  let headline = isGoldenWater && intent.sector === 'perfume' ? copyAdj.headline[0]
     : (story.known && story.headline && round === 0) ? story.headline
-    : copy.headline[(seed + round) % copy.headline.length];
-  if (intent.sector === 'perfume' && !isGoldenWater && headline === copy.headline[0]) headline = copy.headline[1];
+    : copyAdj.headline[(seed + round) % copyAdj.headline.length];
+  if (intent.sector === 'perfume' && !isGoldenWater && headline === copyAdj.headline[0]) headline = copyAdj.headline[1];
   if (isGoldenWater && intent.sector === 'perfume' && !intent.adjust.lighter) {
     palette = { bg: '#120d08', surface: '#1e160d', ink: '#f5ead6', muted: '#b8a586', accent: '#d8a84e', deep: '#3a2410' };
   }
   /* sub never repeats story.story: deepSections tells the name story once. */
-  let sub = rootIdentity ? (lang === 'en' ? rootIdentity.subEn : rootIdentity.subAr) : pick(r, copy.sub);
+  let sub = rootIdentity ? (lang === 'en' ? rootIdentity.subEn : rootIdentity.subAr) : pick(r, copyAdj.sub);
   if (intent.audience === 'women') sub += lang === 'en' ? ' For the woman who knows her taste.' : ' صُنع من أجل المرأة التي تعرف ذوقها.';
+  if (intent.audience === 'men') sub += lang === 'en' ? ' For the man who knows his look.' : ' صُنع من أجل الرجل الذي يعرف إطلالته.';
   if (!rootIdentity && intent.audience === 'families') sub += lang === 'en' ? ' For the family, in the moments that gather it.' : ' للعائلة، في لحظاتها التي تجمعها.';
   if (!rootIdentity && intent.audience === 'businesses') sub += lang === 'en' ? ' For teams looking for clearer answers.' : ' لفرق تبحث عن إجابات أوضح.';
   if (!rootIdentity && intent.audience === 'youth') sub += lang === 'en' ? ' In a language close to young people.' : ' بلغة قريبة من الشباب.';
@@ -1241,14 +1408,19 @@ function buildSpec(input = {}) {
       body: (lang === 'en' ? 'Manrope' : 'IBM Plex Sans Arabic') },
     logo: { shape: story.known ? 'name-' + story.root : logoShapes[intent.archetype], initial: brand.replace(/^(ال)/, '').charAt(0).toUpperCase() },
     headline, sub, story, answers: intent.answers,
-    cta: intent.sector === 'restaurant' && !/توصيل|طلبات|delivery|takeaway/.test(String(input.sentence || '')) ? copy.cta
-       : intent.goal === 'booking' && !['brand','fashion'].includes(intent.sector) ? copy.cta
+    cta: intent.sector === 'restaurant' && !/توصيل|طلبات|delivery|takeaway/.test(String(input.sentence || '')) ? copyAdj.cta
+       : intent.goal === 'booking' && !['brand','fashion'].includes(intent.sector) ? copyAdj.cta
        : intent.goal === 'booking' ? (lang === 'en' ? 'Book now' : 'احجز الآن')
        : intent.goal === 'sales' && intent.sector === 'fashion' ? (lang === 'en' ? 'Order now' : 'اطلب الآن')
        : intent.goal === 'sales' && intent.sector === 'brand' ? (lang === 'en' ? 'Order now' : 'اطلب الآن')
        : intent.goal === 'subscription' ? (lang === 'en' ? 'Subscribe' : 'اشترك الآن')
-       : copy.cta,
-    sections: rootIdentity ? (lang === 'en' ? rootIdentity.sectionsEn : rootIdentity.sectionsAr) : copy.sections,
+       : copyAdj.cta,
+    sections: rootIdentity ? (lang === 'en' ? rootIdentity.sectionsEn : rootIdentity.sectionsAr) : copyAdj.sections,
+    structure: (() => { const h = hashSeed(`${brand}|${intent.sector}|${story.root || ''}|${round}`);
+      return { flow: SECTION_FLOWS[h % SECTION_FLOWS.length],
+        flowIndex: h % SECTION_FLOWS.length,
+        hero: HERO_VARIANTS[(h >>> 4) % HERO_VARIANTS.length],
+        cards: CARD_STYLES[(h >>> 8) % CARD_STYLES.length] }; })(),
     motion: intent.archetype === 'cinematic-product' ? 'frame-scrub-explode'
       : intent.archetype === 'tech-grid' ? 'live-dashboard'
       : intent.archetype === 'warm-editorial' ? 'marquee-steam'
@@ -1363,15 +1535,15 @@ function markSvg(spec, fg, accent) {
   const motif = spec.story?.motif || 'arch';
   const genericByMotif = {
     arch: `<path d="M40 178 V96 a60 60 0 0 1 120 0 V178" fill="none" stroke="${fg}" stroke-width="14"/><circle cx="100" cy="96" r="20" fill="${accent}"/><path d="M24 178 H176" stroke="${accent}" stroke-width="10" stroke-linecap="round"/>`,
-    light: `<circle cx="100" cy="92" r="34" fill="${accent}"/><path d="M100 22 V44 M100 140 V162 M30 92 H52 M148 92 H170 M50 42 L66 58 M134 126 L150 142 M150 42 L134 58 M66 126 L50 142" stroke="${fg}" stroke-width="10" stroke-linecap="round"/>`,
+    light: `<circle cx="100" cy="100" r="68" fill="none" stroke="${fg}" stroke-width="6" stroke-dasharray="160 70 120 78" stroke-linecap="round" transform="rotate(-30 100 100)"/><path d="M100 30 C124 62 124 138 100 170 C76 138 76 62 100 30Z" fill="${accent}"/><path d="M100 30 C124 62 124 138 100 170Z" fill="${fg}" opacity=".32"/><circle cx="100" cy="100" r="12" fill="${fg}"/>`,
     wave: `<path d="M22 74 C52 44 82 104 112 74 C132 54 156 62 178 84" fill="none" stroke="${fg}" stroke-width="14" stroke-linecap="round"/><path d="M22 122 C52 92 82 152 112 122 C132 102 156 110 178 132" fill="none" stroke="${accent}" stroke-width="14" stroke-linecap="round"/>`,
-    star: `<path d="M100 20 L122 78 L184 80 L136 118 L152 178 L100 144 L48 178 L64 118 L16 80 L78 78Z" fill="${accent}"/><circle cx="100" cy="104" r="17" fill="${fg}"/>`,
+    star: `<path d="M100 16 L117 74 L182 88 L117 102 L100 184 L83 102 L18 88 L83 74Z" fill="${accent}"/><path d="M100 16 L117 74 L182 88 L100 100Z" fill="${fg}" opacity=".28"/><circle cx="100" cy="100" r="13" fill="${fg}"/>`,
     fabric: `<path d="M34 36 C74 66 126 10 166 44 V164 C126 130 74 186 34 156Z" fill="${fg}"/><path d="M34 84 C74 114 126 58 166 92" fill="none" stroke="${accent}" stroke-width="9"/>`,
-    thread: `<path d="M36 150 C70 60 130 190 164 66" fill="none" stroke="${accent}" stroke-width="9" stroke-linecap="round" stroke-dasharray="0.1 15"/><ellipse cx="164" cy="58" rx="16" ry="8" fill="none" stroke="${fg}" stroke-width="7" transform="rotate(-38 164 58)"/>`,
-    moon: `<path d="M132 24 a78 78 0 1 0 44 118 a62 62 0 0 1 -44 -118Z" fill="${accent}"/><path d="M150 44 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4Z" fill="${fg}"/>`,
+    thread: `<rect x="34" y="40" width="66" height="15" rx="7.5" fill="${fg}"/><rect x="34" y="145" width="66" height="15" rx="7.5" fill="${fg}"/><path d="M44 55 H90 L83 145 H51Z" fill="${accent}"/><path d="M46 82 C60 72 74 90 88 80 M48 112 C62 102 74 118 86 110" fill="none" stroke="${fg}" stroke-width="7" stroke-linecap="round"/><path d="M86 122 C112 120 124 96 129 68" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/><path d="M126 26 C136 22 144 30 142 42 L133 102 C132 111 123 111 122 102 L119 44 C119 35 121 29 126 26Z" fill="${fg}"/><ellipse cx="131" cy="50" rx="4" ry="10" fill="${accent}"/>`,
+    moon: `<ellipse cx="100" cy="104" rx="82" ry="30" fill="none" stroke="${fg}" stroke-width="5" opacity=".6" transform="rotate(-18 100 104)"/><path d="M126 22 a80 80 0 1 0 48 126 a62 62 0 0 1 -48 -126Z" fill="${accent}"/><path d="M152 34 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4Z" fill="${fg}"/><path d="M36 184 H164" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>`,
     sun: `<circle cx="100" cy="100" r="40" fill="${accent}"/><path d="M100 18 V42 M100 158 V182 M18 100 H42 M158 100 H182 M42 42 L59 59 M141 141 L158 158 M158 42 L141 59 M59 141 L42 158" stroke="${fg}" stroke-width="11" stroke-linecap="round"/>`,
-    rose: `<circle cx="100" cy="84" r="46" fill="${accent}"/><path d="M100 52 a32 32 0 1 1 -32 32 a20 20 0 1 0 20 -20" fill="none" stroke="${fg}" stroke-width="8" stroke-linecap="round"/><path d="M100 130 V184 M100 158 C78 152 66 140 64 124 C84 126 98 138 100 158Z" fill="${fg}"/>`,
-    dome: `<path d="M34 150 a66 58 0 0 1 132 0Z" fill="${fg}"/><circle cx="100" cy="80" r="9" fill="${accent}"/><path d="M22 166 H178" stroke="${accent}" stroke-width="11" stroke-linecap="round"/>`,
+    rose: `<path d="M100 32 a44 44 0 1 1 -44 44 a32 32 0 1 0 32 -32 a21 21 0 1 1 -21 21" fill="none" stroke="${accent}" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="76" r="7.5" fill="${fg}"/><path d="M100 122 C97 146 97 164 101 186 M100 156 C77 150 64 137 61 118 C81 121 95 133 100 156Z" fill="${fg}"/>`,
+    dome: `<path d="M34 148 a66 60 0 0 1 132 0Z" fill="${fg}"/><path d="M100 88 a66 60 0 0 1 66 60 H100Z" fill="${accent}" opacity=".4"/><path d="M86 148 V118 a14 14 0 0 1 28 0 V148Z" fill="${accent}"/><circle cx="100" cy="72" r="8" fill="${accent}"/><path d="M22 166 H178" stroke="${accent}" stroke-width="10" stroke-linecap="round"/>`,
     droplet: `<path d="M100 20 C124 56 144 80 144 110 a44 44 0 1 1 -88 0 C56 80 76 56 100 20Z" fill="${accent}"/><path d="M78 112 a22 26 0 0 0 20 28" fill="none" stroke="${fg}" stroke-width="8" stroke-linecap="round"/>`,
     gold: `<path d="M52 34 H148 L178 82 L100 172 L22 82Z" fill="none" stroke="${fg}" stroke-width="10" stroke-linejoin="round"/><path d="M22 82 H178" stroke="${accent}" stroke-width="7"/>`,
   };
@@ -1605,10 +1777,14 @@ function deepSections(spec, L, en, b, ICONS, p) {
       'Cuts and drape presented around your presence, from morning to evening.',
       'Ask us which fabrics are available, and how each one falls and feels.',
       'Tell us the fit you love and the occasion, and ask what is available for you.']
-    : [
+    : (women ? [
       'قصّات وانسياب يُقدَّمان حول حضورك، من الصباح حتى السهرة.',
       'قارني الخامات المتاحة، وكيف ينساب كل قماش ويُلمس.',
-      'أخبرينا بالقصّة التي تحبينها والمناسبة، وسنعرض عليك المتاح.'],
+      'أخبرينا بالقصّة التي تحبينها والمناسبة، وسنعرض عليك المتاح.']
+    : [
+      'قصّات وانسياب يُقدَّمان حول حضورك، من الصباح حتى السهرة.',
+      'قارن الخامات المتاحة، وكيف ينساب كل قماش ويُلمس.',
+      'أخبرنا بالقصّة التي تحبها والمناسبة، وسنعرض عليك المتاح.']),
     watch: en ? [
       'Click the watch and watch the movement open before you, gear by gear.',
       'Ask us for the real specifications, materials and availability before you reserve.',
@@ -1624,7 +1800,7 @@ function deepSections(spec, L, en, b, ICONS, p) {
     : [
       'الاسم أولًا: ' + spec.brand + '، والمعنى الذي يحمله.',
       women ? 'للنساء اللواتي يعرفن ذوقهن، ويخترن حضورًا يشبههن.' : 'لمن سُمّي لأجلهم، وحضور يشبههم.',
-      'اطلعي على العطور المتاحة وكل التفاصيل، كتابةً، قبل أن تطلبي.'],
+      women ? 'اطلعي على العطور المتاحة قبل أن تطلبي.' : 'اطّلع على العطور المتاحة قبل أن تطلب.'],
     saas: en ? [
       'Ask us to show you how your numbers would look inside, before you commit.',
       'Tell us the repetitive work that slows you, and ask what the tool can take on.',
@@ -1668,7 +1844,14 @@ function deepSections(spec, L, en, b, ICONS, p) {
     : `<section class="reveal"><div class="sec-eyebrow">${esc(secs[0] || T.voices)}</div><h2 style="font-size:clamp(28px,4.2vw,50px);line-height:1.35;max-width:26ch">${esc(spec.story?.story || T.craft)}</h2></section>`;
   return `${storySection}<section class="reveal"><div class="sec-eyebrow">${T.voices}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
-    ${T.quotes.map(([q, who], i) => `<article style="background:${p.surface};border-radius:20px;padding:28px">${ICONS[i % ICONS.length]}<p style="font-size:19px;line-height:1.8">${esc(q)}</p><p style="color:${p.muted};margin-top:14px;font-size:14px">${esc(who)}</p></article>`).join('')}
+    ${T.quotes.map(([q, who], i) => {
+      const styles = [
+        `background:linear-gradient(160deg,${p.deep},${p.surface});color:${readableOn(p.deep, p.ink)};border-radius:999px 999px 24px 24px;padding:44px 34px 32px`,
+        `background:${p.surface};border:1px solid ${p.accent}66;border-top:6px solid ${p.accent};border-radius:8px;padding:30px;transform:translateY(18px)`,
+        `background:transparent;border:1.5px dashed ${p.accent}99;border-radius:28px;padding:30px`];
+      const fg = i === 0 ? readableOn(p.deep, p.ink) : p.muted;
+      return `<article style="position:relative;overflow:hidden;${styles[i % 3]}"><svg viewBox="0 0 200 200" aria-hidden="true" style="position:absolute;inset-inline-end:-26px;top:-26px;width:118px;height:118px;opacity:.16">${markSvg(spec, p.accent, p.accent)}</svg>${ICONS[i % ICONS.length]}<p style="font-size:19px;line-height:1.8;position:relative">${esc(q)}</p><p style="position:relative;color:${fg};margin-top:14px;font-size:14px">${esc(who)}</p></article>`;
+    }).join('')}
     </div></section>
     <section class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start">
     <div><div class="sec-eyebrow">${esc(secs[1] || T.faq)}</div><h2 style="font-size:clamp(32px,4.6vw,56px);line-height:1.25">${T.craft}</h2>
@@ -1681,7 +1864,7 @@ function deepSections(spec, L, en, b, ICONS, p) {
 /* The generated website: structure, motion and content differ by archetype,
    not text swapped on one template. assets.frames = watch frame data URIs. */
 const marqueeSeq = items => { const seq = [...new Set(items.filter(Boolean).map(String))].join(' ✦ ') + ' ✦ '; return seq + seq; };
-function buildOutputHtml(spec, assets = {}) {
+function buildOutputHtmlInner(spec, assets = {}) {
   const p = spec.palette, b = esc(spec.brand);
   const cleanSrc = x => (typeof x === 'string' && (x.startsWith('data:image/') || x.startsWith('https://'))) ? x : null;
   const photos = (Array.isArray(assets.photos) ? assets.photos : []).map(cleanSrc).filter(Boolean).slice(0, 8);
@@ -1744,6 +1927,18 @@ function buildOutputHtml(spec, assets = {}) {
     .reveal>*{transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
     .reveal:not(.in)>*{opacity:0;transform:translateY(26px)}.reveal.in>*:nth-child(2){transition-delay:.09s}.reveal.in>*:nth-child(3){transition-delay:.18s}.reveal.in>*:nth-child(4){transition-delay:.27s}
     [data-tilt]{transition:transform .45s cubic-bezier(.16,1,.3,1);will-change:transform}
+    .scene-art{position:relative;display:grid;place-items:center;width:min(38vw,470px);aspect-ratio:1}
+    .scene-art svg{width:82%!important;height:auto;position:relative;z-index:2}
+    .scene-ring{position:absolute;inset:2%;border:1px solid ${p.accent}88;border-radius:50%}
+    .scene-ring.r2{inset:11%;border-style:dashed;opacity:.65;animation:sceneSpin 46s linear infinite}
+    .scene-ring.r3{inset:-4% 16%;border-color:${p.accent}44;border-radius:999px}
+    @keyframes sceneSpin{to{transform:rotate(360deg)}}
+    .scene-word{position:absolute;bottom:4%;inset-inline:0;text-align:center;z-index:3;color:#fffaf0;
+      font-family:'${spec.fonts.display}',serif;font-size:clamp(18px,2.4vw,30px);letter-spacing:.14em;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+    .hero .designed-scene{padding-inline-start:47%}
+    .arch .designed-scene,.photo-frame .designed-scene{padding:0}
+    .arch .scene-art,.photo-frame .scene-art{width:min(78%,420px)}
+    @media(max-width:860px){.hero .designed-scene{padding-inline-start:0;padding-bottom:34svh}.scene-art{width:min(72vw,380px)}}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal>*{opacity:1!important;transform:none!important}}`;
   const revealJs = `<div class="scroll-progress" id="sp"></div><script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
     let ticking=false;
@@ -2033,9 +2228,12 @@ function buildOutputHtml(spec, assets = {}) {
     /* Honest fullness: no invented products, fabrics or handwork the client
        never mentioned — the rail is the atelier journey in the client's own
        terms, ready for their real pieces and photos. */
+    const womenAud = spec.intent.audience === 'women';
     const pieces = en
       ? [['Your measure', 'Tell us the fit you love and the occasion, and ask what is available', 'ask us'], ['Your fabric', 'Ask us which fabrics are available, and how each one falls', 'ask us'], ['Your occasion', 'Tell us about the day, and ask which piece fits it', 'ask us']]
-      : [['مقاسك', 'أخبرينا بالقصّة التي تحبينها والمناسبة، وسنعرض عليك المتاح', 'اسألي'], ['قماشك', 'قارني الخامات المتاحة، وكيف ينساب كل قماش ويُلمس', 'قارني'], ['مناسبتك', 'حدّثينا عن اليوم، وسنقترح القطعة التي تليق به', 'حدّثينا']];
+      : (womenAud
+        ? [['مقاسك', 'أخبرينا بالقصّة التي تحبينها والمناسبة، وسنعرض عليك المتاح', 'اسألي'], ['قماشك', 'قارني الخامات المتاحة، وكيف ينساب كل قماش ويُلمس', 'قارني'], ['مناسبتك', 'حدّثينا عن اليوم، وسنقترح القطعة التي تليق به', 'حدّثينا']]
+        : [['مقاسك', 'أخبرنا بالقصّة التي تحبها والمناسبة، وسنعرض عليك المتاح', 'اسألنا'], ['قماشك', 'قارن الخامات المتاحة، وكيف ينساب كل قماش ويُلمس', 'قارن'], ['مناسبتك', 'حدّثنا عن اليوم، وسنقترح القطعة التي تليق به', 'حدّثنا']]);
     const fills = [p.deep, '#3a2a3f', '#24382c'];
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
     .hero{min-height:96svh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:3vw;padding:4vh 5vw 6vh;
@@ -2055,6 +2253,9 @@ function buildOutputHtml(spec, assets = {}) {
     .rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
     .piece{background:${p.surface};border:1px solid ${p.accent}33;border-radius:26px;padding:28px 24px;text-align:center;transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}
     .piece:hover{transform:translateY(-10px);box-shadow:0 34px 70px rgba(20,14,6,.18)}
+    .rail .piece:nth-child(1){border-radius:999px 999px 26px 26px}
+    .rail .piece:nth-child(2){border-radius:10px;transform:translateY(20px)}
+    .rail .piece:nth-child(3){border-radius:34px;border-style:dashed}
     .piece .abaya{height:300px;animation-duration:9s}
     .scene-tag{position:absolute;bottom:14px;inset-inline-start:14px;z-index:2;background:rgba(10,8,6,.66);color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;backdrop-filter:blur(6px)}
     .piece h3{margin:16px 0 6px}.piece p{color:${p.muted};line-height:1.85}.price{color:${p.accent};font-weight:800;font-size:20px;margin-top:12px}
@@ -2100,7 +2301,7 @@ function buildOutputHtml(spec, assets = {}) {
     [dir=rtl] .hero-media img{object-position:32% 62%}
     .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,${p.bg}f2 0%,${p.bg}b3 36%,transparent 66%),linear-gradient(180deg,transparent 55%,${p.bg}d9 100%)}
     [dir=rtl] .hero-shade{background:linear-gradient(-90deg,${p.bg}f2 0%,${p.bg}b3 36%,transparent 66%),linear-gradient(180deg,transparent 55%,${p.bg}d9 100%)}
-    .hero-copy{position:relative;z-index:3;max-width:min(46vw,600px)}
+    .hero-copy{position:relative;z-index:3;max-width:min(44vw,600px)}
     .designed-scene{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(52% 68% at 72% 44%,${p.accent}40,transparent 70%),linear-gradient(160deg,${p.deep},${p.bg})}
     [dir=rtl] .designed-scene{background:radial-gradient(52% 68% at 28% 44%,${p.accent}40,transparent 70%),linear-gradient(160deg,${p.deep},${p.bg})}
     .designed-scene svg{width:min(46vw,560px);height:auto;opacity:.96;filter:drop-shadow(0 34px 70px rgba(0,0,0,.4));animation:floaty 7s ease-in-out infinite alternate}
@@ -2139,14 +2340,14 @@ function buildOutputHtml(spec, assets = {}) {
       100%{opacity:0;transform:translate(18%,-142%) scale(1.7) rotate(-9deg)}}
     .arch .cap{position:absolute;bottom:0;inset-inline:0;padding:44px 26px 24px;color:#fff;font-size:22px;font-weight:700;
       background:linear-gradient(180deg,transparent,rgba(20,12,6,.78))}
-    h1{font-size:clamp(42px,6.2vw,88px);max-width:12ch;text-wrap:balance;text-shadow:0 18px 60px rgba(0,0,0,.4)}.sub{color:${p.ink};opacity:.9;font-size:20px;line-height:1.9;margin:20px 0 30px;max-width:44ch}
+    h1{font-size:clamp(44px,6.4vw,92px);max-width:12ch;text-wrap:balance;text-shadow:0 18px 60px rgba(0,0,0,.4)}.sub{color:${p.ink};opacity:.9;font-size:20px;line-height:1.9;margin:20px 0 30px;max-width:44ch}
     .marquee{overflow:hidden;white-space:nowrap;border-block:1px solid ${p.accent};padding:14px 0;font-weight:800;color:${p.accent}}
     .marquee div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(50%)}}
     .menu{max-width:1080px;margin:auto}.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}@media(max-width:760px){.menu-grid{grid-template-columns:1fr}}.row{display:flex;justify-content:space-between;gap:20px;padding:24px 4px;border-bottom:1px dashed ${p.muted};font-size:21px}.menu-intro{color:${p.muted};font-size:18px;line-height:1.9;margin-bottom:14px;max-width:62ch}
     .row b{color:${p.accent}}.story{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}@media(max-width:760px){.story{grid-template-columns:1fr}}
     .story p{font-size:clamp(22px,3vw,36px);line-height:1.8}
     </style></head><body>${nav}
-    <header class="hero"><div class="hero-media">${heroImg ? `<img class="lumen-photo" data-parallax="0.42" src="${esc(heroImg)}" alt="${b}">` : `<div class="designed-scene" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg></div>`}<div class="hero-shade"></div></div>
+    <header class="hero"><div class="hero-media">${heroImg ? `<img class="lumen-photo" data-parallax="0.42" src="${esc(heroImg)}" alt="${b}">` : `<div class="designed-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg><span class="scene-word">${b}</span></div></div>`}<div class="hero-shade"></div></div>
       <div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="hero-copy"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg></div><div class="sec-eyebrow">${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
       <a class="cta" href="#go">${esc(spec.cta)}</a></div></header>
@@ -2155,7 +2356,7 @@ function buildOutputHtml(spec, assets = {}) {
       <p class="menu-intro">${esc(spec.sub)}</p><div class="menu-grid">
       ${menu.map(([n, pr]) => `<div class="row"><span>${n}</span><b>${pr}</b></div>`).join('')}</div></div></section>
     <section class="story reveal"><p>${L.storyP}</p>
-      <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : `<div class="designed-scene" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg></div>`}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
+      <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : `<div class="designed-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg><span class="scene-word">${b}</span></div></div>`}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
     ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><div class="hero-mark" style="margin:0 auto 16px" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><h1>${en ? 'Your table is waiting' : 'طاولتك في انتظارك'}</h1>
       <p class="sub" style="margin-inline:auto">${L.hours}</p></section>
     ${foot}${revealJs}</body></html>`;
@@ -2226,17 +2427,17 @@ function buildOutputHtml(spec, assets = {}) {
          ['Ask us', 'Details, in writing', 'Ask us about the available scents and every detail before you order.']]
       : [['الاسم', spec.brand, spec.story?.meaning || 'اسمٌ اختير ليُحفظ.'],
          ['لمن؟', women ? 'صُنع للنساء' : 'لأهله', women ? 'للمرأة التي تعرف ذوقها وتختار حضورًا يشبهها.' : 'لمن سُمّي لأجلهم، وحضور يشبههم.'],
-         ['قبل الطلب', 'التفاصيل، كتابةً', 'اطلعي على العطور المتاحة وكل التفاصيل قبل أن تطلبي.']];
+         ['قبل الطلب', 'التفاصيل، كتابةً', women ? 'اطلعي على العطور المتاحة وكل التفاصيل قبل أن تطلبي.' : 'اطّلع على العطور المتاحة وكل التفاصيل قبل أن تطلب.']];
     const editions = hasUserPhotos
       ? photos.slice(0, 3).map((src, i) => [en ? 'From the products of ' + spec.brand : 'من منتجات ' + spec.brand,
-          en ? 'Ask us' : 'اسألي', src])
+          en ? 'Ask us' : (women ? 'اسألي' : 'اسألنا'), src])
       : (en
-        ? [['Your products here', 'Add your real product photos and names', ''],
-           ['Your products here', 'Nothing is invented in their place', ''],
-           ['Ask us', 'Details, in writing, before you order', '']]
-        : [['منتجاتك هنا', 'أضيفي صور منتجاتك الحقيقية وأسماءها', ''],
-           ['منتجاتك هنا', 'لا يُخترع شيء مكانها', ''],
-           ['قبل الطلب', 'التفاصيل، كتابةً، قبل أن تطلبي', '']]);
+        ? [['Your products here', 'Add your real product photos', ''],
+           ['Your product names', 'Written as you name them, nothing invented', ''],
+           ['Ask us', 'Ask what is available before you order', '']]
+        : [[women ? 'منتجاتك هنا' : 'منتجاتك هنا', women ? 'أضيفي صور منتجاتك الحقيقية' : 'أضف صور منتجاتك الحقيقية', ''],
+           ['أسماء منتجاتك', 'تُكتب كما تسمّيها أنت، بلا اختراع', ''],
+           ['قبل الطلب', women ? 'اسألي عن المتاح قبل أن تطلبي' : 'اسألنا عن المتاح قبل أن تطلب', '']]);
     const particles = Array.from({ length: 26 }, (_, i) => {
       const left = (((spec.seed >>> (i % 13)) + i * 37) % 100);
       const top = (((spec.seed >>> (i % 7)) + i * 53) % 100);
@@ -2245,13 +2446,13 @@ function buildOutputHtml(spec, assets = {}) {
     const T = en ? { eyebrow: 'MAISON DE PARFUM', notesH: 'The story',
         collH: hasUserPhotos ? 'From the products of ' + spec.brand : 'Your products here',
         ritualH: 'Ask us', ritualP: 'Ask us which scent fits you, and know its name and every detail in writing before you order.',
-        sizes: 'Details, in writing, before you order', orderSub: 'Message us and ask about the available scents, size, price and delivery before you commit.',
-        scroll: 'Scroll into the mist' }
+        sizes: 'Size, price and delivery, before you order', orderSub: 'Message us and ask about the available scents, size, price and delivery before you commit.',
+        scroll: 'Discover the story' }
       : { eyebrow: 'دار عطور', notesH: 'الحكاية',
         collH: hasUserPhotos ? 'من منتجات ' + spec.brand : 'منتجاتك هنا',
-        ritualH: 'قبل الطلب', ritualP: 'اسألي عن العطر الذي يناسبك، واعرفي اسمه وكل تفاصيله كتابةً قبل أن تطلبي.',
-        sizes: 'التفاصيل، كتابةً، قبل الطلب', orderSub: 'راسلينا واسألي عن العطور المتاحة والحجم والسعر والتوصيل قبل أن تلتزمي.',
-        scroll: 'مرّر داخل الضباب' };
+        ritualH: 'قبل الطلب', ritualP: women ? 'اسألي عن العطر الذي يناسبك، واعرفي اسمه وتفاصيله قبل أن تطلبي.' : 'اسأل عن العطر الذي يناسبك، واعرف اسمه وتفاصيله قبل أن تطلب.',
+        sizes: 'الحجم والسعر والتوصيل، قبل الطلب', orderSub: women ? 'راسلينا واسألي عن العطور المتاحة والحجم والسعر والتوصيل قبل أن تلتزمي.' : 'راسلنا واسأل عن العطور المتاحة والحجم والسعر والتوصيل قبل أن تلتزم.',
+        scroll: 'اكتشف الحكاية' };
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
     .hero{min-height:96svh;position:relative;display:flex;align-items:center;overflow:hidden;padding:6vh 6vw 9vh}
     @media(max-width:860px){.hero{min-height:92svh;align-items:flex-end;padding-bottom:12vh}}
@@ -2313,7 +2514,7 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="particles">${particles}</div>
       <div class="hero-copy"><div class="eyebrow">${b} · ${T.eyebrow}</div><h1>${esc(spec.headline)}</h1>
       <p class="sub">${esc(spec.sub)}</p><a class="cta" href="#go">${esc(spec.cta)}</a></div>
-      <div class="hero-media">${heroImg ? `<img class="hero-bg" src="${esc(heroImg)}" alt="" aria-hidden="true"><img class="hero-img lumen-photo" src="${esc(heroImg)}" alt="${b}">` : `<div class="designed-scene" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg></div>`}
+      <div class="hero-media">${heroImg ? `<img class="hero-bg" src="${esc(heroImg)}" alt="" aria-hidden="true"><img class="hero-img lumen-photo" src="${esc(heroImg)}" alt="${b}">` : `<div class="designed-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg><span class="scene-word">${b}</span></div></div>`}
       <div class="hero-shade"></div></div>
       <div class="scroll-hint">${T.scroll} ↓</div></header>
     <div class="marquee"><div>${marqueeSeq([b, ...spec.sections.map(esc), esc(spec.cta)])}</div></div>
@@ -2321,13 +2522,13 @@ function buildOutputHtml(spec, assets = {}) {
       ${notes.map(([k, h, d], i) => `<div class="note">${ICONS[i % ICONS.length]}<small>${k}</small><h3>${h}</h3><p>${d}</p></div>`).join('')}
     </div></section>
     <section class="reveal"><div class="sec-eyebrow">02 · ${b}</div><h2 class="sec">${T.collH}</h2><div class="rail">
-      ${editions.map(([name, price, src]) => `<article class="edition">
+      ${editions.map(([name, price, src], ei) => `<article class="edition" style="transform:translateY(${ei % 2 ? 22 : 0}px)">
         <div class="photo-frame">${src ? `<img class="lumen-photo" src="${esc(src)}" alt="${esc(name)}">`
-          : `<div style="height:100%;display:grid;place-items:center;padding:28px;text-align:center"><div><svg viewBox="0 0 200 200" style="width:92px;height:92px;margin:auto">${markSvg(spec, p.ink, p.accent)}</svg><p style="color:${p.muted};line-height:1.9;margin-top:14px">${esc(price)}</p></div></div>`}</div>
+          : `<div style="height:100%;display:grid;place-items:center;padding:28px;text-align:center;background:radial-gradient(80% 62% at 50% 34%,${p.accent}33,transparent 72%),linear-gradient(165deg,${p.surface},${p.deep})"><div><div class="scene-art" style="width:min(56vw,220px);margin:auto"><span class="scene-ring"></span><span class="scene-ring r2"></span><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg></div><p style="color:${p.ink};opacity:.85;line-height:1.9;margin-top:16px">${esc(price)}</p></div></div>`}</div>
         <div class="row"><span>${esc(name)}</span><b>${esc(price)}</b></div></article>`).join('')}
     </div></section>
     <section class="ritual reveal">
-      <div class="photo-frame">${detailImg ? `<img class="lumen-photo" data-parallax="0.08" src="${esc(detailImg)}" alt="${b}">` : `<div class="designed-scene" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg></div>`}</div>
+      <div class="photo-frame">${detailImg ? `<img class="lumen-photo" data-parallax="0.08" src="${esc(detailImg)}" alt="${b}">` : `<div class="designed-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg><span class="scene-word">${b}</span></div></div>`}</div>
       <div><div class="eyebrow">${T.ritualH}</div><p>${T.ritualP}</p><div class="sizes">${T.sizes}</div></div>
     </section>
     ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${esc(spec.cta)}</h1>
@@ -2349,11 +2550,17 @@ function buildOutputHtml(spec, assets = {}) {
     inset-inline-end:-14vw;top:-14vw;animation:float 9s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(46px) scale(1.08)}}
   h1{font-size:clamp(${bold ? '56px,11vw,150px' : '42px,7vw,92px'});max-width:12ch;position:relative}
   .sub{color:${p.muted};font-size:20px;line-height:1.9;margin:22px 0 32px;max-width:46ch;position:relative}
+  .hero-copy{position:relative;z-index:3;max-width:min(52vw,640px)}@media(max-width:860px){.hero-copy{max-width:100%}.hero-scene{opacity:.34}}
+  .hero-scene{position:absolute;inset-inline-end:4vw;top:50%;transform:translateY(-50%);z-index:1}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-  .card{background:${p.surface};border-radius:${bold ? '8px' : '22px'};padding:30px}.card p{color:${p.muted};line-height:1.85;margin-top:8px}
+  .card{background:${p.surface};border-radius:${bold ? '8px' : '22px'};padding:30px;position:relative;overflow:hidden}.card p{color:${p.muted};line-height:1.85;margin-top:8px}
+  .grid .card:nth-child(1){border-radius:999px 999px 22px 22px;padding-top:48px}
+  .grid .card:nth-child(2){background:linear-gradient(160deg,${p.deep},${p.surface});color:${readableOn(p.deep, p.ink)};transform:translateY(16px)}
+  .grid .card:nth-child(2) p{color:${readableOn(p.deep, p.ink)};opacity:.85}
+  .grid .card:nth-child(3){border:1.5px dashed ${p.accent}99;background:transparent}
   </style></head><body>${nav}
-  <header class="hero"><div class="blob"></div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
-    <div><a class="cta" href="#go">${esc(spec.cta)}</a></div>
+  <header class="hero"><div class="blob"></div>${photos.length ? '' : `<div class="hero-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg><span class="scene-word" style="color:${p.ink}">${b}</span></div></div>`}<div class="hero-copy"><div class="sec-eyebrow">${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
+    <div><a class="cta" href="#go">${esc(spec.cta)}</a></div></div>
     ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;max-width:860px;margin-top:44px"><img class="lumen-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}</header>
   <section class="reveal"><div class="grid">${spec.sections.slice(0, 3).map((sec, i) =>
     `<div class="card">${photos.length ? `<div class="photo-frame" style="aspect-ratio:4/3;margin-bottom:18px"><img class="lumen-photo" src="${esc(photos[i % photos.length])}" alt="${esc(sec)}"></div>` : ICONS[i % ICONS.length]}<h3>${esc(sec)}</h3><p>${esc([en ? sec + ' at ' + b + ' starts from the visitor, not from a template.' : sec + ' عند ' + b + ' تبدأ من الزائر، لا من قالب جاهز.',
@@ -2362,6 +2569,49 @@ function buildOutputHtml(spec, assets = {}) {
   ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${esc(spec.cta)}</h1>
     <p class="sub" style="margin:18px auto 28px">${L.startSub}</p><a class="cta" href="#">${L.start}</a></section>
   ${foot}${revealJs}</body></html>`;
+}
+
+
+/* Structural diversity, applied to the real page: the middle sections
+   are reordered by the brand's flow, the hero shape and card language
+   follow its plan, and the plan is stamped on <body> so two brands'
+   skeletons can be compared mechanically. Hero first, closing CTA last. */
+function buildOutputHtml(spec, assets = {}) {
+  let html = buildOutputHtmlInner(spec, assets);
+  const plan = spec.structure || { flow: SECTION_FLOWS[0], flowIndex: 0, hero: 'split-scene', cards: 'soft-layered' };
+  const p = spec.palette;
+  const sections = [...html.matchAll(/<section\b[^>]*>[\s\S]*?<\/section>/g)].map(m => m[0]);
+  if (sections.length > 2) {
+    const go = sections.filter(x => x.includes('id="go"'));
+    const mid = sections.filter(x => !x.includes('id="go"'));
+    const permute = (arr, i) => {
+      if (arr.length < 3 || i === 0) return arr;
+      if (i === 1) return [...arr.slice(1), arr[0]];
+      if (i === 2) return arr.flatMap((_, k) => k % 2 ? [] : [arr[k + 1], arr[k]].filter(Boolean));
+      if (i === 3) return [...arr].reverse();
+      if (i === 4) return [arr[arr.length - 1], ...arr.slice(0, -1)];
+      return [...arr.filter((_, k) => k % 2 === 0), ...arr.filter((_, k) => k % 2 === 1)];
+    };
+    const ordered = [...permute(mid, plan.flowIndex), ...go];
+    let k = 0;
+    html = html.replace(/<section\b[^>]*>[\s\S]*?<\/section>/g, () => ordered[k++]);
+  }
+  const heroCss = {
+    'split-scene': '',
+    'center-stage': `.hero-copy{margin-inline:auto;text-align:center;background:${p.bg}cc;backdrop-filter:blur(10px);padding:34px 38px;border-radius:28px}.hero-copy h1,.hero h1{margin-inline:auto}.hero .designed-scene{padding-inline-start:0;opacity:.55}`,
+    'editorial-offset': `.hero-copy{margin-inline-start:5vw}.hero h1{font-size:clamp(48px,7.4vw,108px)}.scene-art{transform:scale(.92)}`,
+    'fullbleed-type': `.hero h1{font-size:clamp(54px,8.6vw,124px);max-width:13ch}.hero-copy{max-width:min(58vw,760px)}.scene-art{transform:scale(.86);opacity:.9}`,
+  }[plan.hero] || '';
+  const cardCss = {
+    'arch-cards': `.card,.note,.piece,.spec{border-radius:999px 999px 24px 24px!important}`,
+    'sharp-editorial': `.card,.note,.piece,.spec{border-radius:6px!important;border-top:5px solid ${p.accent}}`,
+    'soft-layered': `.card,.note,.piece,.spec{border-radius:28px!important;box-shadow:0 24px 54px rgba(0,0,0,.16)}`,
+    'outline-index': `.card,.note,.piece,.spec{background:transparent!important;border:1.5px solid ${p.accent}88}`,
+  }[plan.cards] || '';
+  const mobile = `@media(max-width:860px){.hero-copy{max-width:100%!important;margin-inline:0}}`;
+  html = html.replace('</style>', `${heroCss}${cardCss}${mobile}</style>`);
+  html = html.replace('<body>', `<body data-lumen-flow="${plan.flow.join('>')}" data-lumen-hero="${plan.hero}" data-lumen-cards="${plan.cards}" data-lumen-layout="${esc(spec.layout || '')}">`);
+  return html;
 }
 
 /* ---- LUMEN assistant: local, honest, works with no key and no internet ----
@@ -2741,29 +2991,53 @@ function loadImg(src) {
     i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
   __imgCache.set(src, p); return p;
 }
+/* Real ink width, not advance width alone: Arabic diacritics/descenders and
+   display-font overhangs measure wider than .width, which is how a name
+   that "fit" on paper clipped at the card edge live. 6% safety on top. */
+function inkWidth(ctx, text) {
+  const m = ctx.measureText(text);
+  const ink = (m.actualBoundingBoxLeft || 0) + (m.actualBoundingBoxRight || 0);
+  return Math.max(m.width, ink) * 1.06 + 2;
+}
 function wrapLines(ctx, text, maxW) {
   const words = String(text).replace(/^[\s،,؛:]+/, '').split(/\s+/).filter(Boolean);
   const lines = []; let line = '';
   for (const word of words) {
     const test = line ? line + ' ' + word : word;
-    if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = word; }
+    if (inkWidth(ctx, test) > maxW && line) { lines.push(line); line = word; }
     else line = test;
   }
   if (line) lines.push(line);
   return lines;
 }
-/* Fit text into a box: shrink until it fits, never clip. Returns block height. */
-function fitText(ctx, text, x, bottomY, maxW, baseSize, family, weight, maxLines, align) {
+/* Largest size at which every wrapped line truly fits maxW. No floor:
+   the old `size > 11` stop drew still-too-wide lines and clipped them.
+   A long name shrinks (and wraps) instead of ever touching an edge. */
+function fitSize(ctx, text, maxW, baseSize, family, weight, maxLines) {
   let size = baseSize, lines = [];
-  while (size > 11) {
+  while (size > 5) {
     ctx.font = `${weight} ${size}px ${family}`;
     lines = wrapLines(ctx, text, maxW);
-    if (lines.length <= maxLines && lines.every(l => ctx.measureText(l).width <= maxW)) break;
-    size -= 4;
+    if (lines.length <= maxLines && lines.every(l => inkWidth(ctx, l) <= maxW)) break;
+    size = Math.max(4, size - Math.max(1, Math.round(size * 0.07)));
   }
-  const lineH = size * 1.22;
+  ctx.font = `${weight} ${size}px ${family}`;
+  lines = wrapLines(ctx, text, maxW);
+  const widest = Math.max(1, ...lines.map(l => inkWidth(ctx, l)));
+  if (widest > maxW) { /* one unbreakable word: scale to fit, never clip */
+    size = Math.max(3, Math.floor(size * maxW / widest));
+    ctx.font = `${weight} ${size}px ${family}`;
+    lines = wrapLines(ctx, text, maxW);
+  }
+  return { size, lines };
+}
+/* Fit text into a box: shrink until it fits, never clip. Returns block height. */
+function fitText(ctx, text, x, bottomY, maxW, baseSize, family, weight, maxLines, align) {
+  const { size, lines } = fitSize(ctx, text, maxW, baseSize, family, weight, maxLines);
+  const lineH = size * 1.24;
+  ctx.font = `${weight} ${size}px ${family}`;
   ctx.textAlign = align;
-  lines.slice(0, maxLines).forEach((l, i) =>
+  lines.forEach((l, i) =>
     ctx.fillText(l, x, bottomY - size * 0.38 - (lines.length - 1 - i) * lineH));
   return lines.length * lineH;
 }
@@ -2771,15 +3045,8 @@ function fitText(ctx, text, x, bottomY, maxW, baseSize, family, weight, maxLines
    panels are sized FROM this measurement (content + padding), which is
    what kills both the huge empty panel and text riding over the product. */
 function measureFit(ctx, text, maxW, baseSize, family, weight, maxLines) {
-  let size = baseSize, lines = [];
-  while (size > 11) {
-    ctx.font = `${weight} ${size}px ${family}`;
-    lines = wrapLines(ctx, text, maxW);
-    if (lines.length <= maxLines && lines.every(l => ctx.measureText(l).width <= maxW)) break;
-    size -= 4;
-  }
-  lines = lines.slice(0, maxLines);
-  const lineH = size * 1.28;
+  const { size, lines } = fitSize(ctx, text, maxW, baseSize, family, weight, maxLines);
+  const lineH = size * 1.3;
   return { text, size, lines, lineH, height: lines.length * lineH, family, weight };
 }
 function drawBlock(ctx, block, x, topY, align) {
@@ -2803,13 +3070,170 @@ function ensureBrandFonts(spec) {
       link.href = 'https://fonts.googleapis.com/css2?' +
         fams.map(f => `family=${encodeURIComponent(f)}:wght@400;600;700;800`).join('&') + '&display=swap';
       document.head.appendChild(link);
+      /* Load every weight the assets draw (600/700) with a sample covering
+         name + meaning + headline glyphs: loading only the brand at 700
+         left meaning/headline in a fallback face whose widths the layout
+         never measured — a direct cause of edge clipping. */
+      const sample = `${spec.brand} ${spec.story?.meaning || ''} ${spec.headline || ''} 0123456789`;
       await Promise.race([
-        Promise.all(fams.map(f => document.fonts.load(`700 60px '${f}'`, spec.brand))),
-        new Promise(r => setTimeout(r, 2500))]);
+        Promise.all(fams.flatMap(f => [400, 600, 700, 800].map(w =>
+          document.fonts.load(`${w} 60px '${f}'`, sample))))
+          .then(() => document.fonts.ready),
+        new Promise(r => setTimeout(r, 4000))]);
     } catch { /* offline: canvas falls back, layout guards still hold */ }
   })();
   __fontReady.set(key, p); return p;
 }
+/* ---- logo lockup, drawn by the app with measured type (night13) ----
+   The generator's lockup sized type by character count, never measured
+   it, drew it before brand fonts loaded, and rounded its background
+   rect (rx=36) so the dark board card showed as black corners around
+   the light/mono cards. This builder fixes all four in the app layer:
+   fonts are awaited by the caller, name/tag are measured with the real
+   face and shrunk/wrapped into a generous safe box (name <=136 of 200,
+   i.e. >=32 units margin per side), and the background fills the whole
+   square edge to edge. Each variant is its own composition: primary =
+   centered stack on deep with ring + frame, light = horizontal lockup
+   on a truly light ground, mono = centered, frameless, double rule. */
+/* night13-lockup-start */
+function lumHex(hex) {
+  const c = String(hex || '#000000').replace('#', '');
+  const v = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2) || '0', 16) / 255);
+  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+}
+function logoVariantColors(spec, variant) {
+  const p = spec.palette;
+  if (variant === 'mono') return { bg: '#ffffff', fg: '#111111', accent: '#6f6f6f', trim: '#111111' };
+  if (variant === 'light') {
+    const lightest = [p.surface, p.bg, p.ink].filter(Boolean)
+      .sort((a, b) => lumHex(b) - lumHex(a))[0];
+    const bg = lumHex(lightest) > 0.45 ? lightest : '#f7f1e3';
+    return { bg, fg: readableOn(bg, p.deep), accent: p.accent, trim: p.accent };
+  }
+  return { bg: p.deep, fg: readableOn(p.deep, p.ink), accent: p.accent, trim: p.accent };
+}
+const escSvgText = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* Measure with the loaded face; 8% extra safety because a downloaded SVG
+   may render in a slightly wider fallback on the owner's machine. */
+function measuredSvgText(ctx, text, maxW, baseSize, family, weight, maxLines, spacing) {
+  const words = String(text).trim().split(/\s+/).filter(Boolean);
+  const widthAt = (line, size) => {
+    ctx.font = `${weight} ${size}px ${family}`;
+    const m = ctx.measureText(line);
+    const ink = (m.actualBoundingBoxLeft || 0) + (m.actualBoundingBoxRight || 0);
+    return (Math.max(m.width, ink) + (spacing || 0) * Math.max(0, line.length - 1)) * 1.08 + 1;
+  };
+  let size = baseSize, lines = [String(text)];
+  while (size > 4) {
+    lines = []; let line = '';
+    for (const word of words) {
+      const test = line ? line + ' ' + word : word;
+      if (widthAt(test, size) > maxW && line) { lines.push(line); line = word; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    if (lines.length <= maxLines && lines.every(l => widthAt(l, size) <= maxW)) break;
+    size = Math.max(3.5, size - Math.max(0.5, size * 0.07));
+  }
+  const widest = Math.max(1, ...lines.map(l => widthAt(l, size)));
+  if (widest > maxW) size = Math.max(3, size * maxW / widest);
+  return { size: Math.round(size * 10) / 10, lines,
+    widths: lines.map(l => Math.round(widthAt(l, size) * 10) / 10) };
+}
+function logoLockupSvg(spec, variant, measureCtx) {
+  const { bg, fg, accent, trim } = logoVariantColors(spec, variant);
+  const rawName = String(spec.brand || '').trim();
+  const isArabic = /[\u0600-\u06FF]/.test(rawName);
+  const name = isArabic ? rawName : rawName.toUpperCase();
+  const tagRaw = spec.story?.meaning ? String(spec.story.meaning).split(/[.:—-]/)[0] : (spec.headline || '');
+  const tag = tagRaw.trim().split(/\s+/).slice(0, 6).join(' ');
+  const display = `'${spec.fonts.display}',Georgia,serif`;
+  const body = `'${spec.fonts.body}',system-ui,sans-serif`;
+  const spacing = isArabic ? 0 : (variant === 'mono' ? 2 : 1.2);
+  const text = (lines, x, firstBaseline, size, family, weight, ls, opacity) =>
+    lines.map((l, i) => `<text x="${x}" y="${Math.round((firstBaseline + i * size * 1.24) * 10) / 10}" text-anchor="middle" font-family="${family}" font-size="${size}" font-weight="${weight}" letter-spacing="${ls}" fill="${fg}"${opacity ? ` opacity="${opacity}"` : ''}>${escSvgText(l)}</text>`).join('');
+  let inner = '';
+  if (variant === 'light') {
+    /* Horizontal lockup: mark on the reading-start side over an accent
+       disc, name/tag stacked in the other column, divider between. */
+    const rtl = spec.lang === 'ar';
+    const markCx = rtl ? 146 : 54, colCx = rtl ? 58 : 142, divX = rtl ? 104 : 96;
+    const nameFit = measuredSvgText(measureCtx, name, 92, 23, display, 700, 3, spacing);
+    const tagFit = measuredSvgText(measureCtx, tag, 88, 10.5, body, 600, 3, 0);
+    const nameH = nameFit.lines.length * nameFit.size * 1.24;
+    const tagH = tagFit.lines.length * tagFit.size * 1.24;
+    const blockH = nameH + 14 + tagH;
+    const top = (200 - blockH) / 2;
+    inner = `<circle cx="${markCx}" cy="100" r="46" fill="${accent}" opacity=".16"/>`
+      + `<circle cx="${markCx}" cy="100" r="46" fill="none" stroke="${accent}" stroke-width="1.6" opacity=".55"/>`
+      + `<g transform="translate(${markCx} 100) scale(0.42) translate(-100 -100)">${markSvg(spec, fg, accent)}</g>`
+      + `<rect x="${divX}" y="34" width="2" height="132" rx="1" fill="${trim}" opacity=".7"/>`
+      + text(nameFit.lines, colCx, top + nameFit.size * 0.92, nameFit.size, display, 700, spacing)
+      + `<rect x="${colCx - 16}" y="${Math.round((top + nameH + 4) * 10) / 10}" width="32" height="2.6" rx="1.2" fill="${trim}"/>`
+      + text(tagFit.lines, colCx, top + nameH + 14 + tagFit.size * 0.92, tagFit.size, body, 600, 0, '.85');
+  } else {
+    /* Centered stack, laid out from the bottom up so the mark gets
+       exactly the room the measured type leaves it — never overlapping,
+       never pushing type to an edge. Bottom pad 18, side margins >=32. */
+    const nameFit = measuredSvgText(measureCtx, name, 136, 27, display, 700, 2, spacing);
+    const tagFit = measuredSvgText(measureCtx, tag, 128, 11, body, 600, 2, 0);
+    const nameH = nameFit.lines.length * nameFit.size * 1.24;
+    const tagH = tagFit.lines.length * tagFit.size * 1.24;
+    const tagTop = 200 - 18 - tagH;
+    const ruleY = tagTop - 12;
+    const nameTop = ruleY - 10 - nameH;
+    const markZoneH = nameTop - 14;
+    const scale = Math.min(0.58, markZoneH / 196, 148 / 196);
+    const markCy = 12 + markZoneH / 2;
+    const ring = variant === 'primary'
+      ? `<circle cx="100" cy="${Math.round(markCy)}" r="${Math.round(88 * scale + 10)}" fill="none" stroke="${accent}" stroke-width="1.6" opacity=".5"/>`
+        + `<rect x="12" y="12" width="176" height="176" rx="24" fill="none" stroke="${trim}" stroke-width="1.6" opacity=".55"/>`
+      : '';
+    const rule = variant === 'mono'
+      ? `<rect x="66" y="${Math.round(ruleY)}" width="68" height="2.6" rx="1.2" fill="${trim}"/><rect x="78" y="${Math.round(ruleY + 5)}" width="44" height="1.6" rx="0.8" fill="${trim}" opacity=".6"/>`
+      : `<rect x="70" y="${Math.round(ruleY)}" width="60" height="2.6" rx="1.2" fill="${trim}"/>`;
+    inner = ring
+      + `<g transform="translate(100 ${Math.round(markCy * 10) / 10}) scale(${Math.round(scale * 1000) / 1000}) translate(-100 -100)">${markSvg(spec, fg, accent)}</g>`
+      + text(nameFit.lines, 100, nameTop + nameFit.size * 0.92, nameFit.size, display, 700, spacing)
+      + rule
+      + text(tagFit.lines, 100, tagTop + tagFit.size * 0.92, tagFit.size, body, 600, 0, '.85');
+  }
+  /* Full-bleed square background: no rounded rect, no transparent
+     corners for a dark card to show through. */
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 200 200"><rect width="200" height="200" fill="${bg}"/>${inner}</svg>`;
+}
+/* night13-lockup-end */
+
+/* ---- per-asset scene dressing: every asset gets its own composition ----
+   A faint grid of the mark itself (pattern derived from the brand, not a
+   stock texture), dot fields and corner discs fill banner/story/social
+   so no asset is one small mark in a dark void. */
+async function markPattern(ctx, spec, fg, accent, w, h, cell, alpha, phase) {
+  const tile = await markImage(spec, fg, accent);
+  if (!tile) return;
+  ctx.save(); ctx.globalAlpha = alpha;
+  let row = 0;
+  for (let y = -cell * 0.4; y < h + cell; y += cell, row++)
+    for (let x = -cell * 0.4 + (row % 2 ? cell / 2 : 0) + (phase || 0); x < w + cell; x += cell)
+      ctx.drawImage(tile, x, y, cell * 0.82, cell * 0.82);
+  ctx.restore();
+}
+function dotField(ctx, x, y, cols, rows, gap, r, color, alpha) {
+  ctx.save(); ctx.fillStyle = color; ctx.globalAlpha = alpha;
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+    ctx.beginPath(); ctx.arc(x + i * gap, y + j * gap, r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+function paletteDots(ctx, p, cx, y, r) {
+  [p.accent, p.ink, p.muted, p.bg].filter(Boolean).forEach((c, i, arr) => {
+    ctx.fillStyle = c; ctx.beginPath();
+    ctx.arc(cx + (i - (arr.length - 1) / 2) * r * 3.1, y, r, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 2; ctx.stroke();
+  });
+}
+
 async function drawIdentityAsset(spec, asset) {
   await ensureBrandFonts(spec);
   const kit = identityKit(spec), p = spec.palette;
@@ -2828,9 +3252,13 @@ async function drawIdentityAsset(spec, asset) {
     const fgP = readableOn(p.deep, p.ink);
     /* No sector photo here: a dark garment ghost behind the mark read as
        clutter live. Clean deep ground, arch line, mark alone. */
+    ctx.fillStyle = p.deep; ctx.fillRect(0, 0, 1080, 1080); /* opaque, full frame */
     const g = ctx.createRadialGradient(540, 420, 60, 540, 540, 860);
     g.addColorStop(0, p.deep + 'a6'); g.addColorStop(1, p.deep + 'e0');
     ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1080);
+    await markPattern(ctx, spec, fgP, p.accent, 1080, 1080, 360, 0.05, 60);
+    ctx.fillStyle = p.accent; ctx.globalAlpha = .13;
+    ctx.beginPath(); ctx.arc(540, 418, 372, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
     ctx.strokeStyle = p.accent; ctx.globalAlpha = .5; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.arc(540, 560, 430, Math.PI, 0); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(110, 560); ctx.lineTo(110, 920);
@@ -2842,9 +3270,10 @@ async function drawIdentityAsset(spec, asset) {
     const mark = await markImage(spec, fgP, p.accent);
     if (mark) ctx.drawImage(mark, 140, 18, 800, 800);
     ctx.fillStyle = fgP;
-    fitText(ctx, spec.brand.toUpperCase(), 540, 916, 900, 104, serif, 700, 1, 'center');
+    fitText(ctx, spec.brand.toUpperCase(), 540, 916, 820, 104, serif, 700, 2, 'center');
     ctx.fillStyle = p.accent;
-    fitText(ctx, spec.story?.meaning || kit.handle, 540, 1008, 880, 44, sans, 600, 1, 'center');
+    fitText(ctx, String(spec.story?.meaning || kit.handle).split(/[.:—-]/)[0],
+      540, 1002, 780, 44, sans, 600, 1, 'center');
   } else if (asset.id === 'card') {
     /* Designed card: deep panel with the mark fully contained on one side,
        filled text column on the other — no clipped watermark, no half void. */
@@ -2854,6 +3283,12 @@ async function drawIdentityAsset(spec, asset) {
     pg.addColorStop(0, p.deep); pg.addColorStop(1, p.bg);
     ctx.fillStyle = pg; ctx.fillRect(panelX, 0, panelW, asset.h);
     ctx.fillStyle = p.accent; ctx.fillRect(rtl ? panelX : panelW - 10, 0, 10, asset.h);
+    ctx.save(); ctx.beginPath(); ctx.rect(panelX, 0, panelW, asset.h); ctx.clip();
+    await markPattern(ctx, spec, readableOn(p.deep, p.ink), p.accent, asset.w, asset.h, 190, 0.08, panelX);
+    ctx.fillStyle = p.accent; ctx.globalAlpha = .2;
+    ctx.beginPath(); ctx.moveTo(panelX, asset.h); ctx.lineTo(panelX + panelW, asset.h - 150);
+    ctx.lineTo(panelX + panelW, asset.h); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.restore();
     const mark = await markImage(spec, readableOn(p.deep, p.ink), p.accent);
     if (mark) ctx.drawImage(mark, panelX + 70, 42, 220, 220); /* fully contained, safe margins */
     [p.accent, p.ink, p.muted, p.bg].forEach((c, i) => {
@@ -2888,6 +3323,7 @@ async function drawIdentityAsset(spec, asset) {
     const bgG = ctx.createRadialGradient(asset.w * (rtl ? 0.18 : 0.82), asset.h * 0.42, 60, asset.w * 0.5, asset.h * 0.5, asset.w * 0.85);
     bgG.addColorStop(0, p.deep); bgG.addColorStop(1, p.bg);
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
+    await markPattern(ctx, spec, readableOn(p.deep, p.ink), p.accent, asset.w, asset.h, 300, 0.06, 120);
     const focus = spec.archetype === 'perfume-atelier' && !state.photos[0];
     const sx = focus ? img.naturalWidth * 0.30 : 0, sy = focus ? img.naturalHeight * 0.405 : 0;
     const sw = focus ? img.naturalWidth * 0.60 : img.naturalWidth;
@@ -2925,8 +3361,95 @@ async function drawIdentityAsset(spec, asset) {
     fitText(ctx, spec.story?.meaning || '', x, asset.h - pad - 44, maxW,
       Math.round(asset.w * 0.030), sans, 600, 2, align);
     /* no floating icon over the photograph — type lockup carries the brand */
+  } else if (!img && asset.id === 'banner') {
+    /* Banner scene (no photo): horizontal lockup at full bleed — type
+       column on the reading-start side, a LARGE mark in an arch/disc on
+       the end side, mark-pattern ground. Never a small mark in a void. */
+    const fgB = readableOn(p.deep, p.ink);
+    const bgG = ctx.createLinearGradient(rtl ? asset.w : 0, 0, rtl ? 0 : asset.w, asset.h);
+    bgG.addColorStop(0, p.deep); bgG.addColorStop(1, p.bg);
+    ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
+    await markPattern(ctx, spec, fgB, p.accent, asset.w, asset.h, 300, 0.07, 40);
+    const endCx = rtl ? asset.w * 0.24 : asset.w * 0.76;
+    ctx.fillStyle = p.accent; ctx.globalAlpha = .16;
+    ctx.beginPath(); ctx.arc(endCx, asset.h * 0.5, asset.h * 0.46, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1; ctx.strokeStyle = p.accent; ctx.lineWidth = 4; ctx.globalAlpha = .6;
+    ctx.beginPath(); ctx.arc(endCx, asset.h * 0.5, asset.h * 0.46, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 1;
+    const bigMark = await markImage(spec, fgB, p.accent);
+    if (bigMark) { const ms = asset.h * 0.94;
+      ctx.drawImage(bigMark, endCx - ms / 2, asset.h * 0.5 - ms / 2, ms, ms); }
+    ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 20, asset.w, 20);
+    dotField(ctx, rtl ? asset.w - 220 : 90, 70, 5, 3, 34, 5, p.accent, .8);
+    const pad = 110, x = rtl ? asset.w - pad : pad, align = rtl ? 'right' : 'left';
+    const maxW = asset.w * 0.46;
+    ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 238, 96, 7);
+    ctx.fillStyle = fgB;
+    fitText(ctx, spec.brand.toUpperCase(), x, 452, maxW, 118, serif, 700, 2, align);
+    ctx.fillStyle = fgB; ctx.globalAlpha = .92;
+    fitText(ctx, spec.story?.meaning || spec.headline, x, 640, maxW, 47, sans, 600, 2, align);
+    ctx.globalAlpha = 1;
+    paletteDots(ctx, p, rtl ? asset.w - pad - 70 : pad + 70, 740, 15);
+    ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
+    ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
+  } else if (!img && asset.id === 'story') {
+    /* Story scene (no photo): the mark IS the scene — near full width
+       over rings and pattern, name/meaning centered below, palette dots
+       and a cropped watermark fill the lower third. No dark void. */
+    const fgS = readableOn(p.deep, p.ink);
+    const bgG = ctx.createRadialGradient(540, 620, 80, 540, 960, 1250);
+    bgG.addColorStop(0, p.deep); bgG.addColorStop(1, p.bg);
+    ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
+    await markPattern(ctx, spec, fgS, p.accent, asset.w, asset.h, 340, 0.06, 0);
+    ctx.strokeStyle = p.accent; ctx.globalAlpha = .5; ctx.lineWidth = 4;
+    [470, 400].forEach(r => { ctx.beginPath(); ctx.arc(540, 600, r, 0, Math.PI * 2); ctx.stroke(); });
+    ctx.globalAlpha = 1;
+    const bigMark = await markImage(spec, fgS, p.accent);
+    if (bigMark) ctx.drawImage(bigMark, 90, 150, 900, 900);
+    const wm = await markImage(spec, fgS, p.accent);
+    if (wm) { ctx.save(); ctx.globalAlpha = .1;
+      ctx.drawImage(wm, rtl ? -260 : 620, 1420, 720, 720); ctx.restore(); }
+    ctx.fillStyle = fgS;
+    fitText(ctx, spec.brand.toUpperCase(), 540, 1268, 860, 104, serif, 700, 2, 'center');
+    ctx.fillStyle = p.accent; ctx.fillRect(492, 1306, 96, 7);
+    ctx.fillStyle = fgS; ctx.globalAlpha = .92;
+    fitText(ctx, spec.story?.meaning || spec.headline, 540, 1478, 820, 47, sans, 600, 3, 'center');
+    ctx.globalAlpha = 1;
+    paletteDots(ctx, p, 540, 1608, 17);
+    dotField(ctx, 96, 1720, 6, 3, 36, 5, p.accent, .75);
+    ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 24, asset.w, 24);
+    ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
+    ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
+  } else if (!img && asset.id === 'social') {
+    /* Social poster (no photo): headline-led, mark offset to the start
+       corner over a corner disc, cropped watermark opposite — a poster,
+       not the story/banner composition shrunk. */
+    const fgS = readableOn(p.deep, p.ink);
+    const bgG = ctx.createLinearGradient(0, 0, asset.w, asset.h);
+    bgG.addColorStop(0, p.bg); bgG.addColorStop(1, p.deep);
+    ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
+    await markPattern(ctx, spec, fgS, p.accent, asset.w, asset.h, 320, 0.06, 90);
+    ctx.fillStyle = p.accent; ctx.globalAlpha = .18;
+    ctx.beginPath(); ctx.arc(rtl ? 60 : asset.w - 60, 40, 330, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+    const bigMark = await markImage(spec, fgS, p.accent);
+    if (bigMark) ctx.drawImage(bigMark, rtl ? asset.w - 96 - 440 : 96, 64, 440, 440);
+    const wm = await markImage(spec, fgS, p.accent);
+    if (wm) { ctx.save(); ctx.globalAlpha = .1;
+      ctx.drawImage(wm, rtl ? -240 : 700, 940, 620, 620); ctx.restore(); }
+    const pad = 96, x = rtl ? asset.w - pad : pad, align = rtl ? 'right' : 'left';
+    ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 566, 96, 7);
+    ctx.fillStyle = fgS;
+    fitText(ctx, spec.headline, x, 912, asset.w - pad * 2, 94, serif, 700, 3, align);
+    ctx.fillStyle = fgS; ctx.globalAlpha = .9;
+    fitText(ctx, spec.brand.toUpperCase(), x, 1046, asset.w - pad * 2, 52, sans, 700, 1, align);
+    ctx.globalAlpha = 1;
+    paletteDots(ctx, p, rtl ? asset.w - pad - 70 : pad + 70, 1160, 15);
+    ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 20, asset.w, 20);
+    ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
+    ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
   } else {
-    /* Social / story / banner-without-photo share one honest geometry:
+    /* With an owner photo, social/story share one honest geometry:
        1. the text block is measured first and the panel is exactly
           content + padding (no giant empty panel, text never stranded);
        2. the product sits CONTAINED — whole, undistorted, uncropped —
@@ -2959,6 +3482,8 @@ async function drawIdentityAsset(spec, asset) {
       asset.w / 2, asset.h * 0.5, Math.max(asset.w, asset.h) * 0.85);
     g2.addColorStop(0, p.deep); g2.addColorStop(1, p.bg);
     ctx.fillStyle = g2; ctx.fillRect(0, 0, asset.w, asset.h);
+    await markPattern(ctx, spec, readableOn(p.deep, p.ink), p.accent,
+      asset.w, asset.h, Math.round(asset.w * 0.3), 0.06, 30);
     ctx.strokeStyle = p.accent; ctx.globalAlpha = .45; ctx.lineWidth = 3;
     const ar = Math.min(zone.w, zone.h) * 0.46, ax = asset.w / 2, ay = zone.y + zone.h * 0.52;
     ctx.beginPath(); ctx.arc(ax, ay, ar, Math.PI, 0); ctx.stroke();
@@ -3059,12 +3584,26 @@ async function renderIdentityKit(spec) {
     btn.setAttribute('aria-label', `${t().downloadImg} — ${asset.label}`);
     if (asset.kind === 'svg') {
       const variant = asset.id.replace('logo-', '');
-      const svg = logoVariantSvg(spec, variant);
+      /* Measured lockup: fonts first, then measure with the real face.
+         Card/media/preview all take the asset's own background color, so
+         no dark board shows at the corners of light/mono cards. */
+      await ensureBrandFonts(spec);
+      if (token !== kitToken) return;
+      const colors = logoVariantColors(spec, variant);
+      let svg;
+      try {
+        const mctx = document.createElement('canvas').getContext('2d');
+        svg = logoLockupSvg(spec, variant, mctx);
+      } catch { svg = logoVariantSvg(spec, variant); }
+      card.style.background = colors.bg;
+      media.style.background = colors.bg;
       const prev = document.createElement('div'); prev.className = 'logo-prev';
+      prev.style.background = colors.bg;
       prev.innerHTML = svg; media.appendChild(prev);
       btn.onclick = () => downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), asset.file);
     } else {
       const canvas = await drawIdentityAsset(spec, asset);
+      media.style.background = asset.id === 'card' ? p.surface : p.deep;
       media.appendChild(canvas);
       btn.onclick = () => canvas.toBlob(b => downloadBlob(b, asset.file), 'image/png');
     }
