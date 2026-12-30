@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night119">
+<meta name="lumen-build" content="2026-12-30-lumen-night120">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1588,6 +1588,14 @@ body.fs-on .fs-btn:hover,body.fs-on .fs-btn:focus-visible{opacity:1}
 .result>.version-toast{position:relative!important;top:auto!important;bottom:auto!important;inset-inline:auto!important;margin:0 auto 14px!important;max-width:min(560px,calc(100vw - 32px));font-size:15px;padding:10px 20px;z-index:5}
 .result{scroll-margin-top:18px}
 </style>
+<style>
+.frame-wrap:fullscreen,.frame-wrap.solo{position:fixed;inset:0;z-index:9999;width:100%;height:100dvh;max-width:none!important;margin:0!important;padding:0!important;border:none!important;border-radius:0!important;transform:none!important}
+.frame-wrap:fullscreen iframe#output,.frame-wrap.solo iframe#output{width:100%;height:100%;display:block;border:0}
+body.fs-on header{visibility:hidden!important}
+body.fs-on .ai-fab{display:grid!important;position:fixed;top:auto!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;inset-inline-start:18px!important;inset-inline-end:auto!important;max-width:calc(100vw - 36px);margin:0!important;transform:none!important;z-index:10000}
+body.fs-on .ai-panel.open{display:flex!important;inset-inline-start:18px!important;inset-inline-end:auto!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;max-width:calc(100vw - 36px);z-index:10001}
+body.fs-on .fs-btn{top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;inset-inline-end:14px!important;z-index:10000}
+</style>
 </head>
 <body>
 <header>
@@ -1762,7 +1770,7 @@ body.fs-on .fs-btn:hover,body.fs-on .fs-btn:focus-visible{opacity:1}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night119</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night120</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -3864,7 +3872,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .reveal>*{transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
     .reveal:not(.in)>*{opacity:0;transform:translateY(26px)}.reveal.in>*:nth-child(2){transition-delay:.09s}.reveal.in>*:nth-child(3){transition-delay:.18s}.reveal.in>*:nth-child(4){transition-delay:.27s}
     [data-tilt]{transition:transform .45s cubic-bezier(.16,1,.3,1);will-change:transform}
-    .scene-art{position:relative;display:grid;place-items:center;width:min(38vw,470px);aspect-ratio:1}.scene-art::after{content:'';position:absolute;bottom:1%;left:22%;right:22%;height:5%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.34),transparent 70%)}
+    .scene-art{position:relative;display:grid;place-items:center;align-content:center;row-gap:4px;width:min(38vw,470px);aspect-ratio:1}.scene-art::after{content:'';position:absolute;bottom:1%;left:22%;right:22%;height:5%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.34),transparent 70%)}
     .scene-art svg{width:60%!important;height:auto;position:relative;z-index:2;transform:translateY(-5%)}
     .scene-ring{position:absolute;inset:2%;border:1px solid ${p.accent}88;border-radius:999px 999px 26px 26px}
     .scene-ring.r2{inset:11%;border-style:dashed;opacity:.65;animation:sceneSpin 46s linear infinite}
@@ -4264,7 +4272,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     [dir=rtl] .hero .steam i:nth-child(1){left:35%}[dir=rtl] .hero .steam i:nth-child(2){left:25%}
     [dir=rtl] .hero .steam i:nth-child(3){left:15%}[dir=rtl] .hero .steam i:nth-child(4){left:5%}
     [dir=rtl] .hero .steam i:nth-child(5){left:30%}[dir=rtl] .hero .steam i:nth-child(6){left:10%}
-    .arch{width:min(520px,88vw);aspect-ratio:4/3.6;margin:0 auto;border-radius:999px 999px 28px 28px;position:relative;overflow:hidden;
+    .arch{width:min(520px,88vw);aspect-ratio:4/3.25;margin:0 auto;border-radius:999px 999px 28px 28px;position:relative;overflow:hidden;
       background:radial-gradient(120% 90% at 50% 0%,${p.accent},${p.deep});box-shadow:0 40px 90px rgba(43,29,18,.35)}
       background:radial-gradient(120% 90% at 50% 0%,${p.accent},${p.deep});box-shadow:0 40px 90px rgba(43,29,18,.35)}
     .arch img{width:100%;height:112%;margin-top:-6%;object-fit:cover;display:block;will-change:transform}
@@ -4282,7 +4290,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     @keyframes steamRise{0%{opacity:0;transform:translate(0,26%) scale(.55) rotate(-6deg)}
       22%{opacity:.6}55%{opacity:.5;transform:translate(-10%,-42%) scale(1.15) rotate(7deg)}
       100%{opacity:0;transform:translate(14%,-96%) scale(1.55) rotate(-9deg)}}
-    .arch .cap{position:absolute;bottom:0;inset-inline:0;padding:44px 26px 24px;color:#fff;font-size:22px;font-weight:700;
+    .arch .cap{position:absolute;bottom:0;inset-inline:0;padding:30px 26px 22px;color:#fff;font-size:22px;font-weight:700;
       background:linear-gradient(180deg,transparent,rgba(20,12,6,.78))}
     h1{font-size:clamp(44px,6.4vw,92px);max-width:12ch;text-wrap:balance;text-shadow:0 18px 60px rgba(0,0,0,.4)}.sub{color:${p.ink};opacity:.9;font-size:20px;line-height:1.9;margin:20px 0 30px;max-width:44ch}
     .marquee{overflow:hidden;white-space:nowrap;border-block:1px solid ${p.accent};padding:14px 0;font-weight:800;color:${p.accent}}
@@ -4814,7 +4822,7 @@ M(torus(0.28,0.078,Math.PI),[0.78,0.63,0.45],{x:0.56,y:0,rz:-1.5708,spin:[0,0,0]
 for(var bn=0;bn<8;bn++){var ba=-0.5+bn*0.40;
 M(sphere(0.088),[0.30,0.17,0.10],{x:Math.cos(ba)*0.74,y:-0.735,z:Math.sin(ba)*0.74,s:[1.30,0.58,0.88],ry:-ba,spin:[0,0,0],rg:0.40,ph:bn});
 M(box(0.17,0.014,0.028),[0.14,0.08,0.045],{x:Math.cos(ba)*0.74,y:-0.688,z:Math.sin(ba)*0.74,ry:-ba,spin:[0,0,0],rg:0.5});}
-shadow(-1.02,1.30,0.48);points={n:70,mode:'steam'};}
+shadow(-1.04,1.55,0.80);points={n:70,mode:'steam'};}
 else if(sc==='gears'){M(torus(1.15,0.14),GOLD,{spin:[0,0.3,0],rg:0.25,mt:0.9});
 M(cyl(1.05,1.05,0.08),D,{rx:1.5708,spin:[0,0.3,0],rg:0.4});
 M(gear(0.52,10),A,{x:-0.32,y:0.22,z:0.16,spin:[0,0,0.9],open:[-0.35,0.3,0.55],rg:0.3,mt:0.8});
@@ -4952,7 +4960,7 @@ function archetypeCss(spec) {
     .hero-copy{position:relative;z-index:6;animation:none!important;opacity:1!important}.hero .reveal{opacity:1!important;transform:none!important}.hero:has(.lumen3d) .hero-copy,.hero:has(.lumen3d) .hero-copy h1{color:${heroInk}}.hero:has(.lumen3d) .hero-copy p{color:${heroInk};opacity:.86}.hero:has(.lumen3d) .designed-scene,.hero:has(.lumen3d) .hero-scene{display:none!important}@media(min-width:861px){.hero:has(.lumen3d) .hero-copy{margin-inline:0!important;max-width:min(46vw,640px)!important;text-align:start!important;background:transparent!important;backdrop-filter:none!important;padding:0!important}.hero:has(.lumen3d) .hero-copy h1{margin-inline:0!important}}
     @media(max-width:860px){.lumen3d{position:relative;inset:auto;width:100%;height:52svh;margin-top:8px}.hero h1{font-size:clamp(40px,11vw,58px)}}
     section{scroll-margin-top:96px}html{scroll-padding-top:96px}.hero{height:calc(100svh - 122px);min-height:500px;max-height:920px}.hero h1{font-size:clamp(42px,min(5.8vw,9.6vh),92px);line-height:1.20;max-width:13ch}.hero-copy{max-height:100%}.hero .sub{font-size:clamp(16px,2.2vh,20px)}section{padding-block:clamp(22px,3.2vh,42px)}.hero .sub{max-width:38ch;overflow-wrap:break-word}.hero-copy .cta{margin-top:18px}section article{min-height:0!important}
-    .hero .scroll-hint{bottom:68px!important;inset-inline-start:6vw;z-index:8;color:#fffaf0;background:rgba(20,12,6,.62);padding:6px 14px;border-radius:999px;font-weight:700;pointer-events:none}
+    nav{box-sizing:border-box;max-width:100vw}.hero .scroll-hint{bottom:68px!important;inset-inline-start:6vw;z-index:8;color:#fffaf0;background:rgba(20,12,6,.62);padding:6px 14px;border-radius:999px;font-weight:700;pointer-events:none}
     nav{flex-wrap:nowrap;flex-direction:row!important;align-items:center}.nav-links{flex-wrap:nowrap;flex-direction:row!important;overflow-x:auto;scrollbar-width:none;max-width:72vw}.nav-links::-webkit-scrollbar{display:none}.nav-links a{white-space:nowrap}`;
   const byArch = {
     'organic-bloom': `.lumen3d{inset-inline:21vw;width:min(58vw,820px);top:0%;height:78%}
