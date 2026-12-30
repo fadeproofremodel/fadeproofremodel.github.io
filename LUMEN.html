@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night124">
+<meta name="lumen-build" content="2026-12-30-lumen-night125">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1599,6 +1599,12 @@ body.fs-on .fs-btn{top:auto!important;bottom:calc(14px + env(safe-area-inset-bot
 body.fs-on .fs-btn{opacity:1!important;width:52px!important;height:52px!important;background:#171106!important;color:#f7ecd9!important;border:2px solid #e8c87e!important}
 .fs-btn:hover,.fs-btn:focus-visible{opacity:1!important;background:#2a1d09!important;color:#ffe9b8!important;border-color:#ffe9b8!important}
 </style>
+<style>
+.result-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.fs-btn-top{display:inline-flex;align-items:center;gap:9px;background:#171106;color:#f7ecd9;border:2px solid #e8c87e;border-radius:999px;padding:14px 26px;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 14px 36px rgba(23,17,6,.38);opacity:1!important;visibility:visible!important}
+.fs-btn-top:hover,.fs-btn-top:focus-visible{background:#2a1d09;color:#ffe9b8;border-color:#ffe9b8}
+body.fs-on .ai-fab,body.fs-on .ai-panel,body.fs-on .ai-panel.open{display:none!important;visibility:hidden!important}
+</style>
 </head>
 <body>
 <header>
@@ -1638,6 +1644,7 @@ body.fs-on .fs-btn{opacity:1!important;width:52px!important;height:52px!importan
       <div class="thumbs" id="photoThumbs"></div>
       <button type="button" id="aiPhotoBtn" class="ai-photo-btn" data-i18n="aiPhotoBtn">حلّل صورة منتجك محليًا (ذكاء على جهازك، تحميل ~10MB مرة واحدة)</button>
       <button type="button" id="aiCutBtn" class="ai-photo-btn" data-i18n="aiCutBtn">قصّ خلفية الشخص من صورتك محليًا (موديل ~244KB، على جهازك فقط)</button>
+      <button type="button" id="aiClothBtn" class="ai-photo-btn" data-i18n="aiClothBtn">عزل قطعة الملابس من صورتك محليًا (تحميل ~16MB مرة واحدة، يفضل Wi-Fi، على جهازك فقط)</button>
       <output id="aiPhotoOut" class="ai-photo-out" aria-live="polite"></output>
       <details class="contact-q"><summary data-i18n="contactQ">Your real contact (optional)</summary><small class="contact-hint" data-i18n="contactHint">Write it once — it appears on your card and website.</small>
         <label for="contactWa" data-i18n="contactWaLabel">WhatsApp number</label>
@@ -1667,7 +1674,7 @@ body.fs-on .fs-btn{opacity:1!important;width:52px!important;height:52px!importan
           <div class="palette" id="palette"></div>
         </div>
       </div>
-      <button class="chip" id="downloadBtn" data-i18n="download">Download your website HTML</button>
+      <div class="result-actions"><button class="chip" id="downloadBtn" data-i18n="download">Download your website HTML</button><button type="button" class="fs-btn-top" id="fsBtnTop" aria-label="ملء الشاشة — الموقع بس" title="ملء الشاشة — الموقع بس"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span data-i18n="fullscreen">ملء الشاشة — الموقع بس</span></button></div>
     </div>
     <div class="version-toast" id="versionToast" role="status" aria-live="polite"></div>
     <div class="frame-wrap" id="frameWrap"><button type="button" class="fs-btn" id="fsBtn" aria-label="ملء الشاشة — الموقع بس" title="ملء الشاشة — الموقع بس"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span data-i18n="fullscreen">ملء الشاشة — الموقع بس</span></button><iframe id="output" title="LUMEN output"></iframe></div>
@@ -1773,7 +1780,7 @@ body.fs-on .fs-btn{opacity:1!important;width:52px!important;height:52px!importan
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night124</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night125</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -3900,8 +3907,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     function queueParallax(){if(!ticking){ticking=true;requestAnimationFrame(paintParallax);}}
     addEventListener('scroll',queueParallax,{passive:true});addEventListener('resize',queueParallax);
     paintParallax();requestAnimationFrame(paintParallax);setTimeout(paintParallax,350);
-    addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
-      document.querySelectorAll('[data-tilt]').forEach(el=>{el.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*6)+'deg)';});},{passive:true});<\/script>`;
+<\/script>`;
 
   const ic = inner => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
   const ICON_SETS = {
@@ -4116,9 +4122,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       if(hint)hint.textContent=open?'${L.watchHintClose}':'${L.watchHint}';
       if(open)playOpen();else animateTo(0,2400);});
 
-    stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();
-      mouseX=(e.clientX-r.left)/r.width-.5;mouseY=(e.clientY-r.top)/r.height-.5;});
-    stage.addEventListener('pointerleave',()=>{mouseX=0;mouseY=0;});
+    mouseX=0;mouseY=0;
     let lastSecond=-1;
     function paintClock(d){
       if(dateWin)dateWin.textContent=String(d.getDate());
@@ -4500,8 +4504,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     addEventListener('scroll',()=>{document.querySelectorAll('[data-parallax]').forEach(el=>{
       const r=el.parentElement.getBoundingClientRect();const f=parseFloat(el.dataset.parallax||0.1);
       el.style.transform='translateY('+((r.top+r.height/2-innerHeight/2)*-f)+'px) scale(1.03)';});},{passive:true});
-    addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5)*26,y=(e.clientY/innerHeight-.5)*14;
-      document.querySelectorAll('.mist').forEach((m,i)=>{m.style.translate=(x*(i?-.6:1))+'px '+(y*(i?-.6:1))+'px';});},{passive:true});
+
     <\/script>${revealJs}</body></html>`;
   }
 
@@ -4642,7 +4645,7 @@ function scene3dHtml(spec) {
   const safeRoot = spec.lang !== 'en' && /^[\u0600-\u06FFa-zA-Z ]{1,24}$/.test(spec.story?.root || '') ? spec.story.root : '';
   const cfg = JSON.stringify({ scene: spec.scene3d || 'knot', moon: safeRoot === 'قمر', brand: String(spec.brand || '').slice(0, 28),
     accent: p.accent, deep: p.deep, surface: p.surface, ink: p.ink }).replace(/</g, '\\u003c');
-  const hint = en ? 'Drag to rotate · click to open' : 'اسحب للتدوير · انقر للفتح';
+  const hint = en ? 'Click it to move' : 'انقر عليه ليتحرك';
   const js = `(function(){try{var cfg=${cfg};
 var wrap=document.currentScript.previousElementSibling;var cv=wrap.querySelector('canvas');
 var gl=cv.getContext('webgl',{antialias:true,alpha:true})||cv.getContext('experimental-webgl');
@@ -4660,7 +4663,7 @@ var fs='precision mediump float;varying vec3 N;varying vec3 W;varying vec3 LP;un
 +'float gt=gr*(uGl>0.5?smoothstep(0.26,1.04,LP.y):smoothstep(-0.9,0.45,W.y));vec3 cc=mix(c,c2,gt);if(ut>0.5){float uu=0.5-atan(LP.z,LP.x)/6.28318;float vv=clamp((LP.y+0.26)/0.52,0.02,0.98);cc=texture2D(tx,vec2(fract(uu),vv)).rgb;}'
 +'vec3 base=cc*(0.56+0.44*d1+0.18*d2+0.12*d3+0.16*env);'
 +'vec3 specCol=mix(vec3(1.0,0.96,0.88),cc*1.6,mt);'
-+'vec3 col=base+specCol*sp*mix(0.35,1.15,mt)+fr*vec3(1.0,0.9,0.74)*mix(0.16,0.5,mt)+e*cc;'
++'vec3 col=base+specCol*sp*(1.0-rg*0.92)*mix(0.35,1.15,mt)+fr*vec3(1.0,0.9,0.74)*mix(0.16,0.5,mt)*(1.0-rg*0.55)+e*cc;'
 +'float aa=al;if(uPt>0.5){vec2 pc=gl_PointCoord-0.5;aa*=smoothstep(0.5,0.08,length(pc));}if(fd>0.0){float rr=length(vec2(W.x,W.z/0.72));aa*=1.0-smoothstep(fd*0.45,fd,rr);}'+'gl_FragColor=vec4(col,aa);}';
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
 var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
@@ -4682,6 +4685,10 @@ function smoothProf(pts,n){var out=[];for(var i=0;i<=n;i++){var u=i/n*(pts.lengt
 var p0=pts[Math.max(0,k-1)],p1=pts[k],p2=pts[k+1],p3=pts[Math.min(pts.length-1,k+2)];
 function cr(a,b,c,d){return 0.5*((2*b)+(-a+c)*f+(2*a-5*b+4*c-d)*f*f+(-a+3*b-3*c+d)*f*f*f);}
 out.push([Math.max(0.001,cr(p0[0],p1[0],p2[0],p3[0])),cr(p0[1],p1[1],p2[1],p3[1])]);}return out;}
+function latheFlat(prof,seg){var g={p:[],n:[]};for(var i=0;i<prof.length-1;i++)for(var j=0;j<seg;j++){
+var t1=j/seg*Math.PI*2,t2=(j+1)/seg*Math.PI*2;
+function P(ii,t){return[Math.cos(t)*prof[ii][0],prof[ii][1],Math.sin(t)*prof[ii][0]];}
+quad(g,P(i,t1),P(i,t2),P(i+1,t2),P(i+1,t1));}return g;}
 function sphere(r){var prof=[];for(var i=0;i<=26;i++){var t=i/26*Math.PI;prof.push([Math.max(0.001,Math.sin(t)*r),Math.cos(t)*r]);}return lathe(prof,44);}
 function torus(R,r,arc){var g={p:[],n:[]},seg=72,tub=26;arc=arc||Math.PI*2;
 for(var i=0;i<seg;i++)for(var j=0;j<tub;j++){
@@ -4708,11 +4715,11 @@ var twist=0.055*Math.sin(seed*1.9)*u*w;
 return[(w*shape+skew)*wid,u*len,cup*w*w*shape+curl*u*u-0.13*Math.sin(u*Math.PI)+ruffle+twist];},44,26);}
 function leaf(len,wid){return surf(function(u,v){var w=(v*2-1);var shape=0.30+0.70*Math.sin(Math.PI*(0.05+0.90*u));
 return[w*wid*shape,u*len,0.16*Math.abs(w)*shape+0.26*u*u-0.05*Math.sin(u*Math.PI)];},26,16);}
-function drape(){return surf(function(u,v){var t=u*Math.PI*2;var y=1.30-v*2.58;
-var sh=Math.min(1,v/0.21),wa=Math.max(0,Math.min(1,(v-0.30)/0.22)),fl=Math.max(0,(v-0.52)/0.48);
-var prof=0.155+0.30*(sh*sh*(3-2*sh))-0.015*(wa*wa*(3-2*wa))+0.35*Math.pow(fl,1.22);
-var fold=1+0.075*Math.sin(t*7+v*2.6)*(0.20+0.80*v)+0.030*Math.sin(t*13-v*1.6)*v;
-var r=prof*fold;return[Math.cos(t)*r,y+Math.sin(t*7+1.3)*0.035*fl,Math.sin(t)*r*0.58];},80,36);}
+function drape(){return surf(function(u,v){var t=u*Math.PI*2;var y=1.32-v*2.62;
+var sh=Math.min(1,v/0.26),fl=Math.max(0,(v-0.40)/0.60);
+var prof=0.145+0.285*(sh*sh*(3-2*sh))+0.42*Math.pow(fl,1.35);
+var fold=1+0.10*Math.sin(t*9+v*1.8)*(0.15+0.85*v)+0.035*Math.sin(t*17-v*1.2)*v;
+var r=prof*fold;return[Math.cos(t)*r,y+Math.sin(t*9+1.3)*0.045*fl,Math.sin(t)*r*0.52];},96,44);}
 function tube(pts,r,seg){seg=seg||14;var g={p:[],n:[]};
 for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1];
 var dir=norm3([b[0]-a[0],b[1]-a[1],b[2]-a[2]]);
@@ -4759,14 +4766,14 @@ rg:o.rg==null?0.55:o.rg,grL:o.grL||0,mt:o.mt||0,al:o.al==null?1:o.al,openRz:o.op
 function shadow(y,r,a){M(lathe(smoothProf([[0.001,0],[r*0.55,0],[r,0.012],[0.001,0.02]],10),48),[0.04,0.028,0.016],{y:y,s:[1,1,0.72],spin:[0,0,0],rg:1,al:a||0.34,fd:r});}
 var sc=cfg.scene;
 if(sc==='bottle'){
-M(lathe(smoothProf([[0.001,-1.02],[0.38,-1.02],[0.48,-0.94],[0.50,-0.60],[0.50,0.02],[0.47,0.14],[0.30,0.26],[0.165,0.32],[0.155,0.46],[0.001,0.46]],48),64),D,{spin:[0,0,0],rg:0.06,mt:0.30,al:0.96});
-M(lathe(smoothProf([[0.001,-0.94],[0.34,-0.94],[0.44,-0.84],[0.45,-0.50],[0.45,-0.06],[0.001,-0.02]],30),52),[0.30,0.05,0.10],{spin:[0,0,0],e:0.10,rg:0.16});
-M(cyl(0.488,0.488,0.56),CREAM,{y:-0.42,spin:[0,0,0],rg:0.66,tex:true});
-M(cyl(0.495,0.495,0.026),GOLD,{y:-0.125,spin:[0,0,0],rg:0.22,mt:0.9});
-M(cyl(0.495,0.495,0.026),GOLD,{y:-0.715,spin:[0,0,0],rg:0.22,mt:0.9});
-M(cyl(0.13,0.15,0.10),GOLD,{y:0.47,spin:[0,0,0],rg:0.22,mt:0.92});M(cyl(0.185,0.185,0.04),GOLD,{y:0.40,spin:[0,0,0],rg:0.2,mt:0.92});
-M(lathe(smoothProf([[0.001,0],[0.19,0],[0.215,0.04],[0.215,0.26],[0.19,0.33],[0.001,0.36]],30),56),GOLD,{y:0.44,spin:[0,0,0],open:[0.10,0.16,0.04],openRz:0.14,rg:0.16,mt:0.92,c2:[0.96,0.80,0.48],gr:1});
-M(cyl(0.218,0.218,0.028),[0.62,0.44,0.20],{y:0.50,spin:[0,0,0],open:[0.10,0.16,0.04],rg:0.2,mt:0.92});
+M(latheFlat([[0.001,-1.04],[0.40,-1.04],[0.56,-0.88],[0.60,-0.45],[0.56,-0.08],[0.42,0.14],[0.20,0.24],[0.17,0.34],[0.001,0.34]],12),[0.42,0.20,0.06],{spin:[0,0,0],rg:0.05,mt:0.35,al:0.97,c2:[0.72,0.42,0.14],gr:1});
+M(latheFlat([[0.001,-0.96],[0.36,-0.96],[0.50,-0.82],[0.54,-0.45],[0.50,-0.30],[0.001,-0.28]],12),[0.55,0.16,0.10],{spin:[0,0,0],e:0.16,rg:0.12,c2:[0.62,0.20,0.12],gr:1});
+M(cyl(0.575,0.575,0.34),CREAM,{y:-0.54,spin:[0,0,0],rg:0.66,tex:true});
+M(cyl(0.582,0.582,0.022),GOLD,{y:-0.26,spin:[0,0,0],rg:0.22,mt:0.9});
+M(cyl(0.582,0.582,0.022),GOLD,{y:-0.70,spin:[0,0,0],rg:0.22,mt:0.9});
+M(cyl(0.15,0.17,0.12),GOLD,{y:0.38,spin:[0,0,0],rg:0.22,mt:0.92});M(cyl(0.21,0.21,0.045),GOLD,{y:0.30,spin:[0,0,0],rg:0.2,mt:0.92});
+M(lathe(smoothProf([[0.001,0],[0.24,0],[0.255,0.03],[0.255,0.34],[0.24,0.40],[0.001,0.42]],30),56),GOLD,{y:0.40,spin:[0,0,0],open:[0,0.20,0],openRz:0,rg:0.16,mt:0.92,c2:[0.96,0.80,0.48],gr:1});
+M(cyl(0.258,0.258,0.028),[0.62,0.44,0.20],{y:0.44,spin:[0,0,0],open:[0,0.20,0],rg:0.2,mt:0.92});
 var fruit=[sphere(0.31)];for(var fi=0;fi<7;fi++){var fa=fi/7*Math.PI*2;fruit.push(xform3(cyl(0.001,0.05,0.17),Math.sin(fa)*0.45,0,Math.cos(fa)*0.45,Math.cos(fa)*0.09,0.33,Math.sin(fa)*0.09,1));}
 M(merge(fruit),[0.50,0.10,0.16],{x:0.72,y:-0.74,z:0.30,spin:[0,0,0],rg:0.30});
 M(merge(fruit),[0.44,0.09,0.15],{x:-0.80,y:-0.80,z:-0.12,s:[0.78,0.78,0.78],spin:[0,0,0],rg:0.32});
@@ -4774,53 +4781,49 @@ for(var si2=0;si2<18;si2++){var sa=si2*2.4;M(sphere(0.052),[0.74,0.17,0.25],{x:-
 for(var lf=0;lf<3;lf++){var lfa=-0.5+lf*0.5;M(xform3(leaf(0.34,0.10),1.15,lfa,0,-0.62+lf*0.55,-1.0,0.34,1),[0.24,0.40,0.22],{spin:[0,0,0],rg:0.65,ph:lf});}
 shadow(-1.08,1.02);points={n:80,mode:'mist'};}
 else if(sc==='petals'){
-var layers=[[10,0.80,0.33,0.74,[0.55,0.14,0.24],[0.91,0.54,0.55],0.34],[9,0.71,0.30,0.52,[0.66,0.24,0.34],[0.94,0.67,0.64],0.48],[7,0.59,0.26,0.32,[0.76,0.36,0.42],[0.97,0.79,0.74],0.60],[5,0.45,0.21,0.15,[0.84,0.50,0.52],[0.99,0.87,0.82],0.70]];
+var layers=[[10,0.80,0.33,1.05,[0.55,0.14,0.24],[0.91,0.54,0.55],0.34],[9,0.71,0.30,0.82,[0.66,0.24,0.34],[0.94,0.67,0.64],0.48],[7,0.59,0.26,0.58,[0.76,0.36,0.42],[0.97,0.79,0.74],0.60],[5,0.45,0.21,0.36,[0.84,0.50,0.52],[0.99,0.87,0.82],0.70]];
 layers.forEach(function(L,li){for(var i=0;i<L[0];i++){var jr=((i*37+li*17)%10)/10-0.45,jr2=((i*23+li*11)%10)/10-0.45;
 var a=i/L[0]*Math.PI*2+li*0.42+jr*0.07;
-M(xform3(petal(L[1]*(1+jr*0.15),L[2]*(1+jr2*0.12),0.34,0.40+jr2*0.10,i*1.37+li*2.9),L[3]+jr2*0.11,a,jr*0.05,0,L[6],0,1),L[4],{spin:[0,0,0],rg:0.80,e:0.07,c2:L[5],gr:1,grL:1,open:[Math.cos(a)*0.08,0.06,Math.sin(a)*0.08],ph:i+li*3});}});
+M(xform3(petal(L[1]*(1+jr*0.15),L[2]*(1+jr2*0.12),0.20,0.40+jr2*0.10,i*1.37+li*2.9),L[3]+jr2*0.11,a,jr*0.05,0,L[6],0,1),L[4],{spin:[0,0,0],rg:0.80,e:0.07,c2:L[5],gr:1,grL:1,open:[Math.cos(a)*0.08,0.06,Math.sin(a)*0.08],ph:i+li*3});}});
 for(var st=0;st<11;st++){var sta=st/11*Math.PI*2;
 M(sphere(0.035),[0.95,0.74,0.30],{x:Math.cos(sta)*0.10,y:0.86,z:Math.sin(sta)*0.10,spin:[0,0,0],rg:0.6,e:0.25,ph:st});}
-for(var bd=0;bd<6;bd++){var bda=bd/6*Math.PI*2;
-M(xform3(petal(0.34,0.15,0.34,0.32,bd*1.71),0.35,bda,0,0.62,-0.18,0.18,1),[0.68,0.28,0.36],{spin:[0,0,0],rg:0.80,e:0.07,c2:[0.96,0.73,0.70],gr:1,grL:1,ph:bd});}
-M(lathe(smoothProf([[0.001,0],[0.16,0.04],[0.20,0.22],[0.13,0.42],[0.001,0.52]],24),44),[0.79,0.39,0.43],{y:0.62,spin:[0,0,0],rg:0.82,e:0.08});
 for(var sp2=0;sp2<7;sp2++){var spa=sp2/7*Math.PI*2;
 M(xform3(leaf(0.42,0.13),0.95,spa,0,0,0.42,0,1),GREEN,{spin:[0,0,0],rg:0.7});}
 M(curveTube(function(u){return[Math.sin(u*2.0)*0.10,0.46-u*1.62,Math.cos(u*1.6)*0.04];},22,0.042),GREEN,{spin:[0,0,0],rg:0.7});
 M(curveTube(function(u){return[0.03+u*0.20,-0.34-u*0.05,0.01];},8,0.042),GREEN,{spin:[0,0,0],rg:0.7});
 M(sphere(0.075),GREEN,{x:0.05,y:-0.35,z:0.01,spin:[0,0,0],rg:0.7});M(sphere(0.07),GREEN,{x:0.22,y:-0.40,z:0.01,spin:[0,0,0],rg:0.7});
-M(xform3(leaf(0.80,0.28),0.25,0,-1.12,0.22,-0.40,0,1),GREEN,{spin:[0,0,0],rg:0.65});
+M(xform3(leaf(0.66,0.21),0.25,0,-1.12,0.22,-0.40,0,1),[0.20,0.36,0.18],{spin:[0,0,0],rg:0.65});
 M(curveTube(function(u){return[-0.02-u*0.11,-0.76-u*0.05,0.01];},8,0.042),[0.24,0.42,0.22],{spin:[0,0,0],rg:0.7});
 M(sphere(0.072),[0.24,0.42,0.22],{x:-0.02,y:-0.77,z:0.01,spin:[0,0,0],rg:0.7});M(sphere(0.068),[0.24,0.42,0.22],{x:-0.13,y:-0.82,z:0.01,spin:[0,0,0],rg:0.7});
-M(xform3(leaf(0.68,0.24),0.25,0,1.12,-0.13,-0.82,0,1),[0.24,0.42,0.22],{spin:[0,0,0],rg:0.65});
+M(xform3(leaf(0.56,0.18),0.25,0,1.12,-0.13,-0.82,0,1),[0.18,0.33,0.16],{spin:[0,0,0],rg:0.65});
 shadow(-1.20,0.82);points={n:60,mode:'fall'};}
 else if(sc==='fabric'){
 var cloth=[D[0]*0.50+A[0]*0.40+S[0]*0.10,D[1]*0.50+A[1]*0.40+S[1]*0.10,D[2]*0.50+A[2]*0.40+S[2]*0.10];
 var clothLite=[Math.min(1,cloth[0]*1.22+0.03),Math.min(1,cloth[1]*1.22+0.03),Math.min(1,cloth[2]*1.20+0.025)];
-M(drape(),cloth,{spin:[0,0,0],rg:0.94,c2:clothLite,gr:0.55,bob:0.012});
+M(drape(),cloth,{spin:[0,0,0],rg:0.98,c2:clothLite,gr:0.55,bob:0.012});
 M(lathe(smoothProf([[0.001,-0.30],[0.12,-0.30],[0.16,-0.10],[0.17,0.02],[0.001,0.04]],20),44),[0.04,0.035,0.03],{y:1.28,s:[1,1,0.58],spin:[0,0,0],rg:1});
 [-1,1].forEach(function(sd){M(curveTube(function(u){return[sd*(0.108-0.088*u),1.25-u*0.49,0.145+0.175*u];},20,0.014),GOLD,{spin:[0,0,0],rg:0.38,mt:0.72});});
 M(sphere(0.045),GOLD,{y:0.80,z:0.27,s:[0.8,1.25,0.55],spin:[0,0,0],rg:0.2,mt:0.9,e:0.12});
 M(curveTube(function(u){var y=0.80-u*2.04;var v=0.19+u*0.79;var sh=Math.min(1,v/0.21),wa=Math.max(0,Math.min(1,(v-0.30)/0.22)),fl=Math.max(0,(v-0.52)/0.48);
 var prof=0.155+0.30*(sh*sh*(3-2*sh))-0.015*(wa*wa*(3-2*wa))+0.35*Math.pow(fl,1.22);
 var fold=1+0.075*Math.sin(14.137+v*2.6)*(0.20+0.80*v)+0.030*Math.sin(26.70-v*1.6)*v;
-return[0,y,prof*fold*0.58+0.018];},36,0.020),GOLD,{spin:[0,0,0],rg:0.3,mt:0.85});
+return[0,y,prof*fold*0.58+0.018];},36,0.008),GOLD,{spin:[0,0,0],rg:0.3,mt:0.85});
 M(xform3(torus(0.158,0.034),1.5708,0,0,0,1.265,0,1),cloth,{s:[1,1,0.58],spin:[0,0,0],rg:0.97});
 [-1,1].forEach(function(sd){
-M(surf(function(u,v){var t=v*Math.PI*2;var cx=sd*(0.40+0.32*u),cy=1.00-1.26*u;
-var r=(0.112+0.133*Math.pow(u,1.7))*(1+0.10*Math.sin(t*7+u*3)*u);
-return[cx+Math.cos(t)*r,cy,Math.sin(t)*r*0.82];},22,30),cloth,{spin:[0,0,0],rg:0.96,bob:0.012,open:[sd*0.08,0.05,0]});
-M(xform3(torus(0.245,0.020),1.5708,0,sd*0.10,sd*0.72,-0.28,0,1),GOLD,{s:[1,1,0.82],spin:[0,0,0],rg:0.35,mt:0.8,open:[sd*0.08,0.05,0]});});
+M(surf(function(u,v){var t=v*Math.PI*2;var cx=sd*(0.34+0.40*u),cy=1.08-1.42*u;
+var r=(0.15+0.20*Math.pow(u,1.5))*(1+0.09*Math.sin(t*8+u*4)*u);
+return[cx+Math.cos(t)*r,cy+Math.sin(t)*0.03*u,Math.sin(t)*r*0.52];},30,36),cloth,{spin:[0,0,0],rg:0.98,open:[sd*0.05,0.03,0]});
+M(xform3(torus(0.345,0.016),1.5708,0,sd*0.06,sd*0.74,-0.34,0,1),GOLD,{s:[1,1,0.52],spin:[0,0,0],rg:0.35,mt:0.8,open:[sd*0.05,0.03,0]});});
 var foldDark=[cloth[0]*0.70,cloth[1]*0.70,cloth[2]*0.73],foldLite=[Math.min(1,cloth[0]*1.28+0.05),Math.min(1,cloth[1]*1.28+0.045),Math.min(1,cloth[2]*1.24+0.04)];
 [-1,1].forEach(function(sd){
 M(surf(function(u,v){var w=v*2-1;var cx=sd*(0.150-0.127*u),cy=1.275-u*0.52;
 var cz=0.095+0.185*u+0.034*(1-w*w);
 return[cx+sd*w*0.060*(0.55+0.45*u),cy+w*0.012,cz];},26,10),foldDark,{spin:[0,0,0],rg:0.98});
 M(curveTube(function(u){return[sd*(0.202-0.105*u),1.27-u*0.52,0.105+0.185*u];},22,0.016),foldLite,{spin:[0,0,0],rg:0.9});});
-[-1,1].forEach(function(sd){M(sphere(0.085),cloth,{x:sd*0.42,y:0.99,rz:sd*0.55,s:[0.70,1.90,0.55],spin:[0,0,0],rg:0.95,bob:0.012,open:[sd*0.035,0.02,0]});});
 shadow(-1.34,1.18);points={n:45,mode:'mist'};}
 else if(sc==='plate'){
 M(lathe(smoothProf([[0.001,-0.20],[0.34,-0.20],[0.40,-0.14],[0.74,-0.08],[0.94,0.0],[0.98,0.07],[0.86,0.10],[0.66,0.05],[0.001,0.03]],40),76),[0.93,0.88,0.78],{spin:[0,0,0],rg:0.32,c2:[0.98,0.95,0.88],gr:1});
-M(lathe(smoothProf([[0.001,0.04],[0.52,0.04],[0.68,0.10],[0.62,0.26],[0.40,0.40],[0.001,0.45]],34),64),[0.90,0.76,0.52],{spin:[0,0,0],rg:0.82,c2:[0.96,0.88,0.70],gr:1});
+M(lathe(smoothProf([[0.001,0.04],[0.54,0.04],[0.70,0.12],[0.64,0.32],[0.42,0.50],[0.001,0.56]],34),64),[0.90,0.76,0.52],{spin:[0,0,0],rg:0.82,c2:[0.96,0.88,0.70],gr:1});
 for(var fd=0;fd<86;fd++){var fda=fd*2.39996,fr=0.06+((fd*37)%58)/100;
 var fy=0.07+0.37*Math.sqrt(Math.max(0.04,1-Math.pow(fr/0.72,2)));
 M(sphere(0.055),fd%6===0?[0.98,0.80,0.42]:(fd%6===1?[0.96,0.88,0.70]:(fd%6===2?[0.93,0.72,0.40]:(fd%6===3?[0.97,0.90,0.76]:(fd%6===4?[0.90,0.62,0.30]:[0.95,0.84,0.62])))),
@@ -4840,11 +4843,11 @@ M(xform3(leaf(0.26,0.08),0.85,hba,0,Math.cos(hba)*0.28,0.38,Math.sin(hba)*0.28,1
 M(lathe(smoothProf([[0.001,0.055],[0.44,0.055],[0.62,0.085],[0.66,0.13],[0.001,0.15]],28),56),[0.50,0.27,0.12],{spin:[0,0,0],rg:0.22,c2:[0.66,0.38,0.18],gr:0.7});
 for(var pa2=0;pa2<16;pa2++){var paa=pa2*2.39996+0.4,par=0.14+((pa2*23)%44)/100;
 M(sphere(0.042),pa2%3?[0.34,0.52,0.22]:[0.96,0.88,0.70],{x:Math.cos(paa)*par,y:0.12+0.34*Math.sqrt(Math.max(0.05,1-Math.pow(par/0.70,2))),z:Math.sin(paa)*par,s:pa2%3?[1,0.85,1]:[1.9,0.35,0.6],ry:-paa,spin:[0,0,0],rg:0.5,ph:pa2});}
-M(lathe(smoothProf([[0.001,0.86],[0.30,0.81],[0.58,0.62],[0.78,0.32],[0.84,0.10],[0.85,0.04],[0.001,0.02]],40),76),[0.40,0.26,0.155],{spin:[0,0,0],open:[-1.08,0.34,0.10],openRz:0.40,rg:0.62,mt:0.45,al:1,c2:[0.57,0.39,0.235],gr:0.85});
-[[0.83,0.22],[0.74,0.42],[0.58,0.60]].forEach(function(br){M(xform3(torus(br[0],0.004),1.5708,0,0,0,br[1],0,1),[0.45,0.305,0.185],{spin:[0,0,0],open:[-1.08,0.34,0.10],openRz:0.40,rg:0.62,mt:0.45});});
-M(xform3(torus(0.85,0.030),1.5708,0,0,0,0.05,0,1),[0.52,0.36,0.20],{spin:[0,0,0],open:[-1.08,0.34,0.10],openRz:0.40,rg:0.44,mt:0.58});
-M(cyl(0.035,0.05,0.10),[0.52,0.36,0.20],{y:0.90,open:[-1.43,0.27,0.10],rg:0.44,mt:0.58});
-M(sphere(0.105),[0.55,0.38,0.21],{y:1.00,open:[-1.47,0.26,0.10],rg:0.42,mt:0.58});
+M(lathe(smoothProf([[0.001,0.86],[0.30,0.81],[0.58,0.62],[0.78,0.32],[0.84,0.10],[0.85,0.04],[0.001,0.02]],40),76),[0.40,0.26,0.155],{spin:[0,0,0],open:[-0.58,0.20,0.06],openRz:0.26,rg:0.62,mt:0.45,al:1,c2:[0.57,0.39,0.235],gr:0.85});
+[[0.83,0.22],[0.74,0.42],[0.58,0.60]].forEach(function(br){M(xform3(torus(br[0],0.004),1.5708,0,0,0,br[1],0,1),[0.45,0.305,0.185],{spin:[0,0,0],open:[-0.58,0.20,0.06],openRz:0.26,rg:0.62,mt:0.45});});
+M(xform3(torus(0.85,0.030),1.5708,0,0,0,0.05,0,1),[0.52,0.36,0.20],{spin:[0,0,0],open:[-0.58,0.20,0.06],openRz:0.26,rg:0.44,mt:0.58});
+M(cyl(0.035,0.05,0.10),[0.52,0.36,0.20],{y:0.90,open:[-0.72,0.16,0.06],rg:0.44,mt:0.58});
+M(sphere(0.105),[0.55,0.38,0.21],{y:1.00,open:[-0.76,0.15,0.06],rg:0.42,mt:0.58});
 shadow(-0.34,1.18,0.30);points={n:70,mode:'steam'};}
 else if(sc==='cup'){var CERAMIC=[0.66,0.50,0.34],CERAMIC_TOP=[0.96,0.86,0.68];
 M(lathe(smoothProf([[0.001,-0.96],[0.34,-0.96],[0.40,-0.90],[0.78,-0.84],[0.92,-0.76],[0.88,-0.70],[0.58,-0.78],[0.001,-0.80]],36),72),[0.84,0.71,0.54],{spin:[0,0,0],rg:0.36,c2:[0.95,0.85,0.67],gr:1});
@@ -4857,9 +4860,9 @@ M(sphere(0.062),cr%2?[0.52,0.34,0.18]:[0.40,0.24,0.13],
 M(sphere(0.13),[0.76,0.56,0.34],{x:0.02,y:0.402,z:0.02,s:[1.25,0.10,0.9],ry:0.6,spin:[0,0,0],rg:0.32,e:0.05});
 M(sphere(0.07),[0.84,0.66,0.42],{x:0.02,y:0.404,z:0.02,s:[1.0,0.10,0.78],ry:0.6,spin:[0,0,0],rg:0.32,e:0.05});
 M(torus(0.28,0.078,Math.PI),[0.78,0.63,0.45],{x:0.56,y:0,rz:-1.5708,spin:[0,0,0],rg:0.32,c2:CERAMIC_TOP,gr:0.85});
-for(var bn=0;bn<8;bn++){var ba=-0.5+bn*0.40;
-M(sphere(0.088),[0.23,0.125,0.07],{x:Math.cos(ba)*0.74,y:-0.735,z:Math.sin(ba)*0.74,s:[1.30,0.58,0.88],ry:-ba,spin:[0,0,0],rg:0.40,ph:bn});
-M(box(0.17,0.014,0.028),[0.14,0.08,0.045],{x:Math.cos(ba)*0.74,y:-0.688,z:Math.sin(ba)*0.74,ry:-ba,spin:[0,0,0],rg:0.5});}
+for(var bn=0;bn<11;bn++){var bx=-0.78+((bn*47)%150)/100,bz=0.42+((bn*31)%42)/100,bry=bn*1.37;
+M(sphere(0.082),[0.23,0.125,0.07],{x:bx,y:-0.75,z:bz,s:[1.30,0.58,0.88],ry:bry,spin:[0,0,0],rg:0.40,ph:bn});
+M(box(0.16,0.014,0.026),[0.14,0.08,0.045],{x:bx,y:-0.705,z:bz,ry:bry,spin:[0,0,0],rg:0.5});}
 shadow(-1.04,1.55,0.80);points={n:70,mode:'steam'};}
 else if(sc==='gears'){M(torus(1.15,0.14),GOLD,{spin:[0,0.3,0],rg:0.25,mt:0.9});
 M(cyl(1.05,1.05,0.08),D,{rx:1.5708,spin:[0,0.3,0],rg:0.4});
@@ -4917,19 +4920,15 @@ function rx(a){var m=mat(),c=Math.cos(a),s=Math.sin(a);m[5]=c;m[6]=s;m[9]=-s;m[1
 function ry(a){var m=mat(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[2]=-s;m[8]=s;m[10]=c;return m;}
 function rz(a){var m=mat(),c=Math.cos(a),s=Math.sin(a);m[0]=c;m[1]=s;m[4]=-s;m[5]=c;return m;}
 function scl(x,y,z){var m=mat();m[0]=x;m[5]=y;m[10]=z;return m;}
-var baseY={cup:-0.42,bottle:0.34,petals:0.24,fabric:0.30,plate:0.30}[sc];if(baseY==null)baseY=0.35;var baseX={cup:0.34,plate:0.30,bottle:0.08}[sc];if(baseX==null)baseX=0.10;var rotY=baseY,rotX=baseX,velY=0,drag=false,interacted=false,lx=0,ly=0,open=0,openT=0,zoom=4.85,px=0,py=0,visible=true;
+var baseY={cup:-0.42,bottle:0.34,petals:0.24,fabric:0.30,plate:0.30}[sc];if(baseY==null)baseY=0.35;var baseX={cup:0.34,plate:0.30,bottle:0.08,petals:0.46}[sc];if(baseX==null)baseX=0.10;var rotY=baseY,rotX=baseX,velY=0,drag=false,interacted=false,lx=0,ly=0,open=0,openT=0,zoom=4.85,px=0,py=0,visible=true;
 var stateKey='lumen3d-state-'+sc+'-'+(cfg.brand||'');function saveState(){try{sessionStorage.setItem(stateKey,JSON.stringify({o:openT,y:rotY,x:rotX}));}catch(e){}}
 try{var saved=JSON.parse(sessionStorage.getItem(stateKey)||'null');if(saved){openT=saved.o?1:0;open=openT;if(isFinite(saved.y))rotY=Math.max(baseY-0.95,Math.min(baseY+0.95,saved.y));if(isFinite(saved.x))rotX=Math.max(0,Math.min(0.55,saved.x));if(openT)wrap.classList.add('lumen3d-open');}}catch(e){}
 var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var downX=0,downY=0,movedPx=0;
 cv.addEventListener('pointerdown',function(e){e.preventDefault();if(window.getSelection)window.getSelection().removeAllRanges();drag=true;interacted=true;lx=e.clientX;ly=e.clientY;downX=e.clientX;downY=e.clientY;movedPx=0;try{cv.setPointerCapture(e.pointerId);}catch(err){}});
-cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();
-px=((e.clientX-r.left)/r.width-0.5);py=((e.clientY-r.top)/r.height-0.5);
-if(!drag)return;e.preventDefault();movedPx=Math.max(movedPx,Math.hypot(e.clientX-downX,e.clientY-downY));rotY+=(e.clientX-lx)*0.010;rotX+=(e.clientY-ly)*0.006;
-rotY=Math.max(baseY-0.95,Math.min(baseY+0.95,rotY));rotX=Math.max(0.0,Math.min(0.55,rotX));lx=e.clientX;ly=e.clientY;});
+cv.addEventListener('pointermove',function(e){if(drag)movedPx=Math.max(movedPx,Math.hypot(e.clientX-downX,e.clientY-downY));});
 cv.addEventListener('pointerup',function(){drag=false;saveState();});
 cv.addEventListener('click',function(){if(movedPx>6)return;openT=openT>0.5?0:1;wrap.classList.toggle('lumen3d-open',openT>0.5);saveState();});
-cv.addEventListener('wheel',function(e){zoom=Math.max(4.3,Math.min(6.2,zoom+e.deltaY*0.003));},{passive:true});
 new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(wrap);setInterval(function(){var r=wrap.getBoundingClientRect();if(r.width>8&&r.height>8){visible=true;var d=Math.min(devicePixelRatio||1,1.75);if(Math.abs(cv.width-r.width*d)>4||Math.abs(cv.height-r.height*d)>4)resize();}if(gl.isContextLost&&!gl.isContextLost())wrap.classList.remove('lumen3d-fallback');},700);
 function resize(){var r=wrap.getBoundingClientRect();if(r.width<8||r.height<8)return;var d=Math.min(devicePixelRatio||1,1.75);
 cv.width=Math.max(2,r.width*d);cv.height=Math.max(2,r.height*d);gl.viewport(0,0,cv.width,cv.height);}
@@ -4940,7 +4939,7 @@ cv.addEventListener('webglcontextrestored',function(){wrap.classList.remove('lum
 resize();requestAnimationFrame(resize);
 var t0=performance.now();
 function frame(now){requestAnimationFrame(frame);if(!visible)return;
-var t=(now-t0)/1000;if(!drag&&!reduced){if(interacted){rotY+=(baseY-rotY)*0.012;rotX+=(baseX-rotX)*0.012;}else{rotY=baseY+Math.sin(t*0.38)*0.20;rotX=baseX+Math.sin(t*0.27)*0.04;}}
+var t=(now-t0)/1000;rotY=baseY;rotX=baseX;px=0;py=0;
 open+=(openT-open)*0.14;if(Math.abs(openT-open)<0.01)open=openT;
 gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
 gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
@@ -4948,10 +4947,10 @@ var asp=cv.width/Math.max(1,cv.height);
 var fit=asp<1?Math.min(1.45,0.92/Math.max(0.45,asp)):1;var scScale={plate:1.02,cup:1.00,bottle:1.18,fabric:1.06,petals:1.04}[sc]||1;var lift={plate:0.22,cup:0.10}[sc]||0;var view=mul(persp(0.68,asp,0.1,30),tr(px*0.3,-py*0.2+lift,-zoom*fit/scScale));
 view=mul(view,mul(rx(rotX),ry(rotY)));
 gl.uniformMatrix4fv(uV,false,view);
-meshes.slice().sort(function(x,y){return (y.al<1?1:0)-(x.al<1?1:0);}).forEach(function(m){var bob=reduced?0:Math.sin(t*1.3+m.ph)*m.bob;
+meshes.slice().sort(function(x,y){return (y.al<1?1:0)-(x.al<1?1:0);}).forEach(function(m){var bob=0;
 var oc=Math.cos(rotY),os=Math.sin(rotY),ox=(m.open[0]*oc-m.open[2]*os)*open,oz=(m.open[0]*os+m.open[2]*oc)*open;var mm=tr(m.x+ox,m.y+m.open[1]*open+bob,m.z+oz);
-mm=mul(mm,rz(m.rz+m.openRz*open+(reduced?0:t*m.spin[2])));mm=mul(mm,rx(m.rx+(reduced?0:t*m.spin[0])));
-mm=mul(mm,ry(m.ry+(reduced?0:t*m.spin[1])));mm=mul(mm,scl(m.s[0],m.s[1],m.s[2]));
+mm=mul(mm,rz(m.rz+m.openRz*open));mm=mul(mm,rx(m.rx));
+mm=mul(mm,ry(m.ry));mm=mul(mm,scl(m.s[0],m.s[1],m.s[2]));
 gl.uniformMatrix4fv(uM,false,mm);gl.uniform3fv(uC,m.color);gl.uniform3fv(uC2,m.c2);gl.uniform1f(uGr,m.gr);gl.uniform1f(uGl,m.grL);gl.uniform1f(uFd,m.fd);gl.uniform1f(uE,m.e);gl.uniform1f(uR,m.rg);gl.uniform1f(uMt,m.mt);gl.uniform1f(uA,m.al);gl.uniform1f(uUt,m.tex&&labelTex?1:0);gl.uniform1f(uPt,0);gl.uniform1f(uPs,3.5);if(m.tex&&labelTex){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,labelTex);gl.uniform1i(uTx,0);}if(m.al<1)gl.depthMask(false);
 gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);
 gl.bindBuffer(gl.ARRAY_BUFFER,m.nbuf);gl.enableVertexAttribArray(aN);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,0,0);
@@ -4964,13 +4963,13 @@ else if(points.mode==='vortex'){a=q.a+t*(0.7+q.s);y=q.y*0.55+Math.sin(t*2+q.r*5)
 else{a=q.a+t*0.12*q.s;y=q.y+Math.sin(t*q.s+q.r*6)*0.12;}}
 var rr=points.mode==='steam'?q.r*(sc==='plate'?0.58:0.34):q.r;pa[i*3]=Math.cos(a)*rr;pa[i*3+1]=y;pa[i*3+2]=Math.sin(a)*rr;});
 gl.bindBuffer(gl.ARRAY_BUFFER,pbuf);gl.bufferData(gl.ARRAY_BUFFER,pa,gl.DYNAMIC_DRAW);
-gl.uniformMatrix4fv(uM,false,mat());gl.uniform3fv(uC,points.mode==='steam'?[0.96,0.93,0.86]:A);gl.uniform3fv(uC2,A);gl.uniform1f(uGr,0);gl.uniform1f(uGl,0);gl.uniform1f(uFd,0);gl.uniform1f(uE,0.55);gl.uniform1f(uR,0.6);gl.uniform1f(uMt,0);gl.uniform1f(uA,points.mode==='steam'?(sc==='plate'?0.05+0.30*open:0.14):0.85);gl.uniform1f(uPt,1);gl.uniform1f(uPs,(points.mode==='steam'?(sc==='plate'?36:18):9)*Math.min(devicePixelRatio||1,1.75));
+gl.uniformMatrix4fv(uM,false,mat());gl.uniform3fv(uC,points.mode==='steam'?[0.96,0.93,0.86]:A);gl.uniform3fv(uC2,A);gl.uniform1f(uGr,0);gl.uniform1f(uGl,0);gl.uniform1f(uFd,0);gl.uniform1f(uE,0.55);gl.uniform1f(uR,0.6);gl.uniform1f(uMt,0);gl.uniform1f(uA,points.mode==='steam'?0.16*open:0);gl.uniform1f(uPt,1);gl.uniform1f(uPs,(points.mode==='steam'?(sc==='plate'?30:24):9)*Math.min(devicePixelRatio||1,1.75));
 gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);
 gl.disableVertexAttribArray(aN);gl.vertexAttrib3f(aN,0,0,1);
 gl.drawArrays(gl.POINTS,0,pts.length);
 wrap.dataset.lumen3dReady='1';}
 requestAnimationFrame(frame);}catch(e){}})();`;
-  return `<div class="lumen3d" data-lumen-scene="${esc(spec.scene3d || 'knot')}" role="img" aria-label="${en ? 'Interactive 3D scene — drag to rotate' : 'مشهد ثلاثي الأبعاد تفاعلي — اسحب للتدوير'}"><canvas></canvas><span class="lumen3d-hint">${hint}</span><span class="lumen3d-fb">${en ? '3D scene unavailable in this browser' : 'المشهد ثلاثي الأبعاد غير متاح في هذا المتصفح'}</span></div><script>${js}<\/script>`;
+  return `<div class="lumen3d" data-lumen-scene="${esc(spec.scene3d || 'knot')}" role="img" aria-label="${en ? '3D product — click it to move' : 'منتج ثلاثي الأبعاد — انقر عليه ليتحرك'}"><canvas></canvas><span class="lumen3d-hint">${hint}</span><span class="lumen3d-fb">${en ? '3D scene unavailable in this browser' : 'المشهد ثلاثي الأبعاد غير متاح في هذا المتصفح'}</span></div><script>${js}<\/script>`;
 }
 
 function archetypeCss(spec) {
@@ -4984,7 +4983,7 @@ function archetypeCss(spec) {
     .lumen3d{position:absolute;inset-inline-end:0;top:1%;width:min(60vw,820px);height:90%;z-index:5;touch-action:none}
     .lumen3d canvas{width:100%;height:100%;display:block;cursor:grab}.lumen3d canvas:active{cursor:grabbing}
     .lumen3d-hint{position:absolute;top:max(14px,2%);inset-inline-start:14px;margin-inline:0;width:fit-content;max-width:calc(100% - 32px);text-align:center;font-size:16px;font-weight:900;color:#fffaf0;background:rgba(20,12,6,.78);border:1px solid rgba(232,200,126,.6);padding:8px 18px;border-radius:999px;opacity:1;pointer-events:none;z-index:7}
-    .hero:has(.lumen3d) .hero-photo,.hero:has(.lumen3d) .hero-img{opacity:.24!important;filter:blur(3px) saturate(1.02) brightness(.94)!important}
+    .hero:has(.lumen3d) .hero-photo,.hero:has(.lumen3d) .hero-img{opacity:.42!important;filter:blur(1.2px) saturate(1.05) brightness(.96)!important}
     .hero:has(.lumen3d) .hero-bg{opacity:.55}
     .hero:has(.lumen3d) .fashion-hero{opacity:.10;filter:blur(5px) saturate(.8);border:none;box-shadow:none;transform:scale(1.18);-webkit-mask-image:radial-gradient(ellipse 82% 78% at 50% 46%,#000 34%,transparent 88%);mask-image:radial-gradient(ellipse 82% 78% at 50% 46%,#000 34%,transparent 88%)}
     .hero:has(.lumen3d) .hero-media{opacity:.5;-webkit-mask-image:radial-gradient(ellipse 92% 88% at 50% 46%,#000 52%,transparent 97%);mask-image:radial-gradient(ellipse 92% 88% at 50% 46%,#000 52%,transparent 97%)}
@@ -5025,7 +5024,7 @@ function archetypeCss(spec) {
       .card,.note,.piece{border-radius:0!important;border:none!important;border-top:2px solid ${p.ink}!important;box-shadow:none!important;background:transparent!important}
       .cta{background:${p.accent};color:${readableOn(p.accent,'#fffaf0')};border:none;border-radius:0;padding:14px 30px;font-weight:900}section{padding-block:clamp(20px,2.8vh,38px)}
       .hero h1{font-size:clamp(40px,min(5vw,8.6vh),78px);letter-spacing:-.01em;line-height:1.18}.sec-eyebrow{letter-spacing:.42em}section[data-kind] div[style*='display:grid']{grid-template-columns:1fr!important;gap:0!important}section[data-kind] article,section[data-kind] .card{display:grid!important;grid-template-columns:1fr 2fr;gap:28px;align-items:baseline;padding:26px 4px!important}`,
-    'hearth-editorial': `.lumen3d{inset-inline:0;margin-inline:auto;width:min(60vw,840px);top:0%;height:60%}.hero:has(.lumen3d) .hero-media{opacity:.30;filter:blur(2px)}
+    'hearth-editorial': `.lumen3d{inset-inline:0;margin-inline:auto;width:min(58vw,820px);top:0%;height:68%}.hero:has(.lumen3d) .hero-media{opacity:.30;filter:blur(2px)}
       @media(min-width:861px){.hero{align-items:flex-end!important;justify-content:center!important;padding-bottom:2.4vh}.hero:has(.lumen3d) .hero-copy{max-width:min(50vw,680px)!important;margin-inline:auto!important;text-align:center!important;background:${p.bg}e0!important;padding:12px 32px 8px!important;border-radius:26px 26px 0 0}.hero:has(.lumen3d) .hero-copy h1{margin-inline:auto!important}.hero h1{font-size:clamp(38px,min(4.2vw,7vh),64px)}}
       .hero::before{inset-inline:0;text-align:center;top:0}.hero-mark{display:none}.hero-copy .sub{margin:8px auto 4px}
       nav{top:0;background:${p.deep};border-radius:0;padding:14px 6vw;box-sizing:border-box;max-width:100vw;z-index:60}.lumen3d-hint{inset-inline-start:14px}
@@ -5043,8 +5042,8 @@ function archetypeCss(spec) {
       .card h3,.note h3,.piece h3{color:${lightPalette ? contrastText(p.surface, p.ink) : '#f2ecdf'}!important}.cta{border-radius:999px;background:transparent;border:1.5px solid ${p.accent};color:${contrastText(p.bg, p.ink)}}
       .marquee{opacity:.75;padding-block:8px}section{padding-block:clamp(14px,2vh,24px)}section h2{line-height:1.32;padding-block:.03em}.sec-eyebrow{margin-bottom:8px}section p{line-height:1.8}section[data-kind] div[style*='display:grid']{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:4px}section[data-kind] article,section[data-kind] .card{flex:0 0 min(420px,82vw);scroll-snap-align:start;padding:20px 22px!important}section[data-kind] details{padding-block:13px!important}.row{padding-block:15px}`,
     'quiet-luxury': `nav{top:0;background:${p.bg}f5;border-bottom:1px solid ${p.accent}44;border-radius:0;justify-content:space-between;flex-direction:row;flex-wrap:nowrap;gap:14px;padding:12px 4vw}
-      .lumen3d{inset-inline-end:19vw;width:min(48vw,680px);top:0%;height:94%}
-      @media(min-width:861px){.hero{align-items:center!important;padding-inline:5vw}.hero:has(.lumen3d) .hero-copy{max-width:min(33vw,470px)!important;margin-inline:0!important}}
+      .lumen3d{inset-inline-end:30vw;width:min(42vw,620px);top:0%;height:92%}
+      @media(min-width:861px){.hero{align-items:center!important;padding-inline:5vw}.hero:has(.lumen3d) .hero-copy{max-width:min(30vw,440px)!important;margin-inline:0!important}}
       .hero::before{inset-inline-end:auto;inset-inline-start:30vw;top:34%;font-size:clamp(100px,14vw,230px)}
       .brand,.nav-links a{background:transparent;border:none;backdrop-filter:none}
       .card,.note,.piece{background:transparent!important;border:none!important;border-top:1px solid ${p.accent}66!important;border-radius:0!important;box-shadow:none!important}
@@ -5763,7 +5762,7 @@ const I18N = {
     per1: 'براند واحد كامل: هوية + موقع', per2: 'عند استخدام البراندات الخمسة: نحو 70 دولارًا للبراند', per3: 'عند استخدام البراندات العشرين: نحو 45 دولارًا للبراند',
     steps: ['بنفهم قصدك…', 'بنختار ألوانك وخطوطك…', 'بنرسم شعارك…', 'بنحط صورك وبنبني موقعك وحرّكته…', 'بنظبط اللمسات الأخيرة…'],
     identity: s => `هوية ${s.brand} · ${s.story?.meaning || ''}`,
-    fullscreen: 'ملء الشاشة — الموقع بس', aiPhotoBtn: 'حلّل صورة منتجك محليًا (ذكاء على جهازك، تحميل ~10MB مرة واحدة)', aiPhotoBusy: 'جارٍ تحميل الموديل المحلي وتحليل صورتك على جهازك…', aiPhotoNone: 'ارفع صورة منتج أولًا، ثم اضغط التحليل.', aiPhotoFail: 'تعذّر التحليل المحلي هنا — صورتك لم تغادر جهازك، وتقدر تكمل عادي.', aiPhotoResult: 'الموديل المحلي رأى في صورتك: ', aiPhotoHint: ' — استخدمه كتلميح لوصف براندك، لا كحقيقة.', aiCutBtn: 'قصّ خلفية الشخص من صورتك محليًا (موديل ~244KB، على جهازك فقط)', aiCutBusy: 'جارٍ تحميل موديل القصّ المحلي وقصّ الخلفية على جهازك…', aiCutDone: 'تم قصّ الخلفية على جهازك — الصورة الجديدة مكان صورتك الأولى، أعد البناء لتراها في الموقع.', aiCutFail: 'تعذّر قصّ الخلفية هنا — صورتك الأصلية كما هي ولم تغادر جهازك.', exitFull: 'اخرج من ملء الشاشة',
+    fullscreen: 'ملء الشاشة — الموقع بس', aiPhotoBtn: 'حلّل صورة منتجك محليًا (ذكاء على جهازك، تحميل ~10MB مرة واحدة)', aiPhotoBusy: 'جارٍ تحميل الموديل المحلي وتحليل صورتك على جهازك…', aiPhotoNone: 'ارفع صورة منتج أولًا، ثم اضغط التحليل.', aiPhotoFail: 'تعذّر التحليل المحلي هنا — صورتك لم تغادر جهازك، وتقدر تكمل عادي.', aiPhotoResult: 'الموديل المحلي رأى في صورتك: ', aiPhotoHint: ' — استخدمه كتلميح لوصف براندك، لا كحقيقة.', aiCutBtn: 'قصّ خلفية الشخص من صورتك محليًا (موديل ~244KB، على جهازك فقط)', aiCutBusy: 'جارٍ تحميل موديل القصّ المحلي وقصّ الخلفية على جهازك…', aiCutDone: 'تم قصّ الخلفية على جهازك — الصورة الجديدة مكان صورتك الأولى، أعد البناء لتراها في الموقع.', aiCutFail: 'تعذّر قصّ الخلفية هنا — صورتك الأصلية كما هي ولم تغادر جهازك.', aiClothBtn: 'عزل قطعة الملابس من صورتك محليًا (تحميل ~16MB مرة واحدة، يفضل Wi-Fi، على جهازك فقط)', aiClothBusy: 'جارٍ تحميل موديل عزل الملابس المحلي وعزل القطعة على جهازك…', aiClothDone: 'تم عزل قطعة الملابس على جهازك — الصورة الجديدة مكان صورتك الأولى، أعد البناء لتراها في الموقع.', aiClothFail: 'تعذّر عزل الملابس هنا — صورتك الأصلية كما هي ولم تغادر جهازك.', exitFull: 'اخرج من ملء الشاشة',
     valueLine: 'ابنِ واحكم بعينك قبل أي دفع — الاشتراك للتنزيل وإعادة البناء فقط.', heroTry: 'جرّب حيًا الآن: ابنِ «ورد» أمامك', heroPrice: 'البداية 149 دولارًا شهريًا · الأسعار', showH: 'رمان — عطور من معنى الاسم', showP: 'مثال بناه LUMEN هنا، ليس عميلًا — الهوية والموقع من معنى الاسم نفسه.', showBtn: 'ابنِ «رمان» أمامي', hot: 'خطة الاستوديو', perMonth: 'شهريًا', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'التوسع',
     feat1: 'براند واحد: 8 أصول هوية قابلة للتنزيل', feat2: 'ملف موقع واحد بحركة هادئة وصور منتجك', feat3: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat4: 'حتى 5 براندات، لكلٍّ هويته وموقعه', feat5: '8 أصول هوية وملف موقع لكل براند', feat6: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
@@ -5823,7 +5822,7 @@ const I18N = {
     per1: '1 complete brand: identity + website', per2: 'Using all 5 brands: ≈ $70 per brand', per3: 'Using all 20 brands: ≈ $45 per brand',
     steps: ['Understanding what you mean…', 'Choosing your colors and fonts…', 'Drawing your logo…', 'Placing your photos, building your website and motion…', 'Final touches…'],
     identity: s => `${s.brand} identity · ${s.story?.meaning || ''}`,
-    fullscreen: 'Full screen — website only', aiPhotoBtn: 'Analyse your product photo locally (on-device AI, ~10MB one-time download)', aiPhotoBusy: 'Loading the local model and analysing your photo on your device…', aiPhotoNone: 'Upload a product photo first, then tap analyse.', aiPhotoFail: 'Local analysis unavailable here — your photo never left your device, and you can continue normally.', aiPhotoResult: 'The local model saw in your photo: ', aiPhotoHint: ' — use it as a hint for your brand sentence, not as fact.', aiCutBtn: 'Cut the person background from your photo locally (~244KB model, on your device only)', aiCutBusy: 'Loading the local cut-out model and removing the background on your device…', aiCutDone: 'Background cut on your device — the new image replaced your first photo; rebuild to see it in the site.', aiCutFail: 'Background cut unavailable here — your original photo is unchanged and never left your device.', exitFull: 'Exit full screen',
+    fullscreen: 'Full screen — website only', aiPhotoBtn: 'Analyse your product photo locally (on-device AI, ~10MB one-time download)', aiPhotoBusy: 'Loading the local model and analysing your photo on your device…', aiPhotoNone: 'Upload a product photo first, then tap analyse.', aiPhotoFail: 'Local analysis unavailable here — your photo never left your device, and you can continue normally.', aiPhotoResult: 'The local model saw in your photo: ', aiPhotoHint: ' — use it as a hint for your brand sentence, not as fact.', aiCutBtn: 'Cut the person background from your photo locally (~244KB model, on your device only)', aiCutBusy: 'Loading the local cut-out model and removing the background on your device…', aiCutDone: 'Background cut on your device — the new image replaced your first photo; rebuild to see it in the site.', aiCutFail: 'Background cut unavailable here — your original photo is unchanged and never left your device.', aiClothBtn: 'Isolate the clothing piece from your photo locally (~16MB one-time download, Wi-Fi preferred, on your device only)', aiClothBusy: 'Loading the local clothing-isolation model and isolating the piece on your device…', aiClothDone: 'Clothing piece isolated on your device — the new image replaced your first photo; rebuild to see it in the site.', aiClothFail: 'Clothing isolation unavailable here — your original photo is unchanged and never left your device.', exitFull: 'Exit full screen',
     valueLine: 'Build and judge with your own eye before any payment — subscribing is only for downloads and rebuilds.', heroTry: 'Try it live now: build “Ward” in front of you', heroPrice: 'Starter $149/month · Pricing', showH: 'Rumman — perfume from the meaning of the name', showP: 'An example LUMEN built here, not a client — identity and website from the meaning of the name.', showBtn: 'Build “Rumman” in front of me', hot: 'Studio plan', perMonth: ' / month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Scale',
     feat1: '1 brand: 8 downloadable identity assets', feat2: '1 website file with calm motion and your photos', feat3: 'Up to 12 saved versions per project',
     feat4: 'Up to 5 brands, each with its identity and website', feat5: '8 identity assets and 1 website file per brand', feat6: 'Up to 12 saved versions per project',
@@ -5870,7 +5869,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t()[el.dataset.i18nPh]; });
   $('#publishSteps').innerHTML = publishGuide(state.lang).map(step => `<li>${step}</li>`).join('');
   const mq = $('#heroMarquee'); if (mq) mq.textContent = t().marquee + t().marquee;
-  const fsb = $('#fsBtn'); if (fsb) { fsb.title = t().fullscreen; fsb.setAttribute('aria-label', t().fullscreen); }
+  ['#fsBtn','#fsBtnTop'].forEach(sel=>{const fsb=$(sel); if(fsb){fsb.title=t().fullscreen; fsb.setAttribute('aria-label',t().fullscreen);}});
   renderSmart(); renderVersions(); renderProjects();
 }
 
@@ -6904,20 +6903,21 @@ applyLang();
 renderThumbs();
 
 (function wireFullscreen(){
-  const wrap=document.getElementById('frameWrap'),btn=document.getElementById('fsBtn');
+  const wrap=document.getElementById('frameWrap'),btn=document.getElementById('fsBtn'),btnTop=document.getElementById('fsBtnTop');
   if(!wrap||!btn)return;
   const frame=document.getElementById('output');
   const toHero=()=>{try{const w=frame.contentWindow;if(w){w.scrollTo(0,0);w.dispatchEvent(new Event('resize'));w.postMessage('lumen-resize','*');}}catch{}};
   let wasOn=false;
   const sync=()=>{const on=document.fullscreenElement===wrap||wrap.classList.contains('solo');document.body.classList.toggle('fs-on',on);
     btn.innerHTML=(on?'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>')
-      + `<span data-i18n="${on ? 'exitFull' : 'fullscreen'}">${on ? t().exitFull : t().fullscreen}</span>`;btn.setAttribute('aria-label',on?t().exitFull:t().fullscreen);btn.title=on?t().exitFull:t().fullscreen;if(on){toHero();setTimeout(toHero,120);setTimeout(toHero,450);}else if(wasOn){toHero();const res=document.getElementById('result')||wrap;res.scrollIntoView({block:'start'});setTimeout(()=>{toHero();res.scrollIntoView({block:'start'});},160);}wasOn=on;};
-  btn.addEventListener('click',async()=>{
+      + `<span data-i18n="${on ? 'exitFull' : 'fullscreen'}">${on ? t().exitFull : t().fullscreen}</span>`;btn.setAttribute('aria-label',on?t().exitFull:t().fullscreen);btn.title=on?t().exitFull:t().fullscreen;if(btnTop){btnTop.setAttribute('aria-label',on?t().exitFull:t().fullscreen);btnTop.title=on?t().exitFull:t().fullscreen;const sp=btnTop.querySelector('span');if(sp){sp.dataset.i18n=on?'exitFull':'fullscreen';sp.textContent=on?t().exitFull:t().fullscreen;}}if(on){toHero();setTimeout(toHero,120);setTimeout(toHero,450);}else if(wasOn){toHero();const res=document.getElementById('result')||wrap;res.scrollIntoView({block:'start'});setTimeout(()=>{toHero();res.scrollIntoView({block:'start'});},160);}wasOn=on;};
+  const toggleFs=async()=>{
     if(document.fullscreenElement){await document.exitFullscreen().catch(()=>{});return;}
     if(wrap.classList.contains('solo')){wrap.classList.remove('solo');sync();return;}
     try{await wrap.requestFullscreen();}catch{wrap.classList.add('solo');}
     sync();
-  });
+  };
+  btn.addEventListener('click',toggleFs); if(btnTop)btnTop.addEventListener('click',toggleFs);
   document.addEventListener('fullscreenchange',sync);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.classList.contains('solo')){wrap.classList.remove('solo');sync();}});
 })();
@@ -7099,6 +7099,57 @@ async function cutPhotoBackgroundLocally() {
   } finally { btn.disabled = false; }
 }
 { const b = $('#aiCutBtn'); if (b) b.onclick = cutPhotoBackgroundLocally; }
+let aiClothSegmenter = null;
+async function isolateClothingLocally() {
+  const out = $('#aiPhotoOut'), btn = $('#aiClothBtn');
+  if (!out || !btn) return;
+  if (!state.photos.length) { out.textContent = t().aiPhotoNone; return; }
+  btn.disabled = true; out.textContent = t().aiClothBusy;
+  try {
+    if (!aiClothSegmenter) {
+      const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+      const fileset = await vision.FilesetResolver.forVisionTasks(
+        'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+      aiClothSegmenter = await vision.ImageSegmenter.createFromOptions(fileset, {
+        baseOptions: { modelAssetPath:
+          'https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass/resolve/c7b7e9e0f1e73c10a12114379077b5257e60c25c/selfie_multiclass_256x256.tflite' },
+        runningMode: 'IMAGE', outputCategoryMask: true, outputConfidenceMasks: false });
+    }
+    const img = new Image();
+    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = state.photos[0].dataUrl; });
+    const result = aiClothSegmenter.segment(img);
+    const mask = result?.categoryMask;
+    if (!mask) throw new Error('no mask');
+    const mw = mask.width, mh = mask.height, data = mask.getAsUint8Array();
+    const maskCanvas = document.createElement('canvas'); maskCanvas.width = mw; maskCanvas.height = mh;
+    const mctx = maskCanvas.getContext('2d');
+    const mimg = mctx.createImageData(mw, mh);
+    let kept = 0;
+    for (let i = 0; i < data.length; i++) {
+      const clothes = data[i] === 4;
+      if (clothes) kept++;
+      mimg.data[i * 4] = 255; mimg.data[i * 4 + 1] = 255; mimg.data[i * 4 + 2] = 255;
+      mimg.data[i * 4 + 3] = clothes ? 255 : 0;
+    }
+    if (!kept) throw new Error('no clothes found');
+    mctx.putImageData(mimg, 0, 0);
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(maskCanvas, 0, 0, canvas.width, canvas.height);
+    state.photos[0] = { ...state.photos[0], dataUrl: canvas.toDataURL('image/png') };
+    renderThumbs();
+    if (state.spec) await renderOutput(state.spec);
+    out.textContent = t().aiClothDone;
+  } catch {
+    out.textContent = t().aiClothFail;
+  } finally { btn.disabled = false; }
+}
+{ const b = $('#aiClothBtn'); if (b) b.onclick = isolateClothingLocally; }
+
 
 
 </script>
