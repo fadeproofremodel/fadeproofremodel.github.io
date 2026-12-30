@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night6">
+<meta name="lumen-build" content="2026-12-30-lumen-night7">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LUMEN — Write your brand name, get an identity and website only for you</title>
 <style>
@@ -26,9 +26,10 @@ html[dir=rtl] .logo{text-align:right}
              repeating-linear-gradient(0deg,rgba(33,28,20,.025) 0 1px,transparent 1px 72px);
   -webkit-mask-image:radial-gradient(90% 90% at 50% 40%,#000,transparent 92%);mask-image:radial-gradient(90% 90% at 50% 40%,#000,transparent 92%)}
 .hero-copy{position:relative;z-index:1;max-width:730px}
-.hero-word{position:absolute;bottom:104px;inset-inline-start:4vw;z-index:0;font-family:var(--serif);
-  font-size:clamp(52px,7.5vw,112px);line-height:.9;letter-spacing:.08em;color:transparent;opacity:.55;
-  -webkit-text-stroke:1px rgba(185,138,62,.30);pointer-events:none;user-select:none}
+.hero-word{position:absolute;bottom:72px;inset-inline-start:3vw;z-index:0;font-family:var(--serif);
+  font-size:clamp(40px,4.6vw,72px);line-height:.9;letter-spacing:.08em;color:transparent;opacity:.32;
+  max-width:36vw;overflow:hidden;white-space:nowrap;
+  -webkit-text-stroke:1px rgba(185,138,62,.22);pointer-events:none;user-select:none}
 html[dir=rtl] h1{font-size:clamp(38px,4.6vw,68px);line-height:1.38;text-wrap:balance}
 .hero .lead{margin-inline:0}
 @media(max-width:980px){.hero{grid-template-columns:1fr;min-height:0;text-align:center}.hero .lead{margin-inline:auto}}
@@ -63,7 +64,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,4.9vw,74px);lin
 h1 em{color:var(--accent);font-style:normal}
 .lead{color:#5d5340;font-size:clamp(15.5px,1.5vw,18px);line-height:1.85;margin:18px auto 0;max-width:52ch}
 .builder{position:relative;z-index:1;width:100%;max-width:640px;margin:0;justify-self:end;
-  background:rgba(255,253,248,.88);border:1px solid rgba(185,138,62,.35);backdrop-filter:blur(14px);
+  background:rgba(255,253,248,.97);border:1px solid rgba(185,138,62,.35);backdrop-filter:blur(14px);
   border-radius:26px;padding:18px 22px;text-align:start;box-shadow:0 44px 110px rgba(122,95,45,.20)}
 @media(max-width:980px){.builder{justify-self:center;margin-top:36px}}
 .builder label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
@@ -114,19 +115,35 @@ iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}
 /* Identity board: one designed grid. Every asset sits complete inside its
    media area (contained, never cropped, never lost in a void); label and
    download live in a static footer bar — nothing floats over the artwork. */
-.kit{columns:4;column-gap:14px;margin:0 0 22px;max-width:100%}
-@media(max-width:1100px){.kit{columns:3}}
-@media(max-width:800px){.kit{columns:2}}
-@media(max-width:520px){.kit{columns:1}}
-.kit-card{break-inside:avoid;margin-bottom:14px;position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+.kit{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));aspect-ratio:12/9;gap:14px;margin:0 0 22px;max-width:100%;
+  grid-template-areas:"profile profile profile banner banner banner banner banner banner social social social"
+                      "profile profile profile banner banner banner banner banner banner social social social"
+                      "profile profile profile banner banner banner banner banner banner social social social"
+                      "story story story card card card card card card logoP logoP logoP"
+                      "story story story card card card card card card logoP logoP logoP"
+                      "story story story card card card card card card logoP logoP logoP"
+                      "story story story logoL logoL logoL logoM logoM logoM logoM logoM logoM"
+                      "story story story logoL logoL logoL logoM logoM logoM logoM logoM logoM"
+                      "story story story logoL logoL logoL logoM logoM logoM logoM logoM logoM"}
+.kit-card[data-asset=profile]{grid-area:profile}.kit-card[data-asset=banner]{grid-area:banner}
+.kit-card[data-asset=social]{grid-area:social}.kit-card[data-asset=story]{grid-area:story}
+.kit-card[data-asset=card]{grid-area:card}.kit-card[data-asset=logo-primary]{grid-area:logoP}
+.kit-card[data-asset=logo-light]{grid-area:logoL}.kit-card[data-asset=logo-mono]{grid-area:logoM}
+@media(max-width:1100px){.kit{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(18,minmax(0,1fr));aspect-ratio:6/18;
+  grid-template-areas:"profile profile profile social social social" "profile profile profile social social social" "profile profile profile social social social"
+                      "banner banner banner banner banner banner" "banner banner banner banner banner banner" "banner banner banner banner banner banner"
+                      "story story story logoP logoP logoP" "story story story logoP logoP logoP" "story story story logoP logoP logoP"
+                      "story story story logoL logoL logoL" "story story story logoL logoL logoL" "story story story logoL logoL logoL"
+                      "card card card card card card" "card card card card card card" "card card card card card card"
+                      "logoM logoM logoM logoM logoM logoM" "logoM logoM logoM logoM logoM logoM" "logoM logoM logoM logoM logoM logoM"}}
+@media(max-width:640px){.kit{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-template-areas:none;aspect-ratio:auto}
+.kit-card{grid-area:auto!important;height:auto}.kit-card[data-asset=banner],.kit-card[data-asset=card],.kit-card[data-asset=logo-mono]{grid-column:span 2}
+.kit-media{aspect-ratio:1}.kit-card[data-asset=banner] .kit-media,.kit-card[data-asset=card] .kit-media{aspect-ratio:16/9}
+.kit-card[data-asset=story] .kit-media{aspect-ratio:9/14}.kit-card[data-asset=social] .kit-media{aspect-ratio:4/5}}
+.kit-card{height:100%;min-height:0;position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
   display:flex;flex-direction:column;min-width:0;
   background:radial-gradient(90% 120% at 50% 0%,#f3e9d2,#e9dfc9 70%)}
-.kit-media{position:relative;min-height:0;min-width:0;padding:8px;overflow:hidden;aspect-ratio:1}
-.kit-card[data-asset=banner] .kit-media{aspect-ratio:16/8.2}
-.kit-card[data-asset=card] .kit-media{aspect-ratio:16/8.6}
-.kit-card[data-asset=social] .kit-media{aspect-ratio:4/4.6}
-.kit-card[data-asset=story] .kit-media{aspect-ratio:9/15.4}
-.kit-card[data-asset^=logo] .kit-media{aspect-ratio:1}
+.kit-media{position:relative;flex:1;min-height:0;min-width:0;padding:8px;overflow:hidden}
 .kit-card canvas{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;display:block;
   border-radius:12px;box-shadow:0 22px 54px rgba(60,44,16,.28)}
 .kit-card .logo-prev{width:100%;height:100%;min-width:0;min-height:0;display:grid;place-items:center}
@@ -166,7 +183,9 @@ iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}
 .proof{padding:clamp(40px,6vh,72px) 6vw;text-align:center;max-width:1240px;margin:auto}
 .proof h2{font-family:var(--serif);font-weight:600;letter-spacing:.02em;font-size:clamp(30px,4.4vw,52px);margin-bottom:12px}
 .proof .sub{color:var(--muted);line-height:1.9;margin-bottom:36px;max-width:72ch;margin-inline:auto}
-.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;text-align:start}
+.proof-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;text-align:start}
+@media(max-width:1100px){.proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.proof-grid{grid-template-columns:1fr}}
 .proof-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;transition:transform .55s cubic-bezier(.16,1,.3,1),box-shadow .55s}
 .proof-card:hover{transform:translateY(-6px);box-shadow:0 26px 56px rgba(122,95,45,.15)}
 .proof-card i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;
@@ -196,7 +215,8 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 .journey .sub{color:var(--muted);line-height:1.9;margin-bottom:40px}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;text-align:start;position:relative}
 .steps::before{content:'';position:absolute;top:21px;inset-inline:8%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55}
-@media(max-width:900px){.steps{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.steps::before{display:none}}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}.step:last-child{grid-column:span 2}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.step:last-child{grid-column:auto}}
 .step{position:relative;padding:0 2px}
 .step i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;
   background:var(--accent);color:#fffaf0;font-weight:800;font-style:normal;margin-bottom:16px}
@@ -218,6 +238,9 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 .proof-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .proof-row span{border:1px solid rgba(185,138,62,.45);background:rgba(255,253,248,.72);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;color:var(--text)}
 .smart-q{margin:2px 0 10px;display:grid;gap:6px}
+.smart-toggle{width:100%;background:transparent;border:1px dashed rgba(185,138,62,.55);color:var(--muted);
+  border-radius:12px;padding:9px 12px;cursor:pointer;font-family:var(--font);font-size:13.5px;min-height:40px;text-align:start}
+.smart-toggle:hover{color:var(--text);border-color:var(--accent)}
 .smart-q .sq-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .smart-q .sq-label{font-size:13px;color:var(--muted);min-width:92px}
 .smart-q .chip{padding:5px 11px;min-height:32px;font-size:13px}
@@ -260,7 +283,7 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 <main id="home">
   <section class="hero">
     <div class="hero-scene" aria-hidden="true"><div class="hero-word">LUMEN</div><div class="orb"></div><div class="ring3d"></div><div class="ring3d r2"></div>
-      <div class="hero-marquee"><div>LUMEN ✦ IDENTITY FROM YOUR NAME ✦ WEBSITE WITH MOTION ✦ EDIT BY TALKING ✦ ARABIC & ENGLISH ✦ YOUR PHOTOS, PREMIUM GRADE ✦ DOWNLOAD & PUBLISH ✦ LUMEN ✦ IDENTITY FROM YOUR NAME ✦ WEBSITE WITH MOTION ✦ EDIT BY TALKING ✦ ARABIC & ENGLISH ✦ YOUR PHOTOS, PREMIUM GRADE ✦ DOWNLOAD & PUBLISH ✦ </div></div></div>
+      <div class="hero-marquee"><div id="heroMarquee">LUMEN ✦ IDENTITY FROM YOUR NAME ✦ WEBSITE WITH MOTION ✦ EDIT BY TALKING ✦ ARABIC & ENGLISH ✦ YOUR PHOTOS, PREMIUM GRADE ✦ DOWNLOAD & PUBLISH ✦ LUMEN ✦ IDENTITY FROM YOUR NAME ✦ WEBSITE WITH MOTION ✦ EDIT BY TALKING ✦ ARABIC & ENGLISH ✦ YOUR PHOTOS, PREMIUM GRADE ✦ DOWNLOAD & PUBLISH ✦ </div></div></div>
     <div class="hero-copy"><div class="eyebrow">LUMEN</div>
     <h1 data-i18n-html="h1">Write your brand name,<br>get an <em>identity and website</em> only for&nbsp;you</h1>
     <p class="lead" data-i18n="lead">One simple sentence is enough. LUMEN understands what you mean and builds a complete identity and a website with structure, motion and content made for you — no ready template, no complex settings. Dislike it? Tell us what to change and we rebuild from scratch.</p>
@@ -1136,15 +1159,13 @@ function markSvg(spec, fg, accent) {
     realestate: `<path d="M26 104 L100 36 L174 104" fill="none" stroke="${fg}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M52 172 V104 H148 V172" fill="none" stroke="${accent}" stroke-width="11"/>
       <path d="M84 172 V132 a16 16 0 0 1 32 0 V172Z" fill="${fg}"/>`,
-    fashion: `<!-- abaya garment: open front, long sleeves, sash and folds — no head, never a ghost -->
-      <path d="M78 28 Q100 44 122 28 C140 34 152 52 158 78 L172 150 Q174 164 160 166 L146 168 C142 140 140 112 142 88 L136 182 Q100 194 64 182 L58 88 C60 112 58 140 54 168 L40 166 Q26 164 28 150 L42 78 C48 52 60 34 78 28Z" fill="${fg}"/>
-      <path d="M82 34 L100 84 L118 34 L112 176 Q100 180 88 176Z" fill="${accent}" opacity=".34"/>
-      <path d="M78 28 Q100 44 122 28" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round"/>
-      <path d="M82 34 L100 84 L118 34" fill="none" stroke="${accent}" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M64 106 Q100 117 136 106 L137 119 Q100 130 63 119Z" fill="${accent}" opacity=".88"/>
-      <path d="M72 128 C70 146 70 162 72 178 M128 128 C130 146 130 162 128 178" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round" opacity=".65"/>
-      <path d="M48 84 C52 112 54 140 52 164 M152 84 C148 112 146 140 148 164" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round" opacity=".55"/>
-      <path d="M66 184 Q84 174 100 184 Q116 194 134 184" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 11"/>`,
+    fashion: `<!-- atelier arch + fabric drape + gold embroidery thread: luxury abstract, never a cartoon garment -->
+      <path d="M44 186 V98 C44 54 68 24 100 24 C132 24 156 54 156 98 V186" fill="none" stroke="${fg}" stroke-width="11" stroke-linecap="round"/>
+      <path d="M71 186 C65 134 68 82 85 42 M129 186 C135 134 132 82 115 42" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round" opacity=".82"/>
+      <path d="M100 42 C92 78 108 114 100 150 C96 166 104 178 118 184" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="97" cy="66" r="4.6" fill="${accent}"/><circle cx="103" cy="94" r="4.6" fill="${accent}"/>
+      <circle cx="99" cy="122" r="4.6" fill="${accent}"/><circle cx="102" cy="150" r="4.6" fill="${accent}"/>
+      <path d="M34 188 H166" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>`,
     sweets: `<path d="M52 96 h96 l-12 78 a10 10 0 0 1 -10 8 H74 a10 10 0 0 1 -10 -8Z" fill="${accent}"/>
       <path d="M44 96 a20 20 0 0 1 18-34 a24 24 0 0 1 38-16 a24 24 0 0 1 38 16 a20 20 0 0 1 18 34Z" fill="${fg}"/>
       <circle cx="100" cy="30" r="11" fill="${accent}"/>`,
@@ -1280,7 +1301,7 @@ function logoVariantSvg(spec, variant = 'primary', size = 800) {
   const p = spec.palette;
   const bg = variant === 'light' ? p.ink : variant === 'mono' ? '#ffffff' : p.deep;
   const fg = variant === 'mono' ? '#111111' : readableOn(bg, variant === 'light' ? p.deep : p.ink);
-  const accent = variant === 'mono' ? '#ffffff' : p.accent;
+  const accent = variant === 'mono' ? '#6f6f6f' : p.accent; /* grey detail: steam/thread visible, truly monochrome */
   const trim = variant === 'mono' ? '#111111' : accent;
   const rawName = String(spec.brand || '');
   const isArabic = /[\u0600-\u06FF]/.test(rawName);
@@ -1292,9 +1313,9 @@ function logoVariantSvg(spec, variant = 'primary', size = 800) {
      fill the lower third — no void, nothing cut at any edge. */
   const n = Math.max(1, rawName.length);
   const fs = n <= 4 ? 30 : n <= 7 ? 24 : n <= 11 ? 19 : n <= 16 ? 15 : 12;
-  const cap = Math.min(168, Math.max(56, n * fs * 0.72));
+  const cap = Math.min(152, Math.max(52, n * fs * 0.70));
   const tag = esc(spec.story?.meaning ? String(spec.story.meaning).split(/[.:—-]/)[0].slice(0, 42) : (spec.headline || ''));
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="${bg}"/><rect x="10" y="10" width="180" height="180" rx="28" fill="none" stroke="${trim}" stroke-width="1.6" opacity=".55"/><g transform="translate(100 70) scale(0.62) translate(-100 -100)">${markSvg(spec, fg, accent)}</g><text x="100" y="150" text-anchor="middle" font-family="'${spec.fonts.display}',Georgia,serif" font-size="${fs}" font-weight="700" letter-spacing="${spacing}" textLength="${cap}" lengthAdjust="spacingAndGlyphs" fill="${fg}">${name}</text><rect x="72" y="168" width="56" height="2.4" rx="1.2" fill="${trim}"/><text x="100" y="187" text-anchor="middle" font-family="'${spec.fonts.body}',system-ui,sans-serif" font-size="9.5" fill="${fg}" opacity=".78">${tag}</text></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="${bg}"/><rect x="10" y="10" width="180" height="180" rx="28" fill="none" stroke="${trim}" stroke-width="1.6" opacity=".55"/><g transform="translate(100 70) scale(0.62) translate(-100 -100)">${markSvg(spec, fg, accent)}</g><text x="100" y="150" text-anchor="middle" font-family="'${spec.fonts.display}',Georgia,serif" font-size="${fs}" font-weight="700" letter-spacing="${spacing}" textLength="${cap}" lengthAdjust="spacingAndGlyphs" fill="${fg}">${name}</text><rect x="72" y="168" width="56" height="2.4" rx="1.2" fill="${trim}"/><text x="100" y="187" text-anchor="middle" font-family="'${spec.fonts.body}',system-ui,sans-serif" font-size="${tag.length > 30 ? 8 : 9.5}" textLength="${Math.min(154, Math.max(48, tag.length * 5.2))}" lengthAdjust="spacingAndGlyphs" fill="${fg}" opacity=".82">${tag}</text></svg>`;
 }
 
 /* ---- laqta.pro quality gate: the literal floor, never below it ----
@@ -2340,6 +2361,8 @@ const I18N = {
     kitH: 'هوية بصرية كاملة — من الألف للياء',
     kitSub: 'شعار ونسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال — مولدة معًا، نزّل كل واحدة صورة.',
     downloadImg: 'نزّل الصورة',
+    marquee: 'LUMEN ✦ هوية من معنى اسمك ✦ موقع بحركة ✦ عدّل بالكلام ✦ عربي وإنجليزي ✦ صورك بدرجة احترافية ✦ نزّل وانشر ✦ ',
+    smartToggle: 'أسئلة ذكية اختيارية — نقرة واحدة لكل سؤال',
     gatePass: '✓ هويتك وموقعك جاهزان — الحكم النهائي لعينك',
     gateFail: () => 'يحتاج جولة أخرى قبل أن يليق بك — جرّب اتجاهًا جديدًا' },
   en: { tagline: 'An identity and website… only for you',
@@ -2392,6 +2415,8 @@ const I18N = {
     kitH: 'Complete visual identity — A to Z',
     kitSub: 'Logo and variants, profile picture, banner, social post, story and business card — generated together, download each as an image.',
     downloadImg: 'Download image',
+    marquee: 'LUMEN ✦ IDENTITY FROM YOUR NAME ✦ WEBSITE WITH MOTION ✦ EDIT BY TALKING ✦ ARABIC & ENGLISH ✦ YOUR PHOTOS, PREMIUM GRADE ✦ DOWNLOAD & PUBLISH ✦ ',
+    smartToggle: 'Optional smart questions — one tap each',
     gatePass: '✓ Your identity and website are ready — your eye is the final judge',
     gateFail: () => 'One more pass before it earns your name — try a new direction' },
 };
@@ -2408,14 +2433,23 @@ function applyLang() {
   document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t()[el.dataset.i18nHtml]; });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t()[el.dataset.i18nPh]; });
   $('#publishSteps').innerHTML = publishGuide(state.lang).map(step => `<li>${step}</li>`).join('');
+  const mq = $('#heroMarquee'); if (mq) mq.textContent = t().marquee + t().marquee;
   renderSmart(); renderVersions(); renderProjects();
 }
 
 /* Smart questions: 4 optional one-tap rows after name+sentence. They shape
    feeling/audience/goal/level in the spec — understanding without forms. */
+let smartOpen = false;
 function renderSmart() {
   const box = $('#smartQ'); if (!box) return;
   box.innerHTML = '';
+  const toggle = document.createElement('button'); toggle.type = 'button';
+  toggle.className = 'smart-toggle'; toggle.setAttribute('aria-expanded', String(smartOpen));
+  const chosen = Object.keys(state.answers).length;
+  toggle.textContent = `${t().smartToggle}${chosen ? ` · ${chosen} ✓` : ''} ${smartOpen ? '−' : '+'}`;
+  toggle.onclick = () => { smartOpen = !smartOpen; renderSmart(); };
+  box.appendChild(toggle);
+  if (!smartOpen) return;
   for (const q of SMART_QUESTIONS[state.lang]) {
     const row = document.createElement('div'); row.className = 'sq-row';
     const lab = document.createElement('span'); lab.className = 'sq-label'; lab.textContent = q.q;
@@ -2593,11 +2627,15 @@ async function drawIdentityAsset(spec, asset) {
     /* Designed mark fills the frame over the sector visual, in a color
        measured against its ground — never a small mark lost in white. */
     const fgP = readableOn(p.deep, p.ink);
-    if (img) { drawCover(ctx, img, 1080, 1080, 0.92);
-      ctx.fillStyle = 'rgba(8,8,10,.34)'; ctx.fillRect(0, 0, 1080, 1080); }
+    /* No sector photo here: a dark garment ghost behind the mark read as
+       clutter live. Clean deep ground, arch line, mark alone. */
     const g = ctx.createRadialGradient(540, 400, 60, 540, 540, 820);
     g.addColorStop(0, p.deep + 'a6'); g.addColorStop(1, p.deep + 'e0');
     ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1080);
+    ctx.strokeStyle = p.accent; ctx.globalAlpha = .5; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(540, 520, 360, Math.PI, 0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(180, 520); ctx.lineTo(180, 880);
+    ctx.moveTo(900, 520); ctx.lineTo(900, 880); ctx.stroke(); ctx.globalAlpha = 1;
     ctx.strokeStyle = p.accent; ctx.lineWidth = 5;
     ctx.strokeRect(36, 36, 1008, 1008);
     const mark = await markImage(spec, fgP, p.accent);
@@ -2621,20 +2659,21 @@ async function drawIdentityAsset(spec, asset) {
       ctx.fillStyle = c; ctx.beginPath();
       ctx.arc(panelX + 126 + i * 38, 392, 13, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.stroke(); });
-    fitText(ctx, spec.story?.meaning || '', panelX + panelW / 2, 486, panelW - 72, 30, sans, 600, 2, 'center');
+    ctx.fillStyle = readableOn(p.deep, p.ink);
+    fitText(ctx, spec.story?.meaning || '', panelX + panelW / 2, 486, panelW - 72, 31, sans, 700, 2, 'center');
     const x = rtl ? asset.w - panelW - 64 : panelW + 64;
     const align = rtl ? 'right' : 'left';
     const colW = asset.w - panelW - 128;
     ctx.fillStyle = readableOn(p.surface, p.ink);
     fitText(ctx, spec.brand, x, 150, colW, 76, serif, 700, 1, align);
-    ctx.fillStyle = p.muted;
-    fitText(ctx, spec.headline, x, 238, colW, 36, sans, 400, 2, align);
+    ctx.fillStyle = readableOn(p.surface, p.muted);
+    fitText(ctx, spec.headline, x, 238, colW, 37, sans, 600, 2, align);
     ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 262, 96, 6);
     ctx.fillStyle = readableOn(p.surface, p.ink);
     fitText(ctx, kit.email, x, 356, colW, 38, sans, 600, 1, align);
-    ctx.fillStyle = p.muted;
-    fitText(ctx, kit.domain, x, 420, colW, 36, sans, 400, 1, align);
-    fitText(ctx, kit.handle, x, 482, colW, 36, sans, 400, 1, align);
+    ctx.fillStyle = readableOn(p.surface, p.muted);
+    fitText(ctx, kit.domain, x, 420, colW, 37, sans, 600, 1, align);
+    fitText(ctx, kit.handle, x, 482, colW, 37, sans, 600, 1, align);
     ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 18, asset.w, 18);
   } else if (asset.id === 'banner' && img) {
     /* Full-bleed banner scene: the bottle is the hero, standing at full
@@ -2680,9 +2719,7 @@ async function drawIdentityAsset(spec, asset) {
     ctx.fillStyle = p.accent;
     fitText(ctx, spec.brand.toUpperCase(), x, asset.h - pad - 26 - asset.w * 0.058 - headH - asset.w * 0.028,
       maxW, Math.round(asset.w * 0.034), sans, 600, 1, align);
-    const mark = await markImage(spec, '#ffffff', p.accent);
-    const ms = Math.round(asset.w * 0.15);
-    if (mark) ctx.drawImage(mark, rtl ? asset.w - pad - ms : pad, pad, ms, ms);
+    /* no floating icon over the photograph — type lockup carries the brand */
   } else {
     if (!img) {
       /* No sector photo (fashion and most sectors): paint a designed scene
@@ -2746,10 +2783,7 @@ async function drawIdentityAsset(spec, asset) {
     ctx.fillStyle = p.accent;
     fitText(ctx, spec.brand.toUpperCase(), x, asset.h - pad - 30 - asset.w * 0.075 - headH - asset.w * 0.035,
       maxW, Math.round(asset.w * 0.034), sans, 600, 1, align);
-    const mark = await markImage(spec, '#ffffff', p.accent);
-    const ms = Math.round(asset.w * (asset.id === 'story' ? 0.24 : 0.30));
-    if (mark) ctx.drawImage(mark, asset.id === 'story' ? (asset.w - ms) / 2 : (rtl ? asset.w - pad - ms : pad),
-      asset.id === 'story' ? pad : pad, ms, ms);
+    /* no floating icon over story/social photography */
   }
   return canvas;
 }
