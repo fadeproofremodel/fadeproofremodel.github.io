@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night127">
+<meta name="lumen-build" content="2026-12-30-lumen-night128">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1605,6 +1605,31 @@ body.fs-on .fs-btn{opacity:1!important;width:52px!important;height:52px!importan
 .fs-btn-top:hover,.fs-btn-top:focus-visible{background:linear-gradient(160deg,#fff8e6,#f5d98c);color:#171106;border-color:#ffffff;outline:3px solid #e8c87e;outline-offset:2px}
 body.fs-on .ai-fab,body.fs-on .ai-panel,body.fs-on .ai-panel.open{display:none!important;visibility:hidden!important}
 </style>
+<style>
+
+@media(min-width:981px){
+ .hero{min-height:calc(100svh - 64px);grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);grid-template-rows:auto auto;column-gap:3.2vw;align-items:center;padding-top:2.2vh;padding-bottom:3vh}
+ .hero-copy{grid-column:1;grid-row:1;align-self:end}
+ .builder{grid-column:1;grid-row:2;align-self:start;max-width:660px;width:100%}
+ .hero-showcase{grid-column:2;grid-row:1/3;height:100%;min-height:calc(100svh - 118px);border-radius:38px}
+ .hero-showcase img{object-position:18% 50%}
+ .hero-copy h1{font-size:clamp(48px,5vw,82px)}
+ html[dir=rtl] .hero-copy h1{font-size:clamp(44px,4.7vw,76px)}
+ .hero .lead{max-width:52ch}
+}
+@media(max-width:980px){
+ .hero{display:flex!important;flex-direction:column;align-items:stretch;min-height:0;padding:18px 20px 34px;gap:16px}
+ .hero-scene{display:none!important}
+ .hero-copy{display:block;order:1}
+ .builder{order:2;max-width:100%;width:100%}
+ .hero-showcase{order:3;height:42svh;min-height:320px;border-radius:28px}
+ .hero-copy h1{font-size:clamp(34px,9vw,46px)}
+ header{flex-wrap:wrap;row-gap:8px}
+ .topnav{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+ .topnav::-webkit-scrollbar{display:none}
+}
+</style>
+<style>@media(max-width:980px){header{display:flex;flex-wrap:wrap;padding-inline:16px}.topnav{order:3;flex-basis:100%}.logo{font-size:18px;letter-spacing:.24em}.logo svg{width:34px;height:34px}.logo small{display:none}.nav-cta{padding:9px 16px}.langbtn{min-width:0;padding:9px 16px}}</style>
 </head>
 <body>
 <header>
@@ -1674,7 +1699,7 @@ body.fs-on .ai-fab,body.fs-on .ai-panel,body.fs-on .ai-panel.open{display:none!i
           <div class="palette" id="palette"></div>
         </div>
       </div>
-      <div class="result-actions"><button class="chip" id="downloadBtn" data-i18n="download">Download your website HTML</button><button type="button" class="fs-btn-top" id="fsBtnTop" aria-label="ملء الشاشة — الموقع بس" title="ملء الشاشة — الموقع بس"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span data-i18n="fullscreen">ملء الشاشة — الموقع بس</span></button></div>
+      <div class="result-actions"><button class="chip" id="downloadBtn" data-i18n="download">Download your website HTML</button></div>
     </div>
     <div class="version-toast" id="versionToast" role="status" aria-live="polite"></div>
     <div class="frame-wrap" id="frameWrap"><button type="button" class="fs-btn" id="fsBtn" aria-label="ملء الشاشة — الموقع بس" title="ملء الشاشة — الموقع بس"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span data-i18n="fullscreen">ملء الشاشة — الموقع بس</span></button><iframe id="output" title="LUMEN output"></iframe></div>
@@ -1780,7 +1805,7 @@ body.fs-on .ai-fab,body.fs-on .ai-panel,body.fs-on .ai-panel.open{display:none!i
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night127</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night128</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -4645,66 +4670,72 @@ function photoHeroHtml(spec, assets = {}) {
   const clean = x => (typeof x === 'string' && (x.startsWith('data:image/') || x.startsWith('https://'))) ? x : '';
   const userPhotos = (Array.isArray(assets.photos) ? assets.photos : []).map(clean).filter(Boolean);
   const set = (Array.isArray(assets.sectorPhotos) ? assets.sectorPhotos : []).map(clean).filter(Boolean);
-  const main = userPhotos[0] || clean(assets.namePhoto || '') || clean(assets.sectorPhoto || '') || set[0] || '';
+  const namePhoto = clean(assets.namePhoto || '');
+  const main = userPhotos[0] || namePhoto || clean(assets.sectorPhoto || '') || set[0] || '';
   if (!main) return '';
-  const detail = (userPhotos[1] || set[1] || '');
   const sector = spec.intent?.sector || spec.sector || '';
-  const FOCAL = { fashion: '20% 50%', flowers: '22% 42%', restaurant: '50% 46%', coffee: '66% 52%', perfume: '24% 50%', candles: '50% 50%' };
-  const COVER = new Set(['perfume', 'coffee', 'candles']);
-  const fit = COVER.has(sector) ? 'cover' : 'contain';
+  const LAYOUTS = {
+    perfume: 'cinematic-bottle', fashion: 'editorial-abaya', flowers: 'magazine-bouquet',
+    restaurant: 'dark-table', coffee: 'fullbleed-pour', candles: 'fullbleed-glow'
+  };
+  const layout = (sector === 'perfume' && !namePhoto && !userPhotos[0]) ? 'atelier-bottle' : (LAYOUTS[sector] || 'fullbleed-product');
+  const FOCAL = { fashion: '50% 46%', flowers: '50% 42%', restaurant: '50% 54%', coffee: '66% 52%', perfume: namePhoto ? '18% 50%' : '50% 50%', candles: '50% 50%' };
   const focal = FOCAL[sector] || '50% 50%';
   const hint = en ? 'Click the photo to move closer' : 'انقر على الصورة لتقترب';
   const hintOpen = en ? 'Click again to step back' : 'انقر مرة أخرى لتبتعد';
   const note = userPhotos[0] ? '' : `<span class="ph-note">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>`;
+  const lightText = ['perfume','restaurant','coffee','candles'].includes(sector) || !LAYOUTS[sector];
+  const copyInk = lightText ? '#fffaf0' : p.ink;
+  const mobileInk = ['fashion','flowers'].includes(sector) ? p.ink : '#fffaf0';
+  const field = sector === 'fashion' ? 'linear-gradient(100deg,#f3e7cf 0%,#e7d7ba 58%,#d9c39c 100%)'
+    : sector === 'flowers' ? 'linear-gradient(100deg,#fdf8f4 0%,#f7ecec 58%,#efdede 100%)'
+    : sector === 'restaurant' ? `linear-gradient(100deg,${p.deep} 0%,#1d1408 72%)`
+    : p.deep;
   const css = `
-    .hero:has(.lumen-photo-hero){position:relative;overflow:hidden;isolation:isolate;min-height:calc(100svh - 86px);display:flex;align-items:center;padding:4vh 6vw;box-sizing:border-box}
+    .hero:has(.lumen-photo-hero){position:relative;overflow:hidden;isolation:isolate;height:calc(100svh - 86px);min-height:620px;max-height:980px;display:flex!important;align-items:center;padding:4vh 6vw;box-sizing:border-box;background:${field}}
     .hero:has(.lumen-photo-hero) .hero-media,.hero:has(.lumen-photo-hero) .hero-photo,.hero:has(.lumen-photo-hero) .hero-veil,.hero:has(.lumen-photo-hero) .fashion-hero,.hero:has(.lumen-photo-hero) .stage,.hero:has(.lumen-photo-hero) .blob,.hero:has(.lumen-photo-hero) .hero-scene,.hero:has(.lumen-photo-hero) .designed-scene,.hero:has(.lumen-photo-hero) .steam,.hero:has(.lumen-photo-hero) .hero-word,.hero:has(.lumen-photo-hero) .photo-note,.hero:has(.lumen-photo-hero) .scroll-hint{display:none!important}
-    .lumen-photo-hero{position:absolute;inset:0;margin:0;z-index:1;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:${p.deep}}
-    .lumen-photo-hero img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-    .lumen-photo-hero .ph-bg{object-fit:cover;object-position:${focal};filter:blur(30px) saturate(1.08) brightness(.94);transform:scale(1.18);transition:transform 2.6s cubic-bezier(.16,1,.3,1)}
-    .lumen-photo-hero .ph-main{object-fit:${fit};object-position:${focal};filter:contrast(1.05) saturate(1.05);transition:transform 2.6s cubic-bezier(.16,1,.3,1),opacity 1.8s ease}
-    .lumen-photo-hero .ph-detail{object-fit:cover;object-position:50% 42%;opacity:0;transform:scale(1.07);transition:opacity 1.8s ease,transform 2.6s cubic-bezier(.16,1,.3,1)}
-    .lumen-photo-hero .ph-shade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 42%,${p.deep}59 88%);transition:opacity 1.8s ease;pointer-events:none}
-    [dir=ltr] .lumen-photo-hero .ph-shade{background:linear-gradient(270deg,transparent 42%,${p.deep}59 88%)}
-    .lumen-photo-hero.open .ph-main{transform:scale(1.14)}
-    .lumen-photo-hero.open .ph-bg{transform:scale(1.26)}
-    .lumen-photo-hero.open .ph-detail{opacity:1;transform:scale(1)}
-    .lumen-photo-hero.open .ph-shade{opacity:.45}
-    .lumen-photo-hero .ph-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:4;white-space:nowrap;font-size:15.5px;font-weight:900;color:#fffaf0;background:rgba(18,11,5,.72);border:1px solid ${p.accent}99;padding:9px 20px;border-radius:999px;pointer-events:none;backdrop-filter:blur(6px)}
-    .lumen-photo-hero .ph-note{position:absolute;top:16px;inset-inline-end:18px;z-index:4;font-size:13px;font-weight:800;color:#fffaf0;background:rgba(18,11,5,.62);padding:6px 14px;border-radius:999px;pointer-events:none}
-    .hero:has(.lumen-photo-hero) .hero-copy{position:relative;z-index:6;max-width:min(40vw,560px);margin-inline-start:auto;background:${p.bg}e8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid ${p.accent}55;border-radius:30px;padding:34px 40px;box-shadow:0 34px 80px rgba(0,0,0,.28);color:${p.ink};animation:none!important;opacity:1!important}
-    .hero:has(.lumen-photo-hero) .hero-copy h1{color:${p.ink};margin-inline:0}
-    .hero:has(.lumen-photo-hero) .hero-copy p{color:${p.ink};opacity:.88}
-    .hero:has(.lumen-photo-hero[data-lumen-photo-hero="fashion"]) .hero-copy{margin-inline-start:0;margin-inline-end:auto}
-    .hero:has(.lumen-photo-hero[data-lumen-photo-hero="coffee"]) .hero-copy{max-width:min(34vw,480px);align-self:flex-end;margin-bottom:3vh;margin-inline-start:auto;margin-inline-end:0}
-    .lumen-photo-hero[data-lumen-photo-hero="fashion"] .ph-main,.lumen-photo-hero[data-lumen-photo-hero="flowers"] .ph-main{width:min(57vw,1020px);right:auto;left:0}
-    .lumen-photo-hero[data-lumen-photo-hero="restaurant"] .ph-main{width:min(74vw,1280px);left:auto;right:0}
-    [dir=ltr] .lumen-photo-hero[data-lumen-photo-hero="fashion"] .ph-main,[dir=ltr] .lumen-photo-hero[data-lumen-photo-hero="flowers"] .ph-main{left:auto;right:0}
-    [dir=ltr] .lumen-photo-hero[data-lumen-photo-hero="restaurant"] .ph-main{right:auto;left:0}
-    .lumen-photo-hero[data-lumen-photo-hero="fashion"]{background:linear-gradient(100deg,#e7d7ba,#d9c39c 55%,#b99b6d)}.lumen-photo-hero[data-lumen-photo-hero="fashion"] .ph-bg{object-fit:contain;opacity:.45;filter:blur(22px) saturate(1.02) brightness(1.18)}.lumen-photo-hero[data-lumen-photo-hero="fashion"] .ph-shade{display:none}.lumen-photo-hero[data-lumen-photo-hero="flowers"] .ph-bg{filter:blur(30px) saturate(1.02) brightness(1.10)}
-    .lumen-photo-hero .ph-main{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-    .lumen-photo-hero[data-lumen-photo-hero="perfume"] .ph-main,.lumen-photo-hero[data-lumen-photo-hero="coffee"] .ph-main{-webkit-mask-image:none;mask-image:none}
+    .lumen-photo-hero{position:absolute;inset:0;margin:0;z-index:1;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:transparent}
+    .lumen-photo-hero .ph-main{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;object-fit:cover;object-position:${focal};transform-origin:${focal};filter:contrast(1.05) saturate(1.06);transition:transform 2.6s cubic-bezier(.16,1,.3,1)}
+    .lumen-photo-hero.open .ph-main{transform:scale(1.22)}
+    .lumen-photo-hero .ph-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 46%,${p.deep}66 92%)}
+    [dir=ltr] .lumen-photo-hero .ph-shade{background:linear-gradient(270deg,transparent 46%,${p.deep}66 92%)}
+    .lumen-photo-hero .ph-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap;font-size:15.5px;font-weight:900;color:#fffaf0;background:rgba(18,11,5,.74);border:1px solid ${p.accent}99;padding:9px 20px;border-radius:999px;pointer-events:none}
+    .lumen-photo-hero .ph-note{position:absolute;bottom:22px;inset-inline-start:22px;z-index:5;font-size:13px;font-weight:800;color:#fffaf0;background:rgba(18,11,5,.68);padding:7px 14px;border-radius:999px;pointer-events:none}
+    .hero:has(.lumen-photo-hero) .hero-copy{position:relative;z-index:6;max-width:min(39vw,560px);margin-inline-start:auto;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:none!important;border-radius:0!important;padding:0!important;box-shadow:none!important;color:${copyInk};animation:none!important;opacity:1!important}
+    .hero:has(.lumen-photo-hero) .hero-copy h1{color:${copyInk};margin-inline:0;font-size:clamp(42px,min(5.2vw,8.2vh),78px);line-height:1.28;text-shadow:${lightText ? '0 3px 30px rgba(0,0,0,.55)' : 'none'}}
+    .hero:has(.lumen-photo-hero) .hero-copy p{color:${copyInk};opacity:.94;text-shadow:${lightText ? '0 2px 18px rgba(0,0,0,.55)' : 'none'}}
+    .hero:has(.lumen-photo-hero) .hero-chips{display:none!important}
+    .hero:has(.lumen-photo-hero[data-lumen-layout="editorial-abaya"]) .hero-copy,.hero:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) .hero-copy{margin-right:auto!important;margin-left:0!important;max-width:min(42vw,600px)}
+    .hero:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) .hero-copy{margin-left:auto!important;margin-right:0!important}
+    .hero:has(.lumen-photo-hero[data-lumen-layout="fullbleed-pour"]) .hero-copy{align-self:flex-end;margin-bottom:7vh;max-width:min(36vw,500px);margin-left:0;margin-right:auto}
+    .hero:has(.lumen-photo-hero[data-lumen-layout="cinematic-bottle"]) .hero-copy,.hero:has(.lumen-photo-hero[data-lumen-layout="atelier-bottle"]) .hero-copy{align-self:flex-end;margin-bottom:8vh;max-width:min(37vw,520px);margin-left:auto!important;margin-right:0!important}
+    .lumen-photo-hero[data-lumen-layout="editorial-abaya"] .ph-main,.lumen-photo-hero[data-lumen-layout="magazine-bouquet"] .ph-main{width:min(50vw,940px);left:auto;right:0;object-fit:contain;object-position:50% 50%}
+    .lumen-photo-hero[data-lumen-layout="dark-table"] .ph-main,.lumen-photo-hero[data-lumen-layout="atelier-bottle"] .ph-main{width:min(54vw,1020px);right:auto;left:0;object-fit:contain;object-position:50% 50%}
+    [dir=ltr] .lumen-photo-hero[data-lumen-layout="editorial-abaya"] .ph-main,[dir=ltr] .lumen-photo-hero[data-lumen-photo-hero="magazine-bouquet"] .ph-main{right:auto;left:0}
+    [dir=ltr] .lumen-photo-hero[data-lumen-layout="dark-table"] .ph-main,[dir=ltr] .lumen-photo-hero[data-lumen-layout="atelier-bottle"] .ph-main{left:auto;right:0}
+    .lumen-photo-hero[data-lumen-layout="editorial-abaya"] .ph-shade,.lumen-photo-hero[data-lumen-layout="magazine-bouquet"] .ph-shade,.lumen-photo-hero[data-lumen-layout="dark-table"] .ph-shade,.lumen-photo-hero[data-lumen-layout="atelier-bottle"] .ph-shade{display:none}
     body:has(.lumen-photo-hero) .photo-frame:hover img,body:has(.lumen-photo-hero) .card:hover,body:has(.lumen-photo-hero) .spec:hover,body:has(.lumen-photo-hero) .note:hover,body:has(.lumen-photo-hero) .cta:hover{transform:none}
     body:has(.lumen-photo-hero) .marquee div{animation:none}
     @media(max-width:860px){
-      .hero:has(.lumen-photo-hero){flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0;padding:10px 18px 26px;gap:14px}
-      .lumen-photo-hero{position:relative;inset:auto;width:100%;height:46svh;min-height:320px;border-radius:26px;overflow:hidden;order:1;flex:none}
-      .lumen-photo-hero .ph-main{object-position:50% 42%;-webkit-mask-image:none;mask-image:none;width:100%!important;left:0!important;right:0!important}
-      .lumen-photo-hero[data-lumen-photo-hero="perfume"] .ph-main{object-position:20% 50%}
-      .lumen-photo-hero[data-lumen-photo-hero="coffee"] .ph-main{object-position:68% 52%}
-      .lumen-photo-hero[data-lumen-photo-hero="flowers"] .ph-main{object-position:30% 42%}
-      .lumen-photo-hero .ph-hint{bottom:14px;font-size:14px;padding:8px 16px}
+      .hero:has(.lumen-photo-hero){flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;min-height:0;max-height:none;padding:10px 18px 24px;gap:12px}
+      .lumen-photo-hero{position:relative;inset:auto;width:100%;height:42svh;min-height:300px;border-radius:26px;overflow:hidden;order:1;flex:none;background:${p.deep}}
+      .lumen-photo-hero .ph-main{width:100%!important;left:0!important;right:0!important;object-fit:cover!important;object-position:${sector === 'flowers' ? '30% 42%' : sector === 'fashion' ? '50% 36%' : focal}}
+      .lumen-photo-hero .ph-note{top:12px;bottom:auto;inset-inline-start:12px;font-size:12px;padding:6px 11px}
+      .lumen-photo-hero .ph-hint{bottom:12px;font-size:13.5px;padding:7px 14px}
       nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}.nav-links{flex:none}
-      .hero:has(.lumen-photo-hero) .hero-copy{order:2;max-width:100%;width:100%;margin:0;padding:22px 22px 24px;box-sizing:border-box}
+      .hero:has(.lumen-photo-hero) .hero-copy{order:2;max-width:100%;width:100%;margin:0;padding:4px 2px 0!important;box-sizing:border-box;color:${mobileInk}}
+      .hero:has(.lumen-photo-hero) .hero-copy h1{color:${mobileInk};font-size:clamp(32px,9vw,42px);text-shadow:none}
+      .hero:has(.lumen-photo-hero) .hero-copy p{color:${mobileInk};text-shadow:none}
+      .hero:has(.lumen-photo-hero) .hero-copy .cta{background:${p.accent}!important;color:#fffaf0!important;border:1.5px solid ${p.accent}!important}
     }
-    @media(prefers-reduced-motion:reduce){.lumen-photo-hero img{transition:none!important}}`;
+    @media(prefers-reduced-motion:reduce){.lumen-photo-hero .ph-main{transition:none!important}}`;
   const js = `(function(){var fig=document.currentScript.previousElementSibling;if(!fig)return;var hint=fig.querySelector('.ph-hint');
 var key='lumen-photo-hero-'+${JSON.stringify(sector)}+'-'+${JSON.stringify(String(spec.brand || '').slice(0, 28)).replace(/</g, '\\u003c')};
 function paint(open){fig.classList.toggle('open',open);if(hint)hint.textContent=open?${JSON.stringify(hintOpen)}:${JSON.stringify(hint)};fig.setAttribute('aria-pressed',open?'true':'false');}
 try{if(sessionStorage.getItem(key)==='1')paint(true);}catch(e){}
 fig.addEventListener('click',function(){var open=!fig.classList.contains('open');paint(open);try{sessionStorage.setItem(key,open?'1':'0');}catch(e){}});
 fig.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fig.click();}});})();`;
-  return `<style>${css}</style><figure class="lumen-photo-hero" data-lumen-photo-hero="${esc(sector)}" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(hint)}"><img class="ph-bg" src="${esc(main)}" alt="" aria-hidden="true"><img class="ph-main" src="${esc(main)}" alt="${esc(spec.brand)}" fetchpriority="high">${detail && detail !== main ? `<img class="ph-detail" src="${esc(detail)}" alt="" aria-hidden="true">` : ''}<span class="ph-shade"></span>${note}<span class="ph-hint">${esc(hint)}</span></figure><script>${js}<\/script>`;
+  return `<style>${css}</style><figure class="lumen-photo-hero" data-lumen-photo-hero="${esc(sector)}" data-lumen-layout="${esc(layout)}" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(hint)}"><img class="ph-main" src="${esc(main)}" alt="${esc(spec.brand)}" fetchpriority="high"><span class="ph-shade"></span>${note}<span class="ph-hint">${esc(hint)}</span></figure><script>${js}<\/script>`;
 }
 
 function scene3dHtml(spec) {
@@ -6738,7 +6769,7 @@ async function renderOutput(spec) {
     sectorPhoto: (() => { const set = ((window.__LUMEN_SECTOR_PHOTOS__ || {}).__sets || {})[spec.sector] || [];
       return ((window.__LUMEN_SECTOR_PHOTOS__ || {})[spec.sector] || set[0] || ''); })(),
     sectorPhotos: ((window.__LUMEN_SECTOR_PHOTOS__ || {}).__sets || {})[spec.sector] || [],
-    namePhoto: (spec.story?.root === 'رمان' && !state.photos.length) ? ((window.__LUMEN_SECTOR_PHOTOS__ || {}).__pomegranateWide || (window.__LUMEN_SECTOR_PHOTOS__ || {}).__pomegranate || '') : '' });
+    namePhoto: (spec.story?.root === 'رمان' && !state.photos.length) ? ((window.__LUMEN_SECTOR_PHOTOS__ || {}).__pomegranate || '') : '' });
   $('#logoMark').innerHTML = logoSvg(spec);
   $('#identityName').textContent = spec.brand;
   $('#identityMeta').textContent = t().identity(spec);
@@ -6950,7 +6981,7 @@ applyLang();
   if (heroEl && (photos.__pomegranate || photos.__sidra || photos.__noor))
     heroEl.style.setProperty('--hero-photo', `url("${photos.__pomegranate || photos.__sidra || photos.__noor}")`);
   const showImg = document.getElementById('heroShowImg');
-  if (showImg && (photos.__pomegranateWide || photos.__pomegranate)) showImg.src = photos.__pomegranateWide || photos.__pomegranate;
+  if (showImg && (photos.__pomegranate)) showImg.src = photos.__pomegranate;
   const demoPhoto = { 'ورد': photos.flowers, 'سدرة': photos.fashion, 'دار': photos.restaurant, 'قمر': photos.coffee, 'لمسة': photos.candles, 'رمان': photos.__pomegranate };
   document.querySelectorAll('.proof-demos button[data-demo]').forEach(btn => {
     const src = demoPhoto[String(btn.dataset.demo || '').split('|')[0]];
