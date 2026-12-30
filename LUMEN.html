@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night153">
+<meta name="lumen-build" content="2026-12-30-lumen-night154">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang.v2');
@@ -2019,7 +2019,7 @@ body.has-result .result{padding-top:8px}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night153</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night154</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -5570,10 +5570,10 @@ function photoHeroHtml(spec, assets = {}) {
     body:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) nav{background:#171106!important;color:#fffaf0}
     body:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) nav .brand,body:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) nav .nav-links a{color:#fffaf0!important;background:rgba(23,17,6,.78)!important;border:1px solid rgba(232,200,126,.55)!important}
     .hero:has(.lumen-photo-hero[data-lumen-layout="grooming-van"]){background:linear-gradient(100deg,#f8f1e7 0%,#f3e7d3 58%,#e8d9bd 100%)}
-    .lumen-photo-hero[data-lumen-layout="grooming-van"] .ph-main{width:min(62vw,calc((100svh - 94px)*1.55));left:auto;right:0;object-fit:cover;object-position:50% 50%;border-radius:44px 0 0 44px}
+    .lumen-photo-hero[data-lumen-layout="grooming-van"] .ph-main{width:min(57vw,calc((100svh - 94px)*1.42));left:auto;right:0;object-fit:cover;object-position:50% 50%;border-radius:44px 0 0 44px}
     [dir=ltr] .lumen-photo-hero[data-lumen-layout="grooming-van"] .ph-main{right:auto;left:0;border-radius:0 44px 44px 0}
     .lumen-photo-hero[data-lumen-layout="grooming-van"] .ph-shade{display:none}
-    .hero:has(.lumen-photo-hero[data-lumen-layout="grooming-van"]) .hero-copy{align-self:center;margin:0 auto 0 0;max-width:min(34vw,500px)}
+    .hero:has(.lumen-photo-hero[data-lumen-layout="grooming-van"]) .hero-copy{align-self:center;margin:0 auto 0 0;max-width:min(32vw,500px);padding-inline:1.2vw}
     [dir=ltr] .hero:has(.lumen-photo-hero[data-lumen-layout="grooming-van"]) .hero-copy{margin:0 0 0 auto}
     .hero:has(.lumen-photo-hero[data-lumen-layout="grooming-van"]) .hero-copy h1{color:${p.ink};text-shadow:none}
     .hero:has(.lumen-photo-hero[data-lumen-layout="grooming-van"]) .hero-copy p{color:${p.ink};text-shadow:none}
@@ -5736,7 +5736,10 @@ function paint(open){fig.classList.toggle('open',open);if(hint)hint.textContent=
 try{if(sessionStorage.getItem(key)==='1')paint(true);}catch(e){}
 fig.addEventListener('click',function(){var open=!fig.classList.contains('open');paint(open);try{sessionStorage.setItem(key,open?'1':'0');}catch(e){}});
 var hero=fig.closest&&fig.closest('.hero');if(hero)hero.addEventListener('click',function(e){if(fig.contains(e.target)||(e.target.closest&&e.target.closest('a,button,input,textarea,select,label')))return;fig.click();});
-fig.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fig.click();}});})();`;
+fig.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fig.click();}});
+function placeNote(){var img=fig.querySelector('.ph-main'),note=fig.querySelector('.ph-note');if(!img||!note||!img.naturalWidth)return;var r=img.getBoundingClientRect(),fr=fig.getBoundingClientRect();var fit=getComputedStyle(img).objectFit;var sc=fit==='contain'?Math.min(r.width/img.naturalWidth,r.height/img.naturalHeight):Math.max(r.width/img.naturalWidth,r.height/img.naturalHeight);var cw=img.naturalWidth*sc,ch=img.naturalHeight*sc;var cx=r.left-fr.left+(r.width-cw)/2,cy=r.top-fr.top+(r.height-ch)/2;if(cw<340){note.style.maxWidth=Math.max(180,cw-24)+'px';note.style.whiteSpace='normal';}var endSide=/atelier-bottle|watch-stage|chamber-green|dark-table|remodel-wide/.test(fig.getAttribute('data-lumen-layout')||'');note.style.setProperty('inset-inline-start','auto','important');note.style.setProperty('inset-inline-end','auto','important');note.style.setProperty('right','auto','important');var nw=note.offsetWidth,nh=note.offsetHeight;var x=endSide?cx+cw-nw-16:cx+16;x=Math.max(Math.max(cx+8,8),Math.min(x,Math.min(cx+cw-nw-8,fr.width-nw-8)));var y=Math.max(cy+14,86);if(y+nh>cy+ch-8)y=cy+14;y=Math.max(8,Math.min(y,fr.height-nh-8));note.style.setProperty('left',x+'px','important');note.style.setProperty('top',y+'px','important');}
+var img0=fig.querySelector('.ph-main');if(img0){if(img0.complete)placeNote();img0.addEventListener('load',placeNote);}
+window.addEventListener('resize',placeNote);fig.addEventListener('click',function(){setTimeout(placeNote,60);setTimeout(placeNote,900);setTimeout(placeNote,2750);});setTimeout(placeNote,400);setTimeout(placeNote,1600);})();`;
   const secondSrc = layout === 'editorial-abaya' ? (userPhotos[1] || (!userPhotos[0] ? set[2] : '')) : '';
   const secondNote = secondSrc && !userPhotos[1] ? `<span class="ph-second-note">${en ? 'Illustrative photo' : 'صورة توضيحية'}</span>` : '';
   return `<style>${css}</style><figure class="lumen-photo-hero" data-lumen-photo-hero="${esc(sector)}" data-lumen-layout="${esc(layout)}"${secondSrc ? '' : ' data-ph-single="1"'} role="button" tabindex="0" aria-pressed="false" aria-label="${esc(hint)}"><img class="ph-main" src="${esc(main)}" alt="${esc(spec.brand)}" fetchpriority="high">${secondSrc ? `<img class="ph-second" src="${esc(secondSrc)}" alt="" aria-hidden="true">${secondNote}` : ''}<span class="ph-shade"></span>${note}<span class="ph-hint">${esc(hint)}</span></figure><script>${js}<\/script>`;
@@ -8581,8 +8584,8 @@ async function isolateClothingLocally() {
     @media(max-width:640px){.ai-fab{inset-inline-end:12px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}.ai-panel{inset-inline-end:12px!important;bottom:76px!important}}
 </style>
 <style>
-.hero::after{background-image:linear-gradient(90deg,rgba(16,10,4,.90) 0%,rgba(16,10,4,.66) 42%,rgba(16,10,4,.16) 72%,rgba(16,10,4,.05) 100%),var(--hero-photo,none)!important;background-size:cover!important;background-position:72% 50%!important;filter:saturate(1.08) contrast(1.05) brightness(.96)!important}
-html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(16,10,4,.90) 0%,rgba(16,10,4,.66) 42%,rgba(16,10,4,.16) 72%,rgba(16,10,4,.05) 100%),var(--hero-photo,none)!important;background-position:28% 50%!important}
+.hero::after{background-image:linear-gradient(90deg,rgba(16,10,4,.95) 0%,rgba(16,10,4,.82) 34%,rgba(16,10,4,.34) 58%,rgba(16,10,4,.05) 100%),var(--hero-photo,none)!important;background-size:cover!important;background-position:72% 50%!important;filter:saturate(1.08) contrast(1.05) brightness(.96)!important}
+html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(16,10,4,.95) 0%,rgba(16,10,4,.82) 34%,rgba(16,10,4,.34) 58%,rgba(16,10,4,.05) 100%),var(--hero-photo,none)!important;background-position:28% 50%!important}
 .hero-copy h1{color:#fffaf0!important;text-shadow:0 3px 34px rgba(0,0,0,.85),0 1px 8px rgba(0,0,0,.9)!important}
 .hero-copy h1 em{color:#f5d78e!important;font-style:normal;text-shadow:0 3px 34px rgba(0,0,0,.9),0 1px 8px rgba(0,0,0,.95)!important}
 .hero .lead,.hero .eyebrow{color:#fff3d6!important;text-shadow:0 2px 20px rgba(0,0,0,.9)!important}
@@ -8590,9 +8593,9 @@ html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(16,10,4,
 @media(max-width:760px){.hero::after{background-position:68% 50%!important}.hero-showcase img{object-position:68% 50%!important}}
 </style>
 <style>
-.hero::after{background-size:auto 100%!important;background-repeat:no-repeat!important;background-position:calc(100% + 110px) center!important;background-color:#171106;-webkit-mask-image:linear-gradient(90deg,transparent 16%,#000 46%);mask-image:linear-gradient(90deg,transparent 16%,#000 46%)}
-html[dir=rtl] .hero::after{background-position:-110px center!important;-webkit-mask-image:linear-gradient(270deg,transparent 16%,#000 46%);mask-image:linear-gradient(270deg,transparent 16%,#000 46%)}
-.hero-showcase img{object-fit:contain!important;object-position:center!important;background:#171106}
+.hero::after{background-size:auto 100%!important;background-repeat:no-repeat!important;background-position:calc(100% + 170px) center!important;background-color:#171106;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 64%);mask-image:linear-gradient(90deg,transparent 30%,#000 64%)}
+html[dir=rtl] .hero::after{background-position:-170px center!important;-webkit-mask-image:linear-gradient(270deg,transparent 30%,#000 64%);mask-image:linear-gradient(270deg,transparent 30%,#000 64%)}
+.hero-showcase{background:transparent!important}.hero-showcase img{object-fit:contain!important;object-position:100% center!important;background:transparent!important;-webkit-mask-image:linear-gradient(90deg,transparent 26%,#000 54%,#000 88%,transparent 99%);mask-image:linear-gradient(90deg,transparent 26%,#000 54%,#000 88%,transparent 99%)}html[dir=ltr] .hero-showcase img{object-position:100% center!important}html[dir=rtl] .hero-showcase img{-webkit-mask-image:linear-gradient(90deg,transparent 26%,#000 54%,#000 88%,transparent 99%);mask-image:linear-gradient(90deg,transparent 26%,#000 54%,#000 88%,transparent 99%)}.hero{background:radial-gradient(60% 90% at 86% 18%,rgba(216,168,78,.18),transparent 62%),linear-gradient(165deg,#171106,#0d0703 72%)!important}html[dir=rtl] .hero::after{opacity:.12!important}html[dir=rtl] .hero-showcase img{object-position:100% center!important}
 @media(max-width:760px){.hero::after{background-size:auto 100%!important;background-position:82% center!important}html[dir=rtl] .hero::after{background-position:18% center!important}}
 </style>
 <style>
