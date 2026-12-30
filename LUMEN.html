@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night4">
+<meta name="lumen-build" content="2026-12-30-lumen-night5">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LUMEN — Write your brand name, get an identity and website only for you</title>
 <style>
@@ -16,8 +16,8 @@ header{display:flex;justify-content:space-between;align-items:center;padding:18p
 html[dir=rtl] .logo{text-align:right}
 .langbtn{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;
   padding:9px 18px;cursor:pointer;font-family:var(--font);min-height:44px}
-.hero{position:relative;min-height:88svh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;max-width:1480px;margin-inline:auto;align-items:center;
-  padding:clamp(30px,5vh,60px) 6vw 96px;text-align:start;overflow:hidden;
+.hero{position:relative;min-height:82svh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;max-width:1480px;margin-inline:auto;align-items:center;
+  padding:clamp(24px,4vh,44px) 6vw 76px;text-align:start;overflow:hidden;
   background:radial-gradient(58% 80% at 84% 42%,rgba(185,138,62,.22),transparent 68%),
              radial-gradient(42% 60% at 6% 88%,rgba(185,138,62,.12),transparent 65%),
              linear-gradient(180deg,#fdfaf3,#faf6ef 82%)}
@@ -37,8 +37,8 @@ html[dir=rtl] h1{font-size:clamp(38px,4.6vw,68px);line-height:1.38;text-wrap:bal
    motion websites must itself move like one. Pure CSS 3D, GPU-cheap,
    paused for reduced-motion. */
 .hero-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;perspective:1200px}
-.orb{position:absolute;width:min(15vw,215px);aspect-ratio:1;border-radius:50%;opacity:.82;
-  inset-inline-start:43.5%;top:5vh;
+.orb{position:absolute;width:min(9vw,128px);aspect-ratio:1;border-radius:50%;opacity:.6;
+  inset-inline-start:47%;top:1.5vh;
   background:radial-gradient(circle at 34% 30%,#fff8e6,#f3d894 38%,#c8a24a 62%,#8a6420 100%);
   box-shadow:0 60px 140px rgba(185,138,62,.45),inset -30px -40px 80px rgba(90,60,10,.35);
   animation:fabFloat 5s ease-in-out infinite alternate}
@@ -46,10 +46,10 @@ html[dir=rtl] h1{font-size:clamp(38px,4.6vw,68px);line-height:1.38;text-wrap:bal
 @keyframes orbFloat{from{transform:translate(0,0) scale(1) rotate(0)}to{transform:translate(-34px,-44px) scale(1.07) rotate(6deg)}}
 .orb::after{content:'';position:absolute;inset:-12%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,248,220,.75) 82%,transparent 94%);animation:orbShine 6s linear infinite}
 @keyframes orbShine{to{transform:rotate(360deg)}}
-.ring3d{position:absolute;border:1.5px solid rgba(185,138,62,.42);border-radius:50%;
-  inset-inline-start:40%;top:1vh;width:min(21vw,300px);aspect-ratio:1;
+.ring3d{position:absolute;border:1.5px solid rgba(185,138,62,.34);border-radius:50%;
+  inset-inline-start:44.5%;top:-2vh;width:min(13vw,186px);aspect-ratio:1;
   transform-style:preserve-3d;animation:ringSpin 15s linear infinite}
-.ring3d.r2{inset-inline-start:45%;top:11vh;width:min(15vw,215px);border-color:rgba(185,138,62,.35);animation-duration:22s;animation-direction:reverse}
+.ring3d.r2{inset-inline-start:47.5%;top:6vh;width:min(9.5vw,136px);border-color:rgba(185,138,62,.35);animation-duration:22s;animation-direction:reverse}
 @keyframes ringSpin{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
 .hero-marquee{position:absolute;left:0;right:0;bottom:0;overflow:hidden;border-top:1px solid rgba(185,138,62,.35);
   padding:13px 0;white-space:nowrap;background:rgba(250,246,239,.7);backdrop-filter:blur(8px)}
@@ -59,22 +59,22 @@ html[dir=rtl] h1{font-size:clamp(38px,4.6vw,68px);line-height:1.38;text-wrap:bal
 @media(max-width:980px){.orb{opacity:.45}.hero-word{display:none}}
 @media(prefers-reduced-motion:reduce){.orb,.ring3d,.hero-marquee div{animation:none!important}}
 .eyebrow{color:var(--accent);letter-spacing:.3em;font-size:12px;margin-bottom:18px}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,6.4vw,96px);line-height:1.14;text-wrap:balance;letter-spacing:.01em}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,4.9vw,74px);line-height:1.16;text-wrap:balance;letter-spacing:.01em}
 h1 em{color:var(--accent);font-style:normal}
-.lead{color:#5d5340;font-size:clamp(16px,2vw,20px);line-height:1.95;margin:22px auto 0;max-width:52ch}
+.lead{color:#5d5340;font-size:clamp(15.5px,1.5vw,18px);line-height:1.85;margin:18px auto 0;max-width:52ch}
 .builder{position:relative;z-index:1;width:100%;max-width:640px;margin:0;justify-self:end;
   background:rgba(255,253,248,.88);border:1px solid rgba(185,138,62,.35);backdrop-filter:blur(14px);
-  border-radius:26px;padding:30px;text-align:start;box-shadow:0 44px 110px rgba(122,95,45,.20)}
+  border-radius:26px;padding:22px 24px;text-align:start;box-shadow:0 44px 110px rgba(122,95,45,.20)}
 @media(max-width:980px){.builder{justify-self:center;margin-top:36px}}
 .builder label{display:block;font-size:13px;color:var(--muted);margin:0 0 8px}
 .builder input[type=text]{width:100%;background:#f7f1e3;border:1px solid var(--line);color:var(--text);
-  border-radius:14px;padding:16px;font-family:var(--font);font-size:17px;margin-bottom:18px}
+  border-radius:14px;padding:13px 15px;font-family:var(--font);font-size:16px;margin-bottom:12px}
 .builder input:focus{outline:none;border-color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .chip{background:#f7f1e3;border:1px solid var(--line);color:var(--text);border-radius:999px;
   padding:10px 18px;cursor:pointer;font-family:var(--font);font-size:14px;min-height:44px}
 .chip.on{background:var(--accent);color:#fffaf0;border-color:var(--accent);font-weight:700}
-.build-btn{width:100%;background:var(--accent);color:#fffaf0;border:none;border-radius:16px;padding:18px;
+.build-btn{width:100%;background:var(--accent);color:#fffaf0;border:none;border-radius:16px;padding:15px;
   font-size:18px;font-weight:800;cursor:pointer;font-family:var(--font);min-height:56px}
 .build-btn:hover{filter:brightness(1.08)}
 .building{display:none;max-width:760px;margin:44px auto 0;background:var(--panel);border:1px solid var(--line);
@@ -93,7 +93,7 @@ h1 em{color:var(--accent);font-style:normal}
 .identity .mark{width:72px;height:72px;border-radius:18px;overflow:hidden;flex:none}
 .identity .mark svg{width:100%;height:100%;display:block}
 .identity{min-width:0}.identity>div{min-width:0}.identity h2{font-size:24px;overflow-wrap:anywhere;max-width:100%}.identity p{color:var(--muted);font-size:13.5px;line-height:1.8;overflow-wrap:anywhere}
-.palette{display:flex;gap:6px;margin-top:8px}.palette i{width:34px;height:20px;border-radius:6px;display:block}
+.palette{display:flex;gap:6px;margin-top:8px}.palette i{width:34px;height:20px;border-radius:6px;display:block;border:1px solid rgba(60,44,16,.35)}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px}
 .app-card{min-height:196px;border:1px solid var(--line);border-radius:20px;padding:16px;position:relative;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
 .app-card small{display:block;color:var(--muted);margin-bottom:14px;font-size:12px;letter-spacing:.08em}
@@ -114,21 +114,25 @@ iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}
 /* Identity board: one designed grid. Every asset sits complete inside its
    media area (contained, never cropped, never lost in a void); label and
    download live in a static footer bar — nothing floats over the artwork. */
-.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:330px;gap:14px;margin:0 0 22px;max-width:100%}
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 22px;max-width:100%;align-items:start}
 .kit-card[data-asset=banner]{grid-column:span 2}
-.kit-card[data-asset=story]{grid-row:span 2}
 .kit-card[data-asset=card]{grid-column:span 2}
-@media(max-width:900px){.kit{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:300px}}
-@media(max-width:520px){.kit{grid-template-columns:1fr;grid-auto-rows:320px}
+@media(max-width:900px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.kit{grid-template-columns:1fr}
   .kit-card[data-asset=banner],.kit-card[data-asset=card]{grid-column:auto}
-  .kit-card[data-asset=story]{grid-row:auto}}
+}
 .kit-card{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
   display:flex;flex-direction:column;min-width:0;
   background:radial-gradient(90% 120% at 50% 0%,#f3e9d2,#e9dfc9 70%)}
-.kit-media{flex:1;min-height:0;min-width:0;display:grid;place-items:center;padding:14px;overflow:hidden}
-.kit-card canvas{max-width:100%;max-height:100%;width:auto;height:auto;display:block;
+.kit-media{position:relative;min-height:0;min-width:0;padding:12px;overflow:hidden;aspect-ratio:1}
+.kit-card[data-asset=banner] .kit-media{aspect-ratio:16/8.2}
+.kit-card[data-asset=card] .kit-media{aspect-ratio:16/8.6}
+.kit-card[data-asset=social] .kit-media{aspect-ratio:4/4.6}
+.kit-card[data-asset=story] .kit-media{aspect-ratio:9/15.4}
+.kit-card[data-asset^=logo] .kit-media{aspect-ratio:1}
+.kit-card canvas{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;display:block;
   border-radius:12px;box-shadow:0 22px 54px rgba(60,44,16,.28)}
-.kit-card .logo-prev{width:min(100%,280px);height:100%;max-height:280px;aspect-ratio:1;display:grid;place-items:center}
+.kit-card .logo-prev{width:100%;height:100%;min-width:0;min-height:0;display:grid;place-items:center}
 .kit-card .logo-prev svg{width:100%;height:100%;display:block;
   filter:drop-shadow(0 18px 44px rgba(60,44,16,.35))}
 .kit-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -173,8 +177,16 @@ iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}
 .proof-card h3{font-size:18px;margin-bottom:8px}.proof-card p{color:var(--muted);line-height:1.85;font-size:14.5px}
 .proof-honest{margin-top:22px;border:1px dashed rgba(185,138,62,.55);border-radius:18px;padding:18px 22px;
   color:var(--muted);line-height:1.9;font-size:14.5px;background:rgba(255,253,248,.6)}
+.faq{padding:clamp(40px,6vh,72px) 6vw;max-width:920px;margin:auto}
+.faq h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.4vw,52px);margin-bottom:28px;text-align:center}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';float:inline-end;color:var(--accent);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:'–'}
+.faq details p{color:var(--muted);line-height:1.9;margin-top:12px}
 footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text-align:center;font-size:13.5px;line-height:2}
-.upload{border:1.5px dashed var(--line);border-radius:16px;padding:20px;text-align:center;cursor:pointer;margin-bottom:22px;transition:border-color .2s}
+.upload{border:1.5px dashed var(--line);border-radius:16px;padding:13px 16px;text-align:center;cursor:pointer;margin-bottom:14px;transition:border-color .2s}
 .upload:hover,.upload.drag{border-color:var(--accent)}
 .upload b{display:block;font-size:16px;margin-bottom:6px}.upload span{color:var(--muted);font-size:13.5px;line-height:1.7}
 .thumbs{display:flex;gap:10px;flex-wrap:wrap;margin:-8px 0 22px}
@@ -208,10 +220,10 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 
 .proof-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .proof-row span{border:1px solid rgba(185,138,62,.45);background:rgba(255,253,248,.72);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;color:var(--text)}
-.smart-q{margin:2px 0 20px;display:grid;gap:12px}
+.smart-q{margin:2px 0 14px;display:grid;gap:8px}
 .smart-q .sq-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .smart-q .sq-label{font-size:13px;color:var(--muted);min-width:92px}
-.smart-q .chip{padding:8px 14px;min-height:40px;font-size:13.5px}
+.smart-q .chip{padding:6px 12px;min-height:36px;font-size:13px}
 .hero-scene{transform:translate(calc(var(--mx,0)*16px),calc(var(--my,0)*11px));transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .builder{transition:transform .6s cubic-bezier(.16,1,.3,1),box-shadow .6s}
 .builder:focus-within{box-shadow:0 54px 130px rgba(122,95,45,.30)}
@@ -338,6 +350,14 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
       <div class="proof-card"><i>✓</i><h3 data-i18n="pf4h">Yours to take and publish</h3><p data-i18n="pf4p">One complete HTML file with your photos inside it. Upload it to any static host, connect your domain, and you are live — no lock-in to us.</p></div>
     </div>
     <p class="proof-honest" data-i18n="proofHonest">Our honesty rule: LUMEN never invents your email, handle, clients, prices or testimonials. Where your own data belongs, it leaves a clear place for you to add it. Capability examples above describe what the tool builds — they are not client claims.</p>
+  </section>
+  <section class="faq" id="faq">
+    <h2 data-i18n="faqH">Questions, answered honestly</h2>
+    <details><summary data-i18n="fq1">What exactly do I receive?</summary><p data-i18n="fa1">A complete visual identity — logo in three variants, profile picture, banner, social post, story and business card, each downloadable — plus a website with structure, motion and content built from your brand name and one sentence, delivered as one HTML file you own.</p></details>
+    <details><summary data-i18n="fq2">Is it a ready template with my name on it?</summary><p data-i18n="fa2">No. LUMEN reads the meaning and story of your name, your sector and your answers, then builds the identity and website around them. A restaurant, an abaya atelier and a watch each come out with a different story, shape and motion — and if you dislike the result, you say what to change and it rebuilds from scratch.</p></details>
+    <details><summary data-i18n="fq3">How do I edit and publish my website?</summary><p data-i18n="fa3">Edit by talking to the assistant inside this page or the feedback box — every version is saved. To publish, download the single HTML file, upload it to any static host as index.html, connect your domain and enable HTTPS. The step-by-step path is shown in the tool after you build.</p></details>
+    <details><summary data-i18n="fq4">Does LUMEN invent my prices, clients or contact details?</summary><p data-i18n="fa4">Never. Where your real data belongs — menu, products, prices, email, handle — LUMEN leaves a clear place for you to add it. We do not invent testimonials, client counts or claims for your brand, and we show no invented proof for LUMEN either.</p></details>
+    <details><summary data-i18n="fq5">How does the subscription work?</summary><p data-i18n="fa5">Choose Starter ($149/month, one brand), Studio ($349/month, several brands) or Empire ($899/month, unlimited) and activate with a VIP key on WhatsApp. The assistant inside this page is local — it runs in your browser with no external model — and it can build, edit, write captions and help you price and sell.</p></details>
   </section>
   <section class="pricing" id="pricing">
     <h2 data-i18n="pricingH">One subscription… a complete brand</h2>
@@ -543,8 +563,8 @@ const PALETTES = {
   ],
   'fashion-editorial': [
     { bg: '#f6f1e7', surface: '#fffaf1', ink: '#211a14', muted: '#7a6f60', accent: '#a67c37', deep: '#2b2118' },
-    { bg: '#14100e', surface: '#1f1915', ink: '#f3ead9', muted: '#b3a48c', accent: '#c8a24a', deep: '#0e0b09' },
-    { bg: '#eef0e6', surface: '#fbfcf6', ink: '#26301f', muted: '#6d7560', accent: '#7d8450', deep: '#26301f' },
+    { bg: '#171310', surface: '#241c16', ink: '#f3ead9', muted: '#b3a48c', accent: '#c8a24a', deep: '#4a3421' },
+    { bg: '#eef0e6', surface: '#fbfcf6', ink: '#26301f', muted: '#6d7560', accent: '#7d8450', deep: '#46543a' },
   ],
   'brand-editorial': [
     { bg: '#f7f2e7', surface: '#fffaf0', ink: '#221c14', muted: '#7a6f60', accent: '#a67c37', deep: '#2b2118' },
@@ -746,7 +766,7 @@ const COPY = {
     sub: ['انقر على الساعة لتنقلب وتنفتح أمامك على قلبها الميكانيكي.', 'كل ترس في مكانه، وكل ثانية محسوبة.'],
     cta: 'احجز إصدارك', sections: ['الحركة الداخلية', 'الحرفة', 'المواصفات', 'الحجز'] },
   restaurant: { headline: ['طعم يُروى قبل أن يُذاق', 'مائدة تليق بذاكرتك', 'من نار هادئة… نكهة لا تُنسى'],
-    sub: ['مائدة تُبنى حول قصتك ومناسبتك، وتُقدَّم كما لو كانت أول مرة.', 'مكان يعرف ضيوفه بالاسم قبل الطلب.'],
+    sub: ['مائدة تُبنى حول قصتك ومناسبتك، وتُقدَّم كما لو كانت أول مرة.', 'مائدة تُحجز على مهل، وتُقدَّم بعناية تليق بمناسبتك.'],
     cta: 'احجز طاولتك', sections: ['القائمة', 'حكايتنا', 'أوقات العمل', 'الحجز'] },
   coffee: { headline: ['قهوة تُشبه صباحك', 'حبة واحدة… وحكاية كاملة'],
     sub: ['تحميص صغير الدفعات، وطحن عند الطلب.'], cta: 'اطلب الآن',
@@ -1119,16 +1139,19 @@ function markSvg(spec, fg, accent) {
     realestate: `<path d="M26 104 L100 36 L174 104" fill="none" stroke="${fg}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M52 172 V104 H148 V172" fill="none" stroke="${accent}" stroke-width="11"/>
       <path d="M84 172 V132 a16 16 0 0 1 32 0 V172Z" fill="${fg}"/>`,
-    fashion: `<!-- abaya: flowing A-line gown, sleeves hugging the body (no
-         horizontal sleeve bar, no waist line — never a cross/robe), scoop
-         neckline, gold thread sweeping diagonally with its needle -->
-      <path d="M86 14 Q100 27 114 14 C127 18 137 27 143 42 C150 60 153 84 155 112 C157 140 162 164 172 182 Q136 196 100 192 Q64 196 28 182 C38 164 43 140 45 112 C47 84 50 60 57 42 C63 27 73 18 86 14Z" fill="${fg}"/>
-      <path d="M100 27 C116 33 128 52 134 84 C140 118 144 154 152 184 Q126 193 100 192Z" fill="${accent}" opacity=".14"/>
-      <path d="M88 16 Q100 28 112 16" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
-      <path d="M58 52 C50 92 48 136 54 176 M142 52 C150 92 152 136 146 176" fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round" opacity=".35"/>
-      <path d="M44 164 C76 138 108 176 138 140" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 13"/>
-      <path d="M138 140 L152 124" stroke="${accent}" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="149" cy="127" rx="6" ry="3" fill="none" stroke="${accent}" stroke-width="2.6" transform="rotate(-49 149 127)"/>`,
+    fashion: `<!-- abaya: hijab drape over scoop neckline, wide bell sleeves,
+         flowing A-line with waved hem — a garment, never a bell/ghost -->
+      <path d="M100 6 C124 6 136 24 134 44 C133 58 126 68 118 74 L82 74 C74 68 67 58 66 44 C64 24 76 6 100 6Z" fill="${fg}"/>
+      <path d="M100 16 C114 16 122 28 121 42 C120 54 114 62 108 66 L92 66 C86 62 80 54 79 42 C78 28 86 16 100 16Z" fill="${accent}" opacity=".22"/>
+      <path d="M84 70 Q100 84 116 70 C132 76 146 90 154 112 C164 140 172 166 184 184 Q142 198 100 194 Q58 198 16 184 C28 166 36 140 46 112 C54 90 68 76 84 70Z" fill="${fg}"/>
+      <path d="M46 112 C36 140 28 166 16 184 Q34 190 52 192 C44 166 42 138 46 112Z" fill="${accent}" opacity=".20"/>
+      <path d="M154 112 C164 140 172 166 184 184 Q166 190 148 192 C156 166 158 138 154 112Z" fill="${accent}" opacity=".20"/>
+      <path d="M86 72 L100 96 L114 72" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M100 96 C98 128 98 160 100 190" fill="none" stroke="${accent}" stroke-width="3" opacity=".55"/>
+      <path d="M30 178 Q52 166 74 178 Q96 190 118 178 Q140 166 170 178" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>
+      <path d="M52 150 C78 128 104 162 132 132" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 13"/>
+      <path d="M132 132 L146 116" stroke="${accent}" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="143" cy="119" rx="6" ry="3" fill="none" stroke="${accent}" stroke-width="2.6" transform="rotate(-49 143 119)"/>`,
     sweets: `<path d="M52 96 h96 l-12 78 a10 10 0 0 1 -10 8 H74 a10 10 0 0 1 -10 -8Z" fill="${accent}"/>
       <path d="M44 96 a20 20 0 0 1 18-34 a24 24 0 0 1 38-16 a24 24 0 0 1 38 16 a20 20 0 0 1 18 34Z" fill="${fg}"/>
       <circle cx="100" cy="30" r="11" fill="${accent}"/>`,
@@ -1827,10 +1850,10 @@ function buildOutputHtml(spec, assets = {}) {
       : [['مقاسك', 'أخبرينا بالقصّة التي تحبينها والمناسبة التي تليق بها', 'نبدأ بمحادثة'], ['قماشك', 'اختاري الانسياب والوزن اللذين يشبهانك', 'خطوة بخطوة معك'], ['مناسبتك', 'قطعة تُشكَّل حول اليوم الذي سترتدينها فيه', 'صُنعت لك وحدك']];
     const fills = [p.deep, '#3a2a3f', '#24382c'];
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{min-height:96svh;position:relative;overflow:hidden;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:3vw;padding:4vh 5vw 6vh;
+    .hero{min-height:96svh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:3vw;padding:4vh 5vw 6vh;
       background:radial-gradient(54% 78% at 80% 46%,${p.accent}2e,transparent 70%),linear-gradient(180deg,${p.surface},${p.bg} 88%)}
     [dir=rtl] .hero{background:radial-gradient(54% 78% at 20% 46%,${p.accent}2e,transparent 70%),linear-gradient(180deg,${p.surface},${p.bg} 88%)}
-    h1{font-size:clamp(44px,6.6vw,96px);max-width:11ch}
+    h1{font-size:clamp(38px,5.4vw,82px);max-width:12ch;overflow-wrap:break-word;text-wrap:balance;line-height:1.28}.hero-copy{min-width:0}
     .sub{color:${p.muted};font-size:20px;line-height:1.95;margin:22px 0 32px;max-width:44ch}
     .stage{position:relative;display:grid;place-items:center;min-height:72svh}
     .stage::before{content:'';position:absolute;width:min(38vw,520px);aspect-ratio:3/4.4;border:1px solid ${p.accent}66;border-radius:999px 999px 26px 26px}
@@ -1858,7 +1881,7 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="stage" data-tilt>${(photos[0] || assets.abaya)
         ? `<div class="photo-frame fashion-hero"><img class="lumen-photo" data-parallax="0.07" src="${esc(photos[0] || assets.abaya)}" alt="${b}"></div>`
         : abaya(p.deep, p.accent)}</div></header>
-    <div class="marquee"><div>${`${b} ✦ ${spec.sections.join(' ✦ ')} ✦ `.repeat(4)}</div></div>
+    <div class="marquee"><div>${[b, ...spec.sections, esc(spec.story?.meaning || ''), esc(spec.cta)].filter(Boolean).join(' ✦ ') + ' ✦ '}${[esc(spec.headline), b, ...spec.sections].join(' ✦ ') + ' ✦ '}</div></div>
     <section class="reveal"><h2 style="font-size:clamp(30px,4.4vw,54px);margin-bottom:28px">${esc(spec.sections[0])}</h2>
       <div class="rail">${pieces.map((pc, i) => `<div class="piece">${(photos.length > 1 || assets.abaya)
         ? `<div class="photo-frame scene-${i}" style="aspect-ratio:3/4"><img class="lumen-photo" style="object-position:${['50% 10%','34% 46%','64% 90%'][i]};transform:scale(${[1.02,1.6,2.15][i]});filter:${['contrast(1.07) saturate(1.1)','contrast(1.12) saturate(.92) sepia(.22)','contrast(1.15) brightness(1.06) sepia(.34)'][i]}" src="${esc(photos.length > 1 ? photos[(i + 1) % photos.length] : assets.abaya)}" alt="${esc(pc[0])}"><span class="scene-tag">${esc(pc[0])}</span></div>`
@@ -1885,7 +1908,7 @@ function buildOutputHtml(spec, assets = {}) {
     .hero{min-height:96svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:6vh 6vw 8vh;
       background:linear-gradient(180deg,${p.deep},${p.bg} 130%)}
     .hero-media{position:absolute;inset:0;overflow:hidden}
-    .hero-media img{width:100%;height:134%;margin-top:-17%;object-fit:cover;object-position:68% 62%;display:block;will-change:transform}
+    .hero-media img{width:100%;height:116%;margin-top:-8%;object-fit:cover;object-position:68% 62%;display:block;will-change:transform}
     [dir=rtl] .hero-media img{object-position:32% 62%}
     .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,${p.bg}f2 0%,${p.bg}b3 36%,transparent 66%),linear-gradient(180deg,transparent 55%,${p.bg}d9 100%)}
     [dir=rtl] .hero-shade{background:linear-gradient(-90deg,${p.bg}f2 0%,${p.bg}b3 36%,transparent 66%),linear-gradient(180deg,transparent 55%,${p.bg}d9 100%)}
@@ -1894,9 +1917,9 @@ function buildOutputHtml(spec, assets = {}) {
     .hero-mark svg{width:100%;height:100%;display:block}
     @media(max-width:820px){.hero{min-height:92svh;align-items:flex-end;padding-bottom:11vh}.hero-copy{max-width:100%}}
     .hero .steam{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-    .hero .steam i{position:absolute;bottom:16%;width:2.1%;height:54%;border-radius:50%;
-      background:radial-gradient(closest-side,rgba(244,250,255,.62),rgba(238,246,255,.22) 48%,rgba(240,248,255,0) 76%);
-      filter:blur(14px);opacity:0;animation:steamRise 4.6s ease-in-out infinite;will-change:transform,opacity}
+    .hero .steam i{position:absolute;bottom:14%;width:3.6%;height:58%;border-radius:50%;
+      background:radial-gradient(closest-side,rgba(248,252,255,.92),rgba(240,248,255,.42) 48%,rgba(240,248,255,0) 76%);
+      filter:blur(10px);opacity:0;animation:steamRise 4.6s ease-in-out infinite;will-change:transform,opacity}
     .hero .steam i:nth-child(1){left:52%}.hero .steam i:nth-child(2){left:62%;height:66%;animation-delay:.75s}
     .hero .steam i:nth-child(3){left:72%;animation-delay:1.5s}.hero .steam i:nth-child(4){left:82%;height:62%;animation-delay:2.25s}
     .hero .steam i:nth-child(5){left:57%;animation-delay:.4s}.hero .steam i:nth-child(6){left:77%;height:72%;animation-delay:1.9s}
@@ -1906,13 +1929,13 @@ function buildOutputHtml(spec, assets = {}) {
     .arch{width:min(520px,88vw);aspect-ratio:4/4.4;margin:0 auto;border-radius:999px 999px 28px 28px;position:relative;overflow:hidden;
       background:radial-gradient(120% 90% at 50% 0%,${p.accent},${p.deep});box-shadow:0 40px 90px rgba(43,29,18,.35)}
       background:radial-gradient(120% 90% at 50% 0%,${p.accent},${p.deep});box-shadow:0 40px 90px rgba(43,29,18,.35)}
-    .arch img{width:100%;height:128%;margin-top:-14%;object-fit:cover;display:block;will-change:transform}
+    .arch img{width:100%;height:112%;margin-top:-6%;object-fit:cover;display:block;will-change:transform}
     /* Real rising steam: blurred wisps that are born over the dish, curl
        upward, expand and dissolve — visible motion, not a baked glow. */
     .arch .steam{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-    .arch .steam i{position:absolute;bottom:14%;width:3.4%;height:52%;border-radius:50%;
-      background:radial-gradient(closest-side,rgba(244,250,255,.58),rgba(238,246,255,.20) 48%,rgba(240,248,255,0) 76%);
-      filter:blur(14px);opacity:0;animation:steamRise 4.6s ease-in-out infinite;will-change:transform,opacity}
+    .arch .steam i{position:absolute;bottom:12%;width:5%;height:56%;border-radius:50%;
+      background:radial-gradient(closest-side,rgba(248,252,255,.9),rgba(240,248,255,.4) 48%,rgba(240,248,255,0) 76%);
+      filter:blur(10px);opacity:0;animation:steamRise 4.6s ease-in-out infinite;will-change:transform,opacity}
     .arch .steam i:nth-child(1){left:16%;animation-delay:0s}
     .arch .steam i:nth-child(2){left:30%;height:64%;animation-delay:.75s}
     .arch .steam i:nth-child(3){left:44%;animation-delay:1.5s}
@@ -1920,14 +1943,14 @@ function buildOutputHtml(spec, assets = {}) {
     .arch .steam i:nth-child(5){left:69%;animation-delay:.4s}
     .arch .steam i:nth-child(6){left:37%;height:70%;animation-delay:1.9s}
     @keyframes steamRise{0%{opacity:0;transform:translate(0,34%) scale(.5) rotate(-6deg)}
-      18%{opacity:.8}52%{opacity:.72;transform:translate(-14%,-58%) scale(1.12) rotate(7deg)}
+      18%{opacity:1}52%{opacity:.92;transform:translate(-14%,-58%) scale(1.12) rotate(7deg)}
       100%{opacity:0;transform:translate(18%,-142%) scale(1.7) rotate(-9deg)}}
     .arch .cap{position:absolute;bottom:0;inset-inline:0;padding:44px 26px 24px;color:#fff;font-size:22px;font-weight:700;
       background:linear-gradient(180deg,transparent,rgba(20,12,6,.78))}
     h1{font-size:clamp(42px,6.2vw,88px);max-width:12ch;text-wrap:balance;text-shadow:0 18px 60px rgba(0,0,0,.4)}.sub{color:${p.ink};opacity:.9;font-size:20px;line-height:1.9;margin:20px 0 30px;max-width:44ch}
     .marquee{overflow:hidden;white-space:nowrap;border-block:1px solid ${p.accent};padding:14px 0;font-weight:800;color:${p.accent}}
     .marquee div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(50%)}}
-    .menu{max-width:760px;margin:auto}.row{display:flex;justify-content:space-between;gap:20px;padding:22px 4px;border-bottom:1px dashed ${p.muted};font-size:21px}
+    .menu{max-width:1080px;margin:auto}.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}@media(max-width:760px){.menu-grid{grid-template-columns:1fr}}.row{display:flex;justify-content:space-between;gap:20px;padding:24px 4px;border-bottom:1px dashed ${p.muted};font-size:21px}.menu-intro{color:${p.muted};font-size:18px;line-height:1.9;margin-bottom:14px;max-width:62ch}
     .row b{color:${p.accent}}.story{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}@media(max-width:760px){.story{grid-template-columns:1fr}}
     .story p{font-size:clamp(22px,3vw,36px);line-height:1.8}
     </style></head><body>${nav}
@@ -1935,9 +1958,10 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="hero-copy"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg></div><div class="sec-eyebrow">${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
       <a class="cta" href="#go">${esc(spec.cta)}</a></div></header>
-    <div class="marquee"><div>${(b + ' ✦ ' + L.fresh + ' ✦ ' + spec.sections.join(' ✦ ') + ' ✦ ').repeat(2)}</div></div>
-    <section class="reveal"><div class="menu"><h1 style="font-size:44px;margin-bottom:16px">${esc(spec.sections[0])}</h1>
-      ${menu.map(([n, pr]) => `<div class="row"><span>${n}</span><b>${pr}</b></div>`).join('')}</div></section>
+    <div class="marquee"><div>${[b, L.fresh, ...spec.sections, esc(spec.story?.meaning || '')].filter(Boolean).join(' ✦ ') + ' ✦ '}${[esc(spec.headline), b, esc(spec.cta), ...spec.sections].join(' ✦ ') + ' ✦ '}</div></div>
+    <section class="reveal"><div class="menu"><h1 style="font-size:44px;margin-bottom:12px">${esc(spec.sections[0])}</h1>
+      <p class="menu-intro">${esc(spec.story?.story || spec.sub)}</p><div class="menu-grid">
+      ${menu.map(([n, pr]) => `<div class="row"><span>${n}</span><b>${pr}</b></div>`).join('')}</div></div></section>
     <section class="story reveal"><p>${L.storyP}</p>
       <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : ''}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
     ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><div class="hero-mark" style="margin:0 auto 16px" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><h1>${en ? 'Your table is waiting' : 'طاولتك في انتظارك'}</h1>
@@ -2208,17 +2232,35 @@ function assistantReply(input = {}) {
       + (en ? '. Say one and what you do, and I will build it.' : '. قول واحدًا منها وما تفعله، وأبنيه لك.'),
       { type: 'suggest', names: ideas });
   }
-  /* build request: extract name + sentence */
-  const nameMatch = msg.match(/(?:اسمه|اسمها|called|named)\s+([^\s،,]+(?:\s+[^\s،,]+)?)/i)
-    || msg.match(/براند\s+([^\s،,]+)\s+(?:ل|for)\s/i);
+  /* build request: extract name + sentence. Sector words are never part
+     of the name: «براند اسمه دار مطعم فاخر» = brand دار, and a bare
+     «ابنِ لي دار مطعم فاخر للحجز» = brand دار + that sentence. */
+  const SECTOR_WORDS = new Set(['مطعم','مقهي','قهوه','عبايات','عبايه','ازياء','ملابس','ساعات','ساعه','عطور','عطر','عياده','متجر','محل','شركه','تطبيق','منصه','مخبز','حلويات','مجوهرات','restaurant','cafe','coffee','abaya','fashion','watch','watches','perfume','clinic','store','shop','app','bakery','jewelry']);
+  const isSectorWord = w => SECTOR_WORDS.has(normalizeText(w).replace(/[^\p{L}\p{N}]/gu,''));
+  const named = msg.match(/(?:اسمه|اسمها|called|named)\s+([^\s،,]+)(?:\s+([^\s،,]+))?/i);
+  let nameMatch = null;
+  if (named) nameMatch = [named[0], (named[2] && !isSectorWord(named[2])
+    && !/^(فاخر|فخم|جديد|للحجز|ل|for|a|an|the)$/i.test(normalizeText(named[2])))
+    ? `${named[1]} ${named[2]}` : named[1]];
+  if (!nameMatch) nameMatch = msg.match(/براند\s+([^\s،,]+)\s+(?:ل|for)\s/i);
   const wantsBuild = /ابن|اعمل|اصنع|عايز|عاوز|اريد|build|make|create|want|need/.test(n);
   if (wantsBuild || nameMatch) {
-    const brand = nameMatch ? nameMatch[1].replace(/[.!؟?]+$/,'').trim() : (input.brand || '');
-    const sentence = msg.replace(/^(ابنِ? لي|ابن لي|اعمل لي|عايز|عاوز|اريد|build me|make me|create|i want|i need)\s*/i,'')
-      .replace(/(?:اسمه|اسمها|called|named)\s+[^\s،,]+/i,'')
+    let brand = nameMatch ? nameMatch[1].replace(/[.!؟?]+$/,'').trim() : (input.brand || '');
+    let rest = msg.replace(/^(ابنِ? لي|ابن لي|ابني لي|اعمل لي|اصنع لي|عايز|عاوز|اريد|build me|make me|create|i want|i need)\s*/i,'')
+      .replace(/(?:براند\s+)?(?:اسمه|اسمها|called|named)\s+[^\s،,]+/i,'')
       .replace(/^(براند|brand)[\s،,]*/i,'')
-      .replace(/^[\s،,.:؛-]+|[\s،,.:؛-]+$/g,'')
-      .replace(/\s*[،,]\s*/g,'، ').trim() || input.sentence || '';
+      .replace(/^[\s،,.:؛-]+|[\s،,.:؛-]+$/g,'').trim();
+    if (!brand && rest) {
+      const words = rest.split(/\s+/);
+      const sectorAt = words.findIndex(isSectorWord);
+      if (sectorAt > 0 && sectorAt <= 2) {
+        brand = words.slice(0, sectorAt).join(' ').replace(/[،,]+$/,'');
+        rest = words.slice(sectorAt).join(' ');
+      }
+    } else if (brand && rest.startsWith(brand)) {
+      rest = rest.slice(brand.length).replace(/^[\s،,.:؛-]+/,'').trim();
+    }
+    const sentence = rest.replace(/\s*[،,]\s*/g,'، ').trim() || input.sentence || '';
     if (brand) return reply((en ? `Building ${brand} now — identity and website from its name\u2019s story.`
                                  : `أبني ${brand} الآن — هوية وموقع من قصة اسمه.`),
       { type: 'build', brand, sentence });
@@ -2292,6 +2334,12 @@ const I18N = {
     pf3h: 'تعديل بالكلام', pf3p: 'قل «أغمق وأفخم» فتعيد LUMEN البناء من الأول باتجاه جديد. كل إصدار محفوظ، والمساعد المحلي داخل هذه الصفحة يبني ويعدّل معك.',
     pf4h: 'ملفك تأخذه وتنشره', pf4p: 'ملف HTML واحد كامل بصورك داخله. ارفعه على أي استضافة ثابتة، اربط دومينك، وبقيت حيًا — بلا احتكار منا.',
     proofHonest: 'قاعدة الصدق عندنا: LUMEN لا تخترع بريدك ولا حسابك ولا عملاء ولا أسعارًا ولا شهادات. حيث تخص بياناتك، تترك مكانًا واضحًا تضيفها فيه بنفسك. أمثلة القدرات فوق تصف ما تبنيه الأداة — ليست ادعاءات عملاء.',
+    faqH: 'أسئلة… وإجابات بصدق',
+    fq1: 'ما الذي أستلمه بالضبط؟', fa1: 'هوية بصرية كاملة — شعار بثلاث نسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال، كل واحدة قابلة للتنزيل — وموقع بهيكل وحركة ومحتوى مبني من اسم براندك وجملة واحدة، في ملف HTML واحد تملكه.',
+    fq2: 'هل هو قالب جاهز وعليه اسمي؟', fa2: 'لا. LUMEN تقرأ معنى اسمك وقصته وقطاعك وإجاباتك، ثم تبني الهوية والموقع حولها. المطعم ومشغل العبايات والساعة يخرج كلٌّ منها بقصة وشكل وحركة مختلفة — ولو لم يعجبك، تقول ما نغيّره فتعيد البناء من الأول.',
+    fq3: 'كيف أعدّل موقعي وأنشره؟', fa3: 'عدّل بالكلام مع المساعد داخل هذه الصفحة أو من صندوق التعديل — وكل إصدار محفوظ. وللنشر، نزّل ملف HTML الواحد وارفعه على أي استضافة ثابتة باسم index.html، واربط دومينك وفعّل HTTPS. الطريق خطوة بخطوة يظهر داخل الأداة بعد البناء.',
+    fq4: 'هل تخترع LUMEN أسعاري أو عملائي أو بياناتي؟', fa4: 'أبدًا. حيث تخص بياناتك الحقيقية — قائمتك ومنتجاتك وأسعارك وبريدك وحسابك — تترك LUMEN مكانًا واضحًا تضيفها فيه. لا نخترع شهادات ولا أعداد عملاء ولا ادعاءات لبراندك، ولا نعرض إثباتًا مخترعًا لـLUMEN نفسها.',
+    fq5: 'كيف يعمل الاشتراك؟', fa5: 'اختر Starter بـ149 دولارًا شهريًا (براند واحد) أو Studio بـ349 (عدة براندات) أو Empire بـ899 (بلا حدود) وفعّل بمفتاح VIP على واتساب. والمساعد داخل هذه الصفحة محلي — يعمل في متصفحك بلا نموذج خارجي — ويبني ويعدّل ويكتب الكابشن ويساعدك في التسعير والبيع.',
     aiSub: 'مساعد محلي — بلا إنترنت وبلا نموذج خارجي', aiPh: 'اسألني أي شيء…', aiSend: 'أرسل',
     fc1: 'الهوية', fc1s: 'شعار · ألوان · خطوط', fc2: 'الموقع', fc2s: '3D · حركة · قصة', fc3: 'لك وحدك', fc3s: 'لا قالب جاهز',
     kitH: 'هوية بصرية كاملة — من الألف للياء',
@@ -2338,6 +2386,12 @@ const I18N = {
     pf3h: 'Edit by talking', pf3p: 'Say \u201Cdarker and more luxurious\u201D and LUMEN rebuilds from scratch in a new direction. Every version is saved, and the local assistant inside this page can build and edit with you.',
     pf4h: 'Yours to take and publish', pf4p: 'One complete HTML file with your photos inside it. Upload it to any static host, connect your domain, and you are live — no lock-in to us.',
     proofHonest: 'Our honesty rule: LUMEN never invents your email, handle, clients, prices or testimonials. Where your own data belongs, it leaves a clear place for you to add it. Capability examples above describe what the tool builds — they are not client claims.',
+    faqH: 'Questions, answered honestly',
+    fq1: 'What exactly do I receive?', fa1: 'A complete visual identity — logo in three variants, profile picture, banner, social post, story and business card, each downloadable — plus a website with structure, motion and content built from your brand name and one sentence, delivered as one HTML file you own.',
+    fq2: 'Is it a ready template with my name on it?', fa2: 'No. LUMEN reads the meaning and story of your name, your sector and your answers, then builds the identity and website around them. A restaurant, an abaya atelier and a watch each come out with a different story, shape and motion — and if you dislike the result, you say what to change and it rebuilds from scratch.',
+    fq3: 'How do I edit and publish my website?', fa3: 'Edit by talking to the assistant inside this page or the feedback box — every version is saved. To publish, download the single HTML file, upload it to any static host as index.html, connect your domain and enable HTTPS. The step-by-step path is shown in the tool after you build.',
+    fq4: 'Does LUMEN invent my prices, clients or contact details?', fa4: 'Never. Where your real data belongs — menu, products, prices, email, handle — LUMEN leaves a clear place for you to add it. We do not invent testimonials, client counts or claims for your brand, and we show no invented proof for LUMEN either.',
+    fq5: 'How does the subscription work?', fa5: 'Choose Starter ($149/month, one brand), Studio ($349/month, several brands) or Empire ($899/month, unlimited) and activate with a VIP key on WhatsApp. The assistant inside this page is local — it runs in your browser with no external model — and it can build, edit, write captions and help you price and sell.',
     aiSub: 'Local assistant — no internet, no external model', aiPh: 'Ask me anything…', aiSend: 'Send',
     fc1: 'Identity', fc1s: 'LOGO · COLORS · TYPE', fc2: 'Website', fc2s: '3D · MOTION · STORY', fc3: 'Only for you', fc3s: 'NO READY TEMPLATE',
     kitH: 'Complete visual identity — A to Z',
@@ -2455,7 +2509,9 @@ function renderIdentityApps(spec) {
   $('#identityApps').innerHTML = `
     <div class="app-card"><small>${t().appProfile}</small>
       <div class="app-profile"><div class="avatar">${logo}</div>
-      <div><b>${spec.brand}</b><div style="color:var(--muted);font-size:13px">${kit.handle} · ${spec.headline}</div></div></div></div>
+      <div><b>${spec.brand}</b><div style="color:var(--muted);font-size:13px">${kit.handle} · ${spec.headline}</div></div></div>
+      <p style="color:var(--muted);font-size:14px;line-height:1.85;margin-top:16px">${spec.story?.story || spec.sub}</p>
+      <div class="palette" style="margin-top:auto;padding-top:16px">${[p.bg,p.deep,p.accent,p.ink].map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>
     <div class="app-card"><small>${t().appSocial}</small>
       <div class="app-social" style="${img ? `background-image:linear-gradient(180deg,transparent,rgba(0,0,0,.74)),url(${img});background-size:cover;background-repeat:no-repeat;background-position:center;background-color:${p.deep};color:#fff` : `background:linear-gradient(150deg,${p.deep},${p.bg});color:${p.ink}`}">
       <b>${spec.brand}</b><span>${spec.headline} — ${spec.cta}</span></div></div>
@@ -2556,8 +2612,12 @@ async function drawIdentityAsset(spec, asset) {
     ctx.fillStyle = p.accent;
     fitText(ctx, spec.story?.meaning || kit.handle, 540, 946, 860, 42, sans, 600, 1, 'center');
   } else if (asset.id === 'card') {
-    ctx.fillStyle = p.surface; ctx.fillRect(0, 0, asset.w, asset.h);
+    const cg = ctx.createLinearGradient(0, 0, asset.w, asset.h);
+    cg.addColorStop(0, p.surface); cg.addColorStop(1, p.accent + '30');
+    ctx.fillStyle = cg; ctx.fillRect(0, 0, asset.w, asset.h);
     ctx.fillStyle = p.accent; ctx.fillRect(0, 0, 18, asset.h);
+    const wm = await markImage(spec, p.accent, p.accent);
+    if (wm) { ctx.globalAlpha = .10; ctx.drawImage(wm, rtl ? -90 : asset.w - 330, asset.h - 330, 420, 420); ctx.globalAlpha = 1; }
     const mark = await markImage(spec, readableOn(p.surface, p.ink), p.accent);
     if (mark) ctx.drawImage(mark, rtl ? 64 : asset.w - 304, 56, 240, 240);
     /* Text column stays inside safe margins and clear of the mark on
@@ -2586,7 +2646,7 @@ async function drawIdentityAsset(spec, asset) {
     ctx.fillStyle = 'rgba(8,8,10,.34)'; ctx.fillRect(0, 0, asset.w, asset.h);
     ctx.save();
     try { ctx.filter = 'blur(30px) brightness(.5)'; } catch { /* older canvas */ }
-    ctx.globalAlpha = .55;
+    ctx.globalAlpha = .34;
     drawCover(ctx, img, asset.w, asset.h, 0.78);
     ctx.restore(); ctx.globalAlpha = 1;
     const focus = spec.archetype === 'perfume-atelier' && !state.photos[0];
@@ -2601,7 +2661,7 @@ async function drawIdentityAsset(spec, asset) {
     ctx.drawImage(img, sx, sy, sw, sh, heroX, asset.h - heroH, heroW, heroH);
     ctx.restore();
     const grad = ctx.createLinearGradient(rtl ? asset.w : 0, 0, rtl ? asset.w * 0.34 : asset.w * 0.66, 0);
-    grad.addColorStop(0, 'rgba(5,5,8,.88)'); grad.addColorStop(1, 'rgba(5,5,8,0)');
+    grad.addColorStop(0, 'rgba(5,5,8,.70)'); grad.addColorStop(1, 'rgba(5,5,8,0)');
     ctx.fillStyle = grad; ctx.fillRect(0, 0, asset.w, asset.h);
     ctx.strokeStyle = p.accent; ctx.lineWidth = Math.max(4, asset.w * 0.004);
     ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
@@ -2764,8 +2824,11 @@ async function renderOutput(spec) {
   $('#logoMark').innerHTML = logoSvg(spec);
   $('#identityName').textContent = spec.brand;
   $('#identityMeta').textContent = t().identity(spec);
-  $('#palette').innerHTML = [spec.palette.bg, spec.palette.deep, spec.palette.accent, spec.palette.ink]
-    .map(c => `<i style="background:${c}"></i>`).join('');
+  const lum = c => { const n = parseInt(c.slice(1), 16);
+    return ((n >> 16) * .3 + ((n >> 8) & 255) * .59 + (n & 255) * .11) / 255; };
+  const swatches = [spec.palette.bg, spec.palette.deep, spec.palette.accent, spec.palette.ink, spec.palette.muted]
+    .filter((c, i, arr) => arr.findIndex(d => Math.abs(lum(d) - lum(c)) < .07) === i).slice(0, 4);
+  $('#palette').innerHTML = swatches.map(c => `<i style="background:${c}"></i>`).join('');
   renderIdentityApps(spec);
   const gate = laqtaGate(spec, state.outputHtml);
   const badge = $('#gateBadge');
