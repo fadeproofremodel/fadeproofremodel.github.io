@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night54">
+<meta name="lumen-build" content="2026-12-30-lumen-night55">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -768,6 +768,9 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(40px,4.3vw,68px)}
 .kit{grid-auto-flow:dense}
 .specimen-row{border:1px solid rgba(217,138,18,.55);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .version-toast{top:calc(76px + env(safe-area-inset-top,0px));bottom:auto!important}.ai-fab{width:48px!important;height:48px!important;font-size:13px}
+.result>.version-toast{position:fixed;top:calc(76px + env(safe-area-inset-top,0px));bottom:auto!important;inset-inline:0;margin-inline:auto!important;width:fit-content;max-width:min(calc(100vw - 32px),560px);z-index:120}
+.ai-fab{inset-inline-end:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 18px 44px rgba(23,17,6,.42)}
+.result{padding-bottom:96px}.kit{padding-bottom:28px}.kit-head{margin-top:30px}
 </style>
 </head>
 <body>
@@ -838,11 +841,11 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(40px,4.3vw,68px)}
       <button class="chip" id="downloadBtn" data-i18n="download">Download your website HTML</button>
     </div>
     <div class="version-toast" id="versionToast" role="status" aria-live="polite"></div>
+    <div class="frame-wrap" id="frameWrap"><button type="button" class="fs-btn" id="fsBtn" aria-label="ملء الشاشة — الموقع بس" title="ملء الشاشة — الموقع بس">⛶</button><iframe id="output" title="LUMEN output"></iframe></div>
     <div class="kit-head"><div><h3 data-i18n="kitH">Visual identity to review and download</h3>
       <p data-i18n="kitSub">Logo and variants, profile picture, banner, social post, story and business card — generated together, download each as an image.</p></div>
       <span class="gate" id="gateBadge"></span></div>
     <div class="kit" id="identityKit"></div>
-    <div class="frame-wrap" id="frameWrap"><button type="button" class="fs-btn" id="fsBtn" aria-label="ملء الشاشة — الموقع بس" title="ملء الشاشة — الموقع بس">⛶</button><iframe id="output" title="LUMEN output"></iframe></div>
     <div class="feedback">
       <p data-i18n="feedbackQ">Not for you? Tell us what to change, and we rebuild from scratch.</p>
       <div class="row">
@@ -928,7 +931,7 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(40px,4.3vw,68px)}
   <form class="ai-form" id="aiForm"><input type="text" id="aiInput" data-i18n-ph="aiPh" placeholder="Ask me anything…" autocomplete="off">
   <button type="submit" data-i18n="aiSend">Send</button></form>
 </section>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="build-stamp">night54</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="build-stamp">night55</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -1908,15 +1911,16 @@ function nameMarkSvg(root, fg, accent) {
       <path d="M100 156 C99 168 100 180 101 192" fill="none" stroke="${fg}" stroke-width="7" stroke-linecap="round"/>
       <path d="M100 178 C84 180 70 172 62 156 C79 153 94 162 100 178Z" fill="${accent}"/>
       <path d="M101 186 C116 188 130 180 138 164 C121 161 107 170 101 186Z" fill="${fg}" opacity=".85"/>`,
-    'ندى': `<path d="M34 150 C60 84 124 44 176 40 C172 104 132 162 66 172 C52 173 40 164 34 150Z" fill="${fg}"/>
-      <path d="M44 158 C84 116 128 82 168 52" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>
-      <path d="M86 118 C104 102 128 88 150 78 M70 138 C92 124 114 110 132 98" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round" opacity=".7"/>
-      <path d="M100 14 C100 14 78 40 78 56 a22 22 0 0 0 44 0 C122 40 100 14 100 14Z" fill="${accent}"/>
-      <path d="M90 52 a11 13 0 0 0 8 14" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/>`,
-    'رمان': `<path d="M78 46 L86 18 L100 38 L114 18 L122 46 C112 54 88 54 78 46Z" fill="${accent}"/>
-      <path d="M100 50 C132 50 156 76 156 112 C156 150 132 182 100 182 C68 182 44 150 44 112 C44 76 68 50 100 50Z" fill="${fg}"/>
-      <path d="M100 62 C124 78 132 104 124 132 C118 154 108 168 100 174 C92 168 82 154 76 132 C68 104 76 78 100 62Z" fill="${accent}"/>
-      <g fill="#fff4dc"><circle cx="88" cy="96" r="7"/><circle cx="106" cy="90" r="7.5"/><circle cx="96" cy="112" r="7"/><circle cx="114" cy="110" r="6.5"/><circle cx="86" cy="128" r="6"/><circle cx="104" cy="130" r="6.5"/><circle cx="96" cy="148" r="6"/></g>
+    'ندى': `<path d="M34 150 C60 84 124 44 176 40 C172 104 132 162 66 172 C52 173 40 164 34 150Z" fill="${fg === accent ? fg : '#4d7c4f'}"/>
+      <path d="M44 158 C84 116 128 82 168 52" fill="none" stroke="${fg === accent ? accent : '#dcebc8'}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M86 118 C104 102 128 88 150 78 M70 138 C92 124 114 110 132 98" fill="none" stroke="${fg === accent ? accent : '#dcebc8'}" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+      <path d="M100 18 C100 18 82 40 82 54 a18 18 0 0 0 36 0 C118 40 100 18 100 18Z" fill="${fg === accent ? accent : '#38bdf8'}"/>
+      <path d="M92 52 a9 11 0 0 0 7 12" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>`,
+    'رمان': `<path d="M78 46 L86 18 L100 38 L114 18 L122 46 C112 54 88 54 78 46Z" fill="${fg === accent ? accent : '#8a5a1f'}"/>
+      <path d="M100 50 C132 50 156 76 156 112 C156 150 132 182 100 182 C68 182 44 150 44 112 C44 76 68 50 100 50Z" fill="${fg === accent ? fg : '#7f1d2d'}"/>
+      <path d="M100 62 C124 78 132 104 124 132 C118 154 108 168 100 174 C92 168 82 154 76 132 C68 104 76 78 100 62Z" fill="${fg === accent ? accent : '#b91c3f'}"/>
+      <g fill="${fg === accent ? '#fff4dc' : '#e11d48'}"><circle cx="88" cy="96" r="7"/><circle cx="106" cy="90" r="7.5"/><circle cx="96" cy="112" r="7"/><circle cx="114" cy="110" r="6.5"/><circle cx="86" cy="128" r="6"/><circle cx="104" cy="130" r="6.5"/><circle cx="96" cy="148" r="6"/></g>
+      <g fill="#ffd9d9"><circle cx="86" cy="94" r="2.2"/><circle cx="104" cy="88" r="2.4"/><circle cx="94" cy="110" r="2.2"/><circle cx="102" cy="128" r="2.1"/></g>
       <path d="M58 84 C52 104 56 128 68 146" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" opacity=".55"/>`,
     'عود': `<path d="M62 188 C74 132 92 84 134 32" fill="none" stroke="${fg}" stroke-width="11" stroke-linecap="round"/>
       <path d="M84 148 C104 144 122 132 132 112 C112 112 94 124 84 148Z M76 112 C94 112 110 102 120 86 C102 84 86 94 76 112Z" fill="${accent}"/>
@@ -3527,7 +3531,10 @@ function buildOutputHtml(spec, assets = {}) {
   const userText = String(spec.sentence || '') + ' ' + String(spec.intent?.feedback || '');
   if (!/(ر\.س|SAR|﷼|\$)\s*[\d,]+|[\d,]+\s*(ر\.س|SAR|﷼)/.test(userText)) {
     const askPrice = spec.lang === 'en' ? 'Price on request' : 'السعر عند الطلب';
+    const protectedUrls = [];
+    html = html.replace(/data:[^"')\s]+/g, url => { protectedUrls.push(url); return `data:lumen-protected-${protectedUrls.length - 1}`; });
     html = html.replace(/(ر\.س|SAR|﷼)\s*[\d,]+/g, askPrice).replace(/[\d,]+\s*(ر\.س|SAR|﷼)/g, askPrice);
+    html = html.replace(/data:lumen-protected-(\d+)/g, (_, i) => protectedUrls[Number(i)] || '');
   }
   const plan = spec.structure || { flow: SECTION_FLOWS[0], flowIndex: 0, hero: 'split-scene', cards: 'soft-layered' };
   const p = spec.palette;
@@ -3633,7 +3640,7 @@ function parseNewBrandRequest(message = '') {
   const isSectorStart = w => SECTOR_START.has(clean(w)) || SECTOR_START.has(normW(w)) || SECTOR_START.has(clean(w).replace(/^ال/, ''));
   const stripLa = phrase => phrase.replace(/^لل(?=[\u0600-\u06FF])/, 'ال').replace(/^ل(?=[\u0600-\u06FF])/, '');
 
-  const CLAUSE_VERB = new Set(['ابيع','نبيع','اقدم','نقدم','اصنع','نصنع','اصمم','نصمم','اعرض','نعرض','sell','selling','offer','make','design']);
+  const CLAUSE_VERB = new Set(['ابيع','نبيع','يبيع','تبيع','اقدم','نقدم','يقدم','تقدم','اصنع','نصنع','يصنع','تصنع','اصمم','نصمم','يصمم','تصمم','اعرض','نعرض','يعرض','تعرض','sell','sells','selling','offer','offers','make','makes','design','designs']);
   const splitNameSector = rest => {
 
     const comma = rest.match(/^([^،,؛;]+)[،,؛;]\s*(.+)$/);
@@ -3694,7 +3701,7 @@ function assistantReply(input = {}) {
   const parseBrandAnswer = text => {
     const cleanW = w => w.replace(/^[«"'“”'‘’]+|[»"'“”'‘’،,.:؛!?؟]+$/g, '');
     const tokens = text.split(/\s+/).filter(Boolean);
-    const VERB = new Set(['ابيع','نبيع','اقدم','نقدم','اصنع','نصنع','اصمم','نصمم','sell','selling','offer','make']);
+    const VERB = new Set(['ابيع','نبيع','يبيع','تبيع','اقدم','نقدم','يقدم','تقدم','اصنع','نصنع','يصنع','تصنع','اصمم','نصمم','يصمم','تصمم','sell','sells','selling','offer','offers','make','makes']);
     for (let i = 1; i < tokens.length; i++)
       if (VERB.has(normalizeText(cleanW(tokens[i]))))
         return { brand: tokens.slice(0, i).map(cleanW).join(' '), sentence: tokens.slice(i).join(' ') };
@@ -3719,7 +3726,7 @@ function assistantReply(input = {}) {
 
   const wishStart = /^(عايز|عاوز|اريد|ابغي|i want|i need|want to|need to)(\s|$)/.test(n);
   if ((input.pending === 'brand' && !otherIntent)
-      || (!wishStart && !otherIntent && /^\S+(?:\s+\S+)?\s+(?:ابيع|نبيع|اقدم|نقدم|اصنع|نصنع|sell|offer)(?:\s|$)/.test(n))) {
+      || (!wishStart && !otherIntent && /^\S+(?:\s+\S+)?\s+(?:ابيع|نبيع|يبيع|تبيع|اقدم|نقدم|يقدم|تقدم|اصنع|نصنع|يصنع|تصنع|sell|sells|offer|offers)(?:\s|$)/.test(n))) {
     const ans = parseBrandAnswer(msg);
     if (ans.brand && !/^(براند|brand|جديد|new)$/i.test(ans.brand))
       return reply(en ? `Building ${ans.brand} now — identity and website from its name\u2019s story.`
