@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night108">
+<meta name="lumen-build" content="2026-12-30-lumen-night109">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1509,13 +1509,33 @@ main>.proof{order:3}main>.journey{order:4}
 .ai-fab:hover,.ai-fab:focus-visible{opacity:1!important}
 @media(max-width:760px){header{width:calc(100% - 20px)}.activate-steps{grid-template-columns:1fr}.hero-showcase{min-height:clamp(260px,44svh,380px)}}
 </style>
+
+<style>
+main>.proof{order:3}main>.journey{order:4}
+header{grid-template-columns:auto 1fr auto auto;column-gap:18px;padding-inline:22px}
+.topnav{justify-self:center;margin-inline:auto}
+.logo small{display:none}
+html{scroll-padding-top:196px}
+section[id]{scroll-margin-top:196px}
+.result{scroll-margin-top:196px}
+.optional-more{border:1px solid rgba(232,200,126,.35);border-radius:16px;padding:10px 14px;background:rgba(20,12,4,.25)}
+.optional-more summary{cursor:pointer;font-weight:800;font-size:14.5px;color:#f3d894;list-style:none}
+.optional-more summary::-webkit-details-marker{display:none}
+.optional-more[open]{display:grid;gap:6px}
+.hero-copy h1{font-weight:600}
+.hero .lead{font-weight:400}
+.plan li{font-weight:400}
+.proof-card p,.faq details p{font-weight:400;line-height:1.85}
+.ai-panel{bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:760px){html{scroll-padding-top:168px}section[id]{scroll-margin-top:168px}.result{scroll-margin-top:168px}header{padding-inline:14px}}
+</style>
 </head>
 <body>
 <header>
   <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN<small data-i18n="tagline">An identity and website around your name</small></span></div>
   <nav class="topnav" aria-label="LUMEN">
-    <a href="#journey" data-i18n="navJourney">How it works</a>
     <a href="#proof" data-i18n="navProof">Proof</a>
+    <a href="#journey" data-i18n="navJourney">How it works</a>
     <a href="#pricing" data-i18n="navPricing">Pricing</a>
     <a href="#faq" data-i18n="navFaq">FAQ</a>
   </nav>
@@ -1538,6 +1558,7 @@ main>.proof{order:3}main>.journey{order:4}
       <input type="text" id="brand" data-i18n-ph="brandPh" placeholder="Your brand name" autocomplete="off">
       <label for="sentence" data-i18n="sentenceLabel">One sentence: what do you do?</label>
       <input type="text" id="sentence" data-i18n-ph="sentencePh" placeholder="e.g. a luxury abaya brand" autocomplete="off">
+      <details class="optional-more"><summary data-i18n="optionalMore">Optional: photos, contact, smart questions</summary>
       <label data-i18n="uploadLabel">Your product photos (optional)</label>
       <div class="upload" id="uploadZone" role="button" tabindex="0">
         <b data-i18n="uploadTitle">Drop your product photos here, or tap to choose</b>
@@ -1552,6 +1573,7 @@ main>.proof{order:3}main>.journey{order:4}
         <input type="text" id="contactSite" placeholder="yourbrand.com / @yourbrand" autocomplete="off">
       </details>
       <div class="smart-q" id="smartQ" aria-label="smart questions"></div>
+      </details>
       <button class="build-btn" type="submit" data-i18n="build">Build my identity and website</button>
       <small class="builder-note" data-i18n="builderNote">Build here first — no payment before you see the result.</small>
     </form>
@@ -1598,23 +1620,6 @@ main>.proof{order:3}main>.journey{order:4}
       <ol id="publishSteps"></ol>
     </div>
   </section>
-  <section class="journey" id="journey">
-    <h2 data-i18n="journeyH">From subscription to a live brand</h2>
-    <p class="sub" data-i18n="journeySub">No complex settings, no side editor. You talk, LUMEN builds from your name and sector — and rebuilds until it feels like you.</p>
-    <div class="steps">
-      <div class="step"><i>01</i><h3 data-i18n="j1h">Subscribe</h3><p data-i18n="j1p">Choose a plan below — subscription and activation are arranged with us directly on WhatsApp.</p></div>
-      <div class="step"><i>02</i><h3 data-i18n="j2h">Name + one sentence</h3><p data-i18n="j2p">Write your brand name and one simple sentence. Drop your product photos if you have them.</p></div>
-      <div class="step"><i>03</i><h3 data-i18n="j3h">Receive your brand</h3><p data-i18n="j3p">A complete identity and a website with structure, motion and content around your name and sector.</p></div>
-      <div class="step"><i>04</i><h3 data-i18n="j4h">Edit by talking</h3><p data-i18n="j4p">Say “darker, more luxurious” and LUMEN rebuilds from scratch. Up to 12 saved versions per project.</p></div>
-      <div class="step"><i>05</i><h3 data-i18n="j5h">Download &amp; publish</h3><p data-i18n="j5p">Take one complete HTML file, upload it to any host, connect your domain — you are live.</p></div>
-    </div>
-    <details class="projects" id="projectsBox">
-      <summary data-i18n="projectsH" style="cursor:pointer;font-weight:800">My projects (saved on this device)</summary>
-      <p id="projectsHint" style="color:var(--muted);line-height:1.8;margin:-6px 0 14px"></p>
-      <div class="plist" id="projectList"></div>
-      <button type="button" id="clearSaved" class="ghost" style="margin-top:14px" data-i18n="clearSaved">Clear saved projects on this device</button>
-    </details>
-  </section>
   <section class="proof" id="proof">
     <h2 data-i18n="proofH">What LUMEN actually builds — proof, not promises</h2>
     <p class="sub" data-i18n="proofSub">No invented clients, no borrowed numbers. This is exactly what the tool produces for your brand, and you judge it with your own eye before you pay for a plan.</p>
@@ -1636,6 +1641,23 @@ main>.proof{order:3}main>.journey{order:4}
     <p class="proof-demo-cap" data-i18n="proofDemoCap">Every button above builds live in front of you — the same identity and website a subscriber receives.</p>
     <div class="proof-metrics" hidden><span data-i18n="proofM1">8 identity assets per brand</span><span data-i18n="proofM2">3 logo variants</span><span data-i18n="proofM3">1 HTML file you own</span><span data-i18n="proofM4">Up to 12 saved versions per project</span></div>
     <p class="proof-honest" data-i18n="proofHonest">Our honesty rule: LUMEN never invents your email, handle, clients, prices or testimonials. Where your own data belongs, it leaves a clear place for you to add it. Capability examples above describe what the tool builds — they are not client claims.</p>
+  </section>
+  <section class="journey" id="journey">
+    <h2 data-i18n="journeyH">From subscription to a live brand</h2>
+    <p class="sub" data-i18n="journeySub">No complex settings, no side editor. You talk, LUMEN builds from your name and sector — and rebuilds until it feels like you.</p>
+    <div class="steps">
+      <div class="step"><i>01</i><h3 data-i18n="j1h">Subscribe</h3><p data-i18n="j1p">Choose a plan below — subscription and activation are arranged with us directly on WhatsApp.</p></div>
+      <div class="step"><i>02</i><h3 data-i18n="j2h">Name + one sentence</h3><p data-i18n="j2p">Write your brand name and one simple sentence. Drop your product photos if you have them.</p></div>
+      <div class="step"><i>03</i><h3 data-i18n="j3h">Receive your brand</h3><p data-i18n="j3p">A complete identity and a website with structure, motion and content around your name and sector.</p></div>
+      <div class="step"><i>04</i><h3 data-i18n="j4h">Edit by talking</h3><p data-i18n="j4p">Say “darker, more luxurious” and LUMEN rebuilds from scratch. Up to 12 saved versions per project.</p></div>
+      <div class="step"><i>05</i><h3 data-i18n="j5h">Download &amp; publish</h3><p data-i18n="j5p">Take one complete HTML file, upload it to any host, connect your domain — you are live.</p></div>
+    </div>
+    <details class="projects" id="projectsBox">
+      <summary data-i18n="projectsH" style="cursor:pointer;font-weight:800">My projects (saved on this device)</summary>
+      <p id="projectsHint" style="color:var(--muted);line-height:1.8;margin:-6px 0 14px"></p>
+      <div class="plist" id="projectList"></div>
+      <button type="button" id="clearSaved" class="ghost" style="margin-top:14px" data-i18n="clearSaved">Clear saved projects on this device</button>
+    </details>
   </section>
   <section class="pricing" id="pricing">
     <h2 data-i18n="pricingH">One subscription… a complete brand</h2>
@@ -1678,7 +1700,7 @@ main>.proof{order:3}main>.journey{order:4}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night108</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night109</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -3668,7 +3690,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .sec-eyebrow{color:${contrastText(p.bg, p.accent)};letter-spacing:.3em;font-size:13.5px;font-weight:800;margin-bottom:14px;text-transform:uppercase}
     .icon{display:block;width:30px;height:30px;color:${p.accent};margin-bottom:14px;flex:none}
     .cta{display:inline-block;background:${p.accent};color:${p.bg};padding:15px 34px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .35s cubic-bezier(.16,1,.3,1),filter .35s}.cta:hover{transform:translateY(-3px);filter:brightness(1.07)}
-    nav{position:absolute;top:0;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:20px 6vw;background:linear-gradient(180deg,${p.bg}f2,transparent 82%)}.nav-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.nav-links a{color:${contrastText(p.bg, p.ink)};background:${p.bg}d9;border:1px solid ${p.accent}66;border-radius:999px;padding:7px 15px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;font-weight:800;font-size:16.5px;opacity:1}.brand svg{overflow:hidden;flex:none}.nav-links a:hover{opacity:1}.nav-links .nav-cta{border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;opacity:1}.brand{font-weight:800;font-size:23px;letter-spacing:.04em;color:${contrastText(p.bg, p.ink)};background:${p.bg}d9;border:1px solid ${p.accent}66;border-radius:999px;padding:5px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    nav{position:sticky;top:10px;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:20px 6vw;background:linear-gradient(180deg,${p.bg}f2,transparent 82%)}.nav-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.nav-links a{color:${contrastText(p.bg, p.ink)};background:${p.bg}d9;border:1px solid ${p.accent}66;border-radius:999px;padding:7px 15px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;font-weight:800;font-size:16.5px;opacity:1}.brand svg{overflow:hidden;flex:none}.nav-links a:hover{opacity:1}.nav-links .nav-cta{border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;opacity:1}.brand{font-weight:800;font-size:23px;letter-spacing:.04em;color:${contrastText(p.bg, p.ink)};background:${p.bg}d9;border:1px solid ${p.accent}66;border-radius:999px;padding:5px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
     .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:none}
     .reveal.in>*:nth-child(2){transition-delay:.08s}.reveal.in>*:nth-child(3){transition-delay:.16s}.reveal.in>*:nth-child(4){transition-delay:.24s}
     @keyframes heroIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
@@ -4989,7 +5011,7 @@ const I18N = {
     pf3h: 'تعديل بالكلام', pf3p: 'قل «أغمق وأفخم» فتُعاد البناية من الأول باتجاه جديد، وترجع لأي نسخة سابقة متى شئت.',
     pf4h: 'ملفك تأخذه وتنشره', pf4p: 'ملف HTML واحد بصورك داخله، تنشره أين تشاء.',
     proofDemoCap: 'كل زر فوق يبني حيًا أمامك نفس ما يستلمه المشترك.', proofHonest: 'الصور والأمثلة أعلاه مخرجات بنتها الأداة نفسها هنا، ليست أعمال عملاء — اضغط أي مثال وشاهده يُبنى أمامك. بياناتك الحقيقية تضيفها أنت؛ LUMEN لا تخترعها عنك.',
-    demo1: 'جرّب حيًا: ورد — زهور', demo2: 'جرّب حيًا: سدرة — عبايات', demo3: 'جرّب حيًا: دار — مطعم', demoWard: 'جرّب حيًا قبل الاشتراك: ورد — زهور', demoQamar: 'جرّب حيًا: قمر — قهوة', demoLamsa: 'جرّب حيًا: لمسة — شموع', demoRuman: 'جرّب حيًا: رمان — عطور من معنى الاسم', contactQ: 'تواصلك الحقيقي (اختياري)', contactHint: 'اكتبه مرة ويظهر على بطاقتك وموقعك.', contactWaLabel: 'رقم واتساب', contactSiteLabel: 'الموقع أو إنستغرام', footerHonest: 'احكم على الناتج بعينك.', footOperator: 'اتفاقك المكتوب على واتساب قبل أي دفع هو مرجعك، وملفاتك ملكك — مشروع مستقل بلا شركة مسجلة بعد.', footTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع. لا دفع داخل هذه الصفحة.', footPrivacy: 'الخصوصية: بناؤك وصورك يبقيان في متصفحك على جهازك؛ لا يُرسل شيء إلا إذا راسلتنا أنت على واتساب.', footContact: 'تواصل واتساب', privacyH: 'الخصوصية', privacyP: 'بناؤك وصورك ومشاريعك المحفوظة تبقى في متصفحك على جهازك؛ هذه الصفحة لا ترسلها إلى خادم. يمكنك مسح المشاريع المحفوظة من زر «مسح المشاريع المحفوظة على هذا الجهاز». لا يصلنا شيء منك إلا إذا راسلتنا أنت على واتساب، وعندها تنطبق سياسة خصوصية واتساب على تلك المحادثة.', termsH: 'شروط الاشتراك', termsP: 'لا دفع داخل هذه الصفحة ولا تجديد تلقائي ولا خصم بطاقة. يبدأ الاشتراك باتفاق مكتوب على واتساب يشمل الخطة والسعر والمدة وحدودها وشروط الاسترداد كاملة قبل أي دفع؛ وإن لم تطلب التجديد انتهى بلا مبلغ إضافي. التسليم داخل هذه الصفحة نفسها بعد البناء: هوية قابلة للتنزيل وموقع في ملف واحد، والملفات التي تنزّلها ملكك: تستخدمها لبراندك وتنشرها حيث تشاء، وتبقى معك حتى بعد انتهاء الاشتراك. الصور التوضيحية تُستبدل بصور منتجك الحقيقية، ولا نعرض عملاء أو شهادات مخترعة ولا نضمن مبيعات أو دخلًا.', footPricing: 'الأسعار', footPrivacyLink: 'الخصوصية', footTermsLink: 'شروط الاشتراك', pricingTerms: 'لا دفع هنا ولا تجديد تلقائي ولا ضمان مبيعات — وملفاتك ملكك وتبقى معك بعد انتهاء الاشتراك.', verifyLine: 'تحقق بنفسك قبل أي دفع: ابنِ براندك في هذه الصفحة وشاهد الهوية والموقع بعينك، وبعدها يُرتّب الاشتراك باتفاق مكتوب على واتساب.', recPlan: 'حتى 5 براندات', feat10: 'إعادة بناء بالكلام، ومساعد محلي داخل الصفحة يبني ويعدّل معك', feat11: 'إعادة بناء بالكلام لكل براند', feat12: 'صور منتجك داخل موقعك كما ترفعها', feat13: 'إعادة بناء بالكلام لكل برانداتك', proofM1: '8 أصول هوية لكل براند', proofM2: '3 نسخ من الشعار', proofM3: 'ملف HTML واحد تملكه', proofM4: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
+    demo1: 'جرّب حيًا: ورد — زهور', demo2: 'جرّب حيًا: سدرة — عبايات', demo3: 'جرّب حيًا: دار — مطعم', demoWard: 'جرّب حيًا قبل الاشتراك: ورد — زهور', demoQamar: 'جرّب حيًا: قمر — قهوة', demoLamsa: 'جرّب حيًا: لمسة — شموع', demoRuman: 'جرّب حيًا: رمان — عطور من معنى الاسم', optionalMore: 'اختياري: صورك وتواصلك وأسئلة ذكية', contactQ: 'تواصلك الحقيقي (اختياري)', contactHint: 'اكتبه مرة ويظهر على بطاقتك وموقعك.', contactWaLabel: 'رقم واتساب', contactSiteLabel: 'الموقع أو إنستغرام', footerHonest: 'احكم على الناتج بعينك.', footOperator: 'اتفاقك المكتوب على واتساب قبل أي دفع هو مرجعك، وملفاتك ملكك — مشروع مستقل بلا شركة مسجلة بعد.', footTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع. لا دفع داخل هذه الصفحة.', footPrivacy: 'الخصوصية: بناؤك وصورك يبقيان في متصفحك على جهازك؛ لا يُرسل شيء إلا إذا راسلتنا أنت على واتساب.', footContact: 'تواصل واتساب', privacyH: 'الخصوصية', privacyP: 'بناؤك وصورك ومشاريعك المحفوظة تبقى في متصفحك على جهازك؛ هذه الصفحة لا ترسلها إلى خادم. يمكنك مسح المشاريع المحفوظة من زر «مسح المشاريع المحفوظة على هذا الجهاز». لا يصلنا شيء منك إلا إذا راسلتنا أنت على واتساب، وعندها تنطبق سياسة خصوصية واتساب على تلك المحادثة.', termsH: 'شروط الاشتراك', termsP: 'لا دفع داخل هذه الصفحة ولا تجديد تلقائي ولا خصم بطاقة. يبدأ الاشتراك باتفاق مكتوب على واتساب يشمل الخطة والسعر والمدة وحدودها وشروط الاسترداد كاملة قبل أي دفع؛ وإن لم تطلب التجديد انتهى بلا مبلغ إضافي. التسليم داخل هذه الصفحة نفسها بعد البناء: هوية قابلة للتنزيل وموقع في ملف واحد، والملفات التي تنزّلها ملكك: تستخدمها لبراندك وتنشرها حيث تشاء، وتبقى معك حتى بعد انتهاء الاشتراك. الصور التوضيحية تُستبدل بصور منتجك الحقيقية، ولا نعرض عملاء أو شهادات مخترعة ولا نضمن مبيعات أو دخلًا.', footPricing: 'الأسعار', footPrivacyLink: 'الخصوصية', footTermsLink: 'شروط الاشتراك', pricingTerms: 'لا دفع هنا ولا تجديد تلقائي ولا ضمان مبيعات — وملفاتك ملكك وتبقى معك بعد انتهاء الاشتراك.', verifyLine: 'تحقق بنفسك قبل أي دفع: ابنِ براندك في هذه الصفحة وشاهد الهوية والموقع بعينك، وبعدها يُرتّب الاشتراك باتفاق مكتوب على واتساب.', recPlan: 'حتى 5 براندات', feat10: 'إعادة بناء بالكلام، ومساعد محلي داخل الصفحة يبني ويعدّل معك', feat11: 'إعادة بناء بالكلام لكل براند', feat12: 'صور منتجك داخل موقعك كما ترفعها', feat13: 'إعادة بناء بالكلام لكل برانداتك', proofM1: '8 أصول هوية لكل براند', proofM2: '3 نسخ من الشعار', proofM3: 'ملف HTML واحد تملكه', proofM4: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     faqH: 'أسئلة… وإجابات بصدق',
     fq1: 'ما الذي أستلمه بالضبط؟', fa1: 'هوية بصرية للمراجعة والتنزيل — شعار بثلاث نسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال، كل واحدة قابلة للتنزيل — وموقع بهيكل وحركة ومحتوى مبني من اسم براندك وجملة واحدة، في ملف HTML واحد تملكه.',
     fq2: 'كيف يُبنى براندي؟', fa2: 'LUMEN تقرأ معنى اسمك وقصته وقطاعك وإجاباتك، ثم تبني الهوية والموقع حولها: الألوان والخط والعلامة والأقسام والحركة تُختار لبراندك أنت. المطعم ومشغل العبايات والساعة يخرج كلٌّ منها بقصة وشكل وأقسام مختلفة وحركة هادئة — ولو لم يعجبك، تقول ما نغيّره فتعيد البناء من الأول.',
@@ -5049,7 +5071,7 @@ const I18N = {
     pf3h: 'Edit by talking', pf3p: 'Say “darker and more luxurious” and it rebuilds in a new direction. Versions saved.',
     pf4h: 'Yours to take and publish', pf4p: 'One HTML file with your photos inside, published anywhere. No lock-in.',
     proofDemoCap: 'Every button above builds live in front of you exactly what a subscriber receives.', proofHonest: 'The photos and examples above are outputs this tool itself built here, not client work — tap any example and watch it being built. Your real data is added by you; LUMEN never invents it for you.',
-    demo1: 'Try live: Ward — flowers', demo2: 'Try live: Sidra — abayas', demo3: 'Try live: Dar — restaurant', demoWard: 'Try live before you subscribe: Ward — flowers', demoQamar: 'Try live: Qamar — coffee', demoLamsa: 'Try live: Lamsa — candles', demoRuman: 'Try live: Rumman — perfume from the name', contactQ: 'Your real contact (optional)', contactHint: 'Write it once — it appears on your card and website.', contactWaLabel: 'WhatsApp number', contactSiteLabel: 'Website or Instagram', footerHonest: 'Judge the output with your own eye.', footOperator: 'Your written WhatsApp agreement before any payment is your reference, and your files are yours — LUMEN is an independent project with no registered company or office address yet.', footTerms: 'Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.', footPrivacy: 'Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.', footContact: 'WhatsApp contact', privacyH: 'Privacy', privacyP: 'Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server. You can erase saved projects with the clear-saved-projects button. Nothing reaches us unless you message us on WhatsApp, and WhatsApp privacy terms then apply to that conversation.', termsH: 'Subscription terms', termsP: 'No payment is taken on this page, no auto-renewal and no card charge. Subscription starts with a written WhatsApp agreement covering plan, price, term, plan limits and the full refund terms before any payment; if you do not ask to renew, it ends with nothing more due. Delivery happens on this very page once you build: a downloadable identity and a website in one file, and the files you download are yours: use them for your brand, publish them anywhere, and they stay yours after the subscription ends. Illustrative photos are replaced by your real product photos; we show no invented clients or testimonials and guarantee no sales or income.', footPricing: 'Pricing', footPrivacyLink: 'Privacy', footTermsLink: 'Subscription terms', pricingTerms: 'No payment here, no auto-renewal, no sales guarantee — and your files stay yours after the subscription ends.', verifyLine: 'Verify it yourself before any payment: build your brand on this page and see the identity and website with your own eye — then the subscription is arranged in a written WhatsApp agreement.', recPlan: 'Up to 5 brands', feat10: 'Rebuilds by talking, local assistant inside the page', feat11: 'Rebuilds by talking for every brand', feat12: 'Your product photos inside your site, as you upload them', feat13: 'Rebuilds by talking for all your brands', proofM1: '8 identity assets per brand', proofM2: '3 logo variants', proofM3: '1 HTML file you own', proofM4: 'Up to 12 saved versions per project',
+    demo1: 'Try live: Ward — flowers', demo2: 'Try live: Sidra — abayas', demo3: 'Try live: Dar — restaurant', demoWard: 'Try live before you subscribe: Ward — flowers', demoQamar: 'Try live: Qamar — coffee', demoLamsa: 'Try live: Lamsa — candles', demoRuman: 'Try live: Rumman — perfume from the name', optionalMore: 'Optional: photos, contact, smart questions', contactQ: 'Your real contact (optional)', contactHint: 'Write it once — it appears on your card and website.', contactWaLabel: 'WhatsApp number', contactSiteLabel: 'Website or Instagram', footerHonest: 'Judge the output with your own eye.', footOperator: 'Your written WhatsApp agreement before any payment is your reference, and your files are yours — LUMEN is an independent project with no registered company or office address yet.', footTerms: 'Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.', footPrivacy: 'Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.', footContact: 'WhatsApp contact', privacyH: 'Privacy', privacyP: 'Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server. You can erase saved projects with the clear-saved-projects button. Nothing reaches us unless you message us on WhatsApp, and WhatsApp privacy terms then apply to that conversation.', termsH: 'Subscription terms', termsP: 'No payment is taken on this page, no auto-renewal and no card charge. Subscription starts with a written WhatsApp agreement covering plan, price, term, plan limits and the full refund terms before any payment; if you do not ask to renew, it ends with nothing more due. Delivery happens on this very page once you build: a downloadable identity and a website in one file, and the files you download are yours: use them for your brand, publish them anywhere, and they stay yours after the subscription ends. Illustrative photos are replaced by your real product photos; we show no invented clients or testimonials and guarantee no sales or income.', footPricing: 'Pricing', footPrivacyLink: 'Privacy', footTermsLink: 'Subscription terms', pricingTerms: 'No payment here, no auto-renewal, no sales guarantee — and your files stay yours after the subscription ends.', verifyLine: 'Verify it yourself before any payment: build your brand on this page and see the identity and website with your own eye — then the subscription is arranged in a written WhatsApp agreement.', recPlan: 'Up to 5 brands', feat10: 'Rebuilds by talking, local assistant inside the page', feat11: 'Rebuilds by talking for every brand', feat12: 'Your product photos inside your site, as you upload them', feat13: 'Rebuilds by talking for all your brands', proofM1: '8 identity assets per brand', proofM2: '3 logo variants', proofM3: '1 HTML file you own', proofM4: 'Up to 12 saved versions per project',
     faqH: 'Questions, answered honestly',
     fq1: 'What exactly do I receive?', fa1: 'A complete visual identity — logo in three variants, profile picture, banner, social post, story and business card, each downloadable — plus a website with structure, motion and content built from your brand name and one sentence, delivered as one HTML file you own.',
     fq2: 'How is my brand built?', fa2: 'LUMEN reads the meaning and story of your name, your sector and your answers, then builds the identity and website around them: colours, type, mark, sections and motion are chosen for your brand. A restaurant, an abaya atelier and a watch each come out with a different story, shape and sections, with calm motion — and if you dislike the result, you say what to change and it rebuilds from scratch.',
