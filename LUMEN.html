@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night43">
+<meta name="lumen-build" content="2026-12-30-lumen-night44">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -629,11 +629,30 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(36px,3.9vw,58px)}
 .hero-try{padding:11px 22px;min-height:46px}
 .kit-info{justify-content:space-between;padding:30px;gap:18px}
 .kit-swatches i{height:124px}
+
+.hero{padding-bottom:82px}
+.hero-copy h1{font-size:clamp(38px,3.9vw,60px)}
+html[dir=rtl] .hero-copy h1{font-size:clamp(34px,3.6vw,54px)}
+.hero .lead{font-size:17px;line-height:1.85}
+.builder{padding:12px 16px}
+.hero .specimen{margin-top:8px;padding:9px 16px 10px}
+.hero .specimen figure{aspect-ratio:16/6.4}
+.hero-marquee{bottom:0;padding:13px 0;background:rgba(23,17,6,.88)}
+.version-toast{position:relative;z-index:95;box-shadow:0 18px 44px rgba(23,17,6,.34)}
+.ai-fab{width:52px;height:52px;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline-end:16px}
+.ai-panel{max-height:min(620px,82svh)}
+.ai-msgs{min-height:150px;flex:0 1 auto}
+.ai-sugs{padding-top:12px}
+.kit-card[data-asset=palette]{display:flex;flex-direction:column;align-self:stretch}
+.kit-card[data-asset=palette] .kit-info{flex:1;justify-content:space-between;gap:22px}
+.kit-info b,.kit-info span,.kit-info small{text-wrap:balance}
+.kit-swatches i{height:150px}
+@media(max-width:760px){.hero{padding-bottom:76px}.ai-msgs{min-height:120px}.kit-swatches i{height:112px}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night43</sup><small data-i18n="tagline">An identity and website around your name</small></span></div>
+  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night44</sup><small data-i18n="tagline">An identity and website around your name</small></span></div>
   <nav class="topnav" aria-label="LUMEN">
     <a href="#journey" data-i18n="navJourney">How it works</a>
     <a href="#proof" data-i18n="navProof">Proof</a>
@@ -846,6 +865,9 @@ const SECTORS = [
   { id: 'agency', archetype: 'brand-editorial', words: ['video editing','marketing agency','design studio','branding','social media','content creation','agency','مونتاج','وكاله تسويق','صناعه محتوى','تصميم شعارات','موشن جرافيك','اداره حسابات'] },
   { id: 'candles', archetype: 'calm-trust', words: ['شموع', 'شمعه', 'شمع', 'فواحات', 'معطرات منزل', 'candles', 'candle', 'wax melts', 'home fragrance', 'scented candles'] },
   { id: 'fitness', archetype: 'bold-poster', words: ['جيم', 'لياقه', 'fitness', 'gym', 'تمرين', 'كوتش','personal training','personal trainer','workout','yoga','pilates','crossfit','تدريب شخصي','يوغا','تخسيس'] },
+  { id: 'architecture', archetype: 'brand-editorial', words: ['هندسه معماريه','معماري','معماريه','تصميم معماري','مخططات','architecture','architect','architectural','architecture studio','architects'] },
+  { id: 'finance', archetype: 'calm-trust', words: ['استشارات ماليه','استشاره ماليه','تخطيط مالي','اداره ثروات','استثمار','ثروات','financial consulting','financial advisor','financial planning','wealth management','finance','financial','investment'] },
+  { id: 'logistics', archetype: 'tech-grid', words: ['شحن','لوجستيات','نقل بضائع','سلاسل امداد','مستودعات','شركه شحن','logistics','shipping','freight','courier','warehousing','supply chain'] },
 ];
 const FEELINGS = [
   { id: 'luxury', words: ['فخم', 'فاخر', 'luxury', 'premium', 'راقي', 'ملكي', 'دهبي', 'ذهبي', 'gold'] },
@@ -922,6 +944,7 @@ function inferIntent({ brand = '', sentence = '', taps = [], feedback = '', roun
       flowers: 'warm', candles: 'warm', law: 'calm', construction: 'bold', kids: 'playful', pets: 'warm',
       photography: 'bold', cleaning: 'calm', realestate: 'calm', fitness: 'bold', store: 'bold',
       hospitality: 'warm', energy: 'tech', grocery: 'warm', agency: 'bold',
+      architecture: 'calm', finance: 'calm', logistics: 'tech',
       brand: 'calm' }[sector.id] || 'calm';
     feeling = FEELINGS.find(f => f.id === feeling);
   }
@@ -1419,6 +1442,15 @@ const COPY = {
   candles: { headline: ['نور صغير، يغيّر الغرفة كلها', 'شمعة تُشعل المزاج قبل المكان', 'دفء يُضاء على مهل'],
     sub: ['شموع تُختار على قدر اللحظة: قراءة، ضيوف، أو هدوء آخر اليوم — اسألنا عن الروائح المتاحة.', 'قل لنا أين ستُشعلها، واسألنا عن الرائحة والحجم المناسبين.'],
     cta: 'اسألنا عن الشموع', sections: ['الشموع', 'الروائح', 'الهدايا', 'اطلب'] },
+  architecture: { headline: ['مساحة تُرسم قبل أن تُبنى', 'مبنى يبدأ من فكرة', 'فراغ له معنى'],
+    sub: ['اسألنا عن مشروعك وأرضك واحتياجك، واعرف الخطوة التالية قبل أن تبدأ التصميم.'],
+    cta: 'احجز لقاء تعارف', sections: ['المشاريع', 'التصميم', 'الخطوات', 'تواصل'] },
+  finance: { headline: ['قرارات مالية على بصيرة', 'مالك، بخطة واضحة', 'وضوح قبل أي قرار'],
+    sub: ['اسألنا عن هدفك ووضعك الحالي، واعرف ما يناسبك قبل أي التزام.'],
+    cta: 'احجز استشارة', sections: ['الخدمات', 'النهج', 'الأسئلة', 'تواصل'] },
+  logistics: { headline: ['شحنتك تصل، وأنت مطمئن', 'من بابك إلى بابهم', 'نقل يُتابع خطوة بخطوة'],
+    sub: ['اسألنا عن وجهة شحنتك وحجمها وموعدها، واعرف التفاصيل قبل أن ترسل.'],
+    cta: 'اسألنا عن شحنتك', sections: ['الخدمات', 'التغطية', 'التتبع', 'تواصل'] },
   brand: { headline: ['حضور يُلاحَظ، ويُذكَر', 'صُنع ليكون مختلفًا', 'بداية تليق بك'],
     sub: ['حضورٌ يُبنى على اسمك، قسمًا بعد قسم.','من الاسم تبدأ الحكاية، وبها يكتمل الحضور.','هوية تتكلم بلغتك قبل أن تتكلم أنت.'], cta: 'ابدأ الآن',
     sections: ['القصة', 'الخدمات', 'الأعمال', 'تواصل'] },
@@ -1492,6 +1524,15 @@ const COPY_EN = {
   candles: { headline: ['A small light that changes the whole room', 'A candle that sets the mood first', 'Warmth, lit slowly'],
     sub: ['Candles chosen for the moment — reading, guests, or the quiet end of the day. Ask us which scents are available.'],
     cta: 'Ask about the candles', sections: ['Candles', 'Scents', 'Gifting', 'Order'] },
+  architecture: { headline: ['Space drawn before it is built', 'A building that starts as an idea', 'Room with meaning'],
+    sub: ['Ask us about your project, your site and what you need, and know the next step before design begins.'],
+    cta: 'Book an intro meeting', sections: ['Projects', 'Design', 'Process', 'Contact'] },
+  finance: { headline: ['Financial decisions, made with clarity', 'Your money, with a clear plan', 'Clarity before any decision'],
+    sub: ['Ask us about your goal and where you stand today, and know what fits you before any commitment.'],
+    cta: 'Book a consultation', sections: ['Services', 'Approach', 'Questions', 'Contact'] },
+  logistics: { headline: ['Your shipment arrives, you stay calm', 'From your door to theirs', 'Freight you can follow step by step'],
+    sub: ['Ask us about your shipment destination, size and timing, and know the details before you send.'],
+    cta: 'Ask about your shipment', sections: ['Services', 'Coverage', 'Tracking', 'Contact'] },
   brand: { headline: ['A presence noticed, and remembered', 'Made to be different', 'A beginning worthy of you'],
     sub: ['An identity and website built around your name, your sector and your answers.'], cta: 'Start now', sections: ['Story', 'Services', 'Work', 'Contact'] },
 };
@@ -1591,7 +1632,7 @@ const NAME_ROOTS = [
   ['orbit','orbit','المدار: دوران حول مركز واحد','orbit: circling one centre','star','#31517d','sans','حولك، دائمًا','Around you, always'],
   ['pulse','pulse','النبض الذي لا يهدأ','the pulse that never rests','wave','#c22f4e','sans','نبض لا يهدأ','A pulse that never rests'],
   ['velora','velvet','فيلورا: مخمل ونور','velvet and light','fabric','#8a5a6b','serif','مخمل ونور','Velvet and light'],
-  ['سدر','sidra','شجرة السدر: ظلٌّ وارف وثمرٌ نافع، حضور يظلّل من حوله','the lote tree: generous shade and nourishing fruit','rose','#5f7a3a','serif','ظلٌّ يليق بحضورك','Shade worthy of your presence'],
+  ['سدر','sidra','شجرة السدر: ظل وارف وثمر نافع، حضور يظل من حوله','the lote tree: generous shade and nourishing fruit','rose','#5f7a3a','serif','ظل يليق بحضورك','Shade worthy of your presence'],
   ['aurelle','golden','أوريل: ذهبية كالفجر','golden as dawn','gold','#c8a24a','serif','ذهبية كالفجر','Golden as dawn'],
 ];
 function nameStory(brand = '', sentence = '', lang = 'ar') {
@@ -1806,7 +1847,7 @@ function buildSpec(input = {}) {
   const story = nameStory(brand, input.sentence || '', lang);
 
   const ROOT_IDENTITY = {
-    'سدر': { labelAr: 'ظلّ السدرة', labelEn: 'Lote shade',
+    'سدر': { labelAr: 'ظل السدرة', labelEn: 'Lote shade',
       subAr: 'حضورٌ وارف، وتفاصيل تُروى على مهل قبل أن تقرر.',
       subEn: 'A generous presence, and details told slowly before you decide.' },
     'نور': { labelAr: 'النور', labelEn: 'The light',
@@ -2862,14 +2903,15 @@ function buildOutputHtmlInner(spec, assets = {}) {
     <header class="hero"><div class="hero-copy"><div class="eyebrow">${b} ✦ ${esc(spec.sections[0])}</div>
       <h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
       <a class="cta" href="#go">${esc(spec.cta)}</a></div>
-      <div class="stage" data-tilt>${photos[0]
-        ? `<div class="photo-frame fashion-hero"><img class="lumen-photo" data-parallax="0.07" src="${esc(photos[0])}" alt="${b}"></div>`
+      <div class="stage" data-tilt>${(photos[0] || sectorPhoto)
+        ? `<div class="photo-frame fashion-hero"><img class="lumen-photo" data-parallax="0.07" src="${esc(photos[0] || sectorPhoto)}" alt="${b}">${photos[0] ? '' : `<span class="scene-tag">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>`}</div>`
         : abaya(p.deep, p.accent)}</div></header>
     <div class="marquee"><div>${marqueeSeq([b, ...spec.sections.map(esc), esc(spec.cta)])}</div></div>
     <section class="reveal"><h2 style="font-size:clamp(30px,4.4vw,54px);margin-bottom:28px">${esc(spec.sections[0])}</h2>
-      <div class="rail">${pieces.map((pc, i) => `<div class="piece">${photos.length > 1
-        ? `<div class="photo-frame scene-${i}" style="aspect-ratio:3/4"><img class="lumen-photo" style="object-position:${['50% 10%','34% 46%','64% 90%'][i]};transform:scale(${[1.02,1.6,2.15][i]});filter:${['contrast(1.07) saturate(1.1)','contrast(1.12) saturate(.92) sepia(.22)','contrast(1.15) brightness(1.06) sepia(.34)'][i]}" src="${esc(photos[(i + 1) % photos.length])}" alt="${esc(pc[0])}"><span class="scene-tag">${esc(pc[0])}</span></div>`
-        : abaya(fills[i], p.accent, 'p' + i)}<h3>${esc(pc[0])}</h3><p>${esc(pc[1])}</p><div class="price">${esc(pc[2])}</div></div>`).join('')}</div></section>
+      <div class="rail">${pieces.map((pc, i) => { const pieceImg = photos.length > 1 ? photos[(i + 1) % photos.length] : sectorPhoto;
+        return `<div class="piece">${pieceImg
+        ? `<div class="photo-frame scene-${i}" style="aspect-ratio:3/4"><img class="lumen-photo" style="object-position:${['50% 18%','50% 52%','50% 88%'][i]};transform:scale(${[1.02,1.45,1.9][i]});filter:${['contrast(1.07) saturate(1.08)','contrast(1.12) saturate(.94) sepia(.18)','contrast(1.14) brightness(1.04) sepia(.28)'][i]}" src="${esc(pieceImg)}" alt="${esc(pc[0])}"><span class="scene-tag">${esc(pc[0])}</span></div>`
+        : abaya(fills[i], p.accent, 'p' + i)}<h3>${esc(pc[0])}</h3><p>${esc(pc[1])}</p><div class="price">${esc(pc[2])}</div></div>`; }).join('')}</div></section>
     ${deepSections(spec, L, en, b, ICONS, p)}
     <section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
       <p class="sub" style="margin:18px auto 28px">${L.startSub}</p><a class="cta" href="#ask">${esc(spec.cta)}</a></section>
@@ -3159,10 +3201,10 @@ function buildOutputHtmlInner(spec, assets = {}) {
     ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;max-width:860px;margin-top:44px"><img class="lumen-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}</header>
   <section class="reveal"><div class="grid">${spec.sections.slice(0, 3).map((sec, i) => {
 
-    const set = assets.sectorPhotos || [];
-    const pool = set.length > 1 ? set.slice(1) : set;
-    const cardImg = photos.length ? photos[(i + 1) % photos.length]
-      : (pool.length ? pool[(i + (spec.round || 0)) % pool.length] : sectorPhoto);
+    const set = (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean);
+    const heroSrc = photos[0] || sectorPhoto;
+    const pool = (photos.length > 1 ? photos.slice(1) : set.filter(x => x !== heroSrc));
+    const cardImg = pool.length ? pool[i % pool.length] : heroSrc;
     const crops = [['18% 30%','scale(1.05)'],['50% 62%','scale(1.2)'],['82% 88%','scale(1.35)']][i % 3];
     const sectorCopy = {
       flowers: ['بوكيه يُنسَّق حول مناسبتك — ألوان تليق باللحظة وتقول ما تريد قوله.',
@@ -3180,6 +3222,15 @@ function buildOutputHtmlInner(spec, assets = {}) {
       fashion: ['قطعة تُلبس بثقة — قصّة نظيفة وحضور يليق بك في كل مناسبة.',
         'تفاصيل تُرى من أول نظرة: قماش ينساب وحضور متقن.',
         'اختر مقاسك ولونك، واترك للقطعة أن تتكلم عنك.'],
+      architecture: ['تصميم يبدأ من احتياجك وطبيعة أرضك، لا من شكل جاهز.',
+        'مساحات تُرسم لتُعاش كل يوم: ضوء، وحركة، وخصوصية في مكانها.',
+        'من الفكرة الأولى إلى المخطط، خطوات واضحة تعرفها قبل أن تبدأ.'],
+      finance: ['خطة تُبنى على هدفك ووضعك الحقيقي، لا على وعود عامة.',
+        'وضوح في الرسوم والخيارات قبل أي قرار، فتختار وأنت مطمئن.',
+        'سؤالك أولًا: اسأل، وقارن، ثم قرر على مهل.'],
+      logistics: ['شحنة تُستلم وتُتابع حتى تصل، وأنت تعرف أين هي.',
+        'حجم ووجهة وموعد واضحون من البداية، بلا مفاجآت في الطريق.',
+        'اسألنا عن شحنتك قبل الإرسال، واختر ما يناسبها.'],
       restaurant: ['مائدة تُعدّ بعناية، من أول طبق إلى آخر لقمة.',
         'نكهات تُبنى على مهل وتُقدَّم كما تستحق المناسبة.',
         'احجز موعدك واترك الباقي على المطبخ.'],
@@ -3193,7 +3244,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       'For your next occasion: ' + sec + ' chosen with care, from the first detail to the last.',
       'Tell us the moment behind it, and we shape ' + sec + ' to match.']
     : (sectorCopy[spec.intent?.sector] || sectorCopy[spec.sector] || fallbackCopy);
-    return `<div class="card">${cardImg ? `<div class="photo-frame" style="aspect-ratio:4/3.6;margin-bottom:18px"><img class="lumen-photo" style="object-position:${crops[0]};transform:${crops[1]}" src="${esc(cardImg)}" alt="${esc(sec)}"></div>` : ICONS[i % ICONS.length]}<h3>${esc(sec)}</h3><p>${esc(copy[i % 3])}</p><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap"><span class="price-tag">${en ? 'Price on request' : 'السعر عند الطلب'}</span><a href="#ask" style="background:${p.accent};color:${p.bg};padding:10px 22px;border-radius:999px;font-weight:800;text-decoration:none">${esc(spec.cta)}</a></div></div>`; }).join('')}</div></section>
+    return `<div class="card${i === 1 ? ' card-featured' : ''}">${cardImg ? `<div class="photo-frame" style="aspect-ratio:4/3.6;margin-bottom:18px"><img class="lumen-photo" style="object-position:${crops[0]};transform:${crops[1]}" src="${esc(cardImg)}" alt="${esc(sec)}"></div>` : ICONS[i % ICONS.length]}<h3>${esc(sec)}</h3><p>${esc(copy[i % 3])}</p><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap"><span class="price-tag">${en ? 'Price on request' : 'السعر عند الطلب'}</span><a href="#ask" style="background:${p.accent};color:${p.bg};padding:10px 22px;border-radius:999px;font-weight:800;text-decoration:none">${esc(spec.cta)}</a></div></div>`; }).join('')}</div></section>
   ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
     <p class="sub" style="margin:18px auto 28px">${L.startSub}</p><a class="cta" href="#ask">${L.start}</a></section>
   ${foot}${revealJs}</body></html>`;
@@ -3212,6 +3263,9 @@ function askLine(spec) {
     beauty: ['اسأل عن الخدمة والموعد المناسب لك قبل الحجز.', 'Ask about the service and the appointment that suits you.'],
     clinic: ['اسأل عن المواعيد المتاحة وما تحتاج إحضاره معك.', 'Ask about available appointments and what to bring.'],
     grocery: ['اسأل عن المتاح اليوم وموعد التوصيل قبل الطلب.', 'Ask what is available today and the delivery time.'],
+    architecture: ['اسأل عن نوع مشروعك وموقعه وما تحتاجه قبل لقاء التعارف.', 'Ask about your project type, site and needs before the intro meeting.'],
+    finance: ['اسأل عن هدفك والخيارات المتاحة ورسومها قبل أي التزام.', 'Ask about your goal, the available options and their fees before any commitment.'],
+    logistics: ['اسأل عن وجهة شحنتك ووزنها وموعد الاستلام قبل الإرسال.', 'Ask about your shipment destination, weight and pickup time before sending.'],
   };
   const hit = M[spec.intent?.sector] || M[spec.sector];
   return hit ? hit[en ? 1 : 0]
@@ -3275,7 +3329,8 @@ function buildOutputHtml(spec, assets = {}) {
     `.hero-photo{object-position:72% 38%;filter:contrast(1.22) saturate(1.12) brightness(.94)}.hero-copy{margin-inline-start:auto}`,
     `.hero-photo{object-position:50% 82%;filter:contrast(1.1) saturate(1.4) sepia(.14)}.hero-copy{text-align:center;margin-inline:auto}.hero-copy h1{margin-inline:auto}`,
   ][sceneIdx] + `section{padding-inline:max(6vw,calc((100vw - 1500px)/2))}nav{padding-inline:max(6vw,calc((100vw - 1500px)/2))}`;
-  html = html.replace('</style>', `${heroCss}${cardCss}${geometries[geometryIndex]}${motionCss}${sceneCss}${mobile}</style>`);
+  const featuredCss = `.card.card-featured{background:linear-gradient(160deg,${p.deep},${p.deep})!important;color:${readableOn(p.deep, p.ink)}!important;border:1.5px solid ${p.accent}!important}.card.card-featured h3{color:${readableOn(p.deep, p.ink)}!important}.card.card-featured p{color:${readableOn(p.deep, p.ink)}!important;opacity:1!important;font-weight:600}.card.card-featured .price-tag{background:#fffaf0!important;color:${p.deep}!important;padding:7px 16px;border-radius:999px}`;
+  html = html.replace('</style>', `${heroCss}${cardCss}${featuredCss}${geometries[geometryIndex]}${motionCss}${sceneCss}${mobile}</style>`);
 
   { let si = 0; html = html.replace(/<section\b([^>]*)>/g, (m, attrs) =>
       /id=/.test(attrs) ? m : `<section id="sec-${si++}"${attrs}>`); }
@@ -3333,7 +3388,7 @@ function parseNewBrandRequest(message = '') {
       const t = clean(tokens[i]), nt = normW(tokens[i]);
       if ((nt === 'ل' || t === 'لـ' || nt === 'for') && i > 0)
         return { brand: tokens.slice(0, i).map(clean).join(' '), sentence: tokens.slice(i + 1).join(' ') };
-      if (i > 0 && /^ل[\u0600-\u06FF]/.test(t) && isSectorStart(stripLa(t)))
+      if (i > 0 && /^ل[\u0600-\u06FF]/.test(t) && (isSectorStart(stripLa(t)) || ['بيع','تقديم','صنع','صناعه','تصميم','عرض'].includes(normalizeText(stripLa(t)))))
         return { brand: tokens.slice(0, i).map(clean).join(' '),
                  sentence: [stripLa(t), ...tokens.slice(i + 1)].join(' ') };
       if (i > 0 && isSectorStart(t))
@@ -3344,9 +3399,18 @@ function parseNewBrandRequest(message = '') {
     return tokens.length ? { brand: tokens.map(clean).join(' '), sentence: '' } : null;
   };
   const arVerb = '(?:ابنِ|ابني|ابن|اعمل|أنشئ|انشئ|أنشأ|اصنع|سوّي|سوي|صمّم|صمم|جهّز|جهز|ابدأ|ابدا)';
-  let m = msg.match(new RegExp(`^${arVerb}(?:\\s+لي|\\s+لنا)?\\s+(?:براند|علامة|علامه)(?:\\s+جديد(?:ة|ه)?)?\\s+(?:اسمه|اسمها\\s+)?(.+)$`, 'i'))
-       || msg.match(new RegExp(`^${arVerb}(?:\\s+لي|\\s+لنا)?\\s+(?:اسمه|اسمها)\\s+(.+)$`, 'i'));
+  let m = msg.match(new RegExp(`^${arVerb}(?:\\s+لي|\\s+لنا)?\\s+(?:براند|علامة|علامه)(?:\\s+جديد(?:ة|ه)?)?\\s+(?:اسمه|اسمها|باسم\\s+)?(.+)$`, 'i'))
+       || msg.match(new RegExp(`^${arVerb}(?:\\s+لي|\\s+لنا)?\\s+(?:اسمه|اسمها|باسم)\\s+(.+)$`, 'i'));
   if (!m) m = msg.match(/^(?:build|create|make|design|start)(?:\s+me)?\s+(?:a\s+|an\s+)?(?:new\s+)?brand\s+(?:called\s+|named\s+)?(.+)$/i);
+  if (!m) {
+    const mine = msg.match(/\b[Mm]y\s+(.+?)\s+brand\s+(?:called\s+|named\s+)?([A-Z][\w'’-]*)/)
+      || msg.match(/\b[Mm]y brand\s+(?:is\s+|called\s+|named\s+)?([A-Z][\w'’-]*)/);
+    if (mine) return { brand: clean(mine[mine.length - 1]),
+      sentence: mine.length > 2 ? `${mine[1]} brand` : '', isNewBrand: true };
+    const namedFirst = msg.match(/^(?:[Bb]uild|[Cc]reate|[Mm]ake|[Dd]esign|[Ss]tart)(?:\s+me)?\s+([A-Z][\w'’-]+(?:\s+[A-Z][\w'’-]+)?)(?:\s*[,،-]\s*(.+)|\s+for\s+(.+))?[.!]?$/);
+    if (namedFirst && !/^(website|site|brand|store|shop|app|logo|name|a|an|the)$/i.test(namedFirst[1]))
+      return { brand: clean(namedFirst[1]), sentence: (namedFirst[2] || namedFirst[3] || '').trim(), isNewBrand: true };
+  }
   if (!m) return null;
   const parsed = splitNameSector(m[1].trim());
   if (!parsed || !parsed.brand) return null;
@@ -3385,10 +3449,10 @@ function assistantReply(input = {}) {
     return { brand: tokens.slice(0, 2).map(cleanW).join(' '), sentence: tokens.slice(2).join(' ') };
   };
 
-  const selfNamed = msg.match(/(?:اسمي|اسم البراند|اسم براندي|اسمنا|my brand is|brand name is)\s+([^\s،,]+)/i);
+  const selfNamed = msg.match(/(?:اسمي|اسم البراند|اسم براندي|براندي اسمه|براندي اسمها|اسمنا|my name is|my brand is|brand name is)\s+([^\s،,]+)/i);
   if (selfNamed) {
-    const verbClause = msg.match(/(?:و)?(أبيع|ابيع|نبيع|أقدم|اقدم|نقدم|أصنع|اصنع|نصنع|sell|offer)(?=\s|$)[^،,]*/i);
-    const sentence = (verbClause ? verbClause[0].replace(/^و/, '') : '')
+    const verbClause = msg.match(/(?:و|ل)?(أبيع|ابيع|ببيع|يبيع|نبيع|أقدم|اقدم|بقدم|نقدم|أصنع|اصنع|نصنع|sell|selling|offer)(?=\s|$)[^،,]*/i);
+    const sentence = (verbClause ? verbClause[0].replace(/^[ول]/, '') : '')
       .replace(/\s*(?:،|,)?\s*(?:ابنِ? لي|ابني لي|اعمل لي|build me|make me).*$/i, '').trim();
     if (sentence || /ابن|اعمل|build|make/i.test(n))
       return reply(en ? `Building ${selfNamed[1]} now — identity and website from its name\u2019s story.`
@@ -3498,20 +3562,27 @@ function assistantReply(input = {}) {
   const named = msg.match(/(?:اسمه|اسمها|called|named)\s+([^\s،,]+)(?:\s+([^\s،,]+))?/i);
   let nameMatch = null;
   if (named) nameMatch = [named[0], (named[2] && !isSectorWord(named[2])
-    && !/^(فاخر|فخم|جديد|للحجز|ل|for|a|an|the)$/i.test(normalizeText(named[2])))
+    && !/^(فاخر|فخم|جديد|للحجز|ل|for|a|an|the)$/i.test(normalizeText(named[2]))
+    && !/^[ول]?(ابيع|ببيع|يبيع|نبيع|اقدم|بقدم|نقدم|اصنع|نصنع|بيع|محل|متجر)/.test(normalizeText(named[2])))
     ? `${named[1]} ${named[2]}` : named[1]];
   if (!nameMatch) nameMatch = msg.match(/براند\s+([^\s،,]+)\s+(?:ل|for)(?:\s|(?=[\u0600-\u06FF]))/i);
   const wantsBuild = /ابن|اعمل|اصنع|انشئ|عايز|عاوز|اريد|build|make|create|want|need/.test(n);
   if (wantsBuild || nameMatch) {
     let brand = nameMatch ? nameMatch[1].replace(/[.!؟?]+$/,'').trim() : (/براند|brand/.test(n) ? '' : (input.brand || ''));
-    let rest = msg.replace(/^(ابنِ? لي|ابن لي|ابني لي|اعمل لي|اصنع لي|عايز|عاوز|اريد|build me|make me|create|i want|i need)\s*/i,'')
+    let rest = msg.replace(/^(ابنِ? لي|ابن لي|ابني لي|اعمل لي|اصنع لي|عايز|عاوز|اريد|build me|make me|build|make|create|design|start|i want|i need)\s*/i,'')
       .replace(/(?:براند\s+)?(?:اسمه|اسمها|called|named)\s+[^\s،,]+/i,'')
       .replace(/^(براند|brand)[\s،,]*/i,'')
       .replace(/^[\s،,.:؛-]+|[\s،,.:؛-]+$/g,'').trim();
     if (!brand && rest) {
+      const commaFirst = rest.match(/^([^،,؛;]+)[،,؛;]\s*(.+)$/);
+      if (commaFirst && commaFirst[1].trim().split(/\s+/).length <= 3
+          && !/(^|\s)(براند|brand|موقع|website|اسمه|اسمها)(\s|$)/i.test(commaFirst[1].trim())) {
+        brand = commaFirst[1].trim().replace(/[.!؟?]+$/, '');
+        rest = commaFirst[2].trim();
+      }
       const words = rest.split(/\s+/);
       const sectorAt = words.findIndex(isSectorWord);
-      if (sectorAt > 0 && sectorAt <= 2) {
+      if (!brand && sectorAt > 0 && sectorAt <= 2) {
         brand = words.slice(0, sectorAt).join(' ').replace(/[،,]+$/,'');
         rest = words.slice(sectorAt).join(' ');
       }
@@ -3776,11 +3847,13 @@ async function watchFrames() {
   for (let i = 0; i < 28; i++) frames.push(`watch-frames/frame-${String(i).padStart(2, '0')}.webp`);
   return frames;
 }
-function sectorImage(spec) {
+function sectorImage(spec, assetId) {
+  const offset = { banner: 1, social: 2, story: 0, profile: 0, card: 0 }[assetId] || 0;
+  if (state.photos.length > 1) return state.photos[(1 + offset) % state.photos.length].dataUrl;
   if (state.photos[0]) return state.photos[0].dataUrl;
   const bank = window.__LUMEN_SECTOR_PHOTOS__ || {};
   const set = (bank.__sets || {})[spec.sector] || [];
-  return set.length ? set[(spec.round || 0) % set.length] : (bank[spec.sector] || null);
+  return set.length ? set[((spec.round || 0) + offset) % set.length] : (bank[spec.sector] || null);
 }
 
 const __imgCache = new Map();
@@ -3806,6 +3879,17 @@ function wrapLines(ctx, text, maxW) {
     else line = test;
   }
   if (line) lines.push(line);
+  if (lines.length > 1) {
+    const last = lines[lines.length - 1].split(/\s+/);
+    const prev = lines[lines.length - 2].split(/\s+/);
+    if (last.length === 1 && prev.length > 2) {
+      const moved = prev[prev.length - 1] + ' ' + last[0];
+      if (inkWidth(ctx, moved) <= maxW) {
+        lines[lines.length - 2] = prev.slice(0, -1).join(' ');
+        lines[lines.length - 1] = moved;
+      }
+    }
+  }
   return lines;
 }
 
@@ -3924,9 +4008,13 @@ function logoVariantColors(spec, variant) {
       .sort((a, b) => relLum(b) - relLum(a))[0];
     const bg = relLum(lightest) > 0.45 ? lightest : '#f7f1e3';
 
-    return { bg, fg: textOn(bg, p.deep), accent: textOn(bg, p.accent), trim: textOn(bg, p.accent) };
+    const strongAccent = contrastRatio(p.accent, bg) >= 4.5 ? p.accent : mixHex(p.accent, '#000000', 0.38);
+    return { bg, fg: contrastRatio(p.deep, bg) >= 7 ? p.deep : '#171106', accent: strongAccent, trim: strongAccent };
   }
-  return { bg: p.deep, fg: textOn(p.deep, p.ink), accent: textOn(p.deep, p.accent), trim: textOn(p.deep, p.accent) };
+  const pole = contrastRatio('#ffffff', p.deep) >= contrastRatio('#000000', p.deep) ? '#ffffff' : '#000000';
+  const fg = mixHex(pole, p.accent, 0.07);
+  const accent = mixHex(p.accent, pole, 0.42);
+  return { bg: p.deep, fg, accent, trim: accent };
 }
 const escSvgText = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -3948,6 +4036,17 @@ function measuredSvgText(ctx, text, maxW, baseSize, family, weight, maxLines, sp
       else line = test;
     }
     if (line) lines.push(line);
+    if (lines.length > 1) {
+      const last = lines[lines.length - 1].split(/\s+/);
+      const prev = lines[lines.length - 2].split(/\s+/);
+      if (last.length === 1 && prev.length > 2) {
+        const moved = prev[prev.length - 1] + ' ' + last[0];
+        if (widthAt(moved, size) <= maxW) {
+          lines[lines.length - 2] = prev.slice(0, -1).join(' ');
+          lines[lines.length - 1] = moved;
+        }
+      }
+    }
     if (lines.length <= maxLines && lines.every(l => widthAt(l, size) <= maxW)) break;
     size = Math.max(3.5, size - Math.max(0.5, size * 0.07));
   }
@@ -4041,7 +4140,7 @@ async function drawIdentityAsset(spec, asset) {
   const canvas = document.createElement('canvas');
   canvas.width = asset.w; canvas.height = asset.h;
   const ctx = canvas.getContext('2d');
-  const img = await loadImg(sectorImage(spec));
+  const img = await loadImg(sectorImage(spec, asset.id));
   const serif = `'${spec.fonts.display}', Georgia, serif`;
   const sans = `'${spec.fonts.body}', system-ui, sans-serif`;
   const rtl = spec.lang === 'ar';
@@ -4086,20 +4185,20 @@ async function drawIdentityAsset(spec, asset) {
     ctx.lineTo(panelX + panelW, asset.h); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
     ctx.restore();
     const mark = await markImage(spec, textOn(p.deep, p.ink), textOn(p.deep, p.accent), 'card');
-    if (mark) ctx.drawImage(mark, panelX + 50, 56, 260, 260);
+    if (mark) ctx.drawImage(mark, panelX + 30, 34, 300, 300);
 
     ctx.fillStyle = textOn(mixHex(p.deep, p.bg, 0.30), p.ink);
     const panelTag = String(spec.story?.meaning || '').split(/[.:—-]/)[0].trim();
-    ctx.fillStyle = p.accent; ctx.fillRect(panelX + panelW / 2 - 48, 356, 96, 6);
+    ctx.fillStyle = p.accent; ctx.fillRect(panelX + panelW / 2 - 48, 372, 96, 6);
     ctx.fillStyle = textOn(mixHex(p.deep, p.bg, 0.30), p.ink);
-    fitText(ctx, panelTag, panelX + panelW / 2, 428, panelW - 64, 34, sans, 700, 2, 'center');
-    const x = rtl ? asset.w - panelW - 76 : panelW + 76;
+    fitText(ctx, panelTag, panelX + panelW / 2, 478, panelW - 52, 38, sans, 700, 2, 'center');
+    const x = rtl ? asset.w - panelW - 62 : panelW + 62;
     const align = rtl ? 'right' : 'left';
-    const colW = asset.w - panelW - 164;
+    const colW = asset.w - panelW - 136;
     ctx.fillStyle = textOn(p.surface, p.ink);
-    fitText(ctx, spec.brand, x, 156, colW, 86, serif, 700, 1, align);
+    fitText(ctx, spec.brand, x, 150, colW, 94, serif, 700, 1, align);
     ctx.fillStyle = textOn(p.surface, p.muted);
-    fitText(ctx, spec.story?.meaning || spec.headline, x, 248, colW, 40, sans, 600, 2, align);
+    fitText(ctx, spec.story?.meaning || spec.headline, x, 246, colW, 43, sans, 600, 2, align);
     ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 292, 96, 6);
 
     const ct = spec.contact || {};
@@ -4109,11 +4208,11 @@ async function drawIdentityAsset(spec, asset) {
     if (!rows.length) rows.push([spec.lang === 'en' ? 'Known for' : 'يُعرف بـ', spec.headline],
                                  [spec.lang === 'en' ? 'Start' : 'ابدأ', spec.cta]);
     rows.forEach(([label, value], i) => {
-      const ry = 356 + i * 100;
+      const ry = 348 + i * 104;
       ctx.fillStyle = textOn(p.surface, p.accent);
-      fitText(ctx, label, x, ry, colW, 29, sans, 800, 1, align);
+      fitText(ctx, label, x, ry, colW, 34, sans, 800, 1, align);
       ctx.fillStyle = textOn(p.surface, p.ink);
-      fitText(ctx, value, x, ry + 50, colW, 40, sans, 700, 1, align);
+      fitText(ctx, value, x, ry + 56, colW, 46, sans, 700, 1, align);
       if (i === 0) { ctx.strokeStyle = p.accent; ctx.globalAlpha = .45; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(rtl ? x - colW : x, ry + 72); ctx.lineTo(rtl ? x : x + colW, ry + 72);
         ctx.stroke(); ctx.globalAlpha = 1; }
@@ -4128,22 +4227,32 @@ async function drawIdentityAsset(spec, asset) {
     const sx = focus ? img.naturalWidth * 0.30 : 0, sy = focus ? img.naturalHeight * 0.405 : 0;
     const sw = focus ? img.naturalWidth * 0.60 : img.naturalWidth;
     const sh = focus ? img.naturalHeight * 0.545 : img.naturalHeight;
-    const heroH = asset.h * 1.04;
-    const heroW = Math.min(sw * (heroH / sh), asset.w * 0.54);
-    const heroX = rtl ? asset.w * 0.04 : asset.w - heroW - asset.w * 0.04;
+    const coverScale = Math.max(asset.w / sw, asset.h / sh);
     ctx.save();
-    ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = 60;
-    ctx.drawImage(img, sx, sy, sw, sh, heroX, asset.h - heroH, heroW, heroH);
+    try { ctx.filter = 'blur(22px) brightness(.68) saturate(1.12)'; } catch {   }
+    ctx.drawImage(img, sx, sy, sw, sh, (asset.w - sw * coverScale) / 2, (asset.h - sh * coverScale) / 2, sw * coverScale, sh * coverScale);
+    try { ctx.filter = 'none'; } catch {   }
     ctx.restore();
-    const grad = ctx.createLinearGradient(rtl ? asset.w : 0, 0, rtl ? asset.w * 0.34 : asset.w * 0.66, 0);
-    grad.addColorStop(0, 'rgba(5,5,8,.70)'); grad.addColorStop(1, 'rgba(5,5,8,0)');
+    const heroH = asset.h * 0.92;
+    const heroW = Math.min(sw * (heroH / sh), asset.w * 0.50);
+    const heroX = rtl ? asset.w * 0.045 : asset.w - heroW - asset.w * 0.045;
+    const heroY = (asset.h - heroH) / 2;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 46;
+    ctx.beginPath(); ctx.roundRect(heroX, heroY, heroW, heroH, 42); ctx.clip();
+    ctx.drawImage(img, sx, sy, sw, sh, heroX, heroY, heroW, heroH);
+    ctx.restore();
+    ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.roundRect(heroX, heroY, heroW, heroH, 42); ctx.stroke();
+    const grad = ctx.createLinearGradient(rtl ? asset.w : 0, 0, rtl ? asset.w * 0.36 : asset.w * 0.64, 0);
+    grad.addColorStop(0, 'rgba(20,12,8,.42)'); grad.addColorStop(1, 'rgba(20,12,8,0)');
     ctx.fillStyle = grad; ctx.fillRect(0, 0, asset.w, asset.h);
     ctx.strokeStyle = p.accent; ctx.lineWidth = Math.max(4, asset.w * 0.004);
     ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
     const pad = Math.round(asset.w * 0.065);
     const x = rtl ? asset.w - pad : pad;
     const align = rtl ? 'right' : 'left';
-    const maxW = asset.w * 0.40;
+    const maxW = asset.w * 0.46;
 
     const brandBlock = measureFit(ctx, spec.brand.toUpperCase(), maxW, Math.round(asset.w * 0.078), serif, 700, 2);
     const meaningBlock = measureFit(ctx, spec.story?.meaning || '', maxW, Math.round(asset.w * 0.034), sans, 700, 2);
@@ -4153,8 +4262,10 @@ async function drawIdentityAsset(spec, asset) {
       + (meaningBlock.lines.length && meaningBlock.text ? scrimGap + meaningBlock.height : 0);
     const scrimX = rtl ? asset.w - pad - maxW - pad * 0.55 : pad * 0.45;
     const scrimTop = asset.h - pad - scrimH;
-    ctx.fillStyle = 'rgba(5,5,8,.68)';
+    ctx.fillStyle = 'rgba(20,12,8,.30)';
     ctx.beginPath(); ctx.roundRect(scrimX, scrimTop, scrimW, scrimH, 36); ctx.fill();
+    ctx.strokeStyle = p.accent; ctx.globalAlpha = .55; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(scrimX, scrimTop, scrimW, scrimH, 36); ctx.stroke(); ctx.globalAlpha = 1;
     ctx.fillStyle = textOn('#0b0b0e', p.accent);
     ctx.fillRect(rtl ? x - 84 : x, scrimTop + scrimPadY, 84, 6);
     ctx.fillStyle = '#ffffff';
@@ -4166,7 +4277,7 @@ async function drawIdentityAsset(spec, asset) {
 
     const badge = await markImage(spec, '#ffffff', textOn('#0b0b0e', p.accent), 'banner');
     if (badge) { const bs = 150, bx = rtl ? asset.w - pad - bs : pad;
-      ctx.fillStyle = 'rgba(5,5,8,.62)'; ctx.beginPath(); ctx.roundRect(bx - 18, 64, bs + 36, bs + 36, 40); ctx.fill();
+      ctx.fillStyle = 'rgba(20,12,8,.34)'; ctx.beginPath(); ctx.roundRect(bx - 18, 64, bs + 36, bs + 36, 40); ctx.fill();
       ctx.drawImage(badge, bx, 82, bs, bs); }
   } else if (!img && asset.id === 'banner') {
 
@@ -4284,8 +4395,8 @@ async function drawIdentityAsset(spec, asset) {
     const maxW = asset.w - pad * 2;
 
     const storyLight = mixHex(mixHex(p.surface, '#fff3e0', 0.62), p.accent, 0.16);
-    const panelBg = asset.id === 'story' ? storyLight : p.deep;
-    const fgPanel = textOn(panelBg, asset.id === 'story' ? p.ink : '#ffffff');
+    const panelBg = p.deep;
+    const fgPanel = textOn(panelBg, '#ffffff');
     const blocks = [];
     if (asset.id === 'social') {
       blocks.push({ ...measureFit(ctx, spec.headline, maxW, Math.round(asset.w * 0.085), serif, 700, 3), color: fgPanel });
@@ -4301,7 +4412,7 @@ async function drawIdentityAsset(spec, asset) {
     const panelH = Math.round(contentH + panelPadY * 2);
     const panelTop = asset.h - panelH;
     const m = Math.round(asset.w * (asset.id === 'story' ? 0.032 : 0.042));
-    const zone = { x: m, y: m, w: asset.w - m * 2, h: panelTop - m - Math.round(asset.h * 0.028) };
+    const zone = { x: m, y: m, w: asset.w - m * 2, h: panelTop - m - Math.round(asset.h * 0.012) };
 
     const g2 = ctx.createRadialGradient(asset.w / 2, zone.y + zone.h * 0.42, 60,
       asset.w / 2, asset.h * 0.5, Math.max(asset.w, asset.h) * 0.85);
@@ -4343,8 +4454,15 @@ async function drawIdentityAsset(spec, asset) {
       }
     }
 
-    ctx.fillStyle = panelBg; ctx.fillRect(0, panelTop, asset.w, panelH);
+    const panelGrad = ctx.createLinearGradient(0, panelTop, asset.w, asset.h);
+    panelGrad.addColorStop(0, mixHex(panelBg, p.accent, 0.18)); panelGrad.addColorStop(1, panelBg);
+    ctx.fillStyle = panelGrad; ctx.fillRect(0, panelTop, asset.w, panelH);
     ctx.fillStyle = p.accent; ctx.fillRect(0, panelTop, asset.w, 6);
+    const panelMark = await markImage(spec, fgPanel, textOn(panelBg, p.accent), asset.id);
+    if (panelMark) { const ms = Math.min(150, panelH - 56);
+      ctx.save(); ctx.globalAlpha = .92;
+      ctx.drawImage(panelMark, rtl ? 54 : asset.w - 54 - ms, panelTop + (panelH - ms) / 2, ms, ms);
+      ctx.restore(); }
     ctx.fillStyle = textOn(panelBg, p.accent);
     ctx.fillRect(rtl ? x - 84 : x, panelTop + panelPadY, 84, 6);
     let cursor = panelTop + panelPadY + ruleH;
@@ -4443,8 +4561,8 @@ async function renderIdentityKit(spec) {
   info.innerHTML = `<div class="kit-info">
     <b>${spec.brand}</b><span>${spec.story?.meaning || ''}</span>
     <div class="kit-swatches">${sw.map(x => `<figure><i style="background:${x.c}"></i><figcaption>${x.role}<small dir="ltr">${x.c.toUpperCase()}</small></figcaption></figure>`).join('')}</div>
-    <small style="font-family:'${spec.fonts.display}',serif;font-size:32px;opacity:1">${spec.brand} — ${state.lang === 'ar' ? 'خط العناوين' : 'display type'}</small>
-    <small style="font-family:'${spec.fonts.body}',sans-serif;font-size:19px;opacity:.92">${spec.headline || ''}</small></div>
+    <small style="font-family:'${spec.fonts.display}',serif;font-size:38px;opacity:1">${spec.brand} — ${state.lang === 'ar' ? 'خط العناوين' : 'display type'}</small>
+    <small style="font-family:'${spec.fonts.body}',sans-serif;font-size:21px;opacity:.92">${spec.headline || ''}</small></div>
     <div class="kit-foot"><small>${state.lang === 'ar' ? 'الألوان والخطوط' : 'Palette & type'}</small><button type="button" id="paletteDl">${t().downloadImg}</button></div>`;
   info.querySelector('#paletteDl').onclick = () => downloadBlob(new Blob([
     spec.brand + '\n' + (spec.story?.meaning || '') + '\n' +
