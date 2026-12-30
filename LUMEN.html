@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night84">
+<meta name="lumen-build" content="2026-12-30-lumen-night85">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1182,6 +1182,20 @@ body{font-size:17px}
 .ai-fab-label{font-size:14px}
 @media(min-width:1101px){.proof-card:nth-child(2){margin-top:22px}.proof-card:nth-child(4){margin-top:22px}.proof-card:nth-child(2) .pf-num,.proof-card:nth-child(4) .pf-num{color:#8a5a2b}}
 .proof-card::before{filter:saturate(1.18) contrast(1.06)}
+</style><style>
+header .logo svg{width:48px;height:48px}
+header .logo{font-size:25px}
+.hero-showcase{height:clamp(280px,35svh,370px)}
+.hero-showcase figcaption span{font-size:14px;line-height:1.75}
+.proof-card::before{display:none}
+.proof-card{border-top:3px solid #b98a3e;padding-top:22px}
+.proof-card i{width:72px;height:72px;margin:0 0 16px;background:linear-gradient(160deg,#e3ac3f,#a86a08);color:#241a05;box-shadow:0 16px 36px rgba(122,95,45,.35)}
+.proof-card i svg{width:36px;height:36px;stroke-width:2.2}
+.pf-num{font-size:54px}
+.plan.hot{transform:none}
+.build-stamp{font-size:12px!important;letter-spacing:.18em;color:rgba(232,200,126,.75)}
+.preview-frame{scroll-margin-top:90px}
+@media(max-width:980px){.hero-showcase{height:clamp(270px,46svh,380px)}}
 </style></head>
 <body>
 <header>
@@ -1349,7 +1363,7 @@ body{font-size:17px}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night84</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night85</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -1502,6 +1516,7 @@ function inferIntent({ brand = '', sentence = '', taps = [], feedback = '', roun
     : /بيع|شراء|اطلب|order|shop/.test(text) ? 'sales'
     : /اشتراك|subscribe/.test(text) ? 'subscription' : 'prestige';
   let audienceFinal = audience;
+  if (audienceFinal === 'general' && /عبايات|عباية|abaya/i.test(text)) audienceFinal = 'women';
   if (answers.feeling) feeling = FEELINGS.find(f => f.id === answers.feeling) || feeling;
   if (answers.audience) audienceFinal = answers.audience;
   if (answers.goal) goal = answers.goal;
@@ -4230,7 +4245,7 @@ function buildOutputHtml(spec, assets = {}) {
       ['اسأل عن','اسألي عن'],['اسأل ','اسألي '],['اختر','اختاري'],['جرّب','جرّبي'],['اطلب','اطلبي'],
       ['شاهد','شاهدي'],['قرّر','قرّري'],['وافق','وافقي'],['اكتب','اكتبي'],['اضغط','اضغطي'],
       ['قبل أن تطلب','قبل أن تطلبي'],['قبل أن تحجز','قبل أن تحجزي'],['قبل أن تقرر','قبل أن تقرري'],
-      ['قبل أن تختار','قبل أن تختاري'],['قبل أن تؤكد','قبل أن تؤكدي'],['جهّز رسالتي','جهّزي رسالتي']];
+      ['قبل أن تختار','قبل أن تختاري'],['قبل أن تؤكد','قبل أن تؤكدي'],['جهّز رسالتي','جهّزي رسالتي'],['كما اخترتها','كما اخترتيها'],['اخترتها','اخترتيها'],['وافق على','وافقي على'],['حدّثنا','حدّثينا'],['قبل أن تقرر','قبل أن تقرري']];
     const escRe = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     for (const [m, f] of FEM.sort((a, b) => b[0].length - a[0].length))
       html = html.replace(new RegExp(escRe(m) + '(?![يى])', 'g'), f);
