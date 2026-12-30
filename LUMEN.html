@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night61">
+<meta name="lumen-build" content="2026-12-30-lumen-night62">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -836,6 +836,33 @@ html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,
 .ai-sugs button{flex:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.hero .specimen figure,.specimen figure img{animation:none}}
 @media(max-width:760px){.hero .specimen figure{aspect-ratio:16/11}.hero .specimen figcaption{font-size:15px}}
+</style><style>
+.proof-card{padding:0 0 28px;overflow:hidden}
+.proof-card::before{content:'';display:block;height:172px;background:linear-gradient(180deg,rgba(23,17,6,.02),rgba(23,17,6,.34)),var(--proof-photo,linear-gradient(150deg,#8a6420,#2a1e0e));background-size:cover;background-position:center 42%;filter:saturate(1.18) contrast(1.06)}
+.proof-card i{width:64px;height:64px;margin:-34px 26px 16px;position:relative;z-index:1;box-shadow:0 18px 40px rgba(60,44,16,.34)}
+.proof-card i svg{width:31px;height:31px}
+.proof-card h3{font-size:21px;padding-inline:26px}
+.proof-card p{padding-inline:26px;color:#4a3a26}
+.ai-sugs{flex-wrap:wrap;overflow:visible;padding-inline:16px}
+.ai-sugs button{flex:0 1 auto;white-space:normal;text-align:center}
+.hero .specimen figure{aspect-ratio:16/12;animation:specFloat 4.6s ease-in-out infinite alternate;will-change:transform}
+.hero .specimen figure:nth-child(even){animation-name:specFloatB}
+.specimen figure img{animation:specPan 6s ease-in-out infinite alternate;animation-play-state:running}
+@keyframes specPan{from{transform:scale(1.22) translate(-6%,-2%)}to{transform:scale(1.42) translate(6%,2.5%)}}
+@keyframes specFloat{from{transform:translateY(4px)}to{transform:translateY(-14px)}}
+@keyframes specFloatB{from{transform:translateY(16px)}to{transform:translateY(-4px)}}
+.hero .specimen small{font-size:17px}
+.hero .specimen figcaption{font-size:21px;padding:42px 16px 15px}
+.hero{grid-template-columns:1fr 1fr;gap:2.4vw}
+.hero-copy{max-width:760px}
+.builder{max-width:620px;width:100%}
+.hero .lead{color:#f7ecd9;font-size:17.5px;font-weight:600}
+.hero .eyebrow{color:#f3d894;font-weight:900}
+.hero .proof-row span{background:rgba(29,20,8,.9);color:#fff6e3;border-color:rgba(232,200,126,.8)}
+html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,.52) 0%,rgba(23,17,6,.14) 42%,rgba(23,17,6,0) 74%),var(--hero-photo,none);background-position:20% 34%;filter:saturate(1.55) contrast(1.12) brightness(1.12)}
+.hero::after{background-image:linear-gradient(90deg,rgba(23,17,6,.52) 0%,rgba(23,17,6,.14) 42%,rgba(23,17,6,0) 74%),var(--hero-photo,none);background-position:80% 34%;filter:saturate(1.55) contrast(1.12) brightness(1.12)}
+@media(prefers-reduced-motion:reduce){.hero .specimen figure,.specimen figure img{animation:none}}
+@media(max-width:760px){.hero .specimen figure{aspect-ratio:16/12}.proof-card::before{height:150px}}
 </style></head>
 <body>
 <header>
@@ -996,7 +1023,7 @@ html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,
   <form class="ai-form" id="aiForm"><input type="text" id="aiInput" data-i18n-ph="aiPh" placeholder="Ask me anything…" autocomplete="off">
   <button type="submit" data-i18n="aiSend">Send</button></form>
 </section>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="build-stamp">night61</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="build-stamp">night62</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -3454,13 +3481,13 @@ function buildOutputHtmlInner(spec, assets = {}) {
 
     .hero-media{position:absolute;inset:0;overflow:hidden}
 
-    .hero-bg{display:none}
+    .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 62%;filter:blur(26px) brightness(.62) saturate(1.3);transform:scale(1.12)}
     .hero-img{position:absolute;top:0;bottom:0;inset-inline-end:0;height:100%;width:min(58vw,980px);
-      object-fit:cover;object-position:56% 62%;
-      -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%);mask-image:linear-gradient(90deg,transparent,#000 10%);
+      object-fit:contain;object-position:center 100%;
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%);mask-image:linear-gradient(90deg,transparent,#000 6%);
       filter:contrast(1.12) saturate(1.22) brightness(1.05);
       transform-origin:56% 88%;animation:heroKen 16s ease-in-out infinite alternate;will-change:transform}
-    [dir=rtl] .hero-img{-webkit-mask-image:linear-gradient(270deg,transparent,#000 10%);mask-image:linear-gradient(270deg,transparent,#000 10%)}
+    [dir=rtl] .hero-img{-webkit-mask-image:linear-gradient(270deg,transparent,#000 6%);mask-image:linear-gradient(270deg,transparent,#000 6%)}
     @media(max-width:860px){.hero-img{width:100%;object-position:50% 62%;-webkit-mask-image:none;mask-image:none}}
     @keyframes heroKen{from{transform:scale(1.01) translateY(0)}to{transform:scale(1.06) translateY(-1.2%)}}
     .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,${p.bg}59 0%,transparent 30%,transparent 62%,${p.bg}d9 100%)}
@@ -3475,10 +3502,10 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .particles{position:absolute;inset:0;pointer-events:none}.particles i{position:absolute;width:4px;height:4px;border-radius:50%;
       background:${p.accent};opacity:0;box-shadow:0 0 12px ${p.accent};animation:rise linear infinite}
     @keyframes rise{0%{transform:translateY(26px);opacity:0}25%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
-    .hero-copy{position:relative;z-index:3;max-width:min(42vw,560px);background:${p.bg}66;backdrop-filter:blur(10px);border:1px solid ${p.accent}40;border-radius:28px;padding:34px 38px;box-shadow:0 34px 90px rgba(0,0,0,.35)}@media(max-width:860px){.hero-copy{max-width:100%;padding:26px 24px;background:${p.bg}a6}}
+    .hero-copy{position:relative;z-index:3;max-width:min(42vw,560px);background:${p.bg}66;backdrop-filter:blur(10px);border:1px solid ${p.accent}40;border-radius:28px;padding:30px 36px;box-shadow:0 34px 90px rgba(0,0,0,.35)}.hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.hero-chips span{border:1px solid ${p.accent}88;color:${p.ink};background:${p.bg}80;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:800}@media(max-width:860px){.hero-copy{max-width:100%;padding:26px 24px;background:${p.bg}a6}}
     .hero-word{position:absolute;bottom:2vh;inset-inline-start:3vw;z-index:1;font-size:clamp(96px,15vw,230px);line-height:1;font-weight:800;color:transparent;-webkit-text-stroke:1.5px ${p.accent}59;opacity:.55;pointer-events:none;white-space:nowrap}
     .eyebrow{color:${p.accent};letter-spacing:.42em;font-size:12px;margin-bottom:18px}
-    h1{font-size:clamp(42px,6.2vw,88px);max-width:12ch;text-shadow:0 18px 60px rgba(0,0,0,.55)}
+    h1{font-size:clamp(38px,4.9vw,68px);max-width:14ch;line-height:1.28;text-shadow:0 18px 60px rgba(0,0,0,.55)}
     .sub{color:${p.ink};opacity:.88;font-size:clamp(17px,2.1vw,22px);line-height:1.95;max-width:46ch;margin:22px 0 32px}
     .vertical{display:none}
     .scroll-hint{position:absolute;bottom:22px;inset-inline-start:6vw;z-index:3;color:${p.muted};font-size:13px}
@@ -3504,7 +3531,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       <div class="particles">${particles}</div>
       <div class="hero-word" aria-hidden="true">${b}</div>
       <div class="hero-copy"><div class="eyebrow">${b} · ${T.eyebrow}</div><h1>${esc(spec.headline)}</h1>
-      <p class="sub">${esc(spec.sub)}</p><a class="cta" href="#go">${esc(spec.cta)}</a></div>
+      <p class="sub">${esc(spec.sub)}</p><a class="cta" href="#go">${esc(spec.cta)}</a><div class="hero-chips">${spec.sections.slice(0,3).map(sec=>`<span>${esc(sec)}</span>`).join('')}</div></div>
       <div class="hero-media">${heroImg ? `<img class="hero-bg" src="${esc(heroImg)}" alt="" aria-hidden="true"><img class="hero-img lumen-photo" src="${esc(heroImg)}" alt="${b}">` : `<div class="designed-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span><span class="scene-word">${b}</span></div></div>`}
       <div class="hero-shade"></div></div>
       <div class="scroll-hint">${T.scroll} ↓</div></header>
@@ -3537,9 +3564,9 @@ function buildOutputHtmlInner(spec, assets = {}) {
   return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
   .hero{min-height:min(88svh,820px);display:flex;flex-direction:column;justify-content:center;padding:4vh 6vw;position:relative;overflow:hidden;background:radial-gradient(58% 88% at 22% 42%,${p.accent}45,transparent 72%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
   [dir=rtl] .hero{background:radial-gradient(58% 88% at 78% 42%,${p.accent}45,transparent 72%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
-  .hero-photo{position:absolute;top:-28px;inset-inline-end:0;width:min(60vw,1020px);height:calc(100% + 56px);object-fit:cover;object-position:50% 44%;filter:contrast(1.16) saturate(1.4) brightness(1.04);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%);mask-image:linear-gradient(90deg,transparent,#000 9%)}
-  [dir=rtl] .hero-photo{-webkit-mask-image:linear-gradient(270deg,transparent,#000 9%);mask-image:linear-gradient(270deg,transparent,#000 9%)}
-  .hero-veil{display:none}
+  .hero-photo{position:absolute;top:-28px;inset-inline-end:0;width:min(68vw,1180px);height:calc(100% + 56px);object-fit:cover;object-position:50% 44%;filter:contrast(1.18) saturate(1.55) brightness(1.05);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%);mask-image:linear-gradient(90deg,transparent,#000 5%)}
+  [dir=rtl] .hero-photo{-webkit-mask-image:linear-gradient(270deg,transparent,#000 5%);mask-image:linear-gradient(270deg,transparent,#000 5%)}
+  .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,${p.bg}e6 0%,${p.bg}99 34%,transparent 62%)}[dir=rtl] .hero-veil{background:linear-gradient(270deg,${p.bg}e6 0%,${p.bg}99 34%,transparent 62%)}.hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.hero-chips span{border:1px solid ${p.accent}88;color:${p.ink};background:${p.bg}b3;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:800}
   .photo-note{position:absolute;bottom:18px;inset-inline-end:18px;z-index:4;font-size:12.5px;color:#fffaf0;background:rgba(20,12,6,.62);padding:5px 12px;border-radius:999px}
   @media(max-width:860px){.hero-photo{width:100%;object-position:50% 44%;-webkit-mask-image:none;mask-image:none}}
   .blob{position:absolute;width:56vw;height:56vw;border-radius:50%;background:radial-gradient(circle,${p.accent}55,transparent 65%);
@@ -3567,7 +3594,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
   .grid .card:nth-child(3){border:1.5px dashed ${p.accent}99;background:transparent}
   </style></head><body>${nav}
   <header class="hero${spec.intent.sector === 'candles' ? ' hero-candles' : '' }">${(photos[0] || sectorPhoto) ? `<img class="hero-photo lumen-photo" data-parallax="0.12" src="${esc(photos[0] || sectorPhoto)}" alt="${b}"><div class="hero-veil"></div>${photos[0] ? '' : `<span class="photo-note">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>`}` : '<div class="blob"></div>'}${photos[0] || sectorPhoto ? '' : `<div class="hero-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg><span class="scene-word" style="color:${p.ink}">${b}</span></div></div>`}<div class="hero-copy"><div class="sec-eyebrow"><svg viewBox="0 0 200 200" style="width:52px;height:52px;vertical-align:middle;margin-inline-end:12px" aria-hidden="true">${markSvg(spec, p.ink, p.accent)}</svg>${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
-    <div><a class="cta" href="#go">${esc(spec.cta)}</a></div></div>
+    <div><a class="cta" href="#go">${esc(spec.cta)}</a></div><div class="hero-chips">${spec.sections.slice(0,3).map(sec=>`<span>${esc(sec)}</span>`).join('')}</div></div>
     ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;max-width:860px;margin-top:44px"><img class="lumen-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}</header>
   <section class="reveal"><div class="grid">${spec.sections.slice(0, 3).map((sec, i) => {
 
@@ -5176,6 +5203,10 @@ applyLang();
   document.querySelectorAll('[data-demo]').forEach(btn => {
     const src = demoPhoto[String(btn.dataset.demo || '').split('|')[0]];
     if (src) btn.style.backgroundImage = `linear-gradient(180deg,rgba(23,17,6,.05),rgba(23,17,6,.78)),url(${src})`;
+  });
+  const proofPhoto = [photos.fashion, photos.flowers, photos.candles, photos.coffee];
+  document.querySelectorAll('.proof-card').forEach((card, i) => {
+    if (proofPhoto[i]) card.style.setProperty('--proof-photo', `url(${proofPhoto[i]})`);
   });
   document.querySelectorAll('.specimen figure').forEach((fig, i) => {
     const src = photos[order[i]]; if (!src) return;
