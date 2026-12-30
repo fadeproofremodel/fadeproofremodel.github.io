@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night70">
+<meta name="lumen-build" content="2026-12-30-lumen-night71">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -929,6 +929,16 @@ footer{padding:36px 6vw 92px}
 .legal{max-width:980px;margin:0 auto;padding:34px 6vw 6px}.legal h2{font-family:var(--serif);font-size:clamp(26px,3vw,38px);margin-bottom:12px}.legal p{line-height:2;color:var(--muted);font-size:16.5px;max-width:78ch}
 .builder{padding:14px 18px}.builder input[type=text]{padding:9px 14px;margin-bottom:6px}.builder .upload{padding:10px 14px}.build-btn{min-height:50px;padding:12px}
 .hero{padding-bottom:46px}
+</style><style>
+.hero::after{background-image:linear-gradient(90deg,rgba(20,12,4,.78) 0%,rgba(20,12,4,.34) 44%,rgba(20,12,4,.02) 76%),var(--hero-photo,none);background-size:cover;background-position:72% 42%;filter:saturate(1.42) contrast(1.1)}
+html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(20,12,4,.78) 0%,rgba(20,12,4,.34) 44%,rgba(20,12,4,.02) 76%),var(--hero-photo,none);background-position:28% 42%}
+.hero .specimen figure{aspect-ratio:16/9.5}
+.hero .specimen figcaption{font-size:20px}
+.proof-metrics,.value-strip{display:none!important}
+.legal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1240px;margin:0 auto;padding:34px 6vw 10px}
+.legal-grid .legal{max-width:none;margin:0;padding:26px 28px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+.ai-fab{font-size:22px}
+@media(max-width:760px){.legal-grid{grid-template-columns:1fr}.hero .specimen figure{aspect-ratio:16/10}}
 </style></head>
 <body>
 <header>
@@ -1048,7 +1058,7 @@ footer{padding:36px 6vw 92px}
       <div class="proof-card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v3h16v-3"/></svg></i><h3 data-i18n="pf4h">Yours to take and publish</h3><p data-i18n="pf4p">One complete HTML file with your photos inside it. Upload it to any static host, connect your domain, and you are live — no lock-in to us.</p></div>
     </div>
     <div class="proof-demos"><button type="button" data-demo="ورد|أبيع وردًا طبيعيًا" data-i18n="demo1">جرّب حيًا: ورد — زهور</button><button type="button" data-demo="سدرة|براند عبايات فخم" data-i18n="demo2">جرّب حيًا: سدرة — عبايات</button><button type="button" data-demo="دار|مطعم فاخر للحجز" data-i18n="demo3">جرّب حيًا: دار — مطعم</button><button type="button" data-demo="رمان|براند عطور فاخرة" data-i18n="demoRuman">جرّب حيًا: رمان — عطور من معنى الاسم</button></div>
-    <div class="proof-metrics"><span data-i18n="proofM1">8 identity assets per brand</span><span data-i18n="proofM2">3 logo variants</span><span data-i18n="proofM3">1 HTML file you own</span><span data-i18n="proofM4">Up to 12 saved versions per project</span></div>
+    <div class="proof-metrics" hidden><span data-i18n="proofM1">8 identity assets per brand</span><span data-i18n="proofM2">3 logo variants</span><span data-i18n="proofM3">1 HTML file you own</span><span data-i18n="proofM4">Up to 12 saved versions per project</span></div>
     <p class="proof-honest" data-i18n="proofHonest">Our honesty rule: LUMEN never invents your email, handle, clients, prices or testimonials. Where your own data belongs, it leaves a clear place for you to add it. Capability examples above describe what the tool builds — they are not client claims.</p>
   </section>
   <section class="faq" id="faq">
@@ -1065,9 +1075,8 @@ footer{padding:36px 6vw 92px}
     <p class="pricing-proof" data-i18n="pricingProof">Build your brand on this page first and judge it with your own eye — you subscribe only after you have seen the identity and website. No invented clients, no borrowed proof.</p>
     <ol class="activate-steps"><li data-i18n="act1">1 · Build and judge here first</li><li data-i18n="act2">2 · One ready WhatsApp message with your plan name</li><li data-i18n="act3">3 · Send it, and we arrange your subscription directly</li></ol>
     <p class="value-line" data-i18n="valueLine">Build your brand here first and judge with your own eye — subscribing is for downloads and rebuilds, not for paying before you see it.</p>
-    <div class="proof-demos"><button type="button" data-demo="ورد|أبيع وردًا طبيعيًا" data-i18n="demoWard">Try live: Ward, flowers</button><button type="button" data-demo="قمر|أبيع قهوة مختصة" data-i18n="demoQamar">Try live: Qamar, coffee</button><button type="button" data-demo="لمسة|أبيع شموعًا" data-i18n="demoLamsa">Try live: Lamsa, candles</button></div>
     <p class="pricing-terms" data-i18n="pricingTerms">Subscription is arranged on WhatsApp before any payment — build and judge here first. No payment is taken on this page, and no financial commitment starts before a written WhatsApp agreement covering plan, price, term, and cancellation/refund terms if any. No invented testimonials or guarantees: judge the output you build here before you pay.</p>
-    <div class="value-strip"><span data-i18n="val1">Identity + website + rebuilds by talking — one subscription</span><span data-i18n="val2">Build and judge before any payment</span><span data-i18n="val3">Your file, yours to publish anywhere</span></div>
+    <div class="value-strip" hidden><span data-i18n="val1">Identity + website + rebuilds by talking — one subscription</span><span data-i18n="val2">Build and judge before any payment</span><span data-i18n="val3">Your file, yours to publish anywhere</span></div>
     <div class="plans">
       <div class="plan"><h3 data-i18n="plan1">Starter</h3><div class="price"><bdi dir="ltr">$149</bdi><small data-i18n="perMonth">/month</small></div>
         <p class="per-brand" data-i18n="per1">1 brand, complete</p><ul><li data-i18n="feat1">1 brand: 8 complete identity assets</li><li data-i18n="feat2">1 website file with calm motion and your photos</li><li data-i18n="feat3">Up to 12 saved versions per project</li><li data-i18n="feat10">Rebuilds by talking, assistant inside the page</li></ul>
@@ -1081,18 +1090,18 @@ footer{padding:36px 6vw 92px}
     </div>
   </section>
 </main>
-<button type="button" class="ai-fab" id="aiFab" aria-label="LUMEN assistant">AI</button>
+<button type="button" class="ai-fab" id="aiFab" aria-label="LUMEN assistant">✦</button>
 <section class="ai-panel" id="aiPanel" aria-label="LUMEN assistant">
-  <div class="ai-head"><div><b>LUMEN AI</b><small data-i18n="aiSub">Local assistant — no internet, no external model</small></div>
+  <div class="ai-head"><div><b data-i18n="aiTitle">LUMEN local assistant</b><small data-i18n="aiSub">Local assistant — no internet, no external model</small></div>
   <button type="button" class="ai-close" id="aiClose" aria-label="close">✕</button></div>
   <div class="ai-msgs" id="aiMsgs"></div>
   <div class="ai-sugs" id="aiSugs"></div>
   <form class="ai-form" id="aiForm"><input type="text" id="aiInput" data-i18n-ph="aiPh" placeholder="Ask me anything…" autocomplete="off">
   <button type="submit" data-i18n="aiSend">Send</button></form>
 </section>
-<section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
-<section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night70</small></footer>
+<div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
+<section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night71</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -2914,7 +2923,7 @@ function deepSections(spec, L, en, b, ICONS, p) {
        ['One message is enough', askLine(spec)]]
     : [[secs[0] || 'ابدأ من هنا', 'اسأل عن ' + (secs[0] || 'التفاصيل') + ' في ' + spec.brand + ' — الخيارات والسعر كتابةً قبل أن تقرر.'],
        [secs[1] || 'المناسبة', 'قل لنا المناسبة خلف طلبك، واسألنا عما يليق بها أكثر.'],
-       ['رسالة واحدة تكفي', askLine(spec)]]);
+       ['سؤالك يصل جاهزًا', askLine(spec)]]);
   const storySection = spec.intent.sector === 'perfume' ? ''
     : `<section class="reveal"><div class="sec-eyebrow">${esc(secs[0] || T.voices)}</div><h2 style="font-size:clamp(28px,4.2vw,50px);line-height:1.35;max-width:26ch">${esc(spec.story?.story || T.craft)}</h2></section>`;
   return `${storySection}<section class="reveal"><div class="sec-eyebrow">${T.voices}</div>
@@ -2947,7 +2956,7 @@ function deepSections(spec, L, en, b, ICONS, p) {
       };
       return stepsBySector[spec.intent?.sector] || stepsBySector[spec.sector] ||
         [[en?'1 · Ask':'١ · اسأل', en?('Ask about '+(secs[0]||'the details')+' — price, options and timing, in writing.') : ('اسأل عن '+(secs[0]||'التفاصيل')+' — السعر والخيارات والمواعيد بوضوح.')],
-         [en?'2 · See the answer':'٢ · شاهد الإجابة', en?'You receive a clear answer about what is actually available, before any commitment.':'تصلك إجابة واضحة عما هو متاح فعلًا، قبل أي التزام.'],
+         [en?'2 · See the answer':'٢ · شاهد الإجابة', en?'You receive a clear answer about what is actually available, before any commitment.':'تصلك إجابة واضحة عما هو متاح، قبل أي التزام.'],
          [en?'3 · Decide':'٣ · قرّر', en?('Decide with the full picture, then start with '+(secs[1]||secs[0]||'the first step')+'.') : ('قرّر والصورة كاملة أمامك، ثم ابدأ بـ'+(secs[1]||secs[0]||'الخطوة الأولى')+'.')]];
     })()
       .map(([h,t])=>`<article style="background:${p.surface};border:1px solid ${p.accent}55;border-radius:22px;padding:28px"><h3 style="font-size:21px;margin-bottom:10px">${esc(h)}</h3><p style="color:${contrastText(p.surface,p.muted)};font-size:18px;line-height:1.9">${esc(t)}</p></article>`).join('')}
@@ -3727,7 +3736,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
         'احجز موعدك واترك الباقي على المطبخ.'],
     };
     const fallbackCopy = [
-      sec + ' في ' + spec.brand + ' — حضور يليق باسمك ويُبنى حول ما تريده فعلًا.',
+      sec + ' في ' + spec.brand + ' — حضور يليق باسمك ويُبنى حول ما تريده.',
       'لمناسبتك القادمة: ' + sec + ' بتفاصيل مدروسة من أول خطوة.',
       'أخبرنا بما في ذهنك، ونحوّل ' + sec + ' إلى تجربة تليق بك.'];
     const copy = en ? [
@@ -3997,6 +4006,10 @@ function assistantReply(input = {}) {
     || /^(ابني لي|ابن لي|اعمل لي|اصنع لي)( براند)?( الان| حالا)?[.!؟?]*$/.test(n)
     || /^(build|make|create) (it|one)( now)?[.!?]*$/.test(n);
   if (commandOnly) {
+    if (/براند|brand/.test(n)) return reply(en
+      ? 'With pleasure — what is the brand name, and what do you sell in one sentence?' + (brandName ? ' If you mean \u201C' + brandName + '\u201D from the form, say \u201Cbuild now\u201D.' : '')
+      : 'بكل سرور — ما اسم البراند، وماذا تبيع في جملة واحدة؟' + (brandName ? ' ولو قصدك «' + brandName + '» المكتوب في النموذج، قل «ابني الآن».' : ''),
+      { type: 'fill', brand: '', sentence: input.sentence || '', pending: 'brand' });
     if (brandName) return reply(buildText(brandName, input.sentence || ''),
       { type: 'build', brand: brandName, sentence: input.sentence || '', isNewBrand: true });
     return reply(en ? 'Ready — what is the brand name? Or say \u201Csuggest a name\u201D and what you sell.'
@@ -4059,7 +4072,7 @@ function assistantReply(input = {}) {
     : `محتوى 7 أيام لـ${who}: يوم1 قصتك (لماذا بدأت)، يوم2 كواليس، يوم3 منتج واحد عن قرب، يوم4 رد على سؤال عميل حقيقي، يوم5 قبل/بعد أو خطوات الشغل، يوم6 نصيحة يحفظها جمهورك، يوم7 عرض بدعوة واضحة للرسائل. صوّر عمودي، خطاف في ثانيتين، فكرة واحدة لكل فيديو.`);
   if (/عملاء|تسويق|marketing|customers|clients|مبيعات|بيع اكتر/.test(n)) return reply(en
     ? `Getting customers for ${who}: (1) one clear offer for one clear person — not everyone, (2) show proof: process, close-ups, real words, (3) post daily where they already are, (4) DM 10 warm people a day with a specific observation, never a copy-paste blast, (5) follow up once after 4-5 days. No ads needed to start.`
-    : `جلب عملاء لـ${who}: (1) عرض واحد واضح لشخص واحد واضح — لا للجميع، (2) اعرض إثباتًا: خطوات، تفاصيل عن قرب، كلام حقيقي، (3) انشر يوميًا حيث يوجد جمهورك فعلًا، (4) راسل 10 أشخاص دافئين يوميًا بملاحظة محددة عنهم، لا رسالة منسوخة للكل، (5) متابعة واحدة بعد 4-5 أيام. لا إعلانات للبداية.`);
+    : `جلب عملاء لـ${who}: (1) عرض واحد واضح لشخص واحد واضح — لا للجميع، (2) اعرض إثباتًا: خطوات، تفاصيل عن قرب، كلام حقيقي، (3) انشر يوميًا حيث يوجد جمهورك، (4) راسل 10 أشخاص دافئين يوميًا بملاحظة محددة عنهم، لا رسالة منسوخة للكل، (5) متابعة واحدة بعد 4-5 أيام. لا إعلانات للبداية.`);
   if (/رساله بيع|رسالة|dm|واتساب للعميل|sales message/.test(n) && !/نشر|publish/.test(n)) return reply(en
     ? `DM opener for ${who}: “Hi [name], I noticed [one specific thing about them]. We help people like you with [result] — want me to show you a quick example?” Specific, short, one question. Never open with price.`
     : `رسالة افتتاحية لـ${who}: «أهلًا [الاسم]، لاحظت [شيء محدد واحد عنهم]. نساعد أمثالك في [نتيجة] — هل أعرض عليك مثالًا سريعًا؟» محددة، قصيرة، سؤال واحد. ولا تبدأ بالسعر أبدًا.`);
@@ -4210,7 +4223,7 @@ const I18N = {
     appProfile: 'صورة البروفايل', appSocial: 'منشور سوشيال', appBiz: 'بطاقة أعمال',
     appTag: 'هوية حول اسمك وقطاعك', version: n => `إصدار ${n}`,
     proof1: '٨ أصول هوية تُرسم من اسمك', proof2: 'موقع كامل في ملف واحد تملكه', proof3: 'تعديل وإعادة بناء بالكلام', proof4: 'ابنِ هنا أولًا واحكم بعينك قبل الدفع',
-    proofH: 'ما تبنيه LUMEN فعلًا — إثبات لا وعود',
+    proofH: 'ما تبنيه LUMEN — إثبات لا وعود',
     proofSub: 'لا عملاء مخترعون. جرّب بنفسك واحكم بعينك قبل أن تدفع.',
     pf1h: 'هوية من قصة اسمك', pf1p: 'شعار بثلاث نسخ وبروفايل وبانر ومنشور وستوري وبطاقة — كلها للتنزيل.',
     pf2h: 'موقع بحركة هادئة على مقاس قطاعك', pf2p: 'أقسام وحركة على مقاس قطاعك — العبايات والمطعم والساعة لا تتشابه.',
@@ -4224,7 +4237,7 @@ const I18N = {
     fq3: 'كيف أعدّل موقعي وأنشره؟', fa3: 'عدّل بالكلام مع المساعد داخل هذه الصفحة أو من صندوق التعديل — وحتى 12 إصدارًا محفوظًا لكل مشروع. وللنشر، نزّل ملف HTML الواحد وارفعه على أي استضافة ثابتة باسم index.html، واربط دومينك وفعّل HTTPS. الطريق خطوة بخطوة يظهر داخل الأداة بعد البناء.',
     fq4: 'هل تخترع LUMEN أسعاري أو عملائي أو بياناتي؟', fa4: 'أبدًا. حيث تخص بياناتك الحقيقية — قائمتك ومنتجاتك وأسعارك وبريدك وحسابك — تترك LUMEN مكانًا واضحًا تضيفها فيه. لا نخترع شهادات ولا أعداد عملاء ولا ادعاءات لبراندك، ولا نعرض إثباتًا مخترعًا لـLUMEN نفسها.',
     fq5: 'كيف يعمل الاشتراك؟', fa5: 'اختر خطة البداية بـ149 دولارًا شهريًا (براند واحد، 8 أصول هوية، ملف موقع واحد، حتى 12 إصدارًا محفوظًا لكل مشروع)، أو الاستوديو بـ349 (حتى 5 براندات)، أو الإمبراطورية بـ899 (حتى 20 براندًا)، ويُرتب الاشتراك والتفعيل معنا مباشرة على واتساب. والمساعد داخل هذه الصفحة محلي — يعمل في متصفحك بلا نموذج خارجي — ويبني ويعدّل ويكتب الكابشن ويساعدك في التسعير والبيع.',
-    aiSub: 'مساعد محلي — بلا إنترنت وبلا نموذج خارجي', aiPh: 'اسألني…', aiSend: 'أرسل',
+    aiTitle: 'مساعد LUMEN المحلي', aiSub: 'يعمل داخل هذه الصفحة — بلا إنترنت وبلا نموذج خارجي', aiPh: 'اسألني…', aiSend: 'أرسل',
     fc1: 'الهوية', fc1s: 'شعار · ألوان · خطوط', fc2: 'الموقع', fc2s: 'حركة · قصة · أقسام', fc3: 'حول اسمك', fc3s: 'من اسمك وقطاعك',
     kitH: 'هوية بصرية للمراجعة والتنزيل',
     kitSub: 'شعار ونسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال — مولدة معًا، نزّل كل واحدة صورة.',
@@ -4284,7 +4297,7 @@ const I18N = {
     fq3: 'How do I edit and publish my website?', fa3: 'Edit by talking to the assistant inside this page or the feedback box — up to 12 saved versions per project. To publish, download the single HTML file, upload it to any static host as index.html, connect your domain and enable HTTPS. The step-by-step path is shown in the tool after you build.',
     fq4: 'Does LUMEN invent my prices, clients or contact details?', fa4: 'Never. Where your real data belongs — menu, products, prices, email, handle — LUMEN leaves a clear place for you to add it. We do not invent testimonials, client counts or claims for your brand, and we show no invented proof for LUMEN either.',
     fq5: 'How does the subscription work?', fa5: 'Choose Starter ($149/month: 1 brand, 8 identity assets, 1 website file, up to 12 saved versions per project), Studio ($349/month: up to 5 brands) or Empire ($899/month: up to 20 brands), and subscription is arranged with us directly on WhatsApp. The assistant inside this page is local — it runs in your browser with no external model — and it can build, edit, write captions and help you price and sell.',
-    aiSub: 'Local assistant — no internet, no external model', aiPh: 'Ask me…', aiSend: 'Send',
+    aiTitle: 'LUMEN local assistant', aiSub: 'Runs inside this page — no internet, no external model', aiPh: 'Ask me…', aiSend: 'Send',
     fc1: 'Identity', fc1s: 'LOGO · COLORS · TYPE', fc2: 'Website', fc2s: 'MOTION · STORY · SECTIONS', fc3: 'Only for you', fc3s: 'NO READY TEMPLATE',
     kitH: 'Visual identity to review and download',
     kitSub: 'Logo and variants, profile picture, banner, social post, story and business card — generated together, download each as an image.',
@@ -5329,9 +5342,9 @@ applyLang();
   const order = ['__sidra','__noor','__khait','__dar','__qamar'];
 
   const heroEl = document.querySelector('.hero');
-  if (heroEl && (photos.__sidra || photos.__noor))
-    heroEl.style.setProperty('--hero-photo', `url(${photos.__sidra || photos.__noor})`);
-  const demoPhoto = { 'ورد': photos.flowers, 'سدرة': photos.fashion, 'دار': photos.restaurant, 'قمر': photos.coffee, 'لمسة': photos.candles };
+  if (heroEl && (photos.__pomegranate || photos.__sidra || photos.__noor))
+    heroEl.style.setProperty('--hero-photo', `url(${photos.__pomegranate || photos.__sidra || photos.__noor})`);
+  const demoPhoto = { 'ورد': photos.flowers, 'سدرة': photos.fashion, 'دار': photos.restaurant, 'قمر': photos.coffee, 'لمسة': photos.candles, 'رمان': photos.__pomegranate };
   document.querySelectorAll('[data-demo]').forEach(btn => {
     const src = demoPhoto[String(btn.dataset.demo || '').split('|')[0]];
     if (src) btn.style.backgroundImage = `linear-gradient(180deg,rgba(23,17,6,.05),rgba(23,17,6,.78)),url(${src})`;
