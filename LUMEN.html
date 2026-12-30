@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night83">
+<meta name="lumen-build" content="2026-12-30-lumen-night84">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1174,6 +1174,14 @@ footer small{font-size:15px;line-height:1.95;color:#e2d2ac}
 .hero-showcase figcaption span{font-size:15px;line-height:1.9}
 body{font-size:17px}
 .proof-card p,.faq p,.legal p{font-size:16.5px;line-height:1.95}
+</style><style>
+.hero{padding-bottom:20px}
+.journey{padding-top:24px}.journey .sub{margin-bottom:20px}
+.fs-btn{top:auto;bottom:16px;inset-inline-end:16px;width:44px;height:44px;opacity:.88}
+.ai-fab{height:44px!important;padding:0 15px;opacity:.92}
+.ai-fab-label{font-size:14px}
+@media(min-width:1101px){.proof-card:nth-child(2){margin-top:22px}.proof-card:nth-child(4){margin-top:22px}.proof-card:nth-child(2) .pf-num,.proof-card:nth-child(4) .pf-num{color:#8a5a2b}}
+.proof-card::before{filter:saturate(1.18) contrast(1.06)}
 </style></head>
 <body>
 <header>
@@ -1341,7 +1349,7 @@ body{font-size:17px}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night83</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night84</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -1944,7 +1952,7 @@ const COPY = {
     sub: ['اسألنا عن البرنامج الذي يناسب هدفك ووقتك.'], cta: 'اسألنا عن البرامج',
     sections: ['البرامج', 'المدربون', 'الاشتراك', 'ابدأ'] },
   fashion: { headline: ['عباية تليق بحضورك', 'أناقة هادئة، بخيط واحد', 'قطعة تليق بوقارك'],
-    sub: ['عبايات وأزياء محتشمة تُقدَّم حول حضورك، واسألي عن القطع المتاحة.', 'عبايات وأزياء محتشمة تُقدَّم حول حضورك، قطعة بعد قطعة.'],
+    sub: ['عبايات وأزياء محتشمة تُقدَّم حول حضورك، واسألنا عن القطع المتاحة.', 'عبايات وأزياء محتشمة تُختار على مهل، قطعة بعد قطعة.'],
     cta: 'اسألنا عن القطعة', sections: ['المجموعة', 'الخامات', 'التفاصيل', 'الطلب'] },
   sweets: { headline: ['حلوى تُشبه المناسبة', 'مناسبة لها طعمها'], sub: ['اسألنا عن أصنافنا، واختر ما يليق بمناسبتك.'],
     cta: 'اسألنا عن الأصناف', sections: ['الأصناف', 'طلبات المناسبات', 'التوصيل', 'اطلب'] },
@@ -3078,8 +3086,8 @@ function deepSections(spec, L, en, b, ICONS, p) {
       'Ask about the available pieces and sizes before you decide.']
     : [
       'قصّة تنساب بهدوء، وحضور يسبق الكلام من أول نظرة.',
-      'خامة تُلمس قبل أن تُوصف — اسألي عما هو متاح منها اليوم.',
-      'قياسك ولونك ومناسبتك في رسالة واحدة، وإجابة واضحة قبل أن تقرري.'],
+      women ? 'خامة تُلمس قبل أن تُوصف — اسألي عما هو متاح منها اليوم.' : 'خامة تُلمس قبل أن تُوصف — اسألنا عما هو متاح منها اليوم.',
+      women ? 'قياسك ولونك ومناسبتك في رسالة واحدة، وإجابة واضحة قبل أن تقرري.' : 'قياسك ولونك ومناسبتك في رسالة واحدة، وإجابة واضحة قبل أن تقرر.'],
     watch: en ? [
       'Click the watch and watch the movement open before you, gear by gear.',
       'Ask us for the real specifications, materials and availability before you reserve.',
@@ -3094,7 +3102,7 @@ function deepSections(spec, L, en, b, ICONS, p) {
       'Ask us about the available scents and every detail, in writing, before you order.']
     : [
       (spec.story?.meaning || 'اسمٌ له وقعُه الخاص') + ' — ومن هذا المعنى يبدأ الحضور.',
-      women ? 'للنساء اللواتي يعرفن ذوقهن، ويخترن حضورًا يشبههن.' : 'لمن سُمّي لأجلهم، وحضور يشبههم.',
+      women ? 'للنساء اللواتي يعرفن ذوقهن، ويخترن ما يشبههن.' : 'لمن سُمّي لأجلهم، وحضور يشبههم.',
       women ? 'اطلعي على العطور المتاحة قبل أن تطلبي.' : 'اطّلع على العطور المتاحة قبل أن تطلب.'],
     coffee: en ? [
       'Ask about this season\'s origin and how it was roasted, before your first cup.',
@@ -3234,7 +3242,7 @@ function deepSections(spec, L, en, b, ICONS, p) {
        [secs[1] || 'المناسبة', 'قل لنا المناسبة خلف طلبك، واسألنا عما يليق بها أكثر.'],
        ['سؤالك يصل جاهزًا', askLine(spec)]]);
   const storySection = spec.intent.sector === 'perfume' ? ''
-    : `<section class="reveal"><div class="sec-eyebrow">${esc(secs[0] || T.voices)}</div><h2 style="font-size:clamp(28px,4.2vw,50px);line-height:1.35;max-width:26ch">${esc(spec.story?.story || T.craft)}</h2></section>`;
+    : `<section class="reveal"><div class="sec-eyebrow" style="line-height:2;padding-top:.25em">${esc(secs[0] || T.voices)}</div><h2 style="font-size:clamp(28px,4.2vw,50px);line-height:1.35;max-width:26ch">${esc(spec.story?.story || T.craft)}</h2></section>`;
   return `${storySection}<section class="reveal"><div class="sec-eyebrow">${T.voices}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
     ${T.quotes.map(([q, who], i) => {
@@ -3261,7 +3269,7 @@ function deepSections(spec, L, en, b, ICONS, p) {
         flowers: [['١ · المناسبة', 'قل لنا لمن الورد، وما المناسبة، وأي يوم.'], ['٢ · الألوان والسعر', 'نؤكد لك ما يتوفر اليوم كتابةً، قبل أن تطلب.'], ['٣ · بوكيهك', 'وافق على الألوان، ويُنسَّق البوكيه للحظتك.']],
         candles: [['١ · الركن', 'قل لنا أين ستُشعلها: قراءة، ضيوف، أو هدوء آخر اليوم.'], ['٢ · الرائحة والحجم', 'نؤكد الروائح والأحجام والسعر قبل أن تطلب.'], ['٣ · أشعلها', 'اختر، واترك للضوء الخافت أن يقول الباقي.']],
         perfume: [['١ · لحظاتك', 'قل لنا متى تلبسه وما الذي تحبه.'], ['٢ · النوتات والحجم', 'نمرّ معك على الافتتاح والقلب والقاعدة والأحجام المتاحة.'], ['٣ · عطرك', 'جرّبه على بشرتك أولًا؛ العطر الحقيقي يظهر مع الوقت.']],
-        fashion: [['١ · المناسبة', 'حدّثنا عن المناسبة والمقاس والألوان.'], ['٢ · الخامة والسعر', 'نؤكد القماش والقصّة والسعر كتابةً قبل أن يُؤكَّد شيء.'], ['٣ · قطعتك', 'وافقي على التفاصيل، وتُجهَّز القطعة لحضورك.']],
+        fashion: [['١ · المناسبة', 'حدّثنا عن المناسبة والمقاس والألوان.'], ['٢ · الخامة والسعر', 'نؤكد القماش والقصّة والسعر كتابةً قبل أن يُؤكَّد شيء.'], ['٣ · قطعتك', 'وافق على التفاصيل، وتُجهَّز قطعتك كما اخترتها.']],
         coffee: [['١ · طريقتك', 'إسبريسو أو تقطير أو عربي — قل لنا كيف تحضّر قهوتك.'], ['٢ · المحصول والتحميص', 'نؤكد محصول الموسم ودرجة التحميص التي تليق بفنجانك.'], ['٣ · أول فنجان', 'تذوّق، وقارن، واختر قهوتك اليومية.']],
         restaurant: [['١ · الطاولة', 'أخبرنا بالمناسبة وعدد الضيوف والموعد.'], ['٢ · القائمة والسعر', 'نؤكد قائمة اليوم وأسعارها قبل أن تحجز.'], ['٣ · أمسيتك', 'صِل، واترك الباقي على المطبخ.']],
         tea: [['١ · المجلس', 'قل لنا المناسبة وعدد الضيوف والموعد.'], ['٢ · الشاي والسعر', 'نؤكد الأصناف المتاحة والسعر قبل أن تحجز.'], ['٣ · أول سكبة', 'صِل واجلس، ودع الشاي يُسكب على مهل.']],
@@ -3656,8 +3664,8 @@ function buildOutputHtmlInner(spec, assets = {}) {
     const pieces = en
       ? [[pieceNames[0], 'A quiet cut for every day — ask about size, colour, fabric and price', 'Price on request'], [pieceNames[1], 'Embroidery and fall that fit the occasion — tell us the occasion and ask what is available', 'Price on request'], [pieceNames[2], 'Presence after dark, in the fabric you choose — ask about colours and sizes', 'Price on request']]
       : (womenAud
-        ? [[pieceNames[0], 'قصّة هادئة لليوم كله — اسألي عن المقاس واللون والخامة والسعر', 'السعر عند الطلب'], [pieceNames[1], 'تطريز وانسدال يليقان بالمناسبة — حدّثينا عن مناسبتك واسألي عن المتاح', 'السعر عند الطلب'], [pieceNames[2], 'حضور يليق بالمساء، بالخامة التي تختارينها — اسألي عن الألوان والمقاسات', 'السعر عند الطلب']]
-        : [[pieceNames[0], 'قصّة هادئة لليوم كله — اسألنا عن المقاس واللون والخامة والسعر', 'السعر عند الطلب'], [pieceNames[1], 'تطريز وانسدال يليقان بالمناسبة — حدّثنا عن المناسبة واسألنا عن المتاح', 'السعر عند الطلب'], [pieceNames[2], 'حضور يليق بالمساء، بالخامة التي تختارها — اسألنا عن الألوان والمقاسات', 'السعر عند الطلب']]);
+        ? [[pieceNames[0], 'قصّة هادئة لليوم كله — اسألي عن المقاس واللون والخامة والسعر', 'السعر عند الطلب'], [pieceNames[1], 'تطريز وانسدال يليقان بالمناسبة — حدّثينا عن مناسبتك واسألي عن المتاح', 'السعر عند الطلب'], [pieceNames[2], 'قطعة مساء بالخامة التي تختارينها — اسألي عن الألوان والمقاسات', 'السعر عند الطلب']]
+        : [[pieceNames[0], 'قصّة هادئة لليوم كله — اسألنا عن المقاس واللون والخامة والسعر', 'السعر عند الطلب'], [pieceNames[1], 'تطريز وانسدال يليقان بالمناسبة — حدّثنا عن المناسبة واسألنا عن المتاح', 'السعر عند الطلب'], [pieceNames[2], 'قطعة مساء بالخامة التي تختارها — اسألنا عن الألوان والمقاسات', 'السعر عند الطلب']]);
     const fills = [p.deep, '#3a2a3f', '#24382c'];
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
     .hero{min-height:92svh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);align-items:center;gap:2.6vw;padding:3vh 3.5vw 3vh;
@@ -3685,8 +3693,8 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .piece .abaya{height:300px;animation-duration:9s}
     .scene-tag{position:absolute;bottom:14px;inset-inline-start:14px;z-index:2;background:rgba(10,8,6,.66);color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;backdrop-filter:blur(6px)}
     .piece h3{margin:16px 0 6px}.piece p{color:${p.muted};line-height:1.85}.price{color:${p.accent};font-weight:800;font-size:20px;margin-top:12px}
-    .marquee{overflow:hidden;border-block:1px solid ${p.accent}44;padding:16px 0;white-space:nowrap}
-    .marquee div{display:inline-block;animation:marq 30s linear infinite;font-family:var(--display);font-size:22px;color:${p.muted}}
+    .marquee{overflow:hidden;border-block:1px solid ${p.accent}44;padding:10px 0;white-space:nowrap;opacity:.85}
+    .marquee div{display:inline-block;animation:marq 44s linear infinite;font-family:var(--display);font-size:18px;color:${p.muted}}
     @keyframes marq{to{transform:translateX(-50%)}}
     @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:4vh}.stage{min-height:0}.abaya{height:56svh}}
     </style></head><body>${nav}
@@ -4191,13 +4199,13 @@ function buildOutputHtml(spec, assets = {}) {
       /id=/.test(attrs) ? m : `<section id="sec-${si++}"${attrs}>`); }
 
   const askEn = spec.lang === 'en';
-  const askForm = `<section id="ask" style="text-align:center;padding-top:clamp(28px,4vh,44px);scroll-margin-top:8px">
+  const askForm = `<section id="ask" style="text-align:center;padding-top:clamp(36px,5vh,56px);scroll-margin-top:8px">
     <div class="sec-eyebrow">${askEn ? 'Ask ' + esc(spec.brand) : 'اسأل ' + esc(spec.brand)}</div>
     <h2 style="font-size:clamp(30px,4.4vw,52px);line-height:1.6;padding-block:.1em">${askEn ? 'Ask us' : 'اسألنا'}</h2>
     <p style="color:${contrastText(p.bg, p.muted)};font-size:19px;line-height:1.9;margin:16px auto 26px;max-width:46ch">${esc(askLine(spec))}</p>
-    <form id="askForm" style="max-width:560px;margin:auto;display:grid;gap:14px;text-align:start">
-      <label style="font-weight:800">${askEn ? 'Your name' : 'اسمك'}<input id="askName" type="text" autocomplete="name" style="display:block;width:100%;margin-top:8px;padding:15px 18px;border-radius:16px;border:1.5px solid ${p.accent}88;background:${p.surface};color:${contrastText(p.surface, p.ink)};font:inherit"></label>
-      <label style="font-weight:800">${askEn ? 'Your question' : 'سؤالك'}<textarea id="askMsg" rows="4" style="display:block;width:100%;margin-top:8px;padding:15px 18px;border-radius:16px;border:1.5px solid ${p.accent}88;background:${p.surface};color:${contrastText(p.surface, p.ink)};font:inherit">${esc(spec.cta)} — ${esc(spec.brand)}</textarea></label>
+    <form id="askForm" style="max-width:520px;margin:auto;display:grid;gap:12px;text-align:start">
+      <label style="font-weight:800">${askEn ? 'Your name' : 'اسمك'}<input id="askName" type="text" autocomplete="name" style="display:block;width:100%;margin-top:8px;padding:12px 16px;border-radius:14px;border:1.5px solid ${p.accent}88;background:${p.surface};color:${contrastText(p.surface, p.ink)};font:inherit"></label>
+      <label style="font-weight:800">${askEn ? 'Your question' : 'سؤالك'}<textarea id="askMsg" rows="3" style="display:block;width:100%;margin-top:8px;padding:12px 16px;border-radius:14px;border:1.5px solid ${p.accent}88;background:${p.surface};color:${contrastText(p.surface, p.ink)};font:inherit">${esc(spec.cta)} — ${esc(spec.brand)}</textarea></label>
       <button class="cta" type="submit" style="border:none;cursor:pointer;font:inherit;font-weight:800">${askEn ? 'Prepare my message' : 'جهّز رسالتي'}</button>
       <output id="askOut" style="white-space:pre-wrap;font-size:17px;line-height:1.8"></output>
     </form></section>
