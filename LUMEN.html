@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night81">
+<meta name="lumen-build" content="2026-12-30-lumen-night83">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1166,6 +1166,14 @@ footer small{font-size:15px;line-height:1.95;color:#e2d2ac}
 .hero-showcase figcaption span{font-size:13.5px;line-height:1.65}
 .ai-fab{width:auto!important;min-width:46px;height:46px!important;bottom:calc(18px + env(safe-area-inset-bottom,0px));inset-inline-end:18px;opacity:.96;padding:0 18px}
 @media(max-width:760px){.ai-fab{bottom:calc(14px + env(safe-area-inset-bottom,0px));inset-inline-end:14px;padding:0 14px}}
+</style><style>
+.builder{align-self:start}
+.builder .build-btn{margin-top:14px}
+.hero-showcase figcaption{padding:16px 20px 18px}
+.hero-showcase figcaption b{line-height:1.55;padding-block:.06em}
+.hero-showcase figcaption span{font-size:15px;line-height:1.9}
+body{font-size:17px}
+.proof-card p,.faq p,.legal p{font-size:16.5px;line-height:1.95}
 </style></head>
 <body>
 <header>
@@ -1333,7 +1341,7 @@ footer small{font-size:15px;line-height:1.95;color:#e2d2ac}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night81</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night83</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -2746,8 +2754,7 @@ function markSvgRaw(spec, fg, accent, variant = 'primary') {
       <path d="M40 176 H160" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>`,
     crafts: `<path d="M74 30 h52 M82 30 c0 18-16 24-16 44 c0 36 13 62 34 62 s34-26 34-62 c0-20-16-26-16-44" fill="none" stroke="${fg}" stroke-width="11" stroke-linecap="round"/>
       <path d="M68 94 C88 83 112 105 132 94" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>
-      <path d="M66 134 H134 L126 158 H74Z" fill="${accent}"/>
-      <path d="M54 176 H146" stroke="${fg}" stroke-width="8" stroke-linecap="round"/>`,
+      <path d="M64 132 H136 L128 166 H72Z" fill="${accent}"/><path d="M58 166 H142" stroke="${fg}" stroke-width="8" stroke-linecap="round"/>`,
     pets: `<ellipse cx="100" cy="132" rx="44" ry="36" fill="${fg}"/>
       <ellipse cx="46" cy="92" rx="17" ry="24" fill="${accent}" transform="rotate(-18 46 92)"/>
       <ellipse cx="78" cy="66" rx="18" ry="26" fill="${accent}" transform="rotate(-6 78 66)"/>
@@ -2803,7 +2810,7 @@ function markSvgRaw(spec, fg, accent, variant = 'primary') {
     if (variant === 'light') return `<g transform="translate(100 100) scale(.9) translate(-100 -100)">${base}</g>`;
   }
   if (variant === 'profile') return `<g transform="translate(100 100) scale(.92) translate(-100 -100)">${base}</g>`;
-  if (variant === 'banner') return `<path d="M40 172 C72 158 128 158 160 172" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/><g transform="translate(100 90) scale(.88) translate(-100 -100)">${base}</g>`;
+  if (variant === 'banner') return `<g transform="translate(100 100) scale(.9) translate(-100 -100)">${base}</g>`;
   if (variant === 'story') return `<g transform="translate(100 92) scale(.94) translate(-100 -100)">${base}</g>`;
   if (variant === 'social') return `<g transform="translate(100 100) scale(.9) translate(-100 -100)">${base}</g>`;
   if (variant === 'card') return `<g transform="translate(100 100) scale(.84) translate(-100 -100)">${base}</g>`;
@@ -3317,7 +3324,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
   const lum = hex => { const c = hex.replace('#', ''); const v = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
     return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
   const base = `:root{color-scheme:${lum(p.bg) < 0.35 ? 'dark' : 'light'}}html{scrollbar-width:thin;scrollbar-color:${p.muted} ${p.bg}}::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:${p.bg}}::-webkit-scrollbar-thumb{background:${p.muted};border-radius:99px;border:2px solid ${p.bg}}*{box-sizing:border-box;margin:0}body{background:${p.bg};color:${p.ink};font-family:'${spec.fonts.body}','${spec.fonts.ar}',system-ui,sans-serif;overflow-x:hidden;font-size:18px;line-height:1.75}section p{font-size:19px;line-height:1.9}.sub{font-size:clamp(18px,2.1vw,22px)!important;line-height:1.9}
-    h1,h2,h3{font-family:'${spec.fonts.display}','${spec.fonts.ar}',serif;line-height:1.15;font-weight:700;text-wrap:balance}p,li,.sub{text-wrap:pretty}
+    h1,h2,h3{font-family:'${spec.fonts.display}','${spec.fonts.ar}',serif;line-height:1.45;padding-block:.08em;font-weight:700;text-wrap:balance}p,li,.sub{text-wrap:pretty}
     .scroll-progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:${p.accent};z-index:50}
     .sec-eyebrow{color:${contrastText(p.bg, p.accent)};letter-spacing:.3em;font-size:13.5px;font-weight:800;margin-bottom:14px;text-transform:uppercase}
     .icon{width:30px;height:30px;color:${p.accent};margin-bottom:14px}
@@ -4105,12 +4112,20 @@ function askLine(spec) {
 function buildOutputHtml(spec, assets = {}) {
   let html = buildOutputHtmlInner(spec, assets);
   const userText = String(spec.sentence || '') + ' ' + String(spec.intent?.feedback || '');
-  if (!/(ر\.س|SAR|﷼|\$)\s*[\d,]+|[\d,]+\s*(ر\.س|SAR|﷼)/.test(userText)) {
+  const CUR = '(?:ر\\.س|SAR|﷼|ريالات?|دراهم?|دينار|جنيهات?|دولارات?|يورو|USD|EUR|AED|KWD|QAR|EGP|\\$|€|£)';
+  const NUM = '[\\d٠-٩][\\d٠-٩,\\.٬]*';
+  if (!new RegExp(CUR + '\\s*' + NUM + '|' + NUM + '\\s*' + CUR).test(userText)) {
     const askPrice = spec.lang === 'en' ? 'Price on request' : 'السعر عند الطلب';
     const protectedUrls = [];
     html = html.replace(/data:[^"')\s]+/g, url => { protectedUrls.push(url); return `data:lumen-protected-${protectedUrls.length - 1}`; });
-    html = html.replace(/(ر\.س|SAR|﷼)\s*[\d,]+/g, askPrice).replace(/[\d,]+\s*(ر\.س|SAR|﷼)/g, askPrice);
+    html = html.replace(new RegExp(CUR + '\\s*' + NUM, 'g'), askPrice)
+      .replace(new RegExp(NUM + '\\s*' + CUR, 'g'), askPrice);
     html = html.replace(/data:lumen-protected-(\d+)/g, (_, i) => protectedUrls[Number(i)] || '');
+  }
+  if (!/آراء|شهادات|testimonial|review/i.test(userText)) {
+    html = html.replace(/<section\b[^>]*>[\s\S]*?<\/section>/g, sec =>
+      /آراء\s*(عميل|العميل|عملائ|زبائن)|شهادات\s*(عملاء|العملاء|عميلات)|what our clients say|client testimonials|testimonials/i.test(sec) ? '' : sec);
+    html = html.replace(/[★☆]{3,}/g, '');
   }
   const plan = spec.structure || { flow: SECTION_FLOWS[0], flowIndex: 0, hero: 'split-scene', cards: 'soft-layered' };
   const p = spec.palette;
@@ -4178,7 +4193,7 @@ function buildOutputHtml(spec, assets = {}) {
   const askEn = spec.lang === 'en';
   const askForm = `<section id="ask" style="text-align:center;padding-top:clamp(28px,4vh,44px);scroll-margin-top:8px">
     <div class="sec-eyebrow">${askEn ? 'Ask ' + esc(spec.brand) : 'اسأل ' + esc(spec.brand)}</div>
-    <h2 style="font-size:clamp(30px,4.4vw,52px);line-height:1.3">${askEn ? 'Ask us' : 'اسألنا'}</h2>
+    <h2 style="font-size:clamp(30px,4.4vw,52px);line-height:1.6;padding-block:.1em">${askEn ? 'Ask us' : 'اسألنا'}</h2>
     <p style="color:${contrastText(p.bg, p.muted)};font-size:19px;line-height:1.9;margin:16px auto 26px;max-width:46ch">${esc(askLine(spec))}</p>
     <form id="askForm" style="max-width:560px;margin:auto;display:grid;gap:14px;text-align:start">
       <label style="font-weight:800">${askEn ? 'Your name' : 'اسمك'}<input id="askName" type="text" autocomplete="name" style="display:block;width:100%;margin-top:8px;padding:15px 18px;border-radius:16px;border:1.5px solid ${p.accent}88;background:${p.surface};color:${contrastText(p.surface, p.ink)};font:inherit"></label>
@@ -5077,10 +5092,10 @@ async function drawIdentityAsset(spec, asset) {
     ctx.strokeRect(28, 28, 1024, 1024);
 
     const meaningTxt = String(spec.story?.meaning || kit.handle).split(/[.:—-]/)[0];
-    const nameBlock = measureFit(ctx, spec.brand.toUpperCase(), 880, 118, serif, 700, 2);
-    const meanBlock = measureFit(ctx, meaningTxt, 840, 50, sans, 600, 2);
-    const stackTop = 1080 - 76 - meanBlock.height - 14 - nameBlock.height;
-    const markSize = Math.max(320, Math.min(580, stackTop - 104));
+    const nameBlock = measureFit(ctx, spec.brand.toUpperCase(), 920, 134, serif, 700, 2);
+    const meanBlock = measureFit(ctx, meaningTxt, 860, 46, sans, 600, 2);
+    const stackTop = 1080 - 62 - meanBlock.height - 14 - nameBlock.height;
+    const markSize = Math.max(360, Math.min(640, stackTop - 88));
     const mark = await markImage(spec, fgP, accentP, 'profile');
     if (mark) ctx.drawImage(mark, 540 - markSize / 2, Math.max(56, stackTop - 48 - markSize), markSize, markSize);
     ctx.fillStyle = fgP;
@@ -5090,8 +5105,6 @@ async function drawIdentityAsset(spec, asset) {
   } else if (asset.id === 'card') {
     ctx.fillStyle = p.surface; ctx.fillRect(0, 0, asset.w, asset.h);
     ctx.fillStyle = p.deep; ctx.fillRect(rtl ? asset.w - 364 : 0, 0, 364, asset.h);
-    ctx.strokeStyle = p.accent; ctx.globalAlpha = .9; ctx.lineWidth = 5;
-    ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56); ctx.globalAlpha = 1;
     const colW = 300, colX = rtl ? asset.w - colW - 64 : 64;
     const mark = await markImage(spec, textOn(p.deep, '#ffffff'), textOn(p.deep, p.accent), 'card');
     if (mark) ctx.drawImage(mark, colX + 30, 84, 240, 240);
@@ -5099,7 +5112,7 @@ async function drawIdentityAsset(spec, asset) {
     const panelTag = String(spec.story?.meaning || '').split(/[.:—-]/)[0].trim();
     ctx.fillStyle = textOn(p.deep, '#ffffff');
     fitText(ctx, panelTag, colX + colW / 2, 478, colW - 16, 38, sans, 700, 2, 'center');
-    ctx.fillStyle = p.accent; ctx.fillRect(28, asset.h - 44, asset.w - 56, 12);
+    ctx.fillStyle = p.accent; ctx.fillRect(rtl ? 28 : 392, asset.h - 44, asset.w - 392 - 28, 12);
     const x = rtl ? asset.w - colW - 128 : colW + 128;
     const align = rtl ? 'right' : 'left';
     const textW = asset.w - colW - 208;
@@ -5164,8 +5177,6 @@ async function drawIdentityAsset(spec, asset) {
     const scrimTop = asset.h - pad - scrimH;
     ctx.fillStyle = 'rgba(20,12,8,.30)';
     ctx.beginPath(); ctx.roundRect(scrimX, scrimTop, scrimW, scrimH, 36); ctx.fill();
-    ctx.strokeStyle = p.accent; ctx.globalAlpha = .55; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.roundRect(scrimX, scrimTop, scrimW, scrimH, 36); ctx.stroke(); ctx.globalAlpha = 1;
     ctx.fillStyle = textOn('#0b0b0e', p.accent);
     ctx.fillRect(rtl ? x - 84 : x, scrimTop + scrimPadY, 84, 6);
     ctx.fillStyle = '#ffffff';
@@ -5177,8 +5188,7 @@ async function drawIdentityAsset(spec, asset) {
 
     const badge = await markImage(spec, '#ffffff', textOn('#0b0b0e', p.accent), 'banner');
     if (badge) { const bs = 150, bx = rtl ? asset.w - pad - bs : pad;
-      ctx.fillStyle = 'rgba(20,12,8,.34)'; ctx.beginPath(); ctx.roundRect(bx - 18, 64, bs + 36, bs + 36, 40); ctx.fill();
-      ctx.drawImage(badge, bx, 82, bs, bs); }
+ctx.drawImage(badge, bx, 82, bs, bs); }
   } else if (!img && asset.id === 'banner') {
 
     const fgB = textOn(p.deep, p.ink);
