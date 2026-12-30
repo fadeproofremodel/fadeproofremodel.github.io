@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night41">
+<meta name="lumen-build" content="2026-12-30-lumen-night42">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -608,7 +608,8 @@ html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,
 .kit-card{box-shadow:0 18px 44px rgba(0,0,0,.28)}
 .kit-card[data-asset=palette] .kit-info{color:inherit}
 .kit-card[data-asset=palette] .kit-info span,.kit-card[data-asset=palette] .kit-info small{color:inherit;opacity:.88}
-.kit-swatches i{height:92px;border-radius:12px}
+.kit-swatches i{height:92px;border-radius:12px;border:1.5px solid rgba(60,40,20,.35);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.kit-swatches figcaption small{display:block;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-top:2px}
 .kit-swatches figcaption{font-size:12.5px;font-weight:700}
 .hero::after{background-image:linear-gradient(90deg,rgba(23,17,6,.88) 0%,rgba(23,17,6,.58) 44%,rgba(23,17,6,.30) 74%,rgba(23,17,6,.14) 100%),var(--hero-photo,none);background-size:cover;background-position:50% 26%;filter:saturate(1.12) contrast(1.04)}
 html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(23,17,6,.88) 0%,rgba(23,17,6,.58) 44%,rgba(23,17,6,.30) 74%,rgba(23,17,6,.14) 100%),var(--hero-photo,none);background-position:50% 26%}
@@ -623,7 +624,7 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(38px,4.3vw,64px);line-height:1.4}
 </head>
 <body>
 <header>
-  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night41</sup><small data-i18n="tagline">An identity and website around your name</small></span></div>
+  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night42</sup><small data-i18n="tagline">An identity and website around your name</small></span></div>
   <nav class="topnav" aria-label="LUMEN">
     <a href="#journey" data-i18n="navJourney">How it works</a>
     <a href="#proof" data-i18n="navProof">Proof</a>
@@ -2503,7 +2504,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .sec-eyebrow{color:${contrastText(p.bg, p.accent)};letter-spacing:.3em;font-size:13.5px;font-weight:800;margin-bottom:14px;text-transform:uppercase}
     .icon{width:30px;height:30px;color:${p.accent};margin-bottom:14px}
     .cta{display:inline-block;background:${p.accent};color:${p.bg};padding:15px 34px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .35s cubic-bezier(.16,1,.3,1),filter .35s}.cta:hover{transform:translateY(-3px);filter:brightness(1.07)}
-    nav{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:20px 6vw}.nav-links{display:flex;gap:26px;flex-wrap:wrap;align-items:center}.nav-links a{color:inherit;text-decoration:none;font-weight:700;font-size:15px;opacity:.85}.nav-links a:hover{opacity:1}.nav-links .nav-cta{border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;opacity:1}.brand{font-weight:800;font-size:20px;letter-spacing:.04em}
+    nav{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:20px 6vw}.nav-links{display:flex;gap:26px;flex-wrap:wrap;align-items:center}.nav-links a{color:inherit;text-decoration:none;font-weight:700;font-size:15px;opacity:.85}.nav-links a:hover{opacity:1}.nav-links .nav-cta{border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;opacity:1}.brand{font-weight:800;font-size:23px;letter-spacing:.04em}
     .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:none}
     .reveal.in>*:nth-child(2){transition-delay:.08s}.reveal.in>*:nth-child(3){transition-delay:.16s}.reveal.in>*:nth-child(4){transition-delay:.24s}
     @keyframes heroIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
@@ -2603,7 +2604,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     ic('<path d="M4 20h16M7 20v-6h10v6M10 14v-2.5h4V14M12 8c.7 1.1 1.3 1.8 1.3 2.7a1.3 1.4 0 1 1-2.6 0C10.7 9.8 11.3 9.1 12 8z"/>')];
   const ICONS = ICON_SETS[spec.intent.sector] || ICON_SETS.store;
 
-  const nav = `<nav><div class="brand" style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 200 200" style="width:44px;height:44px;flex:none;background:${p.accent}26;border:1.5px solid ${p.accent}66;border-radius:13px;padding:5px;box-sizing:border-box" aria-hidden="true">${markSvg(spec, contrastText(p.bg, p.ink), p.accent)}</svg><span>${b}</span></div><div class="nav-links">${spec.sections.slice(0,4).map((s,i)=>`<a href="#sec-${i}">${esc(s)}</a>`).join('')}<a href="#ask">${esc(en?"Ask us":"اسألنا")}</a></div></nav>`;
+  const nav = `<nav><div class="brand" style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 200 200" style="width:58px;height:58px;flex:none;background:${p.accent}26;border:1.5px solid ${p.accent}66;border-radius:16px;padding:7px;box-sizing:border-box" aria-hidden="true">${markSvg(spec, contrastText(p.bg, p.ink), p.accent)}</svg><span>${b}</span></div><div class="nav-links">${spec.sections.slice(0,4).map((s,i)=>`<a href="#sec-${i}">${esc(s)}</a>`).join('')}<a href="#ask">${esc(en?"Ask us":"اسألنا")}</a></div></nav>`;
   const foot = `<footer style="padding:56px 6vw 40px;border-top:1px solid ${p.accent}44;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start"><div><div style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 200 200" style="width:42px;height:42px;flex:none;background:${p.accent}26;border:1.5px solid ${p.accent}66;border-radius:12px;padding:5px;box-sizing:border-box" aria-hidden="true">${markSvg(spec, contrastText(p.bg, p.ink), p.accent)}</svg><span style="font-size:30px;font-weight:800">${b}</span></div><p style="color:${p.muted};max-width:38ch;line-height:1.9;margin-top:8px">${esc(spec.story?.meaning || spec.sub || '')}</p></div><div style="display:flex;gap:20px;flex-wrap:wrap">${spec.sections.slice(0,4).map((s,i)=>`<a href="#sec-${i}" style="color:inherit;text-decoration:none;font-weight:700">${esc(s)}</a>`).join('')}</div>${(spec.contact?.whatsapp || spec.contact?.site) ? `<div style="font-weight:800;line-height:2">${spec.contact.whatsapp ? `<a href="https://wa.me/${spec.contact.whatsapp.replace(/\D/g,'')}" style="color:inherit;text-decoration:none">WhatsApp ${esc(spec.contact.whatsapp)}</a><br>` : ''}${spec.contact.site ? esc(spec.contact.site) : ''}</div>` : ''}<small style="color:${p.muted}">${b} — ${L.foot}</small></footer>`;
 
   if (spec.archetype === 'cinematic-product') {
@@ -3120,17 +3121,17 @@ function buildOutputHtmlInner(spec, assets = {}) {
 
   const bold = spec.archetype === 'bold-poster';
   return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-  .hero{min-height:min(76svh,780px);display:flex;flex-direction:column;justify-content:center;padding:4vh 6vw;position:relative;overflow:hidden}
-  .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 50%;filter:contrast(1.2) saturate(1.42) brightness(1.04)}
+  .hero{min-height:min(68svh,680px);display:flex;flex-direction:column;justify-content:center;padding:4vh 6vw;position:relative;overflow:hidden}
+  .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 50%;filter:contrast(1.08) saturate(1.18) brightness(.98)}
   [dir=rtl] .hero-photo{object-position:18% 50%}
-  .hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,${p.bg}a6 72%)}
-  [dir=rtl] .hero-veil{background:linear-gradient(-90deg,transparent 30%,${p.bg}a6 72%)}
+  .hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,${p.bg}59 0%,transparent 34%,${p.bg}c9 74%)}
+  [dir=rtl] .hero-veil{background:linear-gradient(-90deg,${p.bg}59 0%,transparent 34%,${p.bg}c9 74%)}
   .photo-note{position:absolute;bottom:14px;inset-inline-start:6vw;z-index:4;font-size:12.5px;color:${contrastText(p.bg,p.muted)};background:${p.bg}cc;padding:5px 12px;border-radius:999px}
   .blob{position:absolute;width:56vw;height:56vw;border-radius:50%;background:radial-gradient(circle,${p.accent}55,transparent 65%);
     inset-inline-end:-14vw;top:-14vw;animation:float 9s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(46px) scale(1.08)}}
   h1{font-size:clamp(${bold ? '48px,8vw,104px' : '40px,5.6vw,76px'});max-width:12ch;position:relative}
   .sub{color:${p.muted};font-size:20px;line-height:1.9;margin:22px 0 32px;max-width:46ch;position:relative}
-  .hero-copy{position:relative;z-index:3;max-width:min(52vw,640px)}
+  .hero-copy{position:relative;z-index:3;max-width:min(46vw,560px)}
   .hero:has(.hero-photo) .hero-copy{background:${p.bg}d9;backdrop-filter:blur(12px);padding:30px 34px;border-radius:26px;border:1px solid ${p.accent}55}
   .hero:has(.hero-photo) .hero-copy h1{color:${contrastText(p.bg, p.ink)}}
   @media(max-width:860px){.hero-copy{max-width:100%}.hero-scene{opacity:.34}}
@@ -3580,7 +3581,7 @@ const I18N = {
     steps: ['بنفهم قصدك…', 'بنختار ألوانك وخطوطك…', 'بنرسم شعارك…', 'بنحط صورك وبنبني موقعك وحرّكته…', 'بنظبط اللمسات الأخيرة…'],
     identity: s => `هوية ${s.brand} · ${s.story?.meaning || ''}`,
     fullscreen: '⛶ ملء الشاشة — الموقع بس', exitFull: '✕ اخرج من ملء الشاشة',
-    valueLine: 'ابنِ براندك هنا أولًا واحكم بعينك — الاشتراك للتنزيل وإعادة البناء، لا للدفع قبل الرؤية.', heroTry: 'جرّب حيًا الآن: ابنِ «ورد» أمامك', hot: 'خطة الاستوديو', perMonth: ' / شهر', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'الإمبراطورية',
+    valueLine: 'ابنِ براندك هنا أولًا واحكم بعينك — البداية ≈ $5 في اليوم، والاشتراك للتنزيل وإعادة البناء، لا للدفع قبل الرؤية.', heroTry: 'جرّب حيًا الآن: ابنِ «ورد» أمامك', hot: 'خطة الاستوديو', perMonth: ' / شهر', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'الإمبراطورية',
     feat1: 'براند واحد: 8 أصول هوية قابلة للتنزيل', feat2: 'ملف موقع واحد بحركة هادئة وصور منتجك', feat3: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat4: 'حتى 5 براندات، لكلٍّ هويته وموقعه', feat5: '8 أصول هوية وملف موقع لكل براند', feat6: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat7: 'حتى 20 براندًا، لكلٍّ هويته وموقعه', feat8: '8 أصول هوية وملف موقع لكل براند', feat9: 'تواصل واتساب مباشر',
@@ -3639,7 +3640,7 @@ const I18N = {
     steps: ['Understanding what you mean…', 'Choosing your colors and fonts…', 'Drawing your logo…', 'Placing your photos, building your website and motion…', 'Final touches…'],
     identity: s => `${s.brand} identity · ${s.story?.meaning || ''}`,
     fullscreen: '⛶ Full screen — website only', exitFull: '✕ Exit full screen',
-    valueLine: 'Build your brand here first and judge with your own eye — subscribing is for downloads and rebuilds, not for paying before you see it.', heroTry: 'Try it live now: build “Ward” in front of you', hot: 'Studio plan', perMonth: ' / month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Empire',
+    valueLine: 'Build your brand here first and judge with your own eye — Starter is about $5 a day, and subscribing is for downloads and rebuilds, not for paying before you see it.', heroTry: 'Try it live now: build “Ward” in front of you', hot: 'Studio plan', perMonth: ' / month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Empire',
     feat1: '1 brand: 8 downloadable identity assets', feat2: '1 website file with calm motion and your photos', feat3: 'Up to 12 saved versions per project',
     feat4: 'Up to 5 brands, each with its identity and website', feat5: '8 identity assets and 1 website file per brand', feat6: 'Up to 12 saved versions per project',
     feat7: 'Up to 20 brands, each with its identity and website', feat8: '8 identity assets and 1 website file per brand', feat9: 'Direct WhatsApp contact',
@@ -3765,8 +3766,10 @@ async function watchFrames() {
   return frames;
 }
 function sectorImage(spec) {
-
-  return state.photos[0] ? state.photos[0].dataUrl : null;
+  if (state.photos[0]) return state.photos[0].dataUrl;
+  const bank = window.__LUMEN_SECTOR_PHOTOS__ || {};
+  const set = (bank.__sets || {})[spec.sector] || [];
+  return set.length ? set[(spec.round || 0) % set.length] : (bank[spec.sector] || null);
 }
 
 const __imgCache = new Map();
@@ -4087,27 +4090,20 @@ async function drawIdentityAsset(spec, asset) {
     ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 308, 96, 6);
 
     const ct = spec.contact || {};
-    const fillRows = (ct.whatsapp || ct.site)
-      ? [[ct.whatsapp ? 'WhatsApp ' + ct.whatsapp : spec.cta, '✦'], [ct.site || spec.cta, '◆']]
-      : [[spec.headline, '✦'], [spec.cta, '◆']];
-
-    ctx.fillStyle = textOn(p.surface, p.muted);
-    fitText(ctx, (spec.contact && (spec.contact.whatsapp || spec.contact.site))
-      ? (spec.lang === 'en' ? 'Reach us' : 'تواصل معنا')
-      : (spec.lang === 'en' ? 'Add your WhatsApp above and it appears here' : 'أضف واتسابك في النموذج فيظهر هنا'),
-      x, 344, colW, 25, sans, 600, 1, align);
-    fillRows.forEach(([label, glyph], i) => {
-      const ry = 360 + i * 72, pw = colW;
-      const px = rtl ? x - pw : x;
-      ctx.strokeStyle = p.accent; ctx.globalAlpha = .8; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(px, ry, pw, 58, 29); ctx.stroke(); ctx.globalAlpha = 1;
-      ctx.fillStyle = p.accent; ctx.globalAlpha = .16;
-      ctx.beginPath(); ctx.roundRect(px, ry, pw, 58, 29); ctx.fill(); ctx.globalAlpha = 1;
+    const rows = [];
+    if (ct.whatsapp) rows.push([spec.lang === 'en' ? 'WhatsApp' : 'واتساب', ct.whatsapp]);
+    if (ct.site) rows.push([spec.lang === 'en' ? 'Online' : 'الموقع', ct.site]);
+    if (!rows.length) rows.push([spec.lang === 'en' ? 'Known for' : 'يُعرف بـ', spec.headline],
+                                 [spec.lang === 'en' ? 'Start' : 'ابدأ', spec.cta]);
+    rows.forEach(([label, value], i) => {
+      const ry = 372 + i * 84;
       ctx.fillStyle = textOn(p.surface, p.accent);
-      fitText(ctx, glyph, rtl ? x - 34 : x + 34, ry + 40, 90, 32, sans, 800, 1, align);
+      fitText(ctx, label, x, ry, colW, 25, sans, 800, 1, align);
       ctx.fillStyle = textOn(p.surface, p.ink);
-      fitText(ctx, label, rtl ? x - 132 : x + 132, ry + 40, colW - 170, 32, sans, 700, 1, align);
-
+      fitText(ctx, value, x, ry + 42, colW, 36, sans, 700, 1, align);
+      if (i === 0) { ctx.strokeStyle = p.accent; ctx.globalAlpha = .45; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(rtl ? x - colW : x, ry + 58); ctx.lineTo(rtl ? x : x + colW, ry + 58);
+        ctx.stroke(); ctx.globalAlpha = 1; }
     });
     ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 18, asset.w, 18);
   } else if (asset.id === 'banner' && img) {
@@ -4257,6 +4253,13 @@ async function drawIdentityAsset(spec, asset) {
     cyP = drawBlock(ctx, headBlk, x, cyP, align) + 34;
     ctx.fillStyle = fgS;
     cyP = drawBlock(ctx, brandBlkP, x, cyP, align) + 54;
+    const ctaS = spec.cta || spec.brand;
+    ctx.font = `800 42px ${sans}`;
+    const pillWS = Math.min(720, ctx.measureText(ctaS).width + 150);
+    ctx.fillStyle = p.accent;
+    ctx.beginPath(); ctx.roundRect(540 - pillWS / 2, asset.h - 300, pillWS, 100, 50); ctx.fill();
+    ctx.fillStyle = textOn(p.accent, '#ffffff'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(ctaS, 540, asset.h - 248); ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 20, asset.w, 20);
     ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
     ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
@@ -4426,7 +4429,7 @@ async function renderIdentityKit(spec) {
   const sw = swAll.filter((x, i) => swAll.findIndex(y => y.c.toLowerCase() === x.c.toLowerCase()) === i);
   info.innerHTML = `<div class="kit-info">
     <b>${spec.brand}</b><span>${spec.story?.meaning || ''}</span>
-    <div class="kit-swatches">${sw.map(x => `<figure><i style="background:${x.c}"></i><figcaption>${x.role}</figcaption> </figure>`).join('')}</div>
+    <div class="kit-swatches">${sw.map(x => `<figure><i style="background:${x.c}"></i><figcaption>${x.role}<small dir="ltr">${x.c.toUpperCase()}</small></figcaption></figure>`).join('')}</div>
     <small style="font-family:'${spec.fonts.display}',serif;font-size:26px;opacity:1">${spec.brand} — ${state.lang === 'ar' ? 'خط العناوين' : 'display type'}</small>
     <small style="font-family:'${spec.fonts.body}',sans-serif;font-size:17px;opacity:.92">${spec.headline || ''}</small></div>
     <div class="kit-foot"><small>${state.lang === 'ar' ? 'الألوان والخطوط' : 'Palette & type'}</small><button type="button" id="paletteDl">${t().downloadImg}</button></div>`;
