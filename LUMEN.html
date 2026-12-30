@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night78">
+<meta name="lumen-build" content="2026-12-30-lumen-night79">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1121,6 +1121,20 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(46px,4.6vw,78px);line-height:1.26}
 .foot-nav a{font-size:15.5px;font-weight:800;padding:8px 4px}
 header .topnav a{font-size:15px;font-weight:800}
 @media(max-width:760px){.proof .specimen figure{aspect-ratio:4/3.8}.hero-showcase{height:clamp(260px,46svh,380px)}}
+</style><style>
+.hero{padding-inline:3.5vw;row-gap:16px;padding-top:6px;padding-bottom:30px;align-items:start}
+.hero-copy{grid-column:1;grid-row:1;align-self:start;padding-top:10px}
+.builder{grid-column:2;grid-row:1/span 2;align-self:start;max-width:560px;padding:16px 18px}
+.hero-showcase{grid-column:1;grid-row:2;height:clamp(270px,36svh,350px)}
+.hero-showcase figcaption{inset-inline-start:20px;bottom:20px;padding:14px 18px}
+.builder .upload{padding:10px 14px}
+.builder .upload span{font-size:12.5px;line-height:1.6}
+.proof-card{border-top:none;padding-top:0}
+.proof-card::before{display:block;height:168px;border-radius:18px;margin-bottom:20px}
+.pf-num{margin-bottom:10px}
+.pricing-terms{display:none}
+.ai-panel{width:min(368px,calc(100vw - 32px));max-height:min(520px,72svh)}
+@media(max-width:980px){.hero-copy,.builder,.hero-showcase{grid-column:1;grid-row:auto}.builder{max-width:560px}.hero-showcase{height:clamp(280px,52svh,420px)}}
 </style></head>
 <body>
 <header>
@@ -1287,7 +1301,7 @@ header .topnav a{font-size:15px;font-weight:800}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night78</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night79</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -3640,7 +3654,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     <header class="hero"><div class="hero-copy"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><div class="eyebrow">${b} · ${esc(spec.sections[0])}</div>
       <h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
       <a class="cta" href="#go">${esc(spec.cta)}</a>
-      <div class="hero-chips">${spec.sections.slice(0, 3).map(x => `<span>${esc(x)}</span>`).join('')}</div></div>
+      </div>
       <div class="stage" data-tilt>${(photos[0] || sectorPhoto)
         ? `<div class="photo-frame fashion-hero"><img class="lumen-photo" decoding="sync" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;opacity:1;display:block" src="${esc(photos[0] || sectorPhoto)}" alt="${b}">${photos[0] ? '' : `<span class="scene-tag">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>`}</div>`
         : abaya(p.deep, p.accent)}</div></header>
@@ -3898,7 +3912,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       <div class="particles">${particles}</div>
       <div class="hero-word" aria-hidden="true">${b}</div>
       <div class="hero-copy"><div class="eyebrow">${T.eyebrow}</div><h1>${esc(spec.headline)}</h1>
-      <p class="sub">${esc(spec.sub)}</p><a class="cta" href="#go">${esc(spec.cta)}</a><div class="hero-chips">${spec.sections.slice(0,3).map(sec=>`<span>${esc(sec)}</span>`).join('')}</div></div>
+      <p class="sub">${esc(spec.sub)}</p><a class="cta" href="#go">${esc(spec.cta)}</a></div>
       <div class="hero-media">${heroImg ? `<img class="hero-bg" src="${esc(heroImg)}" alt="" aria-hidden="true"><img class="hero-img lumen-photo" src="${esc(heroImg)}" alt="${b}">` : `<div class="designed-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span><span class="scene-word">${b}</span></div></div>`}
       <div class="hero-shade"></div></div>
       <div class="scroll-hint">${T.scroll} ↓</div></header>
@@ -3970,7 +3984,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
   .grid .card:nth-child(3){border:1.5px dashed ${p.accent}99;background:transparent}
   </style></head><body>${nav}
   <header class="hero hero-sec-${spec.intent.sector}${spec.intent.sector === 'candles' ? ' hero-candles' : '' }">${(photos[0] || sectorPhoto) ? `<img class="hero-photo lumen-photo" data-parallax="0.12" src="${esc(photos[0] || sectorPhoto)}" alt="${b}"><div class="hero-veil"></div>${photos[0] ? '' : `<span class="photo-note">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>`}` : '<div class="blob"></div>'}<div class="hero-word" aria-hidden="true">${b}</div>${photos[0] || sectorPhoto ? '' : `<div class="hero-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg><span class="scene-word" style="color:${p.ink}">${b}</span></div></div>`}<div class="hero-copy"><div class="sec-eyebrow"><svg viewBox="0 0 200 200" style="width:44px;height:44px" aria-hidden="true">${markSvg(spec, readableOn(p.deep, p.ink), p.accent)}</svg>${esc(spec.sections[0] || '')}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
-    <div><a class="cta" href="#go">${esc(spec.cta)}</a></div><div class="hero-chips">${spec.sections.slice(0,3).map(sec=>`<span>${esc(sec)}</span>`).join('')}</div></div>
+    <div><a class="cta" href="#go">${esc(spec.cta)}</a></div></div>
     ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;max-width:860px;margin-top:44px"><img class="lumen-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}</header>
   <section class="reveal"><div class="grid">${spec.sections.slice(0, 3).map((sec, i) => {
 
@@ -4504,10 +4518,10 @@ const I18N = {
   ar: { tagline: 'هوية وموقع حول اسمك وقطاعك',
     h1: 'اسم براندك وحده،<br><em>هوية وموقع</em> حوله',
     lead: 'جملة واحدة تكفي. لم يعجبك الناتج؟ نعيد البناء من الأول.',
-    brandLabel: 'اسم البراند', brandPh: 'مثال: دار',
+    brandLabel: 'اسم البراند', brandPh: 'مثال: سدرة',
     sentenceLabel: 'جملة واحدة: ماذا تعمل؟', sentencePh: 'مثال: براند عبايات فخم',
     uploadLabel: 'صور منتجك (اختياري)', uploadTitle: 'اسحب صور منتجك هنا، أو اضغط للاختيار',
-    uploadHint: 'تضعها LUMEN في واجهة موقعك وبطاقاته بدرجات لون وإطار وحركة احترافية. لا صور عندك؟ ترسم LUMEN مشهدًا من علامة اسمك، ولا تخترع صورة منتج جاهزة.',
+    uploadHint: 'تظهر في واجهة موقعك وبطاقاته. بلا صور؟ نرسم مشهدًا من علامة اسمك.',
     build: 'ابنِ لي هويتي وموقعي', buildingSub: 'LUMEN تبني هويتك وموقعك من الصفر، حول اسمك وقطاعك.',
     download: 'نزّل ملف موقعك', feedbackQ: 'لم يعجبك؟ قل لنا ما نغيّره، ونعيد البناء من الأول.',
     feedbackPh: 'مثال: أريده أغمق وأفخم', rebuild: 'أعد البناء', again: 'اتجاه جديد تمامًا',
@@ -4564,10 +4578,10 @@ const I18N = {
   en: { tagline: 'An identity and website around your name',
     h1: 'Your brand name,<br>an <em>identity &amp; website</em> around it',
     lead: 'One sentence is enough. Dislike the result? We rebuild from scratch.',
-    brandLabel: 'Brand name', brandPh: 'Your brand name',
+    brandLabel: 'Brand name', brandPh: 'e.g. Sidra',
     sentenceLabel: 'One sentence: what do you do?', sentencePh: 'e.g. a luxury abaya brand',
     uploadLabel: 'Your product photos (optional)', uploadTitle: 'Drop your product photos here, or tap to choose',
-    uploadHint: 'LUMEN places them in your website hero and cards with a frame and calm motion. No photos? LUMEN draws a scene from your name mark and never invents a ready product photo.',
+    uploadHint: 'They appear in your website hero and cards. No photos? We draw a scene from your name mark.',
     build: 'Build my identity and website', buildingSub: 'LUMEN builds your identity and website from zero, around your name, sector and answers.',
     download: 'Download your website HTML', feedbackQ: 'Not for you? Tell us what to change, and we rebuild from scratch.',
     feedbackPh: 'e.g. darker and more luxurious', rebuild: 'Rebuild', again: 'Totally new direction',
