@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night75">
+<meta name="lumen-build" content="2026-12-30-lumen-night76">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1041,6 +1041,40 @@ footer small{font-size:13.5px;color:#e2d3ae}
 .ai-fab-label{font-size:15.5px;font-weight:900;line-height:1}
 :root{--muted:#57492f}
 .proof-card p,.proof .sub,.journey .sub{color:#4a3a26}
+button,input,select,textarea{font-family:var(--font)}
+.hero-showcase button{font-family:var(--font)}
+.fs-btn{display:grid;place-items:center}
+.fs-btn svg{display:block}
+.logo small{font-size:12.5px;font-weight:600}
+header .logo small{color:#e8d9b4}
+.kit-card[data-asset=card]{height:auto}
+.kit-card[data-asset=card] .kit-media{flex:none;aspect-ratio:7/4;min-height:0}
+.kit-card[data-asset=banner] .kit-media{flex:none;aspect-ratio:16/9;min-height:0}
+.kit-card[data-asset=social] .kit-media{flex:none;aspect-ratio:4/5;min-height:0}
+</style><style>
+.ai-fab{left:auto;right:auto;inset-inline-start:auto!important;inset-inline-end:18px!important;width:auto!important;max-width:calc(100vw - 36px);color:#241a05;background:linear-gradient(160deg,#f5d98c,#d9a441);border:1.5px solid #a86a08;box-shadow:0 18px 44px rgba(60,44,16,.42)}
+.ai-fab-label{color:#241a05}
+.ai-panel{left:auto;right:auto;inset-inline-start:auto;inset-inline-end:16px}
+.proof{max-width:1360px}
+.proof-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.proof-grid{grid-template-columns:1fr}}
+.proof-card i{width:68px;height:68px;margin:26px 26px 16px}
+.proof-card i svg{width:34px;height:34px}
+.proof-card h3{font-size:20px}
+.proof-card p{font-size:16px;line-height:1.85;color:#3f3220}
+.proof .specimen small{font-size:16px}
+.proof .specimen figure{aspect-ratio:4/4.4}
+.proof .specimen figure svg{top:14px!important;inset-inline-start:14px!important;width:76px!important;height:76px!important;border-radius:50%!important}
+.proof .specimen figcaption{font-size:16.5px;padding:46px 16px 14px}
+@media(max-width:760px){.proof .specimen figure{aspect-ratio:4/4.6}.proof .specimen figcaption{font-size:14px}}
+.build-btn{font-size:19px;min-height:60px}
+.hero-try,.hero-price a{font-size:15px;color:#e8c87e!important}
+.hero-price{margin-top:8px}
+.sub,.proof .sub,.journey .sub,.pricing .sub{font-size:17px;line-height:1.9;color:#4a3a26}
+.step p,.faq p,.faq summary{font-size:16.5px;line-height:1.85}
+.proof-honest{font-size:15.5px;color:#4a3a26}
+.pricing-proof{display:none}
 </style></head>
 <body>
 <header>
@@ -1105,7 +1139,7 @@ footer small{font-size:13.5px;color:#e2d3ae}
       <button class="chip" id="downloadBtn" data-i18n="download">Download your website HTML</button>
     </div>
     <div class="version-toast" id="versionToast" role="status" aria-live="polite"></div>
-    <div class="frame-wrap" id="frameWrap"><button type="button" class="fs-btn" id="fsBtn" aria-label="ملء الشاشة — الموقع بس" title="ملء الشاشة — الموقع بس">⛶</button><iframe id="output" title="LUMEN output"></iframe></div>
+    <div class="frame-wrap" id="frameWrap"><button type="button" class="fs-btn" id="fsBtn" aria-label="ملء الشاشة — الموقع بس" title="ملء الشاشة — الموقع بس"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><iframe id="output" title="LUMEN output"></iframe></div>
     <div class="kit-head"><div><h3 data-i18n="kitH">Visual identity to review and download</h3>
       <p data-i18n="kitSub">Logo and variants, profile picture, banner, social post, story and business card — generated together, download each as an image.</p></div>
       <span class="gate" id="gateBadge"></span></div>
@@ -1206,7 +1240,7 @@ footer small{font-size:13.5px;color:#e2d3ae}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night75</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night76</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -2135,7 +2169,7 @@ function nameStory(brand = '', sentence = '', lang = 'ar') {
   const motifs = ['arch','light','wave','star','fabric'];
   const accents = ['#a67c37','#1e7a66','#b3541e','#5b6b9a','#8a5a6b'];
   const motif = motifs[seed % motifs.length];
-  const meaningsAr = ['اسمٌ له وقعُه الخاص في الأذن','حروفٌ قصيرة، وحضورٌ طويل','اسمٌ يبدأ خفيفًا ويبقى','وقعٌ لا يشبه أحدًا','اسمٌ يُقال مرة فيُحفظ','حروفٌ تحمل صاحبها','اسمٌ يُنطق بسهولة ويُتذكّر بصعوبة أن يُنسى','بداية صوتية هادئة، ونهاية ثابتة','اسمٌ قصير على اللسان، واسع في الذاكرة','حروفٌ متجاورة كأنها وُلدت معًا','اسمٌ يفتح الباب قبل أن يشرح نفسه','وقعٌ دافئ، وحضورٌ لا يستعجل'];
+  const meaningsAr = ['اسمٌ له وقعُه الخاص في الأذن','حروفٌ قصيرة، وحضورٌ طويل','اسمٌ يبدأ خفيفًا ويبقى','وقعٌ لا يشبه أحدًا','اسمٌ يُقال مرة فيُحفظ','حروفٌ تحمل صاحبها','اسمٌ يُنطق بسهولة ويُتذكّر بصعوبة أن يُنسى','بداية صوتية هادئة، ونهاية ثابتة','اسمٌ قصير على اللسان، واسع في الذاكرة','حروفٌ متجاورة كأنها وُلدت معًا','اسمٌ يفتح الباب وحده','وقعٌ دافئ، وحضورٌ لا يستعجل'];
   const meaningsEn = ['a name with its own ring','short letters, long presence','a light start that stays','a sound like no other','said once, remembered','letters that carry their owner','easy to say, hard to forget','a quiet opening, a steady ending','short on the tongue, wide in memory','letters born side by side','a name that opens the door first','a warm sound, an unhurried presence'];
   const longName = raw.length > 6 || /\s/.test(raw);
   const pool = meaningsAr.map((_, i) => i).filter(i => !longName || !/قصير/.test(meaningsAr[i]));
@@ -2619,8 +2653,8 @@ function markSvgRaw(spec, fg, accent, variant = 'primary') {
       <path d="M40 176 H160" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>`,
     crafts: `<path d="M78 30 h44 M84 30 c0 16-14 22-14 40 c0 34 12 58 30 58 s30-24 30-58 c0-18-14-24-14-40" fill="none" stroke="${fg}" stroke-width="10" stroke-linecap="round"/>
       <path d="M70 92 C88 82 112 102 130 92" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>
-      <ellipse cx="100" cy="152" rx="62" ry="14" fill="none" stroke="${accent}" stroke-width="8"/>
-      <path d="M62 176 H138" stroke="${fg}" stroke-width="8" stroke-linecap="round"/>`,
+      <path d="M66 148 H134 L124 166 H76Z" fill="${accent}"/>
+      <path d="M56 180 H144" stroke="${fg}" stroke-width="8" stroke-linecap="round"/>`,
     pets: `<ellipse cx="100" cy="132" rx="44" ry="36" fill="${fg}"/>
       <ellipse cx="46" cy="92" rx="17" ry="24" fill="${accent}" transform="rotate(-18 46 92)"/>
       <ellipse cx="78" cy="66" rx="18" ry="26" fill="${accent}" transform="rotate(-6 78 66)"/>
@@ -2650,7 +2684,10 @@ function markSvgRaw(spec, fg, accent, variant = 'primary') {
     ? marks.coffee + (spec.story?.root === 'قمر'
         ? `<path d="M158 30 a26 26 0 1 0 12 44 a20 20 0 0 1 -12 -44Z" fill="${fg}"/>` : '')
     : null;
-  const base = (['ندى','رمان'].includes(spec.story?.root) ? byName : null) || (sector === 'candles' ? marks.candles : null) || coffeeMark || byName || marks[sector] || generic;
+  const teaHouse = sector === 'tea' && byName
+    ? byName + `<path d="M86 122 c-5-7 5-10 0-18 M104 122 c-5-7 5-10 0-18" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round"/><path d="M72 132 h48 l-5 26 a10 10 0 0 1 -10 8 H87 a10 10 0 0 1 -10 -8Z" fill="${accent}"/><path d="M120 138 c12-3 20 4 19 13 c-1 9-11 14-20 11" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round"/>`
+    : null;
+  const base = (['ندى','رمان'].includes(spec.story?.root) ? byName : null) || (sector === 'candles' ? marks.candles : null) || coffeeMark || teaHouse || byName || marks[sector] || generic;
 
   if (spec.story?.root === 'ورد' || sector === 'flowers') {
     const bloom = (cx, cy, s, o = 1) => `<g transform="translate(${cx} ${cy}) scale(${s}) translate(-100 -86)" opacity="${o}">${base}</g>`;
@@ -2684,7 +2721,8 @@ function markSvgRaw(spec, fg, accent, variant = 'primary') {
 
 function markSvg(spec, fg, accent, variant = 'primary') {
   const out = markSvgRaw(spec, fg, variant === 'mono' ? fg : accent, variant);
-  return variant === 'mono' ? out.replace(/ (?:fill-|stroke-)?opacity="[^"]*"/g, '') : out;
+  const clean = variant === 'mono' ? out.replace(/ (?:fill-|stroke-)?opacity="[^"]*"/g, '') : out;
+  return `<g transform="translate(100 100) scale(0.86) translate(-100 -100)">${clean}</g>`;
 }
 function contrastText(bg, preferred) {
   const lum = hex => { let c = String(hex || '#000000').replace('#', '');
@@ -3297,7 +3335,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     ic('<path d="M4 20h16M7 20v-6h10v6M10 14v-2.5h4V14M12 8c.7 1.1 1.3 1.8 1.3 2.7a1.3 1.4 0 1 1-2.6 0C10.7 9.8 11.3 9.1 12 8z"/>')];
   const ICONS = ICON_SETS[spec.intent.sector] || ICON_SETS.store;
 
-  const nav = `<nav><div class="brand" style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 200 200" style="width:58px;height:58px;flex:none;background:${p.accent}26;border:1.5px solid ${p.accent}66;border-radius:16px;padding:7px;box-sizing:border-box" aria-hidden="true">${markSvg(spec, contrastText(p.bg, p.ink), p.accent)}</svg><span>${b}</span></div><div class="nav-links">${spec.sections.slice(0,4).map((s,i)=>`<a href="#sec-${i}">${esc(s)}</a>`).join('')}<a href="#ask">${esc(en?"Ask us":"اسألنا")}</a></div></nav>`;
+  const nav = `<nav><div class="brand" style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 200 200" style="width:58px;height:58px;flex:none;background:${p.accent}26;border:1.5px solid ${p.accent}66;border-radius:16px;padding:11px;box-sizing:border-box" aria-hidden="true">${markSvg(spec, contrastText(p.bg, p.ink), p.accent)}</svg><span>${b}</span></div><div class="nav-links">${spec.sections.slice(0,4).map((s,i)=>`<a href="#sec-${i}">${esc(s)}</a>`).join('')}<a href="#ask">${esc(en?"Ask us":"اسألنا")}</a></div></nav>`;
   const foot = `<footer style="padding:56px 6vw 40px;border-top:1px solid ${p.accent}44;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start"><div><div style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 200 200" style="width:42px;height:42px;flex:none;background:${p.accent}26;border:1.5px solid ${p.accent}66;border-radius:12px;padding:5px;box-sizing:border-box" aria-hidden="true">${markSvg(spec, contrastText(p.bg, p.ink), p.accent)}</svg><span style="font-size:30px;font-weight:800">${b}</span></div><p style="color:${p.muted};max-width:38ch;line-height:1.9;margin-top:8px">${esc(spec.story?.meaning || spec.sub || '')}</p></div><div style="display:flex;gap:20px;flex-wrap:wrap">${spec.sections.slice(0,4).map((s,i)=>`<a href="#sec-${i}" style="color:inherit;text-decoration:none;font-weight:700">${esc(s)}</a>`).join('')}</div>${(spec.contact?.whatsapp || spec.contact?.site) ? `<div style="font-weight:800;line-height:2">${spec.contact.whatsapp ? `<a href="https://wa.me/${spec.contact.whatsapp.replace(/\D/g,'')}" style="color:inherit;text-decoration:none">WhatsApp ${esc(spec.contact.whatsapp)}</a><br>` : ''}${spec.contact.site ? esc(spec.contact.site) : ''}</div>` : ''}<small style="color:${p.muted}">${b} — ${L.foot}</small></footer>`;
 
   if (spec.archetype === 'cinematic-product') {
@@ -3571,13 +3609,18 @@ function buildOutputHtmlInner(spec, assets = {}) {
 
   if (spec.archetype === 'warm-editorial') {
 
-    const menu = en
-      ? (spec.intent.sector === 'coffee'
-        ? [['Seasonal origin', 'ask what is on the bar now'], ['Roast level', 'light, medium or dark — ask us'], ['Your brew method', 'pour-over, espresso, or your way'], ['Your origins here', 'your real beans, in your words']]
-        : [['The welcome', 'tell us about your occasion'], ['The house story', 'why this kitchen exists'], ['The occasion', 'tell us what you are celebrating'], ['Your menu here', 'your real dishes, in your words']])
-      : (spec.intent.sector === 'coffee'
-        ? [['محصول الموسم', 'اسألنا عما يُقدَّم الآن'], ['درجة التحميص', 'فاتح، وسط، أو غامق — اسألنا'], ['طريقة تحضيرك', 'مقطّرة، إسبريسو، أو على ذوقك'], ['محاصيلك هنا', 'حبوبك الحقيقية بكلماتك']]
-        : [['الاستقبال', 'أخبرنا عن مناسبتك'], ['حكاية الدار', 'لماذا وُجد هذا المطبخ'], ['المناسبة', 'أخبرنا بما تحتفل به'], ['قائمتك هنا', 'أطباقك الحقيقية بكلماتك']]);
+    const menuBySector = en ? {
+        coffee: [['Seasonal origin', 'ask what is on the bar now'], ['Roast level', 'light, medium or dark — ask us'], ['Your brew method', 'pour-over, espresso, or your way'], ['Your origins here', 'your real beans, in your words']],
+        tea: [['The welcome', 'tell us about your occasion and guests'], ['The teas', 'ask which teas are poured today'], ['The pouring', 'how each cup is served, step by step'], ['Your teas here', 'your real teas, in your words']],
+        crafts: [['The pieces', 'ask what came off the wheel today'], ['Clay & glaze', 'what each piece is made of'], ['Made for you', 'a piece shaped for your corner'], ['Your pieces here', 'your real work, in your words']],
+      } : {
+        coffee: [['محصول الموسم', 'اسألنا عما يُقدَّم الآن'], ['درجة التحميص', 'فاتح، وسط، أو غامق — اسألنا'], ['طريقة تحضيرك', 'مقطّرة، إسبريسو، أو على ذوقك'], ['محاصيلك هنا', 'حبوبك الحقيقية بكلماتك']],
+        tea: [['الاستقبال', 'أخبرنا عن مناسبتك وضيوفك'], ['أصناف الشاي', 'اسألنا عما يُسكب اليوم'], ['طقوس التقديم', 'كيف يصل الكوب إليك خطوة بخطوة'], ['شايك هنا', 'أصنافك الحقيقية بكلماتك']],
+        crafts: [['القطع', 'اسألنا عما خرج من العجلة اليوم'], ['الطين والطلاء', 'ممَّ صُنعت كل قطعة'], ['قطعة خاصة', 'تُشكَّل لركنك أنت'], ['قطعك هنا', 'شغلك الحقيقي بكلماتك']],
+      };
+    const menu = menuBySector[spec.intent.sector] || (en
+      ? [['The welcome', 'tell us about your occasion'], ['The house story', 'why this kitchen exists'], ['The occasion', 'tell us what you are celebrating'], ['Your menu here', 'your real dishes, in your words']]
+      : [['الاستقبال', 'أخبرنا عن مناسبتك'], ['حكاية الدار', 'لماذا وُجد هذا المطبخ'], ['المناسبة', 'أخبرنا بما تحتفل به'], ['قائمتك هنا', 'أطباقك الحقيقية بكلماتك']]);
     const heroImg = photos[0] || sectorPhoto || null, storyImg = photos[1] || photos[0] || sectorPhoto || null;
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
     .hero{min-height:96svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:6vh 6vw 8vh;
@@ -3606,7 +3649,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     [dir=rtl] .hero .steam i:nth-child(1){left:35%}[dir=rtl] .hero .steam i:nth-child(2){left:25%}
     [dir=rtl] .hero .steam i:nth-child(3){left:15%}[dir=rtl] .hero .steam i:nth-child(4){left:5%}
     [dir=rtl] .hero .steam i:nth-child(5){left:30%}[dir=rtl] .hero .steam i:nth-child(6){left:10%}
-    .arch{width:min(520px,88vw);aspect-ratio:4/4.4;margin:0 auto;border-radius:999px 999px 28px 28px;position:relative;overflow:hidden;
+    .arch{width:min(520px,88vw);aspect-ratio:4/3.6;margin:0 auto;border-radius:999px 999px 28px 28px;position:relative;overflow:hidden;
       background:radial-gradient(120% 90% at 50% 0%,${p.accent},${p.deep});box-shadow:0 40px 90px rgba(43,29,18,.35)}
       background:radial-gradient(120% 90% at 50% 0%,${p.accent},${p.deep});box-shadow:0 40px 90px rgba(43,29,18,.35)}
     .arch img{width:100%;height:112%;margin-top:-6%;object-fit:cover;display:block;will-change:transform}
@@ -3641,9 +3684,9 @@ function buildOutputHtmlInner(spec, assets = {}) {
     <section class="reveal"><div class="menu"><h1 style="font-size:44px;margin-bottom:12px">${esc(spec.sections[0])}</h1>
       <p class="menu-intro">${esc(spec.sub)}</p><div class="menu-grid">
       ${menu.map(([n, pr]) => `<div class="row"><span>${n}</span><b>${pr}</b></div>`).join('')}</div></div></section>
-    <section class="story reveal"><p>${spec.intent.sector === 'coffee' ? (en ? 'Here is the place for your origin story — where the bean grew, and how you roast it, in your own words.' : 'هنا مكان حكاية محصولك: أين نبتت الحبة، وكيف تحمّصها، بكلماتك أنت.') : L.storyP}</p>
-      <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r2"></span><span class="scene-word" style="position:relative;font-size:clamp(44px,7vw,84px)">${b}</span><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span></div></div>`}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
-    ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><div class="hero-mark" style="margin:0 auto 16px" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><h1>${spec.intent.sector === 'coffee' ? (en ? 'Your cup is waiting' : 'فنجانك في انتظارك') : spec.intent.sector === 'restaurant' ? (en ? 'Your table is waiting' : 'طاولتك في انتظارك') : (en ? 'One question is enough to start' : 'سؤال واحد يكفي لتبدأ')}</h1>
+    <section class="story reveal"><p>${spec.intent.sector === 'coffee' ? (en ? 'Here is the place for your origin story — where the bean grew, and how you roast it, in your own words.' : 'هنا مكان حكاية محصولك: أين نبتت الحبة، وكيف تحمّصها، بكلماتك أنت.') : spec.intent.sector === 'tea' ? (en ? 'Here is the place for your tea story — where the leaf comes from, and how the majlis welcomes, in your own words.' : 'هنا مكان حكاية شايك: من أين تأتي الورقة، وكيف يستقبل المجلس ضيوفه، بكلماتك أنت.') : spec.intent.sector === 'crafts' ? (en ? 'Here is the place for your workshop story — the clay, the wheel, and the hands behind each piece, in your own words.' : 'هنا مكان حكاية ورشتك: الطين والعجلة واليد خلف كل قطعة، بكلماتك أنت.') : L.storyP}</p>
+      <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r2"></span><span class="scene-word" style="position:relative;order:2;font-size:clamp(40px,6vw,72px)">${b}</span><svg viewBox="0 0 200 200" style="width:46%;height:auto;order:1" aria-hidden="true">${markSvg(spec, '#fffaf0', p.accent)}</svg><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span></div></div>`}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
+    ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><div class="hero-mark" style="margin:0 auto 16px" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><h1>${spec.intent.sector === 'coffee' ? (en ? 'Your cup is waiting' : 'فنجانك في انتظارك') : spec.intent.sector === 'tea' ? (en ? 'Your cup is waiting' : 'كوبك في انتظارك') : spec.intent.sector === 'crafts' ? (en ? 'Your piece is waiting' : 'قطعتك في انتظارك') : spec.intent.sector === 'restaurant' ? (en ? 'Your table is waiting' : 'طاولتك في انتظارك') : (en ? 'One question is enough to start' : 'سؤال واحد يكفي لتبدأ')}</h1>
       <p class="sub" style="margin:18px auto 28px">${L.hours}</p><a class="cta" href="#ask">${en ? 'Ask us' : 'اسألنا'}</a></section>
     ${foot}${revealJs}</body></html>`;
   }
@@ -4436,23 +4479,23 @@ const I18N = {
     per1: 'براند واحد كامل', per2: 'نحو 70 دولارًا لكل براند', per3: 'نحو 45 دولارًا لكل براند',
     steps: ['بنفهم قصدك…', 'بنختار ألوانك وخطوطك…', 'بنرسم شعارك…', 'بنحط صورك وبنبني موقعك وحرّكته…', 'بنظبط اللمسات الأخيرة…'],
     identity: s => `هوية ${s.brand} · ${s.story?.meaning || ''}`,
-    fullscreen: '⛶ ملء الشاشة — الموقع بس', exitFull: '✕ اخرج من ملء الشاشة',
+    fullscreen: 'ملء الشاشة — الموقع بس', exitFull: 'اخرج من ملء الشاشة',
     valueLine: 'جرّب حيًا وابنِ براندك هنا أولًا واحكم بعينك قبل أي دفع — البداية 149 دولارًا شهريًا، والاشتراك للتنزيل وإعادة البناء وحفظ الإصدارات، لا للدفع قبل الرؤية.', heroTry: 'جرّب حيًا الآن: ابنِ «ورد» أمامك', heroPrice: 'البداية 149 دولارًا شهريًا — ابنِ واحكم قبل أي دفع · شوف الأسعار', showH: 'رمان — عطور من معنى الاسم', showP: 'مثال بناه LUMEN في هذه الصفحة، ليس عميلًا: الهوية والموقع يخرجان من معنى الاسم نفسه. ابنِ براندك فوق، أو شوف هذا وهو يُبنى أمامك.', showBtn: 'ابنِ «رمان» أمامي', hot: 'خطة الاستوديو', perMonth: 'شهريًا', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'الإمبراطورية',
     feat1: 'براند واحد: 8 أصول هوية قابلة للتنزيل', feat2: 'ملف موقع واحد بحركة هادئة وصور منتجك', feat3: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat4: 'حتى 5 براندات، لكلٍّ هويته وموقعه', feat5: '8 أصول هوية وملف موقع لكل براند', feat6: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat7: 'حتى 20 براندًا، لكلٍّ هويته وموقعه', feat8: '8 أصول هوية وملف موقع لكل براند', feat9: 'تواصل واتساب مباشر',
     footer: 'LUMEN — اكتب اسم براندك، جاوب بجملة، واستلم هوية وموقعًا حول اسمك وقطاعك.',
     appProfile: 'صورة البروفايل', appSocial: 'منشور سوشيال', appBiz: 'بطاقة أعمال',
-    appTag: 'هوية حول اسمك وقطاعك', version: n => `إصدار ${n}`,
+    appTag: 'هوية حول اسمك', version: n => `إصدار ${n}`,
     proof1: '٨ أصول هوية تُرسم من اسمك', proof2: 'موقع كامل في ملف واحد تملكه', proof3: 'تعديل وإعادة بناء بالكلام', proof4: 'ابنِ هنا أولًا واحكم بعينك قبل الدفع',
     proofH: 'ما تبنيه LUMEN — إثبات لا وعود',
     proofSub: 'لا عملاء مخترعون. جرّب بنفسك واحكم بعينك قبل أن تدفع.',
     pf1h: 'هوية من قصة اسمك', pf1p: 'شعار بثلاث نسخ وبروفايل وبانر ومنشور وستوري وبطاقة — كلها للتنزيل.',
     pf2h: 'موقع بحركة هادئة على مقاس قطاعك', pf2p: 'أقسام وحركة على مقاس قطاعك — العبايات والمطعم والساعة لا تتشابه.',
-    pf3h: 'تعديل بالكلام', pf3p: 'قل «أغمق وأفخم» فتُعاد البناية باتجاه جديد، وحتى 12 إصدارًا محفوظًا لكل مشروع.',
-    pf4h: 'ملفك تأخذه وتنشره', pf4p: 'ملف HTML واحد بصورك داخله، تنشره أين تشاء بلا احتكار.',
-    proofHonest: 'بياناتك الحقيقية — بريدك وحسابك وأسعارك — تضيفها أنت في أماكن واضحة؛ LUMEN لا تخترعها عنك.',
-    demo1: 'جرّب حيًا: ورد — زهور', demo2: 'جرّب حيًا: سدرة — عبايات', demo3: 'جرّب حيًا: دار — مطعم', demoWard: 'جرّب حيًا قبل الاشتراك: ورد — زهور', demoQamar: 'جرّب حيًا: قمر — قهوة', demoLamsa: 'جرّب حيًا: لمسة — شموع', demoRuman: 'جرّب حيًا: رمان — عطور من معنى الاسم', contactQ: 'تواصلك الحقيقي (اختياري) — اكتبه مرة ويظهر على بطاقتك وموقعك', contactWaLabel: 'رقم واتساب', contactSiteLabel: 'الموقع أو إنستغرام', footerHonest: 'احكم على الناتج بعينك.', footOperator: 'LUMEN مشروع مستقل يُدار مباشرة عبر واتساب — بلا شركة مسجلة أو عنوان مكتب بعد؛ اتفاقك المكتوب قبل أي دفع هو مرجعك، واحكم على الناتج هنا قبل أن تدفع.', footTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع. لا دفع داخل هذه الصفحة.', footPrivacy: 'الخصوصية: بناؤك وصورك يبقيان في متصفحك على جهازك؛ لا يُرسل شيء إلا إذا راسلتنا أنت على واتساب.', footContact: 'تواصل واتساب', privacyH: 'الخصوصية', privacyP: 'بناؤك وصورك ومشاريعك المحفوظة تبقى في متصفحك على جهازك؛ هذه الصفحة لا ترسلها إلى خادم. يمكنك مسح المشاريع المحفوظة من زر «مسح المشاريع المحفوظة على هذا الجهاز». لا يصلنا شيء منك إلا إذا راسلتنا أنت على واتساب، وعندها تنطبق سياسة خصوصية واتساب على تلك المحادثة.', termsH: 'شروط الاشتراك', termsP: 'الاشتراك يُرتب على واتساب قبل أي دفع، ولا دفع داخل هذه الصفحة. لا يبدأ أي التزام مالي قبل اتفاق مكتوب على واتساب يشمل الخطة والسعر ومدة الاشتراك وحدودها وطريقة الإلغاء والاسترداد إن وُجد. ما تستلمه هو ما تعرضه خطتك هنا: هوية قابلة للتنزيل وموقع في ملف واحد تملكه وإعادة بناء بالكلام ضمن حدود الخطة. الصور التوضيحية في المعاينة تُستبدل بصور منتجك الحقيقية، ولا نعرض عملاء أو شهادات مخترعة.', footPricing: 'الأسعار', footPrivacyLink: 'الخصوصية', footTermsLink: 'شروط الاشتراك', pricingTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع — ابنِ واحكم هنا أولًا. لا دفع داخل هذه الصفحة، ولا يبدأ أي التزام مالي قبل اتفاق مكتوب على واتساب يشمل الخطة والسعر ومدة الاشتراك وطريقة الإلغاء والاسترداد إن وُجد. لا شهادات ولا ضمانات مخترعة: احكم على الناتج الذي تبنيه هنا بعينك قبل أن تدفع.', recPlan: 'الأقوى قيمة', feat10: 'إعادة بناء بالكلام، ومساعد داخل الصفحة', feat11: 'إعادة بناء بالكلام لكل براند', feat12: 'صور منتجك داخل موقعك كما ترفعها', feat13: 'إعادة بناء بالكلام لكل برانداتك', proofM1: '8 أصول هوية لكل براند', proofM2: '3 نسخ من الشعار', proofM3: 'ملف HTML واحد تملكه', proofM4: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
+    pf3h: 'تعديل بالكلام', pf3p: 'قل «أغمق وأفخم» فتُعاد البناية من الأول باتجاه جديد، وترجع لأي نسخة سابقة متى شئت.',
+    pf4h: 'ملفك تأخذه وتنشره', pf4p: 'ملف HTML واحد بصورك داخله، تنشره أين تشاء.',
+    proofHonest: 'بياناتك الحقيقية تضيفها أنت في أماكن واضحة؛ LUMEN لا تخترعها عنك.',
+    demo1: 'جرّب حيًا: ورد — زهور', demo2: 'جرّب حيًا: سدرة — عبايات', demo3: 'جرّب حيًا: دار — مطعم', demoWard: 'جرّب حيًا قبل الاشتراك: ورد — زهور', demoQamar: 'جرّب حيًا: قمر — قهوة', demoLamsa: 'جرّب حيًا: لمسة — شموع', demoRuman: 'جرّب حيًا: رمان — عطور من معنى الاسم', contactQ: 'تواصلك الحقيقي (اختياري) — اكتبه مرة ويظهر على بطاقتك وموقعك', contactWaLabel: 'رقم واتساب', contactSiteLabel: 'الموقع أو إنستغرام', footerHonest: 'احكم على الناتج بعينك.', footOperator: 'LUMEN مشروع مستقل يُدار مباشرة عبر واتساب — بلا شركة مسجلة أو عنوان مكتب بعد؛ اتفاقك المكتوب قبل أي دفع هو مرجعك، واحكم على الناتج هنا قبل أن تدفع.', footTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع. لا دفع داخل هذه الصفحة.', footPrivacy: 'الخصوصية: بناؤك وصورك يبقيان في متصفحك على جهازك؛ لا يُرسل شيء إلا إذا راسلتنا أنت على واتساب.', footContact: 'تواصل واتساب', privacyH: 'الخصوصية', privacyP: 'بناؤك وصورك ومشاريعك المحفوظة تبقى في متصفحك على جهازك؛ هذه الصفحة لا ترسلها إلى خادم. يمكنك مسح المشاريع المحفوظة من زر «مسح المشاريع المحفوظة على هذا الجهاز». لا يصلنا شيء منك إلا إذا راسلتنا أنت على واتساب، وعندها تنطبق سياسة خصوصية واتساب على تلك المحادثة.', termsH: 'شروط الاشتراك', termsP: 'الاشتراك يُرتب على واتساب قبل أي دفع، ولا دفع داخل هذه الصفحة. لا يبدأ أي التزام مالي قبل اتفاق مكتوب على واتساب يشمل الخطة والسعر ومدة الاشتراك وحدودها وطريقة الإلغاء والاسترداد إن وُجد. ما تستلمه هو ما تعرضه خطتك هنا: هوية قابلة للتنزيل وموقع في ملف واحد تملكه وإعادة بناء بالكلام ضمن حدود الخطة. الصور التوضيحية في المعاينة تُستبدل بصور منتجك الحقيقية، ولا نعرض عملاء أو شهادات مخترعة.', footPricing: 'الأسعار', footPrivacyLink: 'الخصوصية', footTermsLink: 'شروط الاشتراك', pricingTerms: 'الاشتراك يُرتب على واتساب قبل أي دفع — ابنِ واحكم هنا أولًا. لا دفع داخل هذه الصفحة، ولا يبدأ أي التزام مالي قبل اتفاق مكتوب على واتساب يشمل الخطة والسعر ومدة الاشتراك وطريقة الإلغاء والاسترداد إن وُجد. لا شهادات ولا ضمانات مخترعة: احكم على الناتج الذي تبنيه هنا بعينك قبل أن تدفع.', recPlan: 'الأقوى قيمة', feat10: 'إعادة بناء بالكلام ومساعد يرد عليك', feat11: 'إعادة بناء بالكلام لكل براند', feat12: 'صور منتجك داخل موقعك كما ترفعها', feat13: 'إعادة بناء بالكلام لكل برانداتك', proofM1: '8 أصول هوية لكل براند', proofM2: '3 نسخ من الشعار', proofM3: 'ملف HTML واحد تملكه', proofM4: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     faqH: 'أسئلة… وإجابات بصدق',
     fq1: 'ما الذي أستلمه بالضبط؟', fa1: 'هوية بصرية للمراجعة والتنزيل — شعار بثلاث نسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال، كل واحدة قابلة للتنزيل — وموقع بهيكل وحركة ومحتوى مبني من اسم براندك وجملة واحدة، في ملف HTML واحد تملكه.',
     fq2: 'كيف يُبنى براندي؟', fa2: 'LUMEN تقرأ معنى اسمك وقصته وقطاعك وإجاباتك، ثم تبني الهوية والموقع حولها: الألوان والخط والعلامة والأقسام والحركة تُختار لبراندك أنت. المطعم ومشغل العبايات والساعة يخرج كلٌّ منها بقصة وشكل وأقسام مختلفة وحركة هادئة — ولو لم يعجبك، تقول ما نغيّره فتعيد البناء من الأول.',
@@ -4496,7 +4539,7 @@ const I18N = {
     per1: '1 brand, complete', per2: '≈ $70 per brand', per3: '≈ $45 per brand',
     steps: ['Understanding what you mean…', 'Choosing your colors and fonts…', 'Drawing your logo…', 'Placing your photos, building your website and motion…', 'Final touches…'],
     identity: s => `${s.brand} identity · ${s.story?.meaning || ''}`,
-    fullscreen: '⛶ Full screen — website only', exitFull: '✕ Exit full screen',
+    fullscreen: 'Full screen — website only', exitFull: 'Exit full screen',
     valueLine: 'Try it live and build your brand here first, judging with your own eye before any payment — Starter is $149 a month, and subscribing is for downloads, rebuilds and saved versions, not for paying before you see it.', heroTry: 'Try it live now: build “Ward” in front of you', heroPrice: 'Starter $149/month — build and judge before any payment · see pricing', showH: 'Rumman — perfume from the meaning of the name', showP: 'An example LUMEN built on this page, not a client: the identity and website come from the meaning of the name itself. Build yours above, or watch this one being built.', showBtn: 'Build “Rumman” in front of me', hot: 'Studio plan', perMonth: ' / month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Empire',
     feat1: '1 brand: 8 downloadable identity assets', feat2: '1 website file with calm motion and your photos', feat3: 'Up to 12 saved versions per project',
     feat4: 'Up to 5 brands, each with its identity and website', feat5: '8 identity assets and 1 website file per brand', feat6: 'Up to 12 saved versions per project',
@@ -4511,7 +4554,7 @@ const I18N = {
     pf2h: 'A website with motion', pf2p: 'Sections and calm motion fitted to your sector — abayas, dining and watches never look alike.',
     pf3h: 'Edit by talking', pf3p: 'Say “darker and more luxurious” and it rebuilds in a new direction. Versions saved.',
     pf4h: 'Yours to take and publish', pf4p: 'One HTML file with your photos inside, published anywhere. No lock-in.',
-    proofHonest: 'Your real data — email, handle, prices — is added by you in clear places; LUMEN never invents it for you.',
+    proofHonest: 'Your real data is added by you in clear places; LUMEN never invents it for you.',
     demo1: 'Try live: Ward — flowers', demo2: 'Try live: Sidra — abayas', demo3: 'Try live: Dar — restaurant', demoWard: 'Try live before you subscribe: Ward — flowers', demoQamar: 'Try live: Qamar — coffee', demoLamsa: 'Try live: Lamsa — candles', demoRuman: 'Try live: Rumman — perfume from the name', contactQ: 'Your real contact (optional) — write it once, it appears on your card and website', contactWaLabel: 'WhatsApp number', contactSiteLabel: 'Website or Instagram', footerHonest: 'Judge the output with your own eye.', footOperator: 'LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference, and you judge the output here before you pay.', footTerms: 'Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.', footPrivacy: 'Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.', footContact: 'WhatsApp contact', privacyH: 'Privacy', privacyP: 'Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server. You can erase saved projects with the clear-saved-projects button. Nothing reaches us unless you message us on WhatsApp, and WhatsApp privacy terms then apply to that conversation.', termsH: 'Subscription terms', termsP: 'Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page. No financial commitment starts before a written WhatsApp agreement covering plan, price, term, plan limits, and cancellation/refund terms if any. You receive what your plan shows here: a downloadable identity, a website in one file you own, and rebuilds by talking within plan limits. Illustrative preview photos are replaced by your real product photos, and we show no invented clients or testimonials.', footPricing: 'Pricing', footPrivacyLink: 'Privacy', footTermsLink: 'Subscription terms', pricingTerms: 'Subscription is arranged on WhatsApp before any payment — build and judge here first. No payment is taken on this page, and no financial commitment starts before a written WhatsApp agreement covering plan, price, term, and cancellation/refund terms if any. No invented testimonials or guarantees: judge the output you build here before you pay.', recPlan: 'Best value', feat10: 'Rebuilds by talking, assistant inside the page', feat11: 'Rebuilds by talking for every brand', feat12: 'Your product photos inside your site, as you upload them', feat13: 'Rebuilds by talking for all your brands', proofM1: '8 identity assets per brand', proofM2: '3 logo variants', proofM3: '1 HTML file you own', proofM4: 'Up to 12 saved versions per project',
     faqH: 'Questions, answered honestly',
     fq1: 'What exactly do I receive?', fa1: 'A complete visual identity — logo in three variants, profile picture, banner, social post, story and business card, each downloadable — plus a website with structure, motion and content built from your brand name and one sentence, delivered as one HTML file you own.',
@@ -5049,10 +5092,6 @@ async function drawIdentityAsset(spec, asset) {
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
     const endCx = rtl ? asset.w * 0.24 : asset.w * 0.76;
 
-    ctx.fillStyle = p.accent; ctx.globalAlpha = .14;
-    ctx.beginPath(); ctx.roundRect(endCx - asset.h * 0.40, asset.h * 0.10, asset.h * 0.80, asset.h * 0.80, 64); ctx.fill();
-    ctx.globalAlpha = .55; ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.roundRect(endCx - asset.h * 0.40, asset.h * 0.10, asset.h * 0.80, asset.h * 0.80, 64); ctx.stroke();
     ctx.globalAlpha = 1;
     await markPattern(ctx, spec, fgB, p.accent, asset.w, asset.h, 340, 0.10, 40);
     const glowB = ctx.createRadialGradient(endCx, asset.h * 0.5, 40, endCx, asset.h * 0.5, asset.h * 0.72);
@@ -5592,7 +5631,7 @@ renderThumbs();
   const toHero=()=>{try{frame.contentWindow&&frame.contentWindow.scrollTo(0,0);}catch{}};
   let wasOn=false;
   const sync=()=>{const on=document.fullscreenElement===wrap||wrap.classList.contains('solo');document.body.classList.toggle('fs-on',on);
-    btn.textContent=on?'✕':'⛶';btn.setAttribute('aria-label',on?t().exitFull:t().fullscreen);btn.title=on?t().exitFull:t().fullscreen;if(on){toHero();setTimeout(toHero,120);setTimeout(toHero,450);}else if(wasOn){wrap.scrollIntoView({block:'start'});}wasOn=on;};
+    btn.innerHTML=on?'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>';btn.setAttribute('aria-label',on?t().exitFull:t().fullscreen);btn.title=on?t().exitFull:t().fullscreen;if(on){toHero();setTimeout(toHero,120);setTimeout(toHero,450);}else if(wasOn){wrap.scrollIntoView({block:'start'});}wasOn=on;};
   btn.addEventListener('click',async()=>{
     if(document.fullscreenElement){await document.exitFullscreen().catch(()=>{});return;}
     if(wrap.classList.contains('solo')){wrap.classList.remove('solo');sync();return;}
