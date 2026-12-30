@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night49">
+<meta name="lumen-build" content="2026-12-30-lumen-night50">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -728,6 +728,19 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(40px,4.3vw,68px)}
 .hero .specimen figure{aspect-ratio:16/5.4}
 .hero .specimen-row{margin-top:8px;padding-bottom:0}
 @media(max-width:760px){.hero{padding-bottom:30px}.hero .specimen figure{aspect-ratio:16/7}}
+.ai-panel{background:#1d1408;opacity:1;backdrop-filter:none}
+.ai-panel.open{opacity:1}
+.ai-msgs{background:#1d1408}
+.ai-head,.ai-form{background:#241a0c}
+.hero-try{background:linear-gradient(160deg,#f0cd7d,#c2922e);color:#241a05;border:2px solid #f0cd7d;font-weight:900}
+.hero .proof-row span{background:rgba(29,20,8,.82);border-color:#c2922e;color:#fdf3da;font-weight:800}
+.kit-media{flex:none}
+.kit-card[data-asset=story] .kit-media{aspect-ratio:9/16}
+.kit-card[data-asset=card] .kit-media{aspect-ratio:7/4}
+.kit-card[data-asset=social] .kit-media{aspect-ratio:4/5}
+.kit-card[data-asset=banner] .kit-media{aspect-ratio:16/9}
+.kit-card canvas{object-fit:cover}
+.kit{align-items:start}
 </style>
 </head>
 <body>
@@ -888,7 +901,7 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(40px,4.3vw,68px)}
   <form class="ai-form" id="aiForm"><input type="text" id="aiInput" data-i18n-ph="aiPh" placeholder="Ask me anything…" autocomplete="off">
   <button type="submit" data-i18n="aiSend">Send</button></form>
 </section>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="build-stamp">night49</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="build-stamp">night50</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -1736,10 +1749,10 @@ function nameStory(brand = '', sentence = '', lang = 'ar') {
   const meaningsEn = ['a name with its own ring','short letters, long presence','a light start that stays','a sound like no other','said once, remembered','letters that carry their owner','easy to say, hard to forget','a quiet opening, a steady ending','short on the tongue, wide in memory','letters born side by side','a name that opens the door first','a warm sound, an unhurried presence'];
   const mi = (seed >>> 4) % meaningsAr.length;
   return { known: false, root: raw, motif, accent: accents[(seed >>> 3) % accents.length],
-    fontMood: seed % 2 ? 'serif' : 'sans', meaning: en ? meaningsEn[mi] : meaningsAr[mi],
+    fontMood: seed % 2 ? 'serif' : 'sans', meaning: en ? `“${raw}” — ${meaningsEn[mi]}` : `«${raw}» — ${meaningsAr[mi]}`,
     headline: null,
-    story: en ? `${raw} — ${meaningsEn[mi]}.`
-              : `${raw} — ${meaningsAr[mi]}.` };
+    story: en ? `“${raw}” — ${meaningsEn[mi]}.`
+              : `«${raw}» — ${meaningsAr[mi]}.` };
 }
 
 function nameMarkSvg(root, fg, accent) {
@@ -2175,12 +2188,12 @@ function markSvgRaw(spec, fg, accent, variant = 'primary') {
   }
   if (sector === 'candles') {
     const flame = `<path d="M100 18 C122 52 134 72 134 96 a34 37 0 1 1 -68 0 C66 72 78 52 100 18Z" fill="none" stroke="${accent}" stroke-width="8" stroke-linejoin="round"/><path d="M100 64 C112 80 118 90 118 102 a18 19 0 1 1 -36 0 C82 90 88 80 100 64Z" fill="${accent}"/><path d="M52 188 H148" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>`;
-    if (variant === 'profile') return flame;
-    if (variant === 'banner') return `<g transform="translate(34 26) scale(.62)">${base}</g><g transform="translate(104 6) scale(.82)">${base}</g>`;
+    if (variant === 'profile') return `<g transform="translate(100 102) scale(.94) translate(-100 -100)">${base}</g>`;
+    if (variant === 'banner') return `<circle cx="100" cy="96" r="86" fill="none" stroke="${accent}" stroke-width="3" opacity=".4"/><g transform="translate(100 100) scale(.92) translate(-100 -100)">${base}</g>`;
     if (variant === 'story') return `<path d="M36 190 V92 a64 64 0 0 1 128 0 V190" fill="none" stroke="${accent}" stroke-width="4" opacity=".55"/><g transform="translate(100 104) scale(.86) translate(-100 -100)">${base}</g>`;
     if (variant === 'social') return `<g transform="translate(8 34) scale(.78)">${base}</g><circle cx="158" cy="52" r="9" fill="${accent}"/>`;
     if (variant === 'card') return `<g transform="translate(100 96) scale(.72) translate(-100 -100)">${base}</g>`;
-    if (variant === 'light') return flame;
+    if (variant === 'light') return `<g transform="translate(100 100) scale(.9) translate(-100 -100)">${base}</g>`;
   }
   if (variant === 'profile') return `<g transform="translate(100 100) scale(.92) translate(-100 -100)">${base}</g>`;
   if (variant === 'banner') return `<path d="M18 176 C64 158 136 158 182 176" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/><g transform="translate(100 92) scale(.9) translate(-100 -100)">${base}</g>`;
@@ -2975,7 +2988,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
         : [[pieceNames[0], 'قصّة هادئة لليوم كله — اسألنا عن المقاس واللون والخامة والسعر', 'السعر عند الطلب'], [pieceNames[1], 'تطريز وانسدال يليقان بالمناسبة — حدّثنا عن المناسبة واسألنا عن المتاح', 'السعر عند الطلب'], [pieceNames[2], 'حضور يليق بالمساء، بالخامة التي تختارها — اسألنا عن الألوان والمقاسات', 'السعر عند الطلب']]);
     const fills = [p.deep, '#3a2a3f', '#24382c'];
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
-    .hero{min-height:86svh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:3vw;padding:3vh 5vw 5vh;
+    .hero{min-height:78svh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:3vw;padding:3vh 5vw 3vh;
       background:radial-gradient(54% 78% at 80% 46%,${p.accent}2e,transparent 70%),linear-gradient(180deg,${p.surface},${p.bg} 88%)}
     [dir=rtl] .hero{background:radial-gradient(54% 78% at 20% 46%,${p.accent}2e,transparent 70%),linear-gradient(180deg,${p.surface},${p.bg} 88%)}
     h1{font-size:clamp(38px,5.4vw,82px);max-width:12ch;overflow-wrap:break-word;text-wrap:balance;line-height:1.28}.hero-copy{min-width:0}
@@ -3439,7 +3452,7 @@ function buildOutputHtml(spec, assets = {}) {
     `.hero-photo{object-position:50% 82%;filter:contrast(1.1) saturate(1.4) sepia(.14)}.hero-copy{text-align:center;margin-inline:auto}.hero-copy h1{margin-inline:auto}`,
   ][sceneIdx] + `section{padding-inline:max(6vw,calc((100vw - 1500px)/2))}nav{padding-inline:max(6vw,calc((100vw - 1500px)/2))}`;
   const featuredCss = `.card.card-featured{background:linear-gradient(160deg,${p.deep},${p.deep})!important;color:${readableOn(p.deep, p.ink)}!important;border:1.5px solid ${p.accent}!important}.card.card-featured h3{color:${readableOn(p.deep, p.ink)}!important}.card.card-featured p{color:${readableOn(p.deep, p.ink)}!important;opacity:1!important;font-weight:600}.card.card-featured .price-tag{background:#fffaf0!important;color:${p.deep}!important;padding:7px 16px;border-radius:999px}`;
-  const goCss = `#go{overflow:hidden;padding-inline:max(6vw,24px)}#go h1{font-size:clamp(34px,4.6vw,58px)!important;max-width:min(18ch,92vw);margin-inline:auto;text-wrap:balance;line-height:1.35}body{overflow-x:hidden}`;
+  const goCss = `#go{overflow:hidden;padding-inline:max(6vw,24px)}#go h1{font-size:clamp(34px,4.6vw,58px)!important;max-width:min(18ch,92vw);margin-inline:auto;text-wrap:balance;line-height:1.35}body{overflow-x:hidden}h2{text-wrap:balance;max-width:22ch}`;
   html = html.replace('</style>', `${heroCss}${cardCss}${featuredCss}${geometries[geometryIndex]}${motionCss}${sceneCss}${mobile}${goCss}</style>`);
 
   { let si = 0; html = html.replace(/<section\b([^>]*)>/g, (m, attrs) =>
@@ -3780,7 +3793,7 @@ const I18N = {
     footer: 'LUMEN — اكتب اسم براندك، جاوب بجملة، واستلم هوية وموقعًا حول اسمك وقطاعك.',
     appProfile: 'صورة البروفايل', appSocial: 'منشور سوشيال', appBiz: 'بطاقة أعمال',
     appTag: 'هوية حول اسمك وقطاعك', version: n => `إصدار ${n}`,
-    proof1: 'هوية تُرسم من اسمك', proof2: 'موقع بحركة هادئة على مقاس قطاعك', proof3: 'تعديل بالكلام', proof4: 'صورك في مكانها',
+    proof1: '٨ أصول هوية تُرسم من اسمك', proof2: 'موقع كامل في ملف واحد تملكه', proof3: 'تعديل وإعادة بناء بالكلام', proof4: 'ابنِ هنا أولًا واحكم بعينك قبل الدفع',
     proofH: 'ما تبنيه LUMEN فعلًا — إثبات لا وعود',
     proofSub: 'لا عملاء مخترعون ولا أرقام مستعارة. هذا بالضبط ما تنتجه الأداة لبراندك، وتحكم عليه بعينك قبل أن تدفع اشتراكًا.',
     pf1h: 'هوية من قصة اسمك', pf1p: 'شعار بثلاث نسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال — مرسومة من قصة اسم براندك، وكل واحدة قابلة للتنزيل صورة.',
@@ -3839,7 +3852,7 @@ const I18N = {
     footer: 'LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.',
     appProfile: 'Profile picture', appSocial: 'Social post', appBiz: 'Business card',
     appTag: 'An identity around your name', version: n => `Version ${n}`,
-    proof1: 'Identity drawn from your name', proof2: 'Website with calm, sector-fitted motion', proof3: 'Edit by talking', proof4: 'Your photos in place',
+    proof1: '8 identity assets drawn from your name', proof2: 'A full website in one file you own', proof3: 'Edit and rebuild by talking', proof4: 'Build here first, judge before you pay',
     proofH: 'What LUMEN actually builds — proof, not promises',
     proofSub: 'No invented clients, no borrowed numbers. This is exactly what the tool produces for your brand, and you judge it with your own eye before you pay for a plan.',
     pf1h: 'Eight identity files to download'  , pf1p: 'Logo in three variants, profile picture, banner, social post, story and business card — drawn from your brand name\u2019s story, each downloadable as an image.',
@@ -4289,26 +4302,27 @@ async function drawIdentityAsset(spec, asset) {
     ctx.strokeRect(26, 26, asset.w - 52, asset.h - 52); ctx.globalAlpha = 1;
     const colW = 300, colX = rtl ? asset.w - colW - 64 : 64;
     const mark = await markImage(spec, textOn(p.deep, '#ffffff'), textOn(p.deep, p.accent), 'card');
-    if (mark) ctx.drawImage(mark, colX + 40, 64, 220, 220);
-    ctx.fillStyle = p.accent; ctx.fillRect(colX + colW / 2 - 44, 316, 88, 6);
+    if (mark) ctx.drawImage(mark, colX + 30, 84, 240, 240);
+    ctx.fillStyle = p.accent; ctx.fillRect(colX + colW / 2 - 44, 352, 88, 6);
     const panelTag = String(spec.story?.meaning || '').split(/[.:—-]/)[0].trim();
     ctx.fillStyle = textOn(p.deep, '#ffffff');
-    fitText(ctx, panelTag, colX + colW / 2, 452, colW - 16, 36, sans, 700, 2, 'center');
+    fitText(ctx, panelTag, colX + colW / 2, 478, colW - 16, 38, sans, 700, 2, 'center');
+    ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 18, asset.w, 18);
     const x = rtl ? asset.w - colW - 128 : colW + 128;
     const align = rtl ? 'right' : 'left';
     const textW = asset.w - colW - 208;
     ctx.fillStyle = textOn(p.surface, p.ink);
-    fitText(ctx, spec.brand, x, 168, textW, 92, serif, 700, 1, align);
+    fitText(ctx, spec.brand, x, 196, textW, 100, serif, 700, 1, align);
     ctx.fillStyle = textOn(p.surface, p.muted);
-    fitText(ctx, spec.story?.meaning || spec.headline, x, 262, textW, 42, sans, 600, 2, align);
-    ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 300, 96, 6);
+    fitText(ctx, spec.story?.meaning || spec.headline, x, 292, textW, 44, sans, 600, 2, align);
+    ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 356, 96, 6);
     const ct = spec.contact || {};
     const rows = [];
     if (ct.whatsapp) rows.push((spec.lang === 'en' ? 'WhatsApp · ' : 'واتساب · ') + ct.whatsapp);
     if (ct.site) rows.push(ct.site);
     if (!rows.length) rows.push(spec.cta, (spec.sections || []).slice(0, 3).join(' · '));
     rows.forEach((value, i) => {
-      const ry = 410 + i * 92;
+      const ry = 452 + i * 88;
       ctx.fillStyle = textOn(p.surface, p.ink);
       fitText(ctx, value, x, ry, textW, 46, sans, 700, 1, align);
     });
