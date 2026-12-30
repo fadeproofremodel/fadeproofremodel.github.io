@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night27">
+<meta name="lumen-build" content="2026-12-30-lumen-night28">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>/* Language before first paint: the visitor's saved choice wins;
    otherwise an Arabic browser opens in Arabic RTL, anything else English. */
@@ -531,11 +531,23 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(42px,5vw,78px);line-height:1.42}
 .plan a{white-space:nowrap;font-size:15.5px;padding-inline:10px}
 /* night27: price value line — what the money buys, in plain words */
 .value-line{max-width:74ch;margin:0 auto 30px;border:1px solid rgba(185,138,62,.5);background:linear-gradient(160deg,#fffaf0,#f6ecd7);border-radius:18px;padding:18px 24px;line-height:1.95;font-weight:700;color:var(--text)}
+
+/* night28: one dark stage from header to hero, compact builder and
+   language pill, upload text readable — no light strip, no giant oval. */
+header{background:linear-gradient(180deg,#241a0d,#2a1e0e);color:#f7ecd9}
+header .logo small{color:#cdbb96}header .topnav a{color:#e3d3ae}
+header .topnav a:hover{color:#e8c87e;background:rgba(232,200,126,.14)}
+.langbtn{min-width:0;min-height:44px;padding:8px 18px;font-size:14.5px;background:transparent;border:1.5px solid #e8c87e;color:#fdf6e7;box-shadow:none}
+.langbtn:hover{background:rgba(232,200,126,.16)}
+.builder{max-width:560px;padding:16px 18px}
+.upload{border:1.5px dashed rgba(185,138,62,.75);background:#fdf6e7}
+.upload b{color:#211c14;font-size:15.5px}.upload span{color:#4d4230;font-size:13.5px}
+.versions,.projects{padding:16px 18px}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night27</sup><small data-i18n="tagline">An identity and website… only for you</small></span></div>
+  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night28</sup><small data-i18n="tagline">An identity and website… only for you</small></span></div>
   <nav class="topnav" aria-label="LUMEN">
     <a href="#journey" data-i18n="navJourney">How it works</a>
     <a href="#proof" data-i18n="navProof">Proof</a>
@@ -1476,6 +1488,11 @@ const NAME_ROOTS = [
   ['روح','soul','الروح التي تسكن التفاصيل','the soul living in the details','light','#1e7a66','serif','روح تسكن التفاصيل','A soul in every detail'],
   ['باب','door','الباب الذي يفتح فرصة','the door that opens an opportunity','arch','#a67c37','serif','باب يفتح فرصة','A door that opens opportunity'],
   ['قوس','arch','القوس الذي يحمل ويحتضن','the arch that carries and embraces','arch','#b3541e','serif','قوس يحتضن الحضور','An arch embracing presence'],
+  ['نسيم','breeze','النسيم: هواء خفيف يمرّ فيترك أثرًا بلا ضجيج','the breeze: a light air that passes and leaves a trace without noise','wave','#7fb3a8','serif','نسيم يمرّ، وأثره يبقى','A breeze passes, and its trace remains'],
+  ['ياسمين','jasmine','الياسمين: بياض صغير وعطر يملأ المكان','jasmine: small white blooms, a scent that fills the room','rose','#e8e3d5','serif','بياض الياسمين، وحضوره','The white of jasmine, and its presence'],
+  ['لؤلؤ','pearl','اللؤلؤ: لمعة هادئة وُلدت على مهل','the pearl: a quiet shine, born slowly','light','#d9cfc0','serif','لمعة اللؤلؤ الهادئة','The quiet shine of pearl'],
+  ['مرجان','coral','المرجان: لون البحر حين يتفرّع ويثبت','coral: the sea colour, branching and rooted','wave','#d97b62','serif','مرجان ثابت، كالبحر','Coral, rooted like the sea'],
+  ['سحاب','cloud','السحاب: خفيف من بعيد، ومطرٌ حين يقترب','the cloud: light from afar, rain when it nears','wave','#9db4c8','serif','سحاب يقترب، فيُمطر','A cloud draws near, and rains'],
   ['سفر','journey','السفر وحكايات الطريق','travel and stories of the road','wave','#1e7a8c','sans','حكاية تبدأ من الطريق','A story that begins on the road'],
   ['nova','nova','نجم جديد يظهر فجأة','a new star flaring into view','star','#7c6bb0','sans','نجم جديد يظهر فجأة','A new star, suddenly visible'],
   ['aur','golden','أور: ذهبي من نور الفجر','aur-: golden, of dawn light','gold','#c8a24a','serif','ذهبي كنور الفجر','Golden, like first light'],
@@ -1590,6 +1607,10 @@ function nameMarkSvg(root, fg, accent) {
     'موج': `<path d="M16 78 C48 42 82 112 114 76 C136 52 160 58 184 84 L184 106 C160 80 136 74 114 98 C82 134 48 64 16 100Z" fill="${fg}"/>
       <path d="M16 132 C48 98 82 166 114 132 C136 110 160 114 184 138 L184 158 C160 134 136 130 114 152 C82 186 48 118 16 152Z" fill="${accent}"/>
       <circle cx="156" cy="38" r="11" fill="${accent}"/>`,
+    'نسيم': `<path d="M22 70 C64 44 104 88 148 58 C166 46 178 50 184 62" fill="none" stroke="${fg}" stroke-width="9" stroke-linecap="round"/>
+      <path d="M18 112 C62 86 104 130 150 100 C166 90 178 94 184 106" fill="none" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>
+      <path d="M34 154 C70 132 106 164 142 140" fill="none" stroke="${fg}" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+      <circle cx="162" cy="38" r="7" fill="${accent}"/>`,
     'ورد': `<!-- night27: luxury line-art rose — three scalloped petal
          rings over a stem with two leaves, so it reads as a rose at a
          glance, never a shell or an abstract swirl -->
@@ -1956,8 +1977,8 @@ function markSvg(spec, fg, accent, variant = 'primary') {
      ornament per asset so profile/banner/story/social/card differ. */
   if (spec.story?.root === 'ورد' || sector === 'flowers') {
     const bloom = (cx, cy, s, o = 1) => `<g transform="translate(${cx} ${cy}) scale(${s}) translate(-100 -86)" opacity="${o}">${base}</g>`;
-    if (variant === 'profile') return `<circle cx="100" cy="100" r="88" fill="none" stroke="${accent}" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>${bloom(100, 104, 0.86)}`;
-    if (variant === 'banner') return `<circle cx="100" cy="92" r="80" fill="none" stroke="${accent}" stroke-width="3" opacity=".45"/>${bloom(100, 88, 0.98)}<path d="M34 182 C70 168 130 168 166 182" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>`;
+    if (variant === 'profile') return bloom(100, 104, 0.92); /* night28: no dashed circle frame around the mark */
+    if (variant === 'banner') return `${bloom(100, 88, 0.98)}<path d="M34 182 C70 168 130 168 166 182" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/>`;
     if (variant === 'story') return `<path d="M100 196 C60 150 52 96 78 40" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round" opacity=".65"/>${bloom(112, 92, 1.02)}`;
     if (variant === 'social') return `${bloom(72, 96, 0.78)}${bloom(138, 78, 0.52, .8)}`;
     if (variant === 'card') return `<path d="M100 190 C96 150 96 128 100 108" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>${bloom(100, 74, 0.58)}`;
@@ -1965,9 +1986,9 @@ function markSvg(spec, fg, accent, variant = 'primary') {
     if (variant === 'light') return `${bloom(72, 96, 0.72)}${bloom(140, 70, 0.46, .65)}`;
     return base;
   }
-  if (variant === 'profile') return `<circle cx="100" cy="100" r="90" fill="none" stroke="${accent}" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/><g transform="translate(100 100) scale(.84) translate(-100 -100)">${base}</g>`;
+  if (variant === 'profile') return `<g transform="translate(100 100) scale(.92) translate(-100 -100)">${base}</g>`; /* night28: mark alone, no cartoon ring */
   if (variant === 'banner') return `<path d="M18 176 C64 158 136 158 182 176" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round"/><g transform="translate(100 92) scale(.9) translate(-100 -100)">${base}</g>`;
-  if (variant === 'story') return `<circle cx="100" cy="92" r="82" fill="none" stroke="${accent}" stroke-width="3" opacity=".6"/><g transform="translate(100 92) scale(.88) translate(-100 -100)">${base}</g>`;
+  if (variant === 'story') return `<g transform="translate(100 92) scale(.94) translate(-100 -100)">${base}</g>`;
   if (variant === 'social') return `<rect x="16" y="16" width="168" height="168" rx="34" fill="none" stroke="${accent}" stroke-width="3" opacity=".65"/><g transform="translate(100 100) scale(.82) translate(-100 -100)">${base}</g>`;
   if (variant === 'card') return `<g transform="translate(100 96) scale(.78) translate(-100 -100)">${base}</g><rect x="64" y="178" width="72" height="5" rx="2.5" fill="${accent}"/>`;
   if (variant === 'mono') return `<circle cx="100" cy="100" r="92" fill="none" stroke="${fg}" stroke-width="3"/><g transform="translate(100 100) scale(.8) translate(-100 -100)">${base}</g>`;
@@ -3057,14 +3078,17 @@ function buildOutputHtmlInner(spec, assets = {}) {
   .hero{min-height:min(76svh,780px);display:flex;flex-direction:column;justify-content:center;padding:4vh 6vw;position:relative;overflow:hidden}
   .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 50%}
   [dir=rtl] .hero-photo{object-position:18% 50%} /* bouquet sits left in the photo; RTL copy sits right */
-  .hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,${p.bg}b8 88%)}
-  [dir=rtl] .hero-veil{background:linear-gradient(-90deg,transparent 55%,${p.bg}b8 88%)}
+  .hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,transparent 38%,${p.bg}d9 78%)} /* night28: veil carries the copy, title never floats on photo */
+  [dir=rtl] .hero-veil{background:linear-gradient(-90deg,transparent 38%,${p.bg}d9 78%)}
   .photo-note{position:absolute;bottom:14px;inset-inline-start:6vw;z-index:4;font-size:12.5px;color:${contrastText(p.bg,p.muted)};background:${p.bg}cc;padding:5px 12px;border-radius:999px}
   .blob{position:absolute;width:56vw;height:56vw;border-radius:50%;background:radial-gradient(circle,${p.accent}55,transparent 65%);
     inset-inline-end:-14vw;top:-14vw;animation:float 9s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(46px) scale(1.08)}}
   h1{font-size:clamp(${bold ? '48px,8vw,104px' : '40px,5.6vw,76px'});max-width:12ch;position:relative}
   .sub{color:${p.muted};font-size:20px;line-height:1.9;margin:22px 0 32px;max-width:46ch;position:relative}
-  .hero-copy{position:relative;z-index:3;max-width:min(52vw,640px)}@media(max-width:860px){.hero-copy{max-width:100%}.hero-scene{opacity:.34}}
+  .hero-copy{position:relative;z-index:3;max-width:min(52vw,640px)}
+  .hero:has(.hero-photo) .hero-copy{background:${p.bg}e8;backdrop-filter:blur(12px);padding:30px 34px;border-radius:26px;border:1px solid ${p.accent}55} /* night28: measured contrast panel over any photo */
+  .hero:has(.hero-photo) .hero-copy h1{color:${contrastText(p.bg, p.ink)}}
+  @media(max-width:860px){.hero-copy{max-width:100%}.hero-scene{opacity:.34}}
   .hero-scene{position:absolute;inset-inline-end:4vw;top:50%;transform:translateY(-50%);z-index:1}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
   .card{background:${p.surface};border-radius:${bold ? '8px' : '22px'};padding:30px;position:relative;overflow:hidden}.card p{color:${p.muted};line-height:1.85;margin-top:8px}
@@ -3879,8 +3903,7 @@ function logoLockupSvg(spec, variant, measureCtx) {
     const tagH = tagFit.lines.length * tagFit.size * 1.38;
     const blockH = nameH + 14 + tagH;
     const top = (200 - blockH) / 2;
-    inner = `<circle cx="${markCx}" cy="100" r="42" fill="${accent}" opacity=".16"/>`
-      + `<circle cx="${markCx}" cy="100" r="42" fill="none" stroke="${accent}" stroke-width="1.6" opacity=".55"/>`
+    inner = `` /* night28: no disc behind the mark — the mark itself is the logo */
       + `<g transform="translate(${markCx} 100) scale(0.38) translate(-100 -100)">${markSvg(spec, fg, accent, variant)}</g>`
       + `<rect x="${divX}" y="34" width="2" height="132" rx="1" fill="${trim}" opacity=".7"/>`
       + text(nameFit.lines, colCx, top + nameFit.size * 1.08, nameFit.size, display, 700, spacing)
@@ -3900,9 +3923,8 @@ function logoLockupSvg(spec, variant, measureCtx) {
     const markZoneH = nameTop - 22; /* clear air between mark and the name's ascent */
     const scale = Math.max(0.3, Math.min(0.46, markZoneH / 196, 118 / 196)); /* clamped: mono mark never shrinks to nothing */ /* proportionate mark; the wordmark leads */
     const markCy = 10 + markZoneH / 2;
-    const ring = variant === 'primary'
-      ? `<circle cx="100" cy="${Math.round(markCy)}" r="${Math.round(80 * scale + 8)}" fill="none" stroke="${accent}" stroke-width="1.6" opacity=".5"/>`
-        + `<rect x="12" y="12" width="176" height="176" rx="24" fill="none" stroke="${trim}" stroke-width="1.6" opacity=".55"/>`
+    const ring = variant === 'primary' /* night28: fine frame only, no circle around the mark */
+      ? `<rect x="12" y="12" width="176" height="176" rx="24" fill="none" stroke="${trim}" stroke-width="1.6" opacity=".55"/>`
       : '';
     const rule = variant === 'mono'
       ? `<rect x="66" y="${Math.round(ruleY)}" width="68" height="2.6" rx="1.2" fill="${trim}"/><rect x="78" y="${Math.round(ruleY + 5)}" width="44" height="1.6" rx="0.8" fill="${trim}" opacity=".6"/>`
@@ -3926,7 +3948,7 @@ function logoLockupSvg(spec, variant, measureCtx) {
 async function markPattern(ctx, spec, fg, accent, w, h, cell, alpha, phase) {
   const tile = await markImage(spec, fg, accent);
   if (!tile) return;
-  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.save(); ctx.globalAlpha = alpha * 0.45; /* night28: dressing whispers, never shouts */
   let row = 0;
   for (let y = -cell * 0.4; y < h + cell; y += cell, row++)
     for (let x = -cell * 0.4 + (row % 2 ? cell / 2 : 0) + (phase || 0); x < w + cell; x += cell)
@@ -3938,7 +3960,7 @@ async function markPattern(ctx, spec, fg, accent, w, h, cell, alpha, phase) {
    share the same dot-grid template across every asset. */
 let patternStyle = 0;
 function dotField(ctx, x, y, cols, rows, gap, r, color, alpha) {
-  ctx.save(); ctx.fillStyle = color; ctx.strokeStyle = color; ctx.globalAlpha = alpha;
+  ctx.save(); ctx.fillStyle = color; ctx.strokeStyle = color; ctx.globalAlpha = alpha * 0.4; /* night28 */
   for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
     const cx = x + i * gap, cy = y + j * gap;
     ctx.beginPath();
@@ -3985,8 +4007,7 @@ async function drawIdentityAsset(spec, asset) {
     g.addColorStop(0, p.deep + 'a6'); g.addColorStop(1, p.deep + 'e0');
     ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1080);
     await markPattern(ctx, spec, fgP, p.accent, 1080, 1080, 300, 0.11, 60);
-    ctx.fillStyle = p.accent; ctx.globalAlpha = .2;
-    ctx.beginPath(); ctx.arc(540, 418, 372, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+    /* night28: no accent disc behind the profile mark */
     ctx.strokeStyle = p.accent; ctx.globalAlpha = .5; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.arc(540, 560, 430, Math.PI, 0); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(110, 560); ctx.lineTo(110, 920);
@@ -4438,7 +4459,10 @@ async function renderOutput(spec) {
   clearIdentityKit(); /* synchronous: stale kit never shows under a new brand */
   const frames = spec.archetype === 'cinematic-product' ? await watchFrames() : [];
   state.outputHtml = buildOutputHtml(spec, { frames, video: window.__LUMEN_WATCH_VIDEO__ || '', idleVideo: window.__LUMEN_WATCH_IDLE__ || '',
-    photos: state.photos.map(x => x.dataUrl), sectorPhoto: (window.__LUMEN_SECTOR_PHOTOS__ || {})[spec.sector] || '', sectorPhotos: ((window.__LUMEN_SECTOR_PHOTOS__ || {}).__sets || {})[spec.sector] || [] });
+    photos: state.photos.map(x => x.dataUrl), /* night28: rebuild rotates the photo scene itself, not only colour */
+    sectorPhoto: (() => { const set = ((window.__LUMEN_SECTOR_PHOTOS__ || {}).__sets || {})[spec.sector] || [];
+      return set.length ? set[(spec.round || 0) % set.length] : ((window.__LUMEN_SECTOR_PHOTOS__ || {})[spec.sector] || ''); })(),
+    sectorPhotos: ((window.__LUMEN_SECTOR_PHOTOS__ || {}).__sets || {})[spec.sector] || [] });
   $('#logoMark').innerHTML = logoSvg(spec);
   $('#identityName').textContent = spec.brand;
   $('#identityMeta').textContent = t().identity(spec);
@@ -4533,7 +4557,7 @@ function renderVersions() {
   });
   /* night27: a new brand never hides the old one's versions — every
      saved project stays one tap away inside the versions box itself. */
-  state.projects.filter(p => p.id !== project.id).slice(0, 6).forEach(p => {
+  state.projects.filter(p => p.id !== project.id).slice(0, 3).forEach(p => { /* night28: three recent, not a long strip */
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'vbtn other-project';
     b.textContent = `${p.brand} · ${dedupeVersions(p.versions).length} ${state.lang === 'ar' ? 'إصدار محفوظ' : 'saved versions'}`;
