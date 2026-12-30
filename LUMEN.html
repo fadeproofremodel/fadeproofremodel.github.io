@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night110">
+<meta name="lumen-build" content="2026-12-30-lumen-night111">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1541,6 +1541,28 @@ header{background:rgba(16,11,5,.97)!important;backdrop-filter:none!important;-we
 footer small{font-size:14.5px;line-height:1.9}
 @media(max-width:760px){.ai-fab{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;inset-inline-end:16px!important}.ai-panel{inset-inline-end:16px!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}}
 </style>
+<style>
+header{top:0;width:100%;margin:0;border-radius:0;border-inline:none;border-top:none;padding-inline:max(22px,calc((100% - 1480px)/2))}
+header .logo svg{width:30px;height:30px}
+html{scroll-padding-top:96px}
+section[id]{scroll-margin-top:96px}
+.result{scroll-margin-top:96px}
+iframe#output{height:min(88svh,940px)}
+.fs-btn{width:auto;height:48px;padding:0 18px;display:flex;align-items:center;gap:9px;border-radius:999px;font-size:14.5px;font-weight:900;opacity:.96}
+.hero-showcase img{filter:saturate(.74) contrast(1.02) brightness(.92)}
+.hero::after{filter:saturate(.82) contrast(1.02)}
+.proof{display:flex;flex-direction:column}
+.proof-demos{order:1;margin-top:26px}
+.proof-demo-cap{order:2}
+.proof-grid{order:3}
+.proof .specimen{order:4}
+.proof-honest{order:5}
+.journey{padding-block:clamp(44px,7vh,76px)}
+.pricing{padding-block:clamp(44px,7vh,76px);background:linear-gradient(180deg,transparent,rgba(185,138,62,.10),transparent)}
+.faq{padding-block:clamp(36px,5vh,56px)}
+.plan li{line-height:1.9}
+@media(max-width:760px){header{width:100%;margin:0;padding-inline:14px}html{scroll-padding-top:132px}section[id]{scroll-margin-top:132px}.result{scroll-margin-top:132px}}
+</style>
 </head>
 <body>
 <header>
@@ -1609,7 +1631,7 @@ footer small{font-size:14.5px;line-height:1.9}
       <button class="chip" id="downloadBtn" data-i18n="download">Download your website HTML</button>
     </div>
     <div class="version-toast" id="versionToast" role="status" aria-live="polite"></div>
-    <div class="frame-wrap" id="frameWrap"><button type="button" class="fs-btn" id="fsBtn" aria-label="ملء الشاشة — الموقع بس" title="ملء الشاشة — الموقع بس"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><iframe id="output" title="LUMEN output"></iframe></div>
+    <div class="frame-wrap" id="frameWrap"><button type="button" class="fs-btn" id="fsBtn" aria-label="ملء الشاشة — الموقع بس" title="ملء الشاشة — الموقع بس"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span data-i18n="fullscreen">ملء الشاشة — الموقع بس</span></button><iframe id="output" title="LUMEN output"></iframe></div>
     <div class="kit-head"><div><h3 data-i18n="kitH">Visual identity to review and download</h3>
       <p data-i18n="kitSub">Logo and variants, profile picture, banner, social post, story and business card — generated together, download each as an image.</p></div>
       <span class="gate" id="gateBadge"></span></div>
@@ -1712,7 +1734,7 @@ footer small{font-size:14.5px;line-height:1.9}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night110</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night111</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -3702,7 +3724,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .sec-eyebrow{color:${contrastText(p.bg, p.accent)};letter-spacing:.3em;font-size:13.5px;font-weight:800;margin-bottom:14px;text-transform:uppercase}
     .icon{display:block;width:30px;height:30px;color:${p.accent};margin-bottom:14px;flex:none}
     .cta{display:inline-block;background:${p.accent};color:${p.bg};padding:15px 34px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .35s cubic-bezier(.16,1,.3,1),filter .35s}.cta:hover{transform:translateY(-3px);filter:brightness(1.07)}
-    nav{position:sticky;top:10px;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 6vw;background:linear-gradient(180deg,${p.bg}f2,transparent 82%)}.nav-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.nav-links a{color:${contrastText(p.bg, p.ink)};background:${p.bg}d9;border:1px solid ${p.accent}66;border-radius:999px;padding:7px 15px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;font-weight:800;font-size:16.5px;opacity:1}.brand svg{overflow:hidden;flex:none;width:38px!important;height:38px!important}.brand span{overflow:hidden;text-overflow:ellipsis}.nav-links a:hover{opacity:1}.nav-links .nav-cta{border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;opacity:1}.brand{font-weight:800;font-size:20px;letter-spacing:.04em;white-space:nowrap;max-width:min(46vw,420px);overflow:hidden;color:${contrastText(p.bg, p.ink)};background:${p.bg}d9;border:1px solid ${p.accent}66;border-radius:999px;padding:5px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    nav{position:sticky;top:10px;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 6vw;background:linear-gradient(180deg,${p.bg}f2,transparent 82%)}.nav-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.nav-links a{color:${contrastText(p.bg, p.ink)};background:${p.bg}d9;border:1px solid ${p.accent}66;border-radius:999px;padding:7px 15px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;font-weight:800;font-size:16.5px;opacity:1}.brand svg{overflow:hidden;flex:none;width:46px!important;height:46px!important}.brand span{overflow:hidden;text-overflow:ellipsis}.nav-links a:hover{opacity:1}.nav-links .nav-cta{border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;opacity:1}.brand{font-weight:800;font-size:21px;letter-spacing:.04em;white-space:nowrap;max-width:min(46vw,420px);overflow:hidden;color:${contrastText(p.bg, p.ink)};background:${p.bg}d9;border:1px solid ${p.accent}66;border-radius:999px;padding:5px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
     .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:none}
     .reveal.in>*:nth-child(2){transition-delay:.08s}.reveal.in>*:nth-child(3){transition-delay:.16s}.reveal.in>*:nth-child(4){transition-delay:.24s}
     @keyframes heroIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
@@ -3714,7 +3736,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-14px)}}
     .floaty{animation:floaty 5s ease-in-out infinite alternate}
     section{padding:clamp(34px,5vh,60px) 6vw;scroll-margin-top:112px}html{scroll-padding-top:112px}footer{padding:40px 6vw;color:${contrastText(p.bg, p.muted)};font-size:16px;border-top:1px solid ${p.surface}}
-    .lumen-photo{filter:contrast(1.16) saturate(1.28) brightness(1.03)}
+    .lumen-photo{filter:contrast(1.06) saturate(1.04) brightness(1.01)}
     .photo-frame{position:relative;overflow:hidden;border-radius:22px;border:1px solid ${p.accent}55;box-shadow:0 34px 80px rgba(0,0,0,.35)}
     .photo-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
     .photo-frame:hover img{transform:scale(1.06)}
@@ -5941,7 +5963,8 @@ async function renderOutput(spec) {
       if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }, true);
   } catch {   } };
-  frame.srcdoc = state.outputHtml;
+  frame.srcdoc = state.outputHtml.replace('</head>',
+    '<style>nav{position:static!important}html{scroll-padding-top:14px}section{scroll-margin-top:14px}.scroll-progress{display:none}</style></head>');
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 60));
   idle(() => renderIdentityKit(spec));
 }
@@ -6160,7 +6183,8 @@ renderThumbs();
   const toHero=()=>{try{frame.contentWindow&&frame.contentWindow.scrollTo(0,0);}catch{}};
   let wasOn=false;
   const sync=()=>{const on=document.fullscreenElement===wrap||wrap.classList.contains('solo');document.body.classList.toggle('fs-on',on);
-    btn.innerHTML=on?'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>';btn.setAttribute('aria-label',on?t().exitFull:t().fullscreen);btn.title=on?t().exitFull:t().fullscreen;if(on){toHero();setTimeout(toHero,120);setTimeout(toHero,450);}else if(wasOn){wrap.scrollIntoView({block:'start'});}wasOn=on;};
+    btn.innerHTML=(on?'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>')
+      + `<span data-i18n="${on ? 'exitFull' : 'fullscreen'}">${on ? t().exitFull : t().fullscreen}</span>`;btn.setAttribute('aria-label',on?t().exitFull:t().fullscreen);btn.title=on?t().exitFull:t().fullscreen;if(on){toHero();setTimeout(toHero,120);setTimeout(toHero,450);}else if(wasOn){wrap.scrollIntoView({block:'start'});}wasOn=on;};
   btn.addEventListener('click',async()=>{
     if(document.fullscreenElement){await document.exitFullscreen().catch(()=>{});return;}
     if(wrap.classList.contains('solo')){wrap.classList.remove('solo');sync();return;}
