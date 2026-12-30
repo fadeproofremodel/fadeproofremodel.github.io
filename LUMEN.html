@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night118">
+<meta name="lumen-build" content="2026-12-30-lumen-night119">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1762,7 +1762,7 @@ body.fs-on .fs-btn:hover,body.fs-on .fs-btn:focus-visible{opacity:1}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night118</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night119</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -3832,7 +3832,8 @@ function buildOutputHtmlInner(spec, assets = {}) {
       genericCard: 'حضور يليق بالاسم', genericOnly: '، صُنع ليُتذكَّر.',
       startSub: 'خطوة واحدة وتبدأ.', start: 'ابدأ' };
   const fontFams = [...new Set([spec.fonts.display, spec.fonts.body, spec.fonts.ar, spec.fonts.en])];
-  const fontLink = `<link href="https://fonts.googleapis.com/css2?${fontFams.map(f => `family=${encodeURIComponent(f)}:wght@400;600;800`).join('&')}&display=swap" rel="stylesheet">`;
+  const SINGLE_WEIGHT = new Set(['Lalezar','Rakkas','Katibeh','Gulzar','Italiana','Marcellus','Anton','Bebas Neue','Archivo Black','Abril Fatface','DM Serif Display','Yeseva One','Prata']);
+  const fontLink = `<link href="https://fonts.googleapis.com/css2?${fontFams.map(f => `family=${encodeURIComponent(f)}:wght@${SINGLE_WEIGHT.has(f) ? '400' : '400;700'}`).join('&')}&display=swap" rel="stylesheet">`;
   const lum = hex => { const c = hex.replace('#', ''); const v = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
     return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
   const base = `:root{color-scheme:${lum(p.bg) < 0.35 ? 'dark' : 'light'}}html{scrollbar-width:thin;scrollbar-color:rgba(140,118,92,.55) transparent}::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(140,118,92,.55);border-radius:99px;border:2px solid transparent}*{box-sizing:border-box;margin:0}:focus-visible{outline:3px solid ${contrastText(p.bg,p.accent)};outline-offset:3px}body{background:${p.bg};color:${p.ink};font-family:'${spec.fonts.body}','${spec.fonts.ar}',system-ui,sans-serif;overflow-x:hidden;font-size:19px;line-height:1.8}section p{font-size:20px;line-height:1.95}.sub{font-size:clamp(18px,2.1vw,22px)!important;line-height:1.9}
@@ -4690,11 +4691,11 @@ for(var i=0;i<nu;i++)for(var j=0;j<nv;j++){var u1=i/nu,u2=(i+1)/nu,v1=j/nv,v2=(j
 quadS(g,fn(u1,v1),fn(u2,v1),fn(u2,v2),fn(u1,v2),N(u1,v1),N(u2,v1),N(u2,v2),N(u1,v2));}return g;}
 function petal(len,wid,cup,curl){return surf(function(u,v){var w=(v*2-1);var shape=Math.pow(Math.sin(Math.PI*(0.10+0.82*u)),0.9);
 return[w*wid*shape,u*len,cup*w*w*shape+curl*u*u-0.16*Math.sin(u*Math.PI)];},44,26);}
-function leaf(len,wid){return surf(function(u,v){var w=(v*2-1);var shape=Math.sin(Math.PI*(0.08+0.86*u));
+function leaf(len,wid){return surf(function(u,v){var w=(v*2-1);var shape=0.34+0.66*Math.sin(Math.PI*(0.06+0.88*u));
 return[w*wid*shape,u*len,0.10*w*w*shape+0.22*u*u];},20,12);}
 function drape(){return surf(function(u,v){var t=u*Math.PI*2;var y=1.30-v*2.58;
 var sh=Math.min(1,v/0.12),wa=Math.max(0,Math.min(1,(v-0.30)/0.22)),fl=Math.max(0,(v-0.52)/0.48);
-var prof=0.17+0.38*(sh*sh*(3-2*sh))-0.13*(wa*wa*(3-2*wa))+0.55*Math.pow(fl,1.7);
+var prof=0.17+0.38*(sh*sh*(3-2*sh))-0.05*(wa*wa*(3-2*wa))+0.42*Math.pow(fl,1.7);
 var fold=1+0.07*Math.sin(t*9+v*2.4)*(0.20+0.80*v)+0.03*Math.sin(t*17-v*3)*v;
 var r=prof*fold;return[Math.cos(t)*r,y,Math.sin(t)*r*0.58];},80,36);}
 function tube(pts,r,seg){seg=seg||14;var g={p:[],n:[]};
@@ -4743,14 +4744,14 @@ rg:o.rg==null?0.55:o.rg,mt:o.mt||0,al:o.al==null?1:o.al,openRz:o.openRz||0,c2:o.
 function shadow(y,r,a){M(lathe(smoothProf([[0.001,0],[r*0.55,0],[r,0.012],[0.001,0.02]],10),48),[0.04,0.028,0.016],{y:y,s:[1,1,0.72],spin:[0,0,0],rg:1,al:a||0.34,fd:r});}
 var sc=cfg.scene;
 if(sc==='bottle'){
-M(lathe(smoothProf([[0.001,-1.04],[0.32,-1.04],[0.41,-0.96],[0.43,-0.60],[0.43,0.34],[0.36,0.54],[0.20,0.70],[0.155,0.80],[0.155,0.92],[0.001,0.92]],40),64),D,{spin:[0,0,0],rg:0.08,mt:0.34});
-M(lathe(smoothProf([[0.001,-0.96],[0.31,-0.96],[0.39,-0.86],[0.40,-0.40],[0.40,0.16],[0.001,0.20]],30),52),A,{spin:[0,0,0],e:0.20,rg:0.22});
-M(cyl(0.438,0.438,0.52),CREAM,{y:-0.24,spin:[0,0,0],rg:0.66,tex:true});
-M(cyl(0.445,0.445,0.030),GOLD,{y:0.035,spin:[0,0,0],rg:0.22,mt:0.9});
-M(cyl(0.445,0.445,0.030),GOLD,{y:-0.515,spin:[0,0,0],rg:0.22,mt:0.9});
+M(lathe(smoothProf([[0.001,-1.04],[0.28,-1.04],[0.36,-0.97],[0.375,-0.55],[0.375,0.30],[0.33,0.48],[0.17,0.66],[0.125,0.78],[0.125,0.94],[0.001,0.94]],44),64),D,{spin:[0,0,0],rg:0.06,mt:0.30,al:0.96});
+M(lathe(smoothProf([[0.001,-0.96],[0.27,-0.96],[0.34,-0.86],[0.35,-0.40],[0.35,0.10],[0.001,0.14]],30),52),[0.30,0.05,0.10],{spin:[0,0,0],e:0.10,rg:0.16});
+M(cyl(0.383,0.383,0.54),CREAM,{y:-0.30,spin:[0,0,0],rg:0.66,tex:true});
+M(cyl(0.39,0.39,0.026),GOLD,{y:-0.015,spin:[0,0,0],rg:0.22,mt:0.9});
+M(cyl(0.39,0.39,0.026),GOLD,{y:-0.585,spin:[0,0,0],rg:0.22,mt:0.9});
 M(cyl(0.10,0.13,0.16),GOLD,{y:0.96,spin:[0,0,0],rg:0.25,mt:0.9});
-M(lathe(smoothProf([[0.001,0],[0.185,0],[0.205,0.06],[0.205,0.30],[0.16,0.38],[0.001,0.40]],22),48),GOLD,{y:0.90,spin:[0,0,0],open:[0,0.15,0],rg:0.20,mt:0.92});
-for(var kn=0;kn<20;kn++){var ka=kn/20*Math.PI*2;M(box(0.026,0.24,0.026),GOLD,{x:Math.cos(ka)*0.207,y:1.08,z:Math.sin(ka)*0.207,ry:-ka,spin:[0,0,0],open:[0,0.15,0],rg:0.28,mt:0.9});}
+M(lathe(smoothProf([[0.001,0],[0.15,0],[0.175,0.08],[0.175,0.26],[0.12,0.36],[0.001,0.40]],26),52),GOLD,{y:0.92,spin:[0,0,0],open:[0,0.15,0],rg:0.18,mt:0.92});
+for(var kn=0;kn<20;kn++){var ka=kn/20*Math.PI*2;M(box(0.022,0.20,0.022),GOLD,{x:Math.cos(ka)*0.178,y:1.08,z:Math.sin(ka)*0.178,ry:-ka,spin:[0,0,0],open:[0,0.15,0],rg:0.28,mt:0.9});}
 var fruit=[sphere(0.31)];for(var fi=0;fi<7;fi++){var fa=fi/7*Math.PI*2;fruit.push(xform3(cyl(0.001,0.05,0.17),Math.sin(fa)*0.45,0,Math.cos(fa)*0.45,Math.cos(fa)*0.09,0.33,Math.sin(fa)*0.09,1));}
 M(merge(fruit),[0.50,0.10,0.16],{x:0.72,y:-0.74,z:0.30,spin:[0,0,0],rg:0.30});
 for(var si2=0;si2<10;si2++){var sa=si2*2.4;M(sphere(0.052),[0.74,0.17,0.25],{x:0.50+Math.cos(sa)*0.20,y:-1.0+((si2*37)%10)/110,z:0.52+Math.sin(sa)*0.14,spin:[0,0,0],rg:0.18,e:0.14,ph:si2});}
@@ -4763,9 +4764,11 @@ M(lathe(smoothProf([[0.001,0],[0.16,0.04],[0.20,0.22],[0.13,0.42],[0.001,0.52]],
 for(var sp2=0;sp2<7;sp2++){var spa=sp2/7*Math.PI*2;
 M(xform3(leaf(0.42,0.13),0.95,spa,0,0,0.42,0,1),GREEN,{spin:[0,0,0],rg:0.7});}
 M(curveTube(function(u){return[Math.sin(u*2.0)*0.10,0.46-u*1.62,Math.cos(u*1.6)*0.04];},22,0.042),GREEN,{spin:[0,0,0],rg:0.7});
-M(curveTube(function(u){return[0.03+u*0.20,-0.34-u*0.05,0.01];},8,0.026),GREEN,{spin:[0,0,0],rg:0.7});
+M(curveTube(function(u){return[0.03+u*0.20,-0.34-u*0.05,0.01];},8,0.042),GREEN,{spin:[0,0,0],rg:0.7});
+M(sphere(0.075),GREEN,{x:0.05,y:-0.35,z:0.01,spin:[0,0,0],rg:0.7});M(sphere(0.07),GREEN,{x:0.22,y:-0.40,z:0.01,spin:[0,0,0],rg:0.7});
 M(xform3(leaf(0.80,0.28),0.25,0,-1.12,0.22,-0.40,0,1),GREEN,{spin:[0,0,0],rg:0.65});
-M(curveTube(function(u){return[-0.02-u*0.11,-0.76-u*0.05,0.01];},8,0.026),[0.24,0.42,0.22],{spin:[0,0,0],rg:0.7});
+M(curveTube(function(u){return[-0.02-u*0.11,-0.76-u*0.05,0.01];},8,0.042),[0.24,0.42,0.22],{spin:[0,0,0],rg:0.7});
+M(sphere(0.072),[0.24,0.42,0.22],{x:-0.02,y:-0.77,z:0.01,spin:[0,0,0],rg:0.7});M(sphere(0.068),[0.24,0.42,0.22],{x:-0.13,y:-0.82,z:0.01,spin:[0,0,0],rg:0.7});
 M(xform3(leaf(0.68,0.24),0.25,0,1.12,-0.13,-0.82,0,1),[0.24,0.42,0.22],{spin:[0,0,0],rg:0.65});
 shadow(-1.20,0.82);points={n:60,mode:'fall'};}
 else if(sc==='fabric'){
@@ -4774,46 +4777,44 @@ M(drape(),cloth,{spin:[0,0,0],rg:0.96});
 M(lathe(smoothProf([[0.001,-0.30],[0.12,-0.30],[0.16,-0.10],[0.17,0.02],[0.001,0.04]],20),44),[0.04,0.035,0.03],{y:1.28,s:[1,1,0.58],spin:[0,0,0],rg:1});
 [-1,1].forEach(function(sd){M(curveTube(function(u){return[sd*(0.15-0.15*u),1.28-u*0.62,0.115+0.20*u];},18,0.020),GOLD,{spin:[0,0,0],rg:0.3,mt:0.85});});
 M(curveTube(function(u){var y=0.80-u*2.04;var v=0.19+u*0.79;var sh=Math.min(1,v/0.12),wa=Math.max(0,Math.min(1,(v-0.30)/0.22)),fl=Math.max(0,(v-0.52)/0.48);
-var prof=0.17+0.38*(sh*sh*(3-2*sh))-0.13*(wa*wa*(3-2*wa))+0.55*Math.pow(fl,1.7);
+var prof=0.17+0.38*(sh*sh*(3-2*sh))-0.05*(wa*wa*(3-2*wa))+0.42*Math.pow(fl,1.7);
 var fold=1+0.07*Math.sin(14.137+v*2.4)*(0.20+0.80*v)+0.03*Math.sin(26.70-v*3)*v;
 return[0,y,prof*fold*0.58+0.018];},36,0.020),GOLD,{spin:[0,0,0],rg:0.3,mt:0.85});
 M(xform3(torus(0.185,0.024),1.5708,0,0,0,1.30,0,1),GOLD,{s:[1,1,0.58],spin:[0,0,0],rg:0.3,mt:0.85});
-M(curveTube(function(u){var t=u*Math.PI*2;return[Math.cos(t)*0.99,-1.26,Math.sin(t)*0.57];},64,0.020),GOLD,{spin:[0,0,0],rg:0.3,mt:0.85});
+M(curveTube(function(u){var t=u*Math.PI*2;return[Math.cos(t)*0.86,-1.26,Math.sin(t)*0.50];},64,0.020),GOLD,{spin:[0,0,0],rg:0.3,mt:0.85});
 [-1,1].forEach(function(sd){
-M(xform3(lathe(smoothProf([[0.001,-0.62],[0.105,-0.62],[0.125,-0.20],[0.155,0.30],[0.175,0.62],[0.001,0.66]],22),40),0,0,sd*0.16,sd*0.62,0.38,0,1),cloth,{spin:[0,0,0],rg:0.96,open:[sd*0.07,0.04,0]});
-M(xform3(torus(0.115,0.026),1.5708,0,sd*0.16,sd*0.72,-0.22,0,1),GOLD,{spin:[0,0,0],rg:0.3,mt:0.85,open:[sd*0.07,0.04,0]});});
-M(curveTube(function(u){var t=u*Math.PI*2;return[Math.cos(t)*0.19,1.31,Math.sin(t)*0.11];},48,0.016),GOLD,{spin:[0,0,0],rg:0.3,mt:0.85});
+M(curveTube(function(u){return[sd*(0.40+0.20*u),1.00-0.34*u,0];},12,0.155),cloth,{spin:[0,0,0],rg:0.96,open:[sd*0.07,0.04,0]});
+M(xform3(lathe(smoothProf([[0.001,-0.80],[0.20,-0.80],[0.165,-0.30],[0.150,0.30],[0.165,0.72],[0.001,0.76]],24),44),0,0,sd*0.13,sd*0.64,0.30,0,1),cloth,{spin:[0,0,0],rg:0.96,open:[sd*0.07,0.04,0]});
+M(xform3(torus(0.20,0.028),1.5708,0,sd*0.13,sd*0.74,-0.50,0,1),GOLD,{spin:[0,0,0],rg:0.3,mt:0.85,open:[sd*0.07,0.04,0]});});
+M(curveTube(function(u){var t=u*Math.PI*2;return[Math.cos(t)*0.20,1.32,Math.sin(t)*0.12];},56,0.034),GOLD,{spin:[0,0,0],rg:0.3,mt:0.85});
 [-1,1].forEach(function(sd){M(sphere(0.175),cloth,{x:sd*0.52,y:0.98,s:[1,1.3,0.72],spin:[0,0,0],rg:0.96,open:[sd*0.035,0.02,0]});});
 shadow(-1.34,1.18);points={n:45,mode:'mist'};}
 else if(sc==='plate'){
-M(lathe(smoothProf([[0.001,-0.34],[1.05,-0.34],[1.24,-0.28],[0.001,-0.24]],18),64),[0.44,0.29,0.17],{s:[1,1,0.66],spin:[0,0,0],rg:0.72});
 M(lathe(smoothProf([[0.001,-0.24],[0.42,-0.24],[0.47,-0.17],[0.92,-0.09],[1.16,0.02],[1.21,0.10],[1.04,0.13],[0.80,0.06],[0.001,0.04]],40),76),CREAM,{spin:[0,0,0],rg:0.30});
 M(lathe(smoothProf([[0.001,0.05],[0.62,0.05],[0.79,0.12],[0.72,0.30],[0.46,0.46],[0.001,0.52]],34),64),[0.88,0.66,0.30],{spin:[0,0,0],rg:0.62});
 for(var fd=0;fd<26;fd++){var fda=fd*2.39996,fr=0.14+((fd*37)%60)/100;
 var fy=0.10+0.42*Math.sqrt(Math.max(0.05,1-Math.pow(fr/0.82,2)));
 M(sphere(0.085),fd%4===0?[0.94,0.80,0.48]:(fd%4===1?[0.80,0.52,0.20]:(fd%4===2?[0.66,0.38,0.18]:GREEN)),
-{x:Math.cos(fda)*fr,y:fy,z:Math.sin(fda)*fr,s:[1.35,0.55,0.85],rz:fda,spin:[0,0,0],rg:0.58,ph:fd});}
+{x:Math.cos(fda)*fr,y:fy,z:Math.sin(fda)*fr,s:[1.9,0.34,0.62],rz:fda,spin:[0,0,0],rg:0.72,ph:fd});}
 for(var tm=0;tm<5;tm++){var tma=tm/5*Math.PI*2+0.5;
-M(sphere(0.11),[0.72,0.20,0.14],{x:Math.cos(tma)*0.58,y:0.34,z:Math.sin(tma)*0.58,s:[1,0.82,1],spin:[0,0,0],rg:0.34,ph:tm});}
+M(sphere(0.10),[0.66,0.22,0.15],{x:Math.cos(tma)*0.58,y:0.32,z:Math.sin(tma)*0.58,s:[1.15,0.55,1.15],spin:[0,0,0],rg:0.42,ph:tm});}
 for(var hb=0;hb<8;hb++){var hba=hb/8*Math.PI*2;
 M(xform3(leaf(0.30,0.09),0.85,hba,0,Math.cos(hba)*0.34,0.44,Math.sin(hba)*0.34,1),[0.30,0.50,0.26],{spin:[0,0,0],rg:0.65,ph:hb});}
 M(lathe(smoothProf([[0.001,0.94],[0.32,0.88],[0.66,0.66],[0.88,0.34],[0.95,0.10],[0.96,0.04],[0.001,0.02]],40),76),[0.74,0.51,0.27],{spin:[0,0,0],open:[-0.72,0.88,0.30],openRz:0.42,rg:0.26,mt:0.88,al:1});
 M(sphere(0.12),GOLD,{y:1.00,open:[-1.08,0.94,0.30],rg:0.20,mt:0.92});
 shadow(-0.38,1.55);points={n:75,mode:'steam'};}
 else if(sc==='cup'){var CERAMIC=[0.66,0.50,0.34],CERAMIC_TOP=[0.96,0.86,0.68];
-M(lathe(smoothProf([[0.001,-1.06],[0.95,-1.06],[1.12,-1.00],[0.001,-0.96]],18),64),[0.44,0.29,0.17],{s:[1,1,0.66],spin:[0,0,0],rg:0.72});
 M(lathe(smoothProf([[0.001,-0.96],[0.34,-0.96],[0.40,-0.90],[0.78,-0.84],[0.92,-0.76],[0.88,-0.70],[0.58,-0.78],[0.001,-0.80]],36),72),[0.84,0.71,0.54],{spin:[0,0,0],rg:0.36,c2:[0.95,0.85,0.67],gr:1});
 M(lathe(smoothProf([[0.001,-0.78],[0.38,-0.78],[0.54,-0.62],[0.64,-0.10],[0.66,0.34],[0.63,0.40],[0.56,0.36],[0.52,-0.28],[0.001,-0.40]],40),68),CERAMIC,{spin:[0,0,0],rg:0.28,c2:CERAMIC_TOP,gr:1});
 M(xform3(torus(0.625,0.034),1.5708,0,0,0,0.39,0,1),CERAMIC_TOP,{spin:[0,0,0],rg:0.28});
-M(cyl(0.57,0.57,0.04),[0.16,0.09,0.05],{y:0.355,spin:[0,0,0],rg:0.12,e:0.05});
-M(xform3(torus(0.36,0.020),1.5708,0,0,0,0.38,0,1),[0.72,0.52,0.30],{s:[1,1,0.45],spin:[0,0,0],rg:0.4});
-M(xform3(torus(0.19,0.016),1.5708,0,0,0,0.382,0,1),[0.82,0.63,0.38],{s:[1,1,0.45],spin:[0,0,0],rg:0.4});
+M(cyl(0.57,0.57,0.04),[0.10,0.05,0.03],{y:0.368,spin:[0,0,0],rg:0.10,e:0.02});
+M(xform3(torus(0.36,0.020),1.5708,0,0,0,0.392,0,1),[0.72,0.52,0.30],{s:[1,1,0.45],spin:[0,0,0],rg:0.4});
+M(xform3(torus(0.19,0.016),1.5708,0,0,0,0.394,0,1),[0.82,0.63,0.38],{s:[1,1,0.45],spin:[0,0,0],rg:0.4});
 M(torus(0.28,0.078,Math.PI),[0.78,0.63,0.45],{x:0.56,y:0,rz:-1.5708,spin:[0,0,0],rg:0.32,c2:CERAMIC_TOP,gr:0.85});
 for(var bn=0;bn<8;bn++){var ba=-0.5+bn*0.40;
 M(sphere(0.088),[0.30,0.17,0.10],{x:Math.cos(ba)*0.74,y:-0.735,z:Math.sin(ba)*0.74,s:[1.30,0.58,0.88],ry:-ba,spin:[0,0,0],rg:0.40,ph:bn});
 M(box(0.17,0.014,0.028),[0.14,0.08,0.045],{x:Math.cos(ba)*0.74,y:-0.688,z:Math.sin(ba)*0.74,ry:-ba,spin:[0,0,0],rg:0.5});}
-M(lathe(smoothProf([[0.001,0],[0.42,0],[0.74,0.012],[0.001,0.02]],10),48),[0.04,0.025,0.015],{y:-0.985,s:[1,1,0.72],spin:[0,0,0],rg:1,al:0.66,fd:0.74});
-shadow(-1.10,1.42,0.62);points={n:70,mode:'steam'};}
+shadow(-1.02,1.30,0.48);points={n:70,mode:'steam'};}
 else if(sc==='gears'){M(torus(1.15,0.14),GOLD,{spin:[0,0.3,0],rg:0.25,mt:0.9});
 M(cyl(1.05,1.05,0.08),D,{rx:1.5708,spin:[0,0.3,0],rg:0.4});
 M(gear(0.52,10),A,{x:-0.32,y:0.22,z:0.16,spin:[0,0,0.9],open:[-0.35,0.3,0.55],rg:0.3,mt:0.8});
@@ -4933,10 +4934,14 @@ function archetypeCss(spec) {
   const base3d = `.lumen3d{position:absolute;inset-inline-end:0;top:1%;width:min(60vw,820px);height:90%;z-index:5;touch-action:none}
     .lumen3d canvas{width:100%;height:100%;display:block;cursor:grab}.lumen3d canvas:active{cursor:grabbing}
     .lumen3d-hint{position:absolute;top:max(14px,2%);inset-inline-start:14px;margin-inline:0;width:fit-content;max-width:calc(100% - 32px);text-align:center;font-size:16px;font-weight:900;color:#fffaf0;background:rgba(20,12,6,.78);border:1px solid rgba(232,200,126,.6);padding:8px 18px;border-radius:999px;opacity:1;pointer-events:none;z-index:7}
-    .hero:has(.lumen3d) .hero-photo,.hero:has(.lumen3d) .hero-img{opacity:.34!important;filter:blur(3px) saturate(1.02) brightness(.94)!important}
+    .hero:has(.lumen3d) .hero-photo,.hero:has(.lumen3d) .hero-img{opacity:.24!important;filter:blur(3px) saturate(1.02) brightness(.94)!important}
     .hero:has(.lumen3d) .hero-bg{opacity:.55}
-    .hero:has(.lumen3d) .fashion-hero{opacity:.20;filter:blur(2px) saturate(.9)}
-    .hero:has(.lumen3d) .hero-media{opacity:.62}
+    .hero:has(.lumen3d) .fashion-hero{opacity:.16;filter:blur(3px) saturate(.85);border:none;box-shadow:none;-webkit-mask-image:radial-gradient(ellipse 88% 84% at 50% 46%,#000 48%,transparent 96%);mask-image:radial-gradient(ellipse 88% 84% at 50% 46%,#000 48%,transparent 96%)}
+    .hero:has(.lumen3d) .hero-media{opacity:.5;-webkit-mask-image:radial-gradient(ellipse 92% 88% at 50% 46%,#000 52%,transparent 97%);mask-image:radial-gradient(ellipse 92% 88% at 50% 46%,#000 52%,transparent 97%)}
+    .hero:has(.lumen3d) .hero-media img,.hero:has(.lumen3d) .hero-photo{transform:scale(1.22);-webkit-mask-image:radial-gradient(ellipse 90% 86% at 50% 46%,#000 50%,transparent 96%);mask-image:radial-gradient(ellipse 90% 86% at 50% 46%,#000 50%,transparent 96%)}
+    .hero{isolation:isolate;overflow:hidden}
+    .hero::before{content:"${String(spec.brand || '').replace(/[<>'"\\]/g, '')}";position:absolute;inset-inline-end:1vw;top:6%;z-index:1;font-family:'${spec.fonts.display}',serif;font-size:clamp(130px,19vw,320px);font-weight:700;line-height:1;color:transparent;-webkit-text-stroke:1.5px ${p.accent}59;opacity:.55;pointer-events:none;white-space:nowrap}
+    .hero::after{content:"";position:absolute;inset-inline-end:16vw;top:12%;width:min(44vw,620px);aspect-ratio:1;border:1px solid ${p.accent}40;border-radius:50%;z-index:1;pointer-events:none}
     .photo-note,.scene-tag{position:absolute!important;bottom:78px!important;inset-inline-end:12px!important;inset-inline-start:auto!important;width:auto!important;max-width:52%!important;font-size:14px!important;line-height:1.5;padding:6px 14px!important;border-radius:999px;z-index:7!important;opacity:1;pointer-events:none;background:rgba(18,12,7,.82)!important;color:#fff7e8!important;border:1px solid rgba(255,240,210,.45)!important}
     .hero h1{overflow-wrap:break-word;padding-inline-end:.1em}
     .card p,.note p,section article p{color:inherit}
@@ -4950,27 +4955,34 @@ function archetypeCss(spec) {
     .hero .scroll-hint{bottom:68px!important;inset-inline-start:6vw;z-index:8;color:#fffaf0;background:rgba(20,12,6,.62);padding:6px 14px;border-radius:999px;font-weight:700;pointer-events:none}
     nav{flex-wrap:nowrap;flex-direction:row!important;align-items:center}.nav-links{flex-wrap:nowrap;flex-direction:row!important;overflow-x:auto;scrollbar-width:none;max-width:72vw}.nav-links::-webkit-scrollbar{display:none}.nav-links a{white-space:nowrap}`;
   const byArch = {
-    'organic-bloom': `.lumen3d{inset-inline-end:1vw;width:min(54vw,760px);top:2%;height:92%}
+    'organic-bloom': `.lumen3d{inset-inline:21vw;width:min(58vw,820px);top:0%;height:78%}
+      @media(min-width:861px){.hero{align-items:flex-end!important;padding-bottom:3.5vh}.hero:has(.lumen3d) .hero-copy{max-width:min(56vw,700px)!important;padding:24px 34px!important}.hero h1{font-size:clamp(40px,min(4.6vw,7.6vh),72px)}}
+      .hero::before{inset-inline:auto;inset-inline-start:2vw;top:2%}
       .hero:has(.lumen3d) .hero-copy{background:#fffaf4f8!important;color:${contrastText('#fffaf4',p.ink)}!important;border:1px solid ${p.accent}55;border-radius:36px;box-shadow:0 30px 70px rgba(0,0,0,.20);padding:34px 42px!important}
       .hero:has(.lumen3d) .hero-copy h1,.hero:has(.lumen3d) .hero-copy p{color:${contrastText('#fffaf4',p.ink)}!important}
       .hero .sub{max-width:32ch}.hero .cta{background:${p.accent}!important;color:${readableOn(p.accent,'#fffaf0')}!important;border:none!important;font-weight:900}
       nav{top:14px;margin-inline:3vw;border-radius:999px;background:${p.surface}f2;box-shadow:0 18px 44px rgba(0,0,0,.14);padding:10px 22px}
       .card,.note,.piece{border-radius:46% 54% 24px 24px/34% 38% 24px 24px!important}
       .cta{border-radius:999px}.hero h1{font-weight:600}section{padding-block:clamp(34px,5vh,60px)}section[data-kind] div[style*='display:grid']{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important}section[data-kind] article,section[data-kind] .card{border-radius:999px 999px 28px 28px!important;padding-top:56px!important}`,
-    'editorial-magazine': `.lumen3d{inset-inline-end:0;width:min(47vw,660px);top:2%;height:93%}
-      @media(min-width:861px){.hero:has(.lumen3d) .hero-copy{max-width:min(42vw,560px)!important}}
+    'editorial-magazine': `.lumen3d{inset-inline-end:3vw;width:min(44vw,620px);top:1%;height:96%}
+      @media(min-width:861px){.hero{align-items:center!important;border-inline-start:10px solid ${p.accent}}.hero:has(.lumen3d) .hero-copy{max-width:min(31vw,440px)!important}}
+      .hero::before{writing-mode:vertical-rl;inset-inline-end:auto;inset-inline-start:34vw;top:4%;font-size:clamp(90px,12vw,190px)}
       nav{top:0;border-block:3px double ${p.accent};background:${p.bg};border-radius:0;padding:14px 6vw}
       .brand,.nav-links a{background:transparent;border:none;backdrop-filter:none;border-radius:0}
       .card,.note,.piece{border-radius:0!important;border:none!important;border-top:2px solid ${p.ink}!important;box-shadow:none!important;background:transparent!important}
       .cta{background:${p.accent};color:${readableOn(p.accent,'#fffaf0')};border:none;border-radius:0;padding:14px 30px;font-weight:900}section{padding-block:clamp(20px,2.8vh,38px)}
       .hero h1{font-size:clamp(40px,min(5vw,8.6vh),78px);letter-spacing:-.01em;line-height:1.18}.sec-eyebrow{letter-spacing:.42em}section[data-kind] div[style*='display:grid']{grid-template-columns:1fr!important;gap:0!important}section[data-kind] article,section[data-kind] .card{display:grid!important;grid-template-columns:1fr 2fr;gap:28px;align-items:baseline;padding:26px 4px!important}`,
-    'hearth-editorial': `.lumen3d{inset-inline:0;margin-inline:auto;width:min(80vw,1060px);top:14%;height:80%}.hero:has(.lumen3d) .hero-media{opacity:.42}
-      @media(min-width:861px){.hero{align-items:flex-end!important;padding-bottom:6vh}.hero:has(.lumen3d) .hero-copy{max-width:min(34vw,520px)!important;background:${p.bg}e8!important;padding:26px 32px!important;border-radius:20px}.hero h1{font-size:clamp(40px,min(4.8vw,8.4vh),76px)}}
+    'hearth-editorial': `.lumen3d{inset-inline:0;margin-inline:auto;width:min(62vw,880px);top:0%;height:70%}.hero:has(.lumen3d) .hero-media{opacity:.36}
+      @media(min-width:861px){.hero{align-items:flex-end!important;justify-content:center!important;padding-bottom:3vh}.hero:has(.lumen3d) .hero-copy{max-width:min(58vw,760px)!important;margin-inline:auto!important;text-align:center!important;background:${p.bg}e8!important;padding:22px 36px!important;border-radius:20px}.hero:has(.lumen3d) .hero-copy h1{margin-inline:auto!important}.hero h1{font-size:clamp(38px,min(4.2vw,7vh),64px)}}
+      .hero::before{inset-inline:0;text-align:center;top:0}.hero-mark{display:none}.hero-copy .sub{margin:8px auto 4px}
       nav{top:0;background:${p.deep};border-radius:0;padding:14px 6vw}.lumen3d-hint{inset-inline-start:34%}
       nav .brand,nav .nav-links a{background:transparent;border-color:${p.accent}77;color:${readableOn(p.deep, p.ink)}}
       .card,.note,.piece{border-radius:14px!important;border-inline-start:5px solid ${p.accent}!important}
       .cta{border-radius:14px}.hero h1{font-weight:800}section[data-kind] div[style*='display:grid']{grid-template-columns:1fr 1fr!important}section[data-kind] article,section[data-kind] .card{background:transparent!important;box-shadow:none!important}`,
-    'cinematic-night': `.lumen3d{inset-inline-end:0;width:min(56vw,800px);top:2%;height:88%}
+    'cinematic-night': `.lumen3d{inset-inline:0;margin-inline:auto;width:min(58vw,820px);top:0%;height:72%}
+      .hero{background:radial-gradient(90% 100% at 50% 0%,${p.deep} 0%,${p.bg} 72%)}
+      @media(min-width:861px){.hero{align-items:flex-end!important;justify-content:center!important;padding-bottom:3vh}.hero:has(.lumen3d) .hero-copy{max-width:min(62vw,800px)!important;margin-inline:auto!important;text-align:center!important}.hero:has(.lumen3d) .hero-copy h1{margin-inline:auto!important;color:#f7efe4!important}.hero:has(.lumen3d) .hero-copy p{color:#f7efe4!important}}
+      .hero::before{inset-inline:0;text-align:center;top:1%}.hero-mark{display:none}.hero h1{font-size:clamp(40px,min(4.6vw,7.4vh),70px)}.hero-copy .sub{background:rgba(20,12,6,.55);border-radius:999px;padding:6px 22px;width:fit-content;margin-inline:auto}
       nav{top:0;background:transparent;border-radius:0;padding:16px 5vw}
       .brand,.nav-links a{background:rgba(8,8,14,.42);border-color:${p.accent}55;color:#f4f0e6}
       .card,.note,.piece{background:${lightPalette ? p.surface : 'rgba(14,14,22,.72)'}!important;color:${lightPalette ? contrastText(p.surface, p.ink) : '#f2ecdf'}!important;border:1px solid ${p.accent}55!important;border-radius:20px!important;backdrop-filter:blur(10px)}
@@ -4978,8 +4990,9 @@ function archetypeCss(spec) {
       .card h3,.note h3,.piece h3{color:${lightPalette ? contrastText(p.surface, p.ink) : '#f2ecdf'}!important}.cta{border-radius:999px;background:transparent;border:1.5px solid ${p.accent};color:${contrastText(p.bg, p.ink)}}
       .marquee{opacity:.75;padding-block:8px}section{padding-block:clamp(14px,2vh,24px)}section h2{line-height:1.32;padding-block:.03em}.sec-eyebrow{margin-bottom:8px}section p{line-height:1.8}section[data-kind] div[style*='display:grid']{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:4px}section[data-kind] article,section[data-kind] .card{flex:0 0 min(420px,82vw);scroll-snap-align:start;padding:20px 22px!important}section[data-kind] details{padding-block:13px!important}.row{padding-block:15px}`,
     'quiet-luxury': `nav{top:0;background:${p.bg}f5;border-bottom:1px solid ${p.accent}44;border-radius:0;justify-content:space-between;flex-direction:row;flex-wrap:nowrap;gap:14px;padding:12px 4vw}
-      .lumen3d{inset-inline-end:5vw;width:min(46vw,640px);top:3%;height:90%}
-      @media(min-width:861px){.hero:has(.lumen3d) .hero-copy{max-width:min(38vw,520px)!important}}
+      .lumen3d{inset-inline-end:9vw;width:min(40vw,560px);top:7%;height:86%}
+      @media(min-width:861px){.hero{align-items:center!important}.hero:has(.lumen3d) .hero-copy{max-width:min(32vw,460px)!important}}
+      .hero::before{inset-inline-end:auto;inset-inline-start:30vw;top:34%;font-size:clamp(100px,14vw,230px)}
       .brand,.nav-links a{background:transparent;border:none;backdrop-filter:none}
       .card,.note,.piece{background:transparent!important;border:none!important;border-top:1px solid ${p.accent}66!important;border-radius:0!important;box-shadow:none!important}
       .cta{background:${p.accent};color:${readableOn(p.accent,'#fffaf0')};border:1px solid ${p.accent};border-radius:0;letter-spacing:.14em;font-weight:900}
@@ -5069,7 +5082,10 @@ function buildOutputHtml(spec, assets = {}) {
   const kept = [];
   for (const k of comp) {
     const arr = byKind[k];
-    if (arr && arr.length) { kept.push(...arr); arr.forEach(() => keptKinds.push(k)); }
+    if (arr && arr.length) { const take = k === 'story'
+      ? [...arr].sort((x, y) => (y.includes(spec.story?.meaning || '\0') ? 1 : 0) - (x.includes(spec.story?.meaning || '\0') ? 1 : 0))
+          .slice(0, ['editorial-magazine','hearth-editorial','cinematic-night'].includes(spec.archetypeV2) ? 2 : 1)
+      : arr; kept.push(...take); take.forEach(() => keptKinds.push(k)); }
   }
   const extras = Object.entries(byKind).filter(([k]) => !['offer','story','voices','steps','why','craftfaq','notes','collection','ritual','go'].includes(k)).flatMap(([k, arr]) => arr.map(sec => [k, sec]));
   extras.forEach(([k, sec]) => {
@@ -5209,6 +5225,28 @@ function buildOutputHtml(spec, assets = {}) {
     for (const [m, f] of FEM.sort((a, b) => b[0].length - a[0].length))
       html = html.replace(new RegExp(escRe(m) + '(?![يى])', 'g'), f);
     html = html.replace(/(تطلبي|اطلبي|جرّبي|اسألي|شاهدي|اكتبي|اضغطي|قرّري|وافقي)ي(?=[\s.،؛:!?؟»")\]]|$)/g, '$1');
+  }
+  {
+    const userSaid = re => re.test(userText);
+    if (!userSaid(/حجز|احجز|book|reserve|appointment/i)) {
+      html = html
+        .replace(/احجز (طاولتك|موعدك|معاينة|تجربة قيادة|رحلتك|جلستك|استشارة|مكالمة تعارف|لقاء تعارف|إقامتك|مجلسك|الآن)/g, 'اسألنا عن التفاصيل')
+        .replace(/احجزي (موعدك|الآن)/g, 'اسألي عن التفاصيل')
+        .replace(/Book (your table|your appointment|a viewing|a test drive|your trip|your session|a consultation|a call|your stay|now)/gi, 'Ask us for details')
+        .replace(/قبل أن تحجز/g, 'قبل أن تقرر').replace(/قبل الحجز/g, 'قبل أن تقرر')
+        .replace(/كيف يتم الحجز/g, 'كيف تسير الأمور').replace(/من الحجز إلى/g, 'من أول رسالة إلى').replace(/واحجز الأمسيّة/g, 'واسأل عن الأمسيّة').replace(/الحجز/g, 'التفاصيل')
+        .replace(/before you book/gi, 'before you decide').replace(/>Booking</g, '>Details<');
+    }
+    if (!userSaid(/توصيل|delivery|shipping/i)) {
+      html = html.replace(/>التوصيل</g, '>اسألنا<').replace(/وموعد التوصيل/g, 'وإمكانية التوصيل').replace(/موعد التوصيل/g, 'إمكانية التوصيل')
+        .replace(/والسعر والتوصيل/g, 'والسعر وإمكانية التوصيل').replace(/>Delivery</g, '>Ask us<')
+        .replace(/delivery time/gi, 'whether delivery is available');
+    }
+    if (!userSaid(/تجربة|جرّب|trial|try/i)) {
+      html = html.replace(/جرّب قبل أن تلتزم/g, 'اسأل إن كانت التجربة متاحة')
+        .replace(/التجربة على البشرة أولًا/g, 'اسأل إن كانت تجربة على البشرة متاحة')
+        .replace(/Try before you commit/gi, 'Ask if a trial is available');
+    }
   }
   html = html.replace(/<header class="hero[^"]*">/, m => m + scene3dHtml(spec));
   html = html.replace('<nav>', `<nav class="nav-${(ARCHETYPES_V2[spec.archetypeV2] || {}).nav || 'bar'}">`);
