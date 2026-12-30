@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
+<meta name="lumen-build" content="2026-12-30-khait-fix">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LUMEN — Write your brand name, get an identity and website only for you</title>
 <style>
@@ -36,12 +37,14 @@ html[dir=rtl] .logo{text-align:right}
   inset-inline-end:4vw;top:6vh;
   background:radial-gradient(circle at 34% 30%,#fff8e6,#f3d894 38%,#c8a24a 62%,#8a6420 100%);
   box-shadow:0 60px 140px rgba(185,138,62,.45),inset -30px -40px 80px rgba(90,60,10,.35);
-  animation:orbFloat 9s cubic-bezier(.37,0,.23,1) infinite alternate}
-@keyframes orbFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(-26px) scale(1.03)}}
+  animation:orbFloat 7s cubic-bezier(.37,0,.23,1) infinite alternate}
+@keyframes orbFloat{from{transform:translate(0,0) scale(1) rotate(0)}to{transform:translate(-34px,-44px) scale(1.07) rotate(6deg)}}
+.orb::after{content:'';position:absolute;inset:-12%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,248,220,.75) 82%,transparent 94%);animation:orbShine 6s linear infinite}
+@keyframes orbShine{to{transform:rotate(360deg)}}
 .ring3d{position:absolute;border:1.5px solid rgba(185,138,62,.55);border-radius:50%;
   inset-inline-end:1vw;top:2vh;width:min(54vw,730px);aspect-ratio:1;
-  transform-style:preserve-3d;animation:ringSpin 26s linear infinite}
-.ring3d.r2{inset-inline-end:7vw;top:10vh;width:min(40vw,540px);border-color:rgba(185,138,62,.35);animation-duration:38s;animation-direction:reverse}
+  transform-style:preserve-3d;animation:ringSpin 15s linear infinite}
+.ring3d.r2{inset-inline-end:7vw;top:10vh;width:min(40vw,540px);border-color:rgba(185,138,62,.35);animation-duration:22s;animation-direction:reverse}
 @keyframes ringSpin{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
 .float-card{position:absolute;background:rgba(255,253,248,.82);border:1px solid rgba(185,138,62,.4);
   border-radius:18px;padding:14px 18px;backdrop-filter:blur(10px);box-shadow:0 30px 70px rgba(122,95,45,.22);
@@ -50,7 +53,7 @@ html[dir=rtl] .logo{text-align:right}
 .fc1{inset-inline-end:26vw;top:14vh;transform:rotate(-4deg)}
 .fc2{inset-inline-end:3vw;bottom:20vh;animation-delay:-3s;transform:rotate(3deg)}
 .fc3{inset-inline-start:3vw;bottom:10vh;animation-delay:-5s;transform:rotate(-2deg)}
-@keyframes cardFloat{from{translate:0 0}to{translate:0 -18px}}
+@keyframes cardFloat{from{translate:0 0;rotate:-1deg}to{translate:0 -30px;rotate:1.5deg}}
 .hero-marquee{position:absolute;left:0;right:0;bottom:0;overflow:hidden;border-top:1px solid rgba(185,138,62,.35);
   padding:13px 0;white-space:nowrap;background:rgba(250,246,239,.7);backdrop-filter:blur(8px)}
 .hero-marquee div{display:inline-block;animation:heroMarq 36s linear infinite;
@@ -106,10 +109,10 @@ h1 em{color:var(--accent);font-style:normal}
 .frame-wrap{position:relative;border:none;border-radius:0;overflow:hidden;background:#000;margin-block:8px 0}
 .frame-wrap:fullscreen{margin:0}.frame-wrap:fullscreen iframe#output{height:100%}
 .frame-wrap.solo{position:fixed;inset:0;z-index:999;margin:0}.frame-wrap.solo iframe#output{height:100%}
-.fs-btn{position:absolute;top:14px;left:50%;right:auto;transform:translateX(-50%);z-index:5;white-space:nowrap;background:rgba(8,8,10,.72);
+.fs-btn{position:absolute;bottom:14px;inset-inline-end:14px;left:auto;right:auto;transform:none;z-index:5;opacity:.55;white-space:nowrap;background:rgba(8,8,10,.72);
   border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;
   cursor:pointer;font-family:var(--font);min-height:44px;backdrop-filter:blur(8px)}
-.fs-btn:hover{border-color:var(--accent);color:var(--accent)}
+.fs-btn:hover,.fs-btn:focus-visible{border-color:var(--accent);color:var(--accent);opacity:1}
 iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}
 /* Identity board: one designed brand sheet, not a row of equal cards.
    Assets fill their cells edge to edge; label + download float over them. */
@@ -802,7 +805,7 @@ const ARCHETYPE_DIRECTIONS = {
 function aiDirection(archetype, seed, round = 0) {
   const pool = ARCHETYPE_DIRECTIONS[archetype] || ARCHETYPE_DIRECTIONS['brand-editorial'];
   const primary = pool[(seed + round * 3) % pool.length];
-  const support = REFERENCE_DIRECTIONS[(seed >> 3) % REFERENCE_DIRECTIONS.length];
+  const support = REFERENCE_DIRECTIONS[((seed >>> 3) % REFERENCE_DIRECTIONS.length)];
   return { primary, support: support === primary ? 'editorial-grid' : support };
 }
 function aiIntentConfidence(input = {}) {
@@ -1534,14 +1537,14 @@ function buildOutputHtml(spec, assets = {}) {
        upward, expand and dissolve — visible motion, not a baked glow. */
     .arch .steam{position:absolute;inset:0;pointer-events:none;overflow:hidden}
     .arch .steam i{position:absolute;bottom:16%;width:15%;height:44%;border-radius:50%;
-      background:radial-gradient(closest-side,rgba(255,252,246,.85),rgba(255,252,246,0) 72%);
-      filter:blur(9px);opacity:0;animation:steamRise 4.6s ease-in-out infinite;will-change:transform,opacity}
+      background:radial-gradient(closest-side,rgba(255,252,246,.98),rgba(255,252,246,0) 72%);
+      filter:blur(6px);opacity:0;animation:steamRise 3.8s ease-in-out infinite;will-change:transform,opacity}
     .arch .steam i:nth-child(1){left:24%;animation-delay:0s}
     .arch .steam i:nth-child(2){left:39%;height:52%;animation-delay:1.15s}
     .arch .steam i:nth-child(3){left:53%;animation-delay:2.3s}
     .arch .steam i:nth-child(4){left:66%;height:48%;animation-delay:3.45s}
     @keyframes steamRise{0%{opacity:0;transform:translate(0,26%) scale(.55) rotate(-4deg)}
-      22%{opacity:.85}55%{opacity:.55;transform:translate(-9%,-46%) scale(1.05) rotate(5deg)}
+      22%{opacity:1}55%{opacity:.8;transform:translate(-9%,-46%) scale(1.05) rotate(5deg)}
       100%{opacity:0;transform:translate(12%,-118%) scale(1.55) rotate(-7deg)}}
     .arch .cap{position:absolute;bottom:0;inset-inline:0;padding:44px 26px 24px;color:#fff;font-size:22px;font-weight:700;
       background:linear-gradient(180deg,transparent,rgba(20,12,6,.78))}
@@ -2074,6 +2077,26 @@ async function drawIdentityAsset(spec, asset) {
     const ms = Math.round(asset.w * 0.11);
     if (mark) ctx.drawImage(mark, rtl ? asset.w - pad - ms : pad, pad, ms, ms);
   } else {
+    if (!img) {
+      /* No sector photo (fashion and most sectors): paint a designed scene
+         — deep gradient, arch, oversized mark, thread curve — never an
+         empty gradient with white-on-cream invisible type. */
+      const g2 = ctx.createLinearGradient(0, 0, asset.w, asset.h);
+      g2.addColorStop(0, p.deep); g2.addColorStop(1, p.bg);
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, asset.w, asset.h);
+      ctx.strokeStyle = p.accent; ctx.globalAlpha = .5; ctx.lineWidth = 3;
+      const ax = asset.w * (rtl ? .30 : .70), ay = asset.h * .46, ar = Math.min(asset.w, asset.h) * .34;
+      ctx.beginPath(); ctx.arc(ax, ay, ar, Math.PI, 0); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ax - ar, ay); ctx.lineTo(ax - ar, asset.h); ctx.moveTo(ax + ar, ay); ctx.lineTo(ax + ar, asset.h); ctx.stroke();
+      ctx.globalAlpha = 1;
+      const bigMark = await markImage(spec, p.ink, p.accent);
+      if (bigMark) { const ms2 = Math.min(asset.w, asset.h) * .72;
+        ctx.drawImage(bigMark, ax - ms2 / 2, ay - ms2 * .62, ms2, ms2); }
+      ctx.strokeStyle = p.accent; ctx.lineWidth = 5; ctx.setLineDash([2, 16]); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(asset.w * .06, asset.h * .78);
+      ctx.bezierCurveTo(asset.w * .34, asset.h * .62, asset.w * .62, asset.h * .92, asset.w * .94, asset.h * .74);
+      ctx.stroke(); ctx.setLineDash([]);
+    }
     if (img) {
       ctx.save();
       try { ctx.filter = 'blur(30px) brightness(.5)'; } catch { /* older canvas */ }
