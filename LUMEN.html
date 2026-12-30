@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night13">
+<meta name="lumen-build" content="2026-12-30-lumen-night14">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>/* Language before first paint: the visitor's saved choice wins;
    otherwise an Arabic browser opens in Arabic RTL, anything else English. */
@@ -364,6 +364,106 @@ html[dir=rtl] h1{font-size:clamp(36px,3.6vw,60px);line-height:1.34}
   .ai-fab{width:50px;height:50px;font-size:13px;
     bottom:calc(14px + env(safe-area-inset-bottom,0px));inset-inline-end:14px}
 }
+
+/* ===== night14: rich LUMEN scene, no clipped titles, measured contrast,
+   dead space removed. Nothing here adds flow height before the build
+   button: the scene is absolute, and the taller Arabic line box is paid
+   for by trimming eyebrow/lead margins. ===== */
+.hero{padding-top:2px;background:
+  radial-gradient(46% 62% at 88% 18%,rgba(216,168,78,.34),transparent 66%),
+  radial-gradient(38% 54% at 4% 92%,rgba(185,138,62,.20),transparent 64%),
+  radial-gradient(70% 90% at 50% 0%,rgba(255,244,220,.75),transparent 60%),
+  linear-gradient(180deg,#fdfaf3,#f7efdd 82%)}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(138,100,32,.20) 1.2px,transparent 1.3px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(72% 72% at 82% 22%,#000,transparent 70%),radial-gradient(50% 50% at 6% 96%,#000,transparent 70%);
+  mask-image:radial-gradient(72% 72% at 82% 22%,#000,transparent 70%),radial-gradient(50% 50% at 6% 96%,#000,transparent 70%)}
+.halo{position:absolute;width:min(46vw,660px);aspect-ratio:1;border-radius:50%;
+  inset-inline-end:-9vw;top:-24vh;pointer-events:none;
+  background:radial-gradient(circle,transparent 52%,rgba(216,168,78,.20) 62%,transparent 72%);
+  border:1.5px solid rgba(185,138,62,.30);
+  box-shadow:0 0 0 34px rgba(185,138,62,.05),0 0 0 78px rgba(185,138,62,.035),inset 0 0 90px rgba(216,168,78,.22);
+  animation:haloPulse 7s ease-in-out infinite alternate}
+@keyframes haloPulse{from{transform:scale(1);opacity:.85}to{transform:scale(1.045);opacity:1}}
+.rays{position:absolute;width:min(58vw,820px);aspect-ratio:1;border-radius:50%;
+  inset-inline-end:-16vw;top:-34vh;pointer-events:none;opacity:.5;
+  background:repeating-conic-gradient(from 0deg,rgba(216,168,78,.16) 0 4deg,transparent 4deg 14deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0 34%,transparent 68%);
+  mask-image:radial-gradient(circle,#000 0 34%,transparent 68%);
+  animation:raysTurn 70s linear infinite}
+@keyframes raysTurn{to{transform:rotate(360deg)}}
+.spark{position:absolute;width:9px;height:9px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#fff8e6,#d8a84e 70%);
+  box-shadow:0 0 18px 5px rgba(216,168,78,.55);animation:sparkFloat 5.5s ease-in-out infinite alternate}
+.spark.s1{inset-inline-start:7%;top:16%}.spark.s2{inset-inline-start:44%;top:9%;animation-delay:-1.6s;width:7px;height:7px}
+.spark.s3{inset-inline-end:6%;top:34%;animation-delay:-3s}.spark.s4{inset-inline-start:36%;bottom:24%;animation-delay:-4.2s;width:6px;height:6px}
+@keyframes sparkFloat{from{transform:translateY(0);opacity:.65}to{transform:translateY(-16px);opacity:1}}
+/* Floating identity cards at the hero edges: LUMEN's own scene dressing
+   (abstract mark + type lines), behind copy/builder, never over them. */
+.scene-card{position:absolute;width:158px;padding:18px;border-radius:20px;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,253,248,.92),rgba(246,236,215,.82));
+  border:1px solid rgba(185,138,62,.45);box-shadow:0 30px 64px rgba(122,95,45,.24);
+  backdrop-filter:blur(6px);animation:cardFloat 7s ease-in-out infinite alternate}
+.scene-card i{display:block;width:52px;height:52px;border-radius:16px;margin-bottom:14px;
+  background:radial-gradient(circle at 34% 30%,#f3d894,#b98a3e 62%,#7c5a1e);
+  box-shadow:inset 0 0 0 2px rgba(255,248,230,.65)}
+.scene-card b{display:block;height:9px;border-radius:99px;background:rgba(33,28,20,.55);margin-bottom:9px}
+.scene-card b.short{width:58%;background:rgba(138,100,32,.65)}
+.scene-card em{display:block;height:26px;border-radius:10px;margin-top:14px;
+  background:linear-gradient(90deg,#86601f,#c49a44)}
+.scene-card.c1{inset-inline-start:1.6vw;bottom:15%;transform:rotate(-6deg)}
+.scene-card.c2{inset-inline-end:1.2vw;top:9%;width:132px;transform:rotate(5deg);animation-delay:-2.4s}
+.scene-card.c3{inset-inline-start:40%;bottom:11%;width:118px;transform:rotate(3deg);animation-delay:-4.6s;opacity:.9}
+@keyframes cardFloat{from{translate:0 0}to{translate:0 -14px}}
+@media(max-width:1180px){.scene-card.c3{display:none}}
+@media(max-width:980px){.scene-card{display:none}.halo{width:88vw;inset-inline-end:-38vw;top:-16vh}.rays{width:110vw;inset-inline-end:-46vw}}
+@media(prefers-reduced-motion:reduce){.halo,.rays,.spark,.scene-card{animation:none!important}}
+/* Titles: Arabic ascent room, never sheared by a tight line box. */
+h1{line-height:1.22;padding-top:.07em}
+html[dir=rtl] h1{line-height:1.42;padding-top:.1em}
+html[dir=rtl] h2,html[dir=rtl] h3{line-height:1.5}
+.eyebrow{color:#7c5a1e;margin-bottom:9px} /* measured on cream, was accent ~3:1 */
+.hero .lead{margin-top:9px}
+.identity h2{line-height:1.45;padding-block:.07em}
+.identity .mark{width:80px;height:80px}
+.kit-head h3,.kit-info b{line-height:1.45;padding-top:.06em}
+iframe#output{vertical-align:top}
+.frame-wrap{padding-top:0}
+/* Measured-contrast controls: white on #8a6420 clears 4.5:1 (accent did not). */
+.build-btn,.chip.on,.kit-foot button,.feedback button,.plan a,.step i,.ai-msg.me{
+  background:linear-gradient(160deg,#86601f,#6b4d16);color:#fffaf0}
+.plan:not(.hot) a{background:transparent;color:var(--text)}
+.gate{color:#7c5a1e}
+.topnav a:hover{color:#7c5a1e}
+.proof-row span{background:linear-gradient(160deg,rgba(255,253,248,.92),rgba(246,236,215,.85));
+  border-color:rgba(138,100,32,.55);box-shadow:0 10px 24px rgba(122,95,45,.12)}
+.proof-row span::before{content:'✦ ';color:#8a6420}
+.builder{border-color:rgba(138,100,32,.5);
+  box-shadow:0 44px 110px rgba(122,95,45,.24),inset 0 3px 0 rgba(216,168,78,.85)}
+/* Specimen: wider, larger marks, stronger presence. */
+.specimen{margin-inline:-1.6vw;margin-top:20px;padding:16px 18px 18px;
+  box-shadow:0 40px 96px rgba(122,95,45,.26),inset 0 1px 0 rgba(255,248,230,.9)}
+.specimen-row{gap:12px;margin-top:12px}
+.specimen figure{border-color:rgba(138,100,32,.5);
+  box-shadow:0 26px 56px rgba(60,44,16,.34),inset 0 0 0 1px rgba(255,248,230,.25)}
+.specimen figcaption{font-size:14.5px;padding:34px 14px 13px;
+  background:linear-gradient(180deg,transparent,rgba(16,11,4,.90))}
+@media(max-width:980px){.specimen{margin-inline:0}}
+/* Dead space out of previews and sections. */
+.kit{column-gap:10px;margin-bottom:14px}
+.kit-card{margin-bottom:10px}
+.kit-info{min-height:0;padding:22px;gap:11px}
+.kit-info span{opacity:1;color:#fff6e3}
+.kit-info small{opacity:1;color:#f3e3bd}
+.kit-foot{padding:9px 12px}
+.app-card{min-height:0}.app-social,.app-biz{min-height:118px}
+.journey,.proof,.pricing,.faq{padding-block:clamp(34px,5vh,58px)}
+.journey .sub,.proof .sub{margin-bottom:28px}
+.pricing .sub{margin-bottom:30px}
+.faq h2{margin-bottom:22px}
+.result-head{margin-bottom:12px}
+.kit-head{margin:2px 0 12px}
 </style>
 </head>
 <body>
@@ -379,7 +479,7 @@ html[dir=rtl] h1{font-size:clamp(36px,3.6vw,60px);line-height:1.34}
 </header>
 <main id="home">
   <section class="hero">
-    <div class="hero-scene" aria-hidden="true"><div class="hero-word">LUMEN</div><div class="orb"></div><div class="ring3d"></div><div class="ring3d r2"></div>
+    <div class="hero-scene" aria-hidden="true"><div class="hero-word">LUMEN</div><div class="halo"></div><div class="rays"></div><div class="orb"></div><div class="ring3d"></div><div class="ring3d r2"></div><span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><div class="scene-card c1"><i></i><b></b><b class="short"></b><em></em></div><div class="scene-card c2"><i></i><b></b><b class="short"></b><em></em></div><div class="scene-card c3"><i></i><b></b><b class="short"></b><em></em></div>
       <div class="hero-marquee"><div id="heroMarquee">LUMEN ✦ IDENTITY FROM YOUR NAME ✦ WEBSITE WITH MOTION ✦ EDIT BY TALKING ✦ ARABIC & ENGLISH ✦ YOUR PHOTOS, PREMIUM GRADE ✦ DOWNLOAD & PUBLISH ✦ LUMEN ✦ IDENTITY FROM YOUR NAME ✦ WEBSITE WITH MOTION ✦ EDIT BY TALKING ✦ ARABIC & ENGLISH ✦ YOUR PHOTOS, PREMIUM GRADE ✦ DOWNLOAD & PUBLISH ✦ </div></div></div>
     <div class="hero-copy"><div class="eyebrow">LUMEN</div>
     <h1 data-i18n-html="h1">Write your brand name,<br>get an <em>identity and website</em> only for&nbsp;you</h1>
@@ -403,11 +503,11 @@ html[dir=rtl] h1{font-size:clamp(36px,3.6vw,60px);line-height:1.34}
     </form>
     <div class="specimen" aria-label="identity specimen"><small data-i18n="proofSpecimen">Marks drawn from the meaning of the name itself, not a sector template</small>
       <div class="specimen-row">
-        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#26301f"/><path d="M100 184 V118 M100 132 C82 118 68 104 62 84 M100 124 C118 110 132 96 138 76" fill="none" stroke="#f3ead9" stroke-width="10" stroke-linecap="round"/><g fill="#8fae5a"><circle cx="62" cy="72" r="30"/><circle cx="100" cy="50" r="36"/><circle cx="140" cy="72" r="30"/><circle cx="80" cy="88" r="26"/><circle cx="122" cy="88" r="26"/></g><g fill="#f3ead9"><circle cx="74" cy="62" r="6"/><circle cx="108" cy="42" r="6"/><circle cx="136" cy="76" r="6"/></g><path d="M54 184 C72 192 128 192 146 184" fill="none" stroke="#d8a84e" stroke-width="7" stroke-linecap="round"/></svg><figcaption data-i18n="specSidra">Sidra: lote tree</figcaption></figure>
-        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#2b2118"/><circle cx="100" cy="100" r="34" fill="#d8a84e"/><path d="M100 66 a34 34 0 0 1 0 68Z" fill="#fff4dc"/><g stroke="#fff4dc" stroke-width="9" stroke-linecap="round"><path d="M100 18 V42 M100 158 V182 M18 100 H42 M158 100 H182 M42 42 L59 59 M141 141 L158 158 M158 42 L141 59 M59 141 L42 158"/></g><circle cx="100" cy="100" r="52" fill="none" stroke="#d8a84e" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/></svg><figcaption data-i18n="specNoor">Noor: light</figcaption></figure>
-        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#33231f"/><path d="M66 34 H134 M66 166 H134" stroke="#f3ead9" stroke-width="13" stroke-linecap="round"/><path d="M78 34 V166 M122 34 V166" stroke="#f3ead9" stroke-width="9"/><path d="M78 62 C96 48 104 76 122 62 M78 92 C96 78 104 106 122 92 M78 122 C96 108 104 136 122 122" fill="none" stroke="#d8a84e" stroke-width="8" stroke-linecap="round"/><path d="M122 148 C152 164 166 138 158 104" fill="none" stroke="#d8a84e" stroke-width="6" stroke-linecap="round" stroke-dasharray="0.1 13"/><ellipse cx="158" cy="88" rx="10" ry="20" fill="none" stroke="#f3ead9" stroke-width="7" transform="rotate(18 158 88)"/></svg><figcaption data-i18n="specKhait">Khait: spool and needle</figcaption></figure>
-        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#26301f"/><path d="M42 184 V86 a58 58 0 0 1 116 0 V184" fill="none" stroke="#f7efe3" stroke-width="12"/><path d="M100 52 V184 L142 168 V86 a42 42 0 0 0 -42 -34Z" fill="#d8a84e"/><path d="M100 52 a42 42 0 0 0 -42 34 V184 H100Z" fill="#f7efe3" opacity=".22"/><circle cx="128" cy="122" r="7" fill="#26301f"/><path d="M24 188 H176" stroke="#d8a84e" stroke-width="9" stroke-linecap="round"/></svg><figcaption data-i18n="specDar">Dar: open door</figcaption></figure>
-        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#1d2436"/><path d="M132 20 a82 82 0 1 0 48 124 a64 64 0 0 1 -48 -124Z" fill="#d8c58a"/><path d="M150 38 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5Z" fill="#fff4dc"/><circle cx="62" cy="150" r="6" fill="#fff4dc"/></svg><figcaption data-i18n="specQamar">Qamar: crescent</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#232d1c"/><circle cx="100" cy="82" r="66" fill="#8fae5a" opacity=".14"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><path d="M40 94a60 60 0 0 1 120 0" fill="none" stroke="#f3ead9" stroke-width="4" stroke-linecap="round"/><path d="M54 94a46 46 0 0 1 92 0" fill="none" stroke="#d8a84e" stroke-width="3" stroke-linecap="round"/><path d="M68 94a32 32 0 0 1 64 0" fill="none" stroke="#a8c686" stroke-width="3" stroke-linecap="round"/><path d="M100 94v54M100 122 74 98M100 122l26-24" fill="none" stroke="#f3ead9" stroke-width="4" stroke-linecap="round"/><path d="M62 154h76" stroke="#d8a84e" stroke-width="4" stroke-linecap="round"/><g fill="#e8c87e"><circle cx="54" cy="60" r="4.5"/><circle cx="100" cy="36" r="4.5"/><circle cx="146" cy="60" r="4.5"/><circle cx="78" cy="76" r="3.5"/><circle cx="124" cy="76" r="3.5"/></g></svg><figcaption data-i18n="specSidra">Sidra: lote tree</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#2b2118"/><circle cx="100" cy="86" r="70" fill="#d8a84e" opacity=".16"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><circle cx="100" cy="86" r="62" fill="none" stroke="#e8c87e" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 15"/><circle cx="100" cy="86" r="46" fill="none" stroke="#f3ead9" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="86 24 40 24" transform="rotate(-24 100 86)"/><path d="M100 54l24 32-24 32-24-32Z" fill="#d8a84e"/><path d="M100 68l11 18-11 18-11-18Z" fill="#fff4dc"/><g stroke="#fff4dc" stroke-width="4" stroke-linecap="round"><path d="M100 16v12M164 34l-9 9M36 34l9 9M172 86h-12M28 86h12"/></g><circle cx="100" cy="86" r="4" fill="#2b2118"/></svg><figcaption data-i18n="specNoor">Noor: light</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#33231f"/><circle cx="104" cy="88" r="68" fill="#d8a84e" opacity=".13"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><g stroke="#f3ead9" stroke-width="5" stroke-linecap="round"><path d="M34 56h52M34 136h52"/></g><path d="M46 56v80M74 56v80" stroke="#f3ead9" stroke-width="3.5"/><path d="M46 72l28 14M46 92l28 14M46 112l28 14" stroke="#d8a84e" stroke-width="3.5" stroke-linecap="round"/><path d="M60 96c12 2 21 6 29 11" fill="none" stroke="#e8c87e" stroke-width="4" stroke-linecap="round"/><path d="M166 40 94 122q-9 10-18 7-7-8 3-18l72-82q8-9 15 11Z" fill="#f3ead9"/><ellipse cx="89" cy="107" rx="14" ry="5.5" fill="#33231f" stroke="#d8a84e" stroke-width="2.5" transform="rotate(-47 94 120)"/><path d="M89 107c18 18 40 20 58 39" fill="none" stroke="#e8c87e" stroke-width="4" stroke-linecap="round"/></svg><figcaption data-i18n="specKhait">Khait: spool and needle</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#26301f"/><circle cx="100" cy="88" r="68" fill="#d8a84e" opacity=".12"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><path d="M48 150V86a52 52 0 0 1 104 0v64" fill="none" stroke="#f7efe3" stroke-width="4.5"/><path d="M66 150V92a34 34 0 0 1 68 0v58" fill="none" stroke="#d8a84e" stroke-width="3"/><path d="M100 58l30 20v72h-30Z" fill="#d8a84e"/><path d="M100 150h52l-22-54Z" fill="#fff4dc" opacity=".28"/><circle cx="120" cy="112" r="4.5" fill="#26301f"/><path d="M38 158h124M52 168h96" stroke="#e8c87e" stroke-width="4" stroke-linecap="round"/></svg><figcaption data-i18n="specDar">Dar: open door</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#1d2436"/><circle cx="96" cy="88" r="68" fill="#d8c58a" opacity=".13"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8c58a" stroke-opacity=".35" stroke-width="1.5"/><ellipse cx="100" cy="90" rx="76" ry="30" fill="none" stroke="#f3ead9" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="3 10" stroke-linecap="round" transform="rotate(-18 100 90)"/><path d="M126 30a60 60 0 1 0 36 102 48 48 0 0 1-36-102Z" fill="#d8c58a"/><path d="M148 40l4.5 13 13 4.5-13 4.5L148 75l-4.5-13-13-4.5 13-4.5Z" fill="#fff4dc"/><g fill="#fff4dc"><circle cx="52" cy="48" r="3.5"/><circle cx="66" cy="142" r="3"/><circle cx="158" cy="128" r="3.5"/></g></svg><figcaption data-i18n="specQamar">Qamar: crescent</figcaption></figure>
       </div></div>    <div class="building" id="building">
       <div class="ring"></div>
       <p id="buildingStep">Understanding what you mean…</p>
@@ -726,6 +826,44 @@ const PALETTES = {
     { bg: '#faf3ec', surface: '#ffffff', ink: '#241612', muted: '#7d675c', accent: '#e06a2c', deep: '#6b2d0d' },
   ],
 };
+/* Extra hue families so two brands in different sectors do not land on
+   the same green/gold/cream by construction. Every entry is a distinct
+   bg+accent pair; selection is hashed from brand+root+sector+round. */
+PALETTES['cinematic-product'].push(
+  { bg: '#170a10', surface: '#241119', ink: '#f7e9ec', muted: '#c2a3ad', accent: '#d98a9e', deep: '#3d1220' },
+  { bg: '#0a1220', surface: '#121e33', ink: '#e9f0fa', muted: '#9db4cc', accent: '#b9c9de', deep: '#16263f' },
+  { bg: '#131114', surface: '#1f1b20', ink: '#f3efe9', muted: '#aca29a', accent: '#e07a3f', deep: '#2b1a10' });
+PALETTES['warm-editorial'].push(
+  { bg: '#f9ecec', surface: '#fff7f7', ink: '#3d1a22', muted: '#8a646e', accent: '#8e2f45', deep: '#4a1424' },
+  { bg: '#e9f2f0', surface: '#f7fbf9', ink: '#173a36', muted: '#5f7a74', accent: '#c25e3a', deep: '#0f3530' },
+  { bg: '#1c130a', surface: '#2b1e10', ink: '#f9edd8', muted: '#c4a97e', accent: '#e3a008', deep: '#120b04' },
+  { bg: '#f6e8da', surface: '#fffaf2', ink: '#40260f', muted: '#8a6f52', accent: '#7a4a21', deep: '#33200e' });
+PALETTES['tech-grid'].push(
+  { bg: '#fff4ec', surface: '#ffffff', ink: '#33180c', muted: '#8a6a58', accent: '#e4572e', deep: '#571f0d' },
+  { bg: '#0b1a12', surface: '#12271b', ink: '#eaf7ee', muted: '#9fc4ab', accent: '#7ee787', deep: '#0e3b22' },
+  { bg: '#f3f0ff', surface: '#ffffff', ink: '#241547', muted: '#6f6396', accent: '#5b5bd6', deep: '#2c1e63' });
+PALETTES['calm-trust'].push(
+  { bg: '#fdf3e7', surface: '#fffaf2', ink: '#3a2a14', muted: '#8a7558', accent: '#c2703d', deep: '#4d3312' },
+  { bg: '#edf6f8', surface: '#ffffff', ink: '#14333d', muted: '#5d7d88', accent: '#1e7a8c', deep: '#0d2f3a' },
+  { bg: '#f7eef4', surface: '#fffafc', ink: '#3a1f33', muted: '#86667c', accent: '#9e4a7a', deep: '#45203a' });
+PALETTES['perfume-atelier'].push(
+  { bg: '#160a12', surface: '#24111d', ink: '#f8eaf2', muted: '#c2a0b4', accent: '#c95d8f', deep: '#3d1229' },
+  { bg: '#08141c', surface: '#10222e', ink: '#e8f2f8', muted: '#9db8c7', accent: '#7fb3c8', deep: '#0d2f3a' },
+  { bg: '#f8f0e6', surface: '#fffaf2', ink: '#33241a', muted: '#7d675c', accent: '#8e2f45', deep: '#4a1424' });
+PALETTES['fashion-editorial'].push(
+  { bg: '#f4ecf5', surface: '#fcf7fc', ink: '#2e1a33', muted: '#7d6485', accent: '#7a3b69', deep: '#3a1f42' },
+  { bg: '#15161a', surface: '#20222a', ink: '#f2f0ea', muted: '#a8a49c', accent: '#d96a6a', deep: '#2b1214' },
+  { bg: '#f7e9e4', surface: '#fffaf7', ink: '#3d2118', muted: '#8a6a5e', accent: '#a63d2a', deep: '#571f14' },
+  { bg: '#e8eef7', surface: '#f8fbff', ink: '#182a45', muted: '#5f738f', accent: '#31517d', deep: '#10233d' });
+PALETTES['brand-editorial'].push(
+  { bg: '#fdf6ec', surface: '#ffffff', ink: '#332211', muted: '#857052', accent: '#d97706', deep: '#571f0d' },
+  { bg: '#0e1626', surface: '#17233a', ink: '#eef2ff', muted: '#9db4cc', accent: '#6ea8ff', deep: '#081426' },
+  { bg: '#f3e9f7', surface: '#fcf8ff', ink: '#2e1a42', muted: '#7d648f', accent: '#8b5cf6', deep: '#35224f' });
+PALETTES['bold-poster'].push(
+  { bg: '#12081c', surface: '#1e1230', ink: '#f5efff', muted: '#b3a4cc', accent: '#a78bfa', deep: '#2c1e63' },
+  { bg: '#fff1f2', surface: '#ffffff', ink: '#2b0f16', muted: '#7d5a63', accent: '#e11d48', deep: '#571426' },
+  { bg: '#0a1a2f', surface: '#12283f', ink: '#eaf4ff', muted: '#9db4cc', accent: '#38bdf8', deep: '#0d2f3a' });
+
 const FONT_PAIRS = {
   'cinematic-product': [['El Messiri', 'Cormorant Garamond'], ['Amiri', 'EB Garamond'], ['Tajawal', 'Bodoni Moda']],
   'warm-editorial': [['Amiri', 'Fraunces'], ['El Messiri', 'Playfair Display'], ['Tajawal', 'Fraunces']],
@@ -736,6 +874,20 @@ const FONT_PAIRS = {
   'fashion-editorial': [['El Messiri', 'Bodoni Moda'], ['Tajawal', 'Playfair Display'], ['Amiri', 'Cormorant Garamond']],
   'brand-editorial': [['El Messiri', 'Fraunces'], ['Alexandria', 'Sora'], ['Tajawal', 'Manrope']],
 };
+/* Arabic display pools per archetype: the Arabic font is hashed from
+   brand + name root + sector, never one fixed El Messiri for everyone. */
+const AR_FONT_POOL = {
+  'cinematic-product': ['El Messiri','Amiri','Markazi Text','Tajawal','Alexandria','Noto Kufi Arabic','Almarai','Mada'],
+  'warm-editorial': ['Amiri','Markazi Text','Harmattan','Aref Ruqaa','Tajawal','Almarai','Mada','El Messiri'],
+  'tech-grid': ['Alexandria','IBM Plex Sans Arabic','Readex Pro','Cairo','Rubik','Mada','Noto Kufi Arabic','Tajawal'],
+  'calm-trust': ['IBM Plex Sans Arabic','Tajawal','Alexandria','Readex Pro','Almarai','Mada','Harmattan','Rubik'],
+  'perfume-atelier': ['Aref Ruqaa','El Messiri','Amiri','Markazi Text','Lemonada','Harmattan','Tajawal','Almarai'],
+  'bold-poster': ['Cairo','Changa','Alexandria','Noto Kufi Arabic','Lemonada','Baloo Bhaijaan 2','Rubik','Almarai'],
+  'fashion-editorial': ['Markazi Text','Amiri','Lemonada','Aref Ruqaa','El Messiri','Tajawal','Almarai','Noto Kufi Arabic'],
+  'brand-editorial': ['El Messiri','Alexandria','Markazi Text','Mada','Lemonada','Noto Kufi Arabic','Tajawal','Almarai'],
+};
+const SERIF_AR = ['El Messiri','Amiri','Markazi Text','Aref Ruqaa','Harmattan'];
+const SANS_AR = ['IBM Plex Sans Arabic','Alexandria','Tajawal','Readex Pro','Almarai','Mada','Rubik'];
 /* Curated English font pools drawn from brand-system/english-fonts.json
    (1,840 latin Google Fonts families). Seed-selected so no two outputs
    share one English font by default. */
@@ -896,15 +1048,45 @@ const EN_FONT_POOL = {
 };
 EN_FONT_POOL['fashion-editorial'] = ['Bodoni Moda','Playfair Display','Cormorant Garamond','Italiana','Marcellus','Prata','Fraunces','Cinzel','Libre Caslon Text','Vidaloka'];
 EN_FONT_POOL['brand-editorial'] = ['Fraunces','Sora','Manrope','Playfair Display','Space Grotesk','Archivo','Cormorant Garamond','Outfit','Libre Caslon Text','Inter'];
+/* Layout pools are disjoint across archetypes, and sectors that share an
+   archetype get their own pool: a coffee brand and an abaya brand can
+   never share palette + font + layout, because layout alone differs. */
 const LAYOUTS = {
-  'cinematic-product': ['fullbleed-scrub', 'split-cinema', 'center-stage', 'editorial-offset'],
-  'warm-editorial': ['editorial-menu', 'story-columns', 'big-type-table', 'center-stage'],
-  'tech-grid': ['dashboard-hero', 'grid-features', 'split-product', 'editorial-offset'],
-  'calm-trust': ['quiet-split', 'centered-calm', 'editorial-offset', 'split-scene'],
-  'perfume-atelier': ['mist-hero', 'notes-rail', 'atelier-split', 'center-stage'],
-  'bold-poster': ['poster-type', 'sticker-grid', 'fullbleed-type', 'center-stage'],
-  'fashion-editorial': ['atelier-hero', 'collection-rail', 'fabric-split', 'center-stage'],
-  'brand-editorial': ['editorial-hero', 'type-monolith', 'quiet-grid', 'center-stage'],
+  'cinematic-product': ['fullbleed-scrub', 'split-cinema', 'cinema-center', 'cinema-offset', 'orbit-stage', 'macro-rail'],
+  'warm-editorial': ['editorial-menu', 'story-columns', 'big-type-table', 'table-center', 'hearth-split', 'menu-rail'],
+  'tech-grid': ['dashboard-hero', 'grid-features', 'split-product', 'tech-offset', 'console-center', 'metric-rail'],
+  'calm-trust': ['quiet-split', 'centered-calm', 'calm-offset', 'calm-scene', 'trust-rail', 'soft-columns'],
+  'perfume-atelier': ['mist-hero', 'notes-rail', 'atelier-split', 'perfume-center', 'bottle-stage', 'sillage-columns'],
+  'bold-poster': ['poster-type', 'sticker-grid', 'fullbleed-type', 'poster-center', 'slash-split', 'mega-rail'],
+  'fashion-editorial': ['atelier-hero', 'collection-rail', 'fabric-split', 'fashion-center', 'drape-columns', 'lookbook-rail'],
+  'brand-editorial': ['editorial-hero', 'type-monolith', 'quiet-grid', 'brand-center', 'masthead-split', 'index-rail'],
+};
+const SECTOR_LAYOUTS = {
+  coffee: ['cafe-counter', 'bean-rail', 'cup-center', 'roast-columns'],
+  restaurant: ['table-story', 'menu-columns', 'hearth-center', 'dish-rail'],
+  hospitality: ['lobby-split', 'suite-rail', 'stay-center', 'concierge-columns'],
+  grocery: ['market-rail', 'basket-split', 'fresh-center', 'aisle-columns'],
+  sweets: ['patisserie-rail', 'sugar-center', 'box-split', 'celebration-columns'],
+  cars: ['showroom-split', 'drive-rail', 'garage-center', 'spec-columns'],
+  electronics: ['device-rail', 'gadget-split', 'circuit-center', 'spec-grid'],
+  fitness: ['arena-split', 'pulse-rail', 'strength-center', 'program-columns'],
+  kids: ['play-split', 'toy-rail', 'joy-center', 'age-columns'],
+  photography: ['frame-split', 'contact-rail', 'lens-center', 'gallery-columns'],
+  construction: ['site-split', 'blueprint-rail', 'build-center', 'phase-columns'],
+  clinic: ['care-split', 'clinic-rail', 'calm-center', 'service-columns'],
+  pets: ['companion-split', 'paw-rail', 'care-center', 'shelf-columns'],
+  furniture: ['room-split', 'material-rail', 'home-center', 'piece-columns'],
+  education: ['campus-split', 'course-rail', 'learn-center', 'path-columns'],
+  jewelry: ['vitrine-split', 'gem-rail', 'shine-center', 'piece-rail'],
+  beauty: ['salon-split', 'mirror-rail', 'glow-center', 'ritual-columns'],
+  travel: ['journey-split', 'map-rail', 'horizon-center', 'route-columns'],
+  flowers: ['bouquet-split', 'petal-rail', 'bloom-center', 'season-columns'],
+  law: ['chamber-split', 'brief-rail', 'counsel-center', 'practice-columns'],
+  cleaning: ['fresh-split', 'shine-rail', 'clean-center', 'service-rail'],
+  realestate: ['residence-split', 'plan-rail', 'address-center', 'unit-columns'],
+  energy: ['solar-split', 'grid-rail', 'power-center', 'calc-columns'],
+  saas: ['console-split', 'workflow-rail', 'data-center', 'feature-columns'],
+  store: ['shelf-split', 'drop-rail', 'shop-center', 'product-columns'],
 };
 /* Structural plan: section flow + hero shape + card language, derived
    from sector + name root + seed. Two different brands must not share
@@ -1201,34 +1383,38 @@ function nameStory(brand = '', sentence = '', lang = 'ar') {
    the same stamp. Sector marks remain only for names with no known root. */
 function nameMarkSvg(root, fg, accent) {
   const M = {
-    'سدر': `<path d="M26 98 C26 50 57 22 100 22 C143 22 174 50 174 98 C149 83 124 90 100 79 C76 90 51 83 26 98Z" fill="${accent}"/>
-      <path d="M47 91 C49 58 70 39 100 39 C130 39 151 58 153 91 C135 80 118 84 100 76 C82 84 65 80 47 91Z" fill="${fg}" opacity=".26"/>
-      <path d="M100 152 V82 M100 106 C85 96 71 85 61 71 M100 102 C115 92 129 81 139 67" fill="none" stroke="${fg}" stroke-width="6.5" stroke-linecap="round"/>
-      <path d="M91 186 L97 118 H103 L109 186Z" fill="${fg}"/>
-      <g fill="${fg}"><circle cx="66" cy="58" r="4.5"/><circle cx="104" cy="48" r="4.5"/><circle cx="138" cy="62" r="4.5"/></g>
-      <path d="M100 186 C84 192 66 192 50 186 M100 186 C116 192 134 192 150 186" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>`,
-    'نور': `<circle cx="100" cy="100" r="70" fill="none" stroke="${fg}" stroke-width="6" stroke-dasharray="168 72 120 80" stroke-linecap="round" transform="rotate(-38 100 100)"/>
-      <path d="M100 26 C126 60 126 140 100 174 C74 140 74 60 100 26Z" fill="${accent}"/>
-      <path d="M100 26 C126 60 126 140 100 174Z" fill="${fg}" opacity=".34"/>
-      <circle cx="100" cy="100" r="13" fill="${fg}"/>
-      <g fill="${accent}"><path d="M100 4 L107 22 H93Z"/><path d="M100 196 L93 178 H107Z"/><path d="M4 100 L22 93 V107Z"/><path d="M196 100 L178 107 V93Z"/></g>`,
+    'سدر': `<path d="M30 182 V100 a70 70 0 0 1 140 0 V182" fill="none" stroke="${fg}" stroke-width="7"/>
+      <path d="M48 182 V104 a52 52 0 0 1 104 0 V182" fill="none" stroke="${accent}" stroke-width="5"/>
+      <path d="M64 110 a36 36 0 0 1 72 0Z" fill="${accent}"/>
+      <path d="M100 74 a36 36 0 0 1 36 36 H100Z" fill="${fg}" opacity=".28"/>
+      <path d="M100 182 V110 M100 140 C87 129 77 117 71 102 M100 132 C113 121 123 109 129 94" fill="none" stroke="${fg}" stroke-width="7" stroke-linecap="round"/>
+      <g fill="${fg}"><path d="M70 60 l7 10 -7 10 -7 -10Z"/><path d="M100 42 l7 10 -7 10 -7 -10Z"/><path d="M130 60 l7 10 -7 10 -7 -10Z"/></g>
+      <path d="M22 189 H178" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>`,
+    'نور': `<circle cx="100" cy="100" r="74" fill="none" stroke="${fg}" stroke-width="6" stroke-dasharray="196 48 132 89" stroke-linecap="round" transform="rotate(-32 100 100)"/>
+      <circle cx="100" cy="100" r="55" fill="none" stroke="${accent}" stroke-width="4" stroke-dasharray="122 58 92 74" stroke-linecap="round" transform="rotate(42 100 100)"/>
+      <path d="M100 36 C119 65 119 135 100 164 C81 135 81 65 100 36Z" fill="${accent}"/>
+      <path d="M100 36 C119 65 119 135 100 164Z" fill="${fg}" opacity=".3"/>
+      <circle cx="100" cy="100" r="10" fill="${fg}"/>
+      <g fill="${accent}"><path d="M100 2 l6 14 -6 8 -6 -8Z"/><path d="M100 198 l-6 -14 6 -8 6 8Z"/><path d="M2 100 l14 -6 8 6 -8 6Z"/><path d="M198 100 l-14 6 -8 -6 8 -6Z"/></g>`,
     'lumen': `<circle cx="100" cy="100" r="58" fill="none" stroke="${accent}" stroke-width="9"/><path d="M100 42 a58 58 0 0 1 0 116Z" fill="${accent}"/><g stroke="${fg}" stroke-width="8" stroke-linecap="round"><path d="M100 8 V28 M34 34 L48 48 M166 34 L152 48"/></g>`,
-    'خيط': `<rect x="38" y="34" width="78" height="17" rx="8.5" fill="${fg}"/><rect x="38" y="149" width="78" height="17" rx="8.5" fill="${fg}"/>
-      <path d="M50 51 H104 L96 149 H58Z" fill="${accent}"/>
-      <path d="M52 78 C68 66 86 88 102 76 M54 104 C70 92 86 114 100 102 M56 130 C70 119 84 138 98 128" fill="none" stroke="${fg}" stroke-width="7.5" stroke-linecap="round"/>
-      <path d="M98 128 C126 126 140 98 145 66 C148 92 162 108 156 136 C151 160 128 172 108 162" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>
-      <path d="M141 22 C152 18 161 27 159 41 L148 108 C147 118 137 118 136 108 L133 40 C133 31 136 25 141 22Z" fill="${fg}"/>
-      <ellipse cx="146" cy="48" rx="4.6" ry="11" fill="${accent}"/>`,
-    'دار': `<path d="M42 184 V86 a58 58 0 0 1 116 0 V184" fill="none" stroke="${fg}" stroke-width="12"/>
-      <path d="M100 52 V184 L142 168 V86 a42 42 0 0 0 -42 -34Z" fill="${accent}"/>
-      <path d="M100 52 a42 42 0 0 0 -42 34 V184 H100Z" fill="${fg}" opacity=".22"/>
-      <circle cx="128" cy="122" r="7" fill="${fg}"/><path d="M24 188 H176" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>`,
+    'خيط': `<path d="M150 30 C178 54 170 94 140 107 C106 121 96 150 122 169 C141 182 164 173 170 152" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>
+      <path fill-rule="evenodd" d="M158 16 C171 22 174 37 165 50 L47 171 L27 187 L36 163 L140 33 C146 23 152 13 158 16Z M139 28 C147 24 155 33 153 47 C151 60 143 65 136 58 C130 51 132 34 139 28Z" fill="${fg}"/>
+      <path d="M128 18 C138 31 148 42 162 51" fill="none" stroke="${accent}" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M42 180 C64 191 90 184 100 165" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 13"/>`,
+    'دار': `<path d="M38 184 V88 a62 62 0 0 1 124 0 V184" fill="none" stroke="${fg}" stroke-width="11"/>
+      <path d="M56 184 V92 a44 44 0 0 1 88 0 V184" fill="none" stroke="${accent}" stroke-width="5"/>
+      <path d="M100 54 C122 60 138 74 138 92 V170 L100 184Z" fill="${accent}"/>
+      <path d="M100 54 C78 60 62 74 62 92 V184 H100Z" fill="${fg}" opacity=".18"/>
+      <path d="M100 16 l11 15 -11 15 -11 -15Z" fill="${accent}"/>
+      <circle cx="125" cy="124" r="6.5" fill="${fg}"/>
+      <path d="M22 189 H178" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>`,
     'باب': `<rect x="58" y="24" width="84" height="152" rx="42" fill="none" stroke="${fg}" stroke-width="12"/><path d="M100 24 V176" stroke="${accent}" stroke-width="7"/><circle cx="122" cy="104" r="8" fill="${accent}"/><path d="M34 188 H166" stroke="${accent}" stroke-width="9" stroke-linecap="round"/>`,
-    'قمر': `<ellipse cx="100" cy="104" rx="84" ry="31" fill="none" stroke="${fg}" stroke-width="5" opacity=".62" transform="rotate(-18 100 104)"/>
-      <path d="M128 20 a82 82 0 1 0 50 130 a64 64 0 0 1 -50 -130Z" fill="${accent}"/>
-      <path d="M116 36 a66 66 0 1 0 38 104 a51 51 0 0 1 -38 -104Z" fill="${fg}" opacity=".2"/>
-      <path d="M154 30 l4.5 13.5 L172 48 l-13.5 4.5 L154 66 l-4.5 -13.5 L136 48 l13.5 -4.5Z" fill="${fg}"/>
-      <path d="M34 186 H166" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>`,
+    'قمر': `<ellipse cx="100" cy="102" rx="86" ry="30" fill="none" stroke="${fg}" stroke-width="4.5" opacity=".6" transform="rotate(-18 100 102)"/>
+      <path d="M132 16 a86 86 0 1 0 54 136 a68 68 0 0 1 -54 -136Z" fill="${accent}"/>
+      <path d="M116 32 a70 70 0 1 0 42 112" fill="none" stroke="${fg}" stroke-width="4" opacity=".5" stroke-linecap="round"/>
+      <path d="M160 26 l4.5 13.5 L178 44 l-13.5 4.5 L160 62 l-4.5 -13.5 L142 44 l13.5 -4.5Z" fill="${fg}"/>
+      <g fill="${fg}"><circle cx="48" cy="166" r="4"/><circle cx="80" cy="180" r="5.5"/><circle cx="116" cy="185" r="7"/></g>
+      <path d="M172 84 l5 8 -5 8 -5 -8Z" fill="${accent}"/>`,
     'ليل': `<ellipse cx="100" cy="100" rx="80" ry="80" fill="none" stroke="${fg}" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round" opacity=".7"/>
       <path d="M124 28 a74 74 0 1 0 44 118 a57 57 0 0 1 -44 -118Z" fill="${fg}"/>
       <path d="M138 62 L158 84 L146 112 M158 84 H176" fill="none" stroke="${accent}" stroke-width="4.5" stroke-linecap="round"/>
@@ -1305,24 +1491,27 @@ function buildSpec(input = {}) {
   const round = Math.abs(Math.trunc(Number(input.round) || 0));
   const seed = hashSeed(`${brand}|${input.sentence || ''}|${round}|${intent.feedback}|${JSON.stringify(intent.answers || {})}`);
   const r = rng(seed);
+  const storyEarly = nameStory(brand, input.sentence || '', 'ar');
+  const divHash = hashSeed(`${brand}|${storyEarly.root || ''}|${intent.sector}|${intent.archetype}`);
   const palettes = PALETTES[intent.archetype];
-  let palette = { ...palettes[(seed + round) % palettes.length] };
+  const paletteIndex = (divHash + round * 3) % palettes.length;
+  let palette = { ...palettes[paletteIndex], id: `${intent.archetype}-${paletteIndex}` };
   if (intent.adjust.color) palette.accent = intent.adjust.color;
   if (intent.adjust.darker) { palette.bg = '#0a0a0c'; palette.surface = '#141418'; palette.ink = '#f4f1ea'; palette.muted = '#a8a29a'; }
   if (intent.adjust.lighter) { palette.bg = '#faf7f1'; palette.surface = '#ffffff'; palette.ink = '#1c1917'; palette.muted = '#6f675c'; }
   if (intent.adjust.luxury) palette.accent = '#c8a24a';
-  if (intent.level === 'premium' && intent.feeling === 'luxury' && !intent.adjust.lighter) palette.accent = '#c8a24a';
   if (intent.level === 'accessible' && !intent.adjust.darker) { palette.bg = '#faf7f1'; palette.surface = '#ffffff'; palette.ink = '#1c1917'; palette.muted = '#6f675c'; }
   const fonts = pick(r, FONT_PAIRS[intent.archetype]);
   const enPool = EN_FONT_POOL[intent.archetype] || [];
-  let enFont = enPool.length ? enPool[(seed + round * 7) % enPool.length] : fonts[1];
-  let arFont = fonts[0];
+  let enFont = enPool.length ? enPool[((divHash >>> 7) + round * 7) % enPool.length] : fonts[1];
+  const arPool = AR_FONT_POOL[intent.archetype] || [fonts[0]];
+  let arFont = arPool[((divHash >>> 3) + round) % arPool.length];
   const SERIF_EN = ['Playfair Display', 'Cormorant Garamond', 'EB Garamond', 'Bodoni Moda', 'Fraunces', 'Marcellus'];
   const SANS_EN = ['Manrope', 'Outfit', 'Inter', 'Sora', 'Space Grotesk', 'Archivo'];
-  if (intent.adjust.serif) { enFont = SERIF_EN[(seed + round) % SERIF_EN.length]; arFont = 'El Messiri'; }
-  if (intent.adjust.sans) { enFont = SANS_EN[(seed + round) % SANS_EN.length]; arFont = 'IBM Plex Sans Arabic'; }
-  const layouts = LAYOUTS[intent.archetype];
-  let layout = layouts[(seed + round * 2) % layouts.length];
+  if (intent.adjust.serif) { enFont = SERIF_EN[(seed + round) % SERIF_EN.length]; arFont = SERIF_AR[(divHash + round) % SERIF_AR.length]; }
+  if (intent.adjust.sans) { enFont = SANS_EN[(seed + round) % SANS_EN.length]; arFont = SANS_AR[(divHash + round) % SANS_AR.length]; }
+  const layouts = SECTOR_LAYOUTS[intent.sector] || LAYOUTS[intent.archetype];
+  let layout = layouts[((divHash >>> 11) + round * 2) % layouts.length];
   const detected = detectLang(`${brand} ${input.sentence || ''}`); /* feedback language never flips output language */
   const lang = (input.langChoice === 'ar' || input.langChoice === 'en') ? input.langChoice
     : detected || (input.lang === 'en' ? 'en' : 'ar');
@@ -1340,46 +1529,33 @@ function buildSpec(input = {}) {
   const story = nameStory(brand, input.sentence || '', lang);
   /* The name leads the whole system: layout, type, sections and sub-copy
      differ by root, so سدرة and نور in one sector never read as one template. */
+  /* Root identity flavours the sub-copy and the first section label only.
+     It must never override the sector's palette, font, layout or section
+     set: نور the coffee shop keeps coffee sections, not perfume ones. */
   const ROOT_IDENTITY = {
-    'سدر': { layout: 'mist-hero', arFont: 'Amiri',
-      subAr: 'حضورٌ وارف كظلّ السدرة، وتفاصيله تُروى بهدوء قبل الطلب.',
-      subEn: 'A generous presence, like lote-tree shade, told quietly before you order.',
-      sectionsAr: ['ظلّ السدرة', 'المنتجات', 'التفاصيل', 'الطلب'],
-      sectionsEn: ['Lote shade', 'Products', 'Details', 'Order'] },
-    'نور': { layout: 'atelier-split', arFont: 'El Messiri',
-      subAr: 'حضورٌ واضح لا يصرخ، يكشف التفاصيل كما يكشفها النور.',
-      subEn: 'A clear presence that never shouts, revealing detail as light does.',
-      sectionsAr: ['النور', 'المنتجات', 'التفاصيل', 'الطلب'],
-      sectionsEn: ['The light', 'Products', 'Details', 'Order'] },
-    'خيط': { layout: 'fabric-split', arFont: 'Tajawal',
-      subAr: 'خيطٌ واحد يربط القطعة بحضورك، من أول نظرة إلى آخر هدب.',
-      subEn: 'One thread binds the piece to your presence, first look to final hem.',
-      sectionsAr: ['الخيط', 'المجموعة', 'الخامات', 'الطلب'],
-      sectionsEn: ['The thread', 'Collection', 'Fabrics', 'Order'] },
-    'دار': { layout: 'story-columns', arFont: 'Amiri',
-      subAr: 'بابٌ يُفتح للضيف، ومائدة تُروى حولها الحكاية.',
-      subEn: 'A door opened to the guest, and a table where the story is told.',
-      sectionsAr: ['الباب المفتوح', 'القائمة', 'حكايتنا', 'الحجز'],
-      sectionsEn: ['The open door', 'Menu', 'Our story', 'Reserve'] },
-    'قمر': { layout: 'notes-rail', arFont: 'El Messiri',
-      subAr: 'حضورٌ هادئ كالقمر، يبقى في الذاكرة بعد أن يمرّ.',
-      subEn: 'A calm presence like the moon, remembered after it passes.',
-      sectionsAr: ['القمر', 'المنتجات', 'التفاصيل', 'الطلب'],
-      sectionsEn: ['The moon', 'Products', 'Details', 'Order'] },
-    'عود': { layout: 'mist-hero', arFont: 'Amiri',
-      subAr: 'أثرٌ يبقى كما يبقى العود، بلا ضجيج وبلا استعجال.',
-      subEn: 'A trace that stays, as oud does, without noise or hurry.',
-      sectionsAr: ['الأثر', 'المنتجات', 'التفاصيل', 'الطلب'],
-      sectionsEn: ['The trace', 'Products', 'Details', 'Order'] },
+    'سدر': { labelAr: 'ظلّ السدرة', labelEn: 'Lote shade',
+      subAr: 'حضورٌ وارف، وتفاصيل تُروى على مهل قبل أن تقرر.',
+      subEn: 'A generous presence, and details told slowly before you decide.' },
+    'نور': { labelAr: 'النور', labelEn: 'The light',
+      subAr: 'حضورٌ واضح لا يصرخ، وتفاصيل تُرى على مهل.',
+      subEn: 'A clear presence that never shouts, and detail seen slowly.' },
+    'خيط': { labelAr: 'الخيط', labelEn: 'The thread',
+      subAr: 'قطعة ترتبط بحضورك، من أول نظرة إلى آخر هدب.',
+      subEn: 'A piece bound to your presence, first look to final hem.' },
+    'دار': { labelAr: 'الباب المفتوح', labelEn: 'The open door',
+      subAr: 'ضيافة تبدأ قبل الوصول، وحكاية تُروى حول المائدة.',
+      subEn: 'Hospitality that begins before arrival, and a story told at the table.' },
+    'قمر': { labelAr: 'القمر', labelEn: 'The moon',
+      subAr: 'حضورٌ هادئ يبقى في الذاكرة بعد أن يمرّ.',
+      subEn: 'A calm presence remembered after it passes.' },
+    'عود': { labelAr: 'الأثر', labelEn: 'The trace',
+      subAr: 'أثرٌ يبقى، بلا ضجيج وبلا استعجال.',
+      subEn: 'A trace that stays, without noise or hurry.' },
   };
   const rootIdentity = story.known ? ROOT_IDENTITY[story.root] : null;
-  if (rootIdentity && layouts.includes(rootIdentity.layout) && round === 0) layout = rootIdentity.layout;
-  if (story.known && !intent.adjust.color && !intent.adjust.luxury) palette.accent = story.accent;
-  if (!intent.adjust.serif && !intent.adjust.sans && story.known) {
-    if (story.fontMood === 'serif' && lang === 'ar') arFont = ['El Messiri','Amiri','Tajawal'][(seed >>> 5) % 3];
-    if (story.fontMood === 'sans' && lang === 'ar' && intent.feeling !== 'luxury') arFont = 'IBM Plex Sans Arabic';
-  }
-  if (rootIdentity && lang === 'ar' && !intent.adjust.serif && !intent.adjust.sans) arFont = rootIdentity.arFont;
+  /* The name's accent is recorded, not forced over the palette: forcing
+     it made every luxury brand gold-on-cream regardless of sector. */
+  if (story.known) palette.nameAccent = story.accent;
   const isGoldenWater = /ماء الذهب|al dhahab|maa althahab|golden water/i.test(`${brand} ${input.sentence || ''}`);
   let headline = isGoldenWater && intent.sector === 'perfume' ? copyAdj.headline[0]
     : (story.known && story.headline && round === 0) ? story.headline
@@ -1415,7 +1591,9 @@ function buildSpec(input = {}) {
        : intent.goal === 'sales' && intent.sector === 'brand' ? (lang === 'en' ? 'Order now' : 'اطلب الآن')
        : intent.goal === 'subscription' ? (lang === 'en' ? 'Subscribe' : 'اشترك الآن')
        : copyAdj.cta,
-    sections: rootIdentity ? (lang === 'en' ? rootIdentity.sectionsEn : rootIdentity.sectionsAr) : copyAdj.sections,
+    sections: rootIdentity
+      ? [(lang === 'en' ? rootIdentity.labelEn : rootIdentity.labelAr), ...copyAdj.sections.slice(1)]
+      : copyAdj.sections,
     structure: (() => { const h = hashSeed(`${brand}|${intent.sector}|${story.root || ''}|${round}`);
       return { flow: SECTION_FLOWS[h % SECTION_FLOWS.length],
         flowIndex: h % SECTION_FLOWS.length,
@@ -1426,6 +1604,27 @@ function buildSpec(input = {}) {
       : intent.archetype === 'warm-editorial' ? 'marquee-steam'
       : intent.archetype === 'perfume-atelier' ? 'mist-parallax'
       : intent.archetype === 'fashion-editorial' ? 'fabric-flow' : 'kinetic-type',
+    /* Motion is a measured profile, not a label: name, duration, easing,
+       reveal distance, stagger and parallax all vary by direction +
+       root + sector, and buildOutputHtml applies them as real CSS. */
+    motionProfile: (() => {
+      const dir = aiDirection(intent.archetype, seed, round);
+      const mh = hashSeed(`${dir.primary}|${story.root || ''}|${intent.sector}|${round}`);
+      const easings = ['cubic-bezier(.16,1,.3,1)', 'cubic-bezier(.22,.61,.21,1)',
+        'cubic-bezier(.34,1.2,.4,1)', 'cubic-bezier(.5,0,.15,1)', 'cubic-bezier(.12,.8,.24,1)'];
+      const cleanDir = { 'material-closeup': 'material', 'menu-editorial': 'editorial',
+          'poster-bold': 'poster', 'quiet-luxury': 'quiet', 'ritual-steps': 'ritual',
+          'editorial-grid': 'grid' }[dir.primary] || 'crafted';
+        return { name: `${cleanDir}-${intent.sector}`,
+        durationMs: 620 + (mh % 7) * 110,
+        easing: easings[(mh >>> 4) % easings.length],
+        revealDistance: 18 + (mh >>> 7) % 5 * 9,
+        staggerMs: 50 + (mh >>> 10) % 5 * 35,
+        parallax: Math.round((0.14 + ((mh >>> 13) % 6) * 0.07) * 100) / 100 };
+    })(),
+    diversity: { paletteId: palette.id, paletteIndex,
+      fontPairId: `${arFont} + ${enFont}`, layoutId: layout,
+      root: story.root || null, sector: intent.sector },
     simpler: intent.adjust.simpler, bolder: intent.adjust.bolder,
     photoCount: Array.isArray(input.photos) ? input.photos.length : Number(input.photoCount || 0),
   };
@@ -1535,12 +1734,12 @@ function markSvg(spec, fg, accent) {
   const motif = spec.story?.motif || 'arch';
   const genericByMotif = {
     arch: `<path d="M40 178 V96 a60 60 0 0 1 120 0 V178" fill="none" stroke="${fg}" stroke-width="14"/><circle cx="100" cy="96" r="20" fill="${accent}"/><path d="M24 178 H176" stroke="${accent}" stroke-width="10" stroke-linecap="round"/>`,
-    light: `<circle cx="100" cy="100" r="68" fill="none" stroke="${fg}" stroke-width="6" stroke-dasharray="160 70 120 78" stroke-linecap="round" transform="rotate(-30 100 100)"/><path d="M100 30 C124 62 124 138 100 170 C76 138 76 62 100 30Z" fill="${accent}"/><path d="M100 30 C124 62 124 138 100 170Z" fill="${fg}" opacity=".32"/><circle cx="100" cy="100" r="12" fill="${fg}"/>`,
+    light: `<circle cx="100" cy="100" r="74" fill="none" stroke="${fg}" stroke-width="6" stroke-dasharray="196 48 132 89" stroke-linecap="round" transform="rotate(-32 100 100)"/><circle cx="100" cy="100" r="55" fill="none" stroke="${accent}" stroke-width="4" stroke-dasharray="122 58 92 74" stroke-linecap="round" transform="rotate(42 100 100)"/><path d="M100 36 C119 65 119 135 100 164 C81 135 81 65 100 36Z" fill="${accent}"/><circle cx="100" cy="100" r="10" fill="${fg}"/>`,
     wave: `<path d="M22 74 C52 44 82 104 112 74 C132 54 156 62 178 84" fill="none" stroke="${fg}" stroke-width="14" stroke-linecap="round"/><path d="M22 122 C52 92 82 152 112 122 C132 102 156 110 178 132" fill="none" stroke="${accent}" stroke-width="14" stroke-linecap="round"/>`,
     star: `<path d="M100 16 L117 74 L182 88 L117 102 L100 184 L83 102 L18 88 L83 74Z" fill="${accent}"/><path d="M100 16 L117 74 L182 88 L100 100Z" fill="${fg}" opacity=".28"/><circle cx="100" cy="100" r="13" fill="${fg}"/>`,
     fabric: `<path d="M34 36 C74 66 126 10 166 44 V164 C126 130 74 186 34 156Z" fill="${fg}"/><path d="M34 84 C74 114 126 58 166 92" fill="none" stroke="${accent}" stroke-width="9"/>`,
-    thread: `<rect x="34" y="40" width="66" height="15" rx="7.5" fill="${fg}"/><rect x="34" y="145" width="66" height="15" rx="7.5" fill="${fg}"/><path d="M44 55 H90 L83 145 H51Z" fill="${accent}"/><path d="M46 82 C60 72 74 90 88 80 M48 112 C62 102 74 118 86 110" fill="none" stroke="${fg}" stroke-width="7" stroke-linecap="round"/><path d="M86 122 C112 120 124 96 129 68" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/><path d="M126 26 C136 22 144 30 142 42 L133 102 C132 111 123 111 122 102 L119 44 C119 35 121 29 126 26Z" fill="${fg}"/><ellipse cx="131" cy="50" rx="4" ry="10" fill="${accent}"/>`,
-    moon: `<ellipse cx="100" cy="104" rx="82" ry="30" fill="none" stroke="${fg}" stroke-width="5" opacity=".6" transform="rotate(-18 100 104)"/><path d="M126 22 a80 80 0 1 0 48 126 a62 62 0 0 1 -48 -126Z" fill="${accent}"/><path d="M152 34 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4Z" fill="${fg}"/><path d="M36 184 H164" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>`,
+    thread: `<path d="M150 30 C178 54 170 94 140 107 C106 121 96 150 122 169 C141 182 164 173 170 152" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/><path fill-rule="evenodd" d="M158 16 C171 22 174 37 165 50 L47 171 L27 187 L36 163 L140 33 C146 23 152 13 158 16Z M139 28 C147 24 155 33 153 47 C151 60 143 65 136 58 C130 51 132 34 139 28Z" fill="${fg}"/><path d="M128 18 C138 31 148 42 162 51" fill="none" stroke="${accent}" stroke-width="6.5" stroke-linecap="round"/>`,
+    moon: `<ellipse cx="100" cy="102" rx="86" ry="30" fill="none" stroke="${fg}" stroke-width="4.5" opacity=".6" transform="rotate(-18 100 102)"/><path d="M132 16 a86 86 0 1 0 54 136 a68 68 0 0 1 -54 -136Z" fill="${accent}"/><path d="M160 26 l4.5 13.5 L178 44 l-13.5 4.5 L160 62 l-4.5 -13.5 L142 44 l13.5 -4.5Z" fill="${fg}"/><g fill="${fg}"><circle cx="48" cy="166" r="4"/><circle cx="80" cy="180" r="5.5"/><circle cx="116" cy="185" r="7"/></g>`,
     sun: `<circle cx="100" cy="100" r="40" fill="${accent}"/><path d="M100 18 V42 M100 158 V182 M18 100 H42 M158 100 H182 M42 42 L59 59 M141 141 L158 158 M158 42 L141 59 M59 141 L42 158" stroke="${fg}" stroke-width="11" stroke-linecap="round"/>`,
     rose: `<path d="M100 32 a44 44 0 1 1 -44 44 a32 32 0 1 0 32 -32 a21 21 0 1 1 -21 21" fill="none" stroke="${accent}" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="76" r="7.5" fill="${fg}"/><path d="M100 122 C97 146 97 164 101 186 M100 156 C77 150 64 137 61 118 C81 121 95 133 100 156Z" fill="${fg}"/>`,
     dome: `<path d="M34 148 a66 60 0 0 1 132 0Z" fill="${fg}"/><path d="M100 88 a66 60 0 0 1 66 60 H100Z" fill="${accent}" opacity=".4"/><path d="M86 148 V118 a14 14 0 0 1 28 0 V148Z" fill="${accent}"/><circle cx="100" cy="72" r="8" fill="${accent}"/><path d="M22 166 H178" stroke="${accent}" stroke-width="10" stroke-linecap="round"/>`,
@@ -1794,13 +1993,21 @@ function deepSections(spec, L, en, b, ICONS, p) {
       'اسألنا عن المواصفات والخامات والتوفر الحقيقي قبل أن تحجز.',
       'أخبرنا باسمك واسألنا كيف يتم الحجز، خطوة بخطوة.'],
     perfume: en ? [
-      'The name comes first: ' + spec.brand + ', and the meaning it carries.',
+      (spec.story?.meaning || 'A name with its own ring') + ' — that is where the presence begins.',
       women ? 'For women who know their taste, and choose a presence that resembles them.' : 'For the people it was named for, and a presence that resembles them.',
       'Ask us about the available scents and every detail, in writing, before you order.']
     : [
-      'الاسم أولًا: ' + spec.brand + '، والمعنى الذي يحمله.',
+      (spec.story?.meaning || 'اسمٌ له وقعُه الخاص') + ' — ومن هذا المعنى يبدأ الحضور.',
       women ? 'للنساء اللواتي يعرفن ذوقهن، ويخترن حضورًا يشبههن.' : 'لمن سُمّي لأجلهم، وحضور يشبههم.',
       women ? 'اطلعي على العطور المتاحة قبل أن تطلبي.' : 'اطّلع على العطور المتاحة قبل أن تطلب.'],
+    coffee: en ? [
+      'A cup that resembles your morning, and a place that knows your order.',
+      'Ask us for our real menu, and choose your cup your way.',
+      'Tell us how you take it, and ask what is fresh today before you order.']
+    : [
+      'فنجان يُشبه صباحك، ومكان يعرف طلبك من أول مرة.',
+      'اسألنا عن قائمتنا الحقيقية، واختر فنجانك على ذوقك.',
+      'أخبرنا كيف تحب قهوتك، واسألنا عما هو طازج اليوم قبل أن تطلب.'],
     saas: en ? [
       'Ask us to show you how your numbers would look inside, before you commit.',
       'Tell us the repetitive work that slows you, and ask what the tool can take on.',
@@ -1811,33 +2018,31 @@ function deepSections(spec, L, en, b, ICONS, p) {
       'اسألنا عمن سيرى ماذا في فريقك، وقرر والصورة كاملة أمامك.'],
   };
   const genericQuotes = en ? [
-    (secs[0] || 'The start') + ' is where a visitor first meets ' + spec.brand + ', and its story.',
-    'Behind ' + (secs[1] || 'the work') + ' is a simple invitation: ask, and know the details before you decide.',
-    'The next step is deliberately small: one message to ' + spec.brand + ', with your question.']
+    (spec.story?.meaning || 'A name with its own ring') + ' — that is where the presence begins, before any detail.',
+    'Ask, and know the details before you decide. Nothing here needs to be guessed.',
+    'The next step is deliberately small: one question, and a clear answer before any commitment.']
   : [
-    (secs[0] || 'البداية') + ' هي أول ما يقابل الزائر عند ' + spec.brand + '، وحكايته.',
-    'خلف ' + (secs[1] || 'العمل') + ' دعوة بسيطة: اسأل، واعرف التفاصيل قبل أن تقرر.',
-    'الخطوة التالية صغيرة عمدًا: رسالة واحدة إلى ' + spec.brand + '، بسؤالك.'];
+    (spec.story?.meaning || 'اسمٌ له وقعُه الخاص') + ' — من هذا المعنى يبدأ الحضور، قبل أي تفاصيل.',
+    'اسأل، واعرف التفاصيل قبل أن تقرر. لا شيء هنا يحتاج إلى تخمين.',
+    'الخطوة التالية صغيرة عمدًا: سؤال واحد، وإجابة واضحة قبل أي التزام.'];
   const quotes = (sectorQuotes[spec.intent.sector] || genericQuotes)
     .map((q, i) => [q, secs[i] || b]);
   const T = en ? {
-    voices: 'What ' + b + ' stands for', quotes,
+    voices: 'What this presence stands for', quotes,
     faq: 'Before you order', items: [
-      ['How do I start?', 'Use the button on this page to reach ' + spec.brand + ', and ask for the details before you commit.'],
+      ['How do I start?', 'Use the button on this page to get in touch, and ask for the details before you commit.'],
       ['Can I ask first?', 'Yes. Ask about ' + (secs[0] || 'anything') + ' before you commit, and decide with the answer in front of you.'],
-      ['What if I change my mind?', 'Ask ' + spec.brand + ' what options are open in your case, before you decide.']],
-    craft: 'An identity built from the name ' + b,
-    craftP: 'From ' + (secs[0] || 'the first section') + ' to ' + (secs[secs.length - 1] || 'the last') +
-      ', the colors, type and motion were chosen to resemble the meaning of ' + spec.brand + ', not to copy a generic template.' }
+      ['What if I change my mind?', 'Ask us what options are open in your case, before you decide.']],
+    craft: 'An identity built from the name itself',
+    craftP: 'From the first section to the last, the colors, type and motion were chosen to resemble the meaning of the name, not to copy a generic template.' }
   : {
-    voices: 'ما يقف خلفه ' + b, quotes,
+    voices: 'ما يقف خلف هذا الحضور', quotes,
     faq: 'قبل أن تطلب', items: [
-      ['كيف أبدأ؟', 'استخدم الزر في هذه الصفحة لتصل إلى ' + spec.brand + '، واسأل عن التفاصيل قبل أن تلتزم.'],
+      ['كيف أبدأ؟', 'استخدم الزر في هذه الصفحة للتواصل، واسأل عن التفاصيل قبل أن تلتزم.'],
       ['هل أستطيع السؤال أولًا؟', 'نعم. اسأل عن ' + (secs[0] || 'أي شيء') + ' قبل أن تلتزم، وقرر والإجابة أمامك.'],
-      ['ماذا لو غيّرت رأيي؟', 'اسأل ' + spec.brand + ' عن الخيارات المتاحة لحالتك، قبل أن تقرر.']],
-    craft: 'هوية بُنيت من اسم ' + b,
-    craftP: 'من ' + (secs[0] || 'القسم الأول') + ' إلى ' + (secs[secs.length - 1] || 'الأخير') +
-      '، اختيرت الألوان والخط والحركة لتشبه معنى ' + spec.brand + '، لا لتكون نسخة من قالب عام.' };
+      ['ماذا لو غيّرت رأيي؟', 'اسألنا عن الخيارات المتاحة لحالتك، قبل أن تقرر.']],
+    craft: 'هوية بُنيت من الاسم نفسه',
+    craftP: 'من أول قسم إلى آخره، اختيرت الألوان والخط والحركة لتشبه معنى الاسم، لا لتكون نسخة من قالب عام.' };
   /* Perfume already tells name+meaning in its story cards, so deep does
      not repeat the same idea a second time. */
   const storySection = spec.intent.sector === 'perfume' ? ''
@@ -2563,9 +2768,9 @@ function buildOutputHtmlInner(spec, assets = {}) {
     <div><a class="cta" href="#go">${esc(spec.cta)}</a></div></div>
     ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;max-width:860px;margin-top:44px"><img class="lumen-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}</header>
   <section class="reveal"><div class="grid">${spec.sections.slice(0, 3).map((sec, i) =>
-    `<div class="card">${photos.length ? `<div class="photo-frame" style="aspect-ratio:4/3;margin-bottom:18px"><img class="lumen-photo" src="${esc(photos[i % photos.length])}" alt="${esc(sec)}"></div>` : ICONS[i % ICONS.length]}<h3>${esc(sec)}</h3><p>${esc([en ? sec + ' at ' + b + ' starts from the visitor, not from a template.' : sec + ' عند ' + b + ' تبدأ من الزائر، لا من قالب جاهز.',
+    `<div class="card">${photos.length ? `<div class="photo-frame" style="aspect-ratio:4/3;margin-bottom:18px"><img class="lumen-photo" src="${esc(photos[i % photos.length])}" alt="${esc(sec)}"></div>` : ICONS[i % ICONS.length]}<h3>${esc(sec)}</h3><p>${esc([en ? (spec.story?.meaning || 'A name with its own ring') + ' — that is where everything here begins.' : (spec.story?.meaning || 'اسمٌ له وقعُه الخاص') + ' — من هذا المعنى يبدأ كل شيء هنا.',
       en ? 'Ask about ' + sec + ' and know the details before you decide.' : 'اسأل عن ' + sec + ' واعرف التفاصيل قبل أن تقرر.',
-      en ? 'One clear step from ' + sec + ' to talking with ' + b + ' directly.' : 'خطوة واحدة واضحة من ' + sec + ' إلى الكلام مع ' + b + ' مباشرة.'][i % 3])}</p></div>`).join('')}</div></section>
+      en ? 'One clear step: a direct question, and an answer before any commitment.' : 'خطوة واحدة واضحة: سؤال مباشر، وإجابة قبل أي التزام.'][i % 3])}</p></div>`).join('')}</div></section>
   ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${esc(spec.cta)}</h1>
     <p class="sub" style="margin:18px auto 28px">${L.startSub}</p><a class="cta" href="#">${L.start}</a></section>
   ${foot}${revealJs}</body></html>`;
@@ -2609,8 +2814,26 @@ function buildOutputHtml(spec, assets = {}) {
     'outline-index': `.card,.note,.piece,.spec{background:transparent!important;border:1.5px solid ${p.accent}88}`,
   }[plan.cards] || '';
   const mobile = `@media(max-width:860px){.hero-copy{max-width:100%!important;margin-inline:0}}`;
-  html = html.replace('</style>', `${heroCss}${cardCss}${mobile}</style>`);
-  html = html.replace('<body>', `<body data-lumen-flow="${plan.flow.join('>')}" data-lumen-hero="${plan.hero}" data-lumen-cards="${plan.cards}" data-lumen-layout="${esc(spec.layout || '')}">`);
+  /* Layout geometry: each layout name maps to a real hero geometry
+     (alignment, copy width, scene scale/offset), not just a class. */
+  const geometries = [
+    `.hero-copy{max-width:min(44vw,580px)}.scene-art,.hero-scene{transform:scale(1)}`,
+    `.hero-copy{margin-inline:auto;text-align:center;max-width:min(62vw,760px)}.hero h1{margin-inline:auto}.scene-art{transform:scale(.82);opacity:.6}`,
+    `.hero-copy{margin-inline-start:6vw;max-width:min(38vw,520px)}.hero h1{font-size:clamp(48px,7.6vw,112px)}.scene-art{transform:scale(.94) translateY(3%)}`,
+    `.hero-copy{margin-inline-end:auto;max-width:min(56vw,700px)}.hero h1{max-width:15ch}.scene-art{transform:scale(1.08)}`,
+    `.hero-copy{max-width:min(34vw,460px)}.hero h1{font-size:clamp(38px,5.6vw,80px)}.scene-art{transform:scale(1.14) translateY(-2%)}`,
+    `.hero-copy{margin-inline-start:3vw;max-width:min(48vw,640px)}.hero .sub{max-width:38ch}.scene-art{transform:scale(.9) rotate(-1.5deg)}`,
+  ];
+  const geometryIndex = hashSeed(String(spec.layout || '')) % geometries.length;
+  const mp = spec.motionProfile || { name: spec.motion || 'kinetic-type', durationMs: 900,
+    easing: 'cubic-bezier(.16,1,.3,1)', revealDistance: 36, staggerMs: 80, parallax: 0.28 };
+  const motionCss = `:root{--lumen-motion-duration:${mp.durationMs}ms;--lumen-motion-easing:${mp.easing};--lumen-reveal-distance:${mp.revealDistance}px;--lumen-stagger:${mp.staggerMs}ms}`
+    + `.reveal{transform:translateY(${mp.revealDistance}px);transition:opacity ${mp.durationMs}ms ${mp.easing},transform ${mp.durationMs}ms ${mp.easing}}`
+    + `.reveal.in>*:nth-child(2){transition-delay:${mp.staggerMs}ms}.reveal.in>*:nth-child(3){transition-delay:${mp.staggerMs * 2}ms}.reveal.in>*:nth-child(4){transition-delay:${mp.staggerMs * 3}ms}`
+    + `.hero-copy,.hero>div:first-child{animation-duration:${mp.durationMs + 200}ms;animation-timing-function:${mp.easing}}`
+    + `.marquee div{animation-duration:${Math.round(46 - mp.parallax * 40)}s}`;
+  html = html.replace('</style>', `${heroCss}${cardCss}${geometries[geometryIndex]}${motionCss}${mobile}</style>`);
+  html = html.replace('<body>', `<body data-lumen-flow="${plan.flow.join('>')}" data-lumen-hero="${plan.hero}" data-lumen-cards="${plan.cards}" data-lumen-layout="${esc(spec.layout || '')}" data-lumen-layout-geometry="${geometryIndex}" data-lumen-motion="${esc(mp.name)}" data-lumen-motion-duration="${mp.durationMs}" data-lumen-palette="${esc(spec.palette?.id || '')}" data-lumen-font="${esc(spec.fonts?.display || '')}">`);
   return html;
 }
 
@@ -2625,6 +2848,47 @@ const NAME_IDEAS = {
   saas: ['NOVA','ORBIT','LUMEN','ATLAS','PULSE'], coffee: ['فجر','بنّ','دار','نور','قمر'],
   brand: ['نور','قوس','دار','NOVA','LUMEN'],
 };
+
+/* Explicit new-brand request: «ابنِ لي براند قمر لعطور فاخرة» while نور
+   is open must create قمر, never rebuild نور with قمر in the description.
+   Requires a build verb + the word براند/brand (or اسمه/called), so plain
+   edits («غيّر اللون، أغمق», «اعمل اللون أغمق») never match. */
+function parseNewBrandRequest(message = '') {
+  const msg = String(message || '').trim();
+  if (!msg) return null;
+  const clean = w => w.replace(/^[«"“”'‘’]+|[»"“”'‘’،,.:؛!?؟]+$/g, '');
+  const SECTOR_START = new Set(['مطعم','مقهي','مقهى','قهوه','قهوة','عبايات','عبايه','عباية','ازياء','أزياء','ملابس','ساعات','ساعه','ساعة','عطور','عطر','عياده','عيادة','متجر','محل','شركه','شركة','تطبيق','منصه','منصة','مخبز','حلويات','مجوهرات','صالون','فندق','مدرسه','مدرسة','restaurant','cafe','coffee','abaya','fashion','watch','watches','perfume','fragrance','clinic','store','shop','app','bakery','jewelry','salon','hotel','school']);
+  const normW = w => normalizeText(clean(w));
+  const isSectorStart = w => SECTOR_START.has(clean(w)) || SECTOR_START.has(normW(w)) || SECTOR_START.has(clean(w).replace(/^ال/, ''));
+  const stripLa = phrase => phrase.replace(/^لل(?=[\u0600-\u06FF])/, 'ال').replace(/^ل(?=[\u0600-\u06FF])/, '');
+  /* split «قمر لعطور فاخرة» / «نور الدين لمقهى» / «Qamar for luxury perfume» */
+  const splitNameSector = rest => {
+    const tokens = rest.split(/\s+/).filter(Boolean);
+    for (let i = 0; i < tokens.length; i++) {
+      const t = clean(tokens[i]), nt = normW(tokens[i]);
+      if ((nt === 'ل' || t === 'لـ' || nt === 'for') && i > 0)
+        return { brand: tokens.slice(0, i).map(clean).join(' '), sentence: tokens.slice(i + 1).join(' ') };
+      if (i > 0 && /^ل[\u0600-\u06FF]/.test(t) && isSectorStart(stripLa(t)))
+        return { brand: tokens.slice(0, i).map(clean).join(' '),
+                 sentence: [stripLa(t), ...tokens.slice(i + 1)].join(' ') };
+      if (i > 0 && isSectorStart(t))
+        return { brand: tokens.slice(0, i).map(clean).join(' '), sentence: tokens.slice(i).join(' ') };
+    }
+    return tokens.length ? { brand: tokens.map(clean).join(' '), sentence: '' } : null;
+  };
+  const arVerb = '(?:ابنِ|ابني|ابن|اعمل|أنشئ|انشئ|أنشأ|اصنع|سوّي|سوي|صمّم|صمم|جهّز|جهز|ابدأ|ابدا)';
+  let m = msg.match(new RegExp(`^${arVerb}(?:\\s+لي|\\s+لنا)?\\s+(?:براند|علامة|علامه)(?:\\s+جديد(?:ة|ه)?)?\\s+(?:اسمه|اسمها\\s+)?(.+)$`, 'i'))
+       || msg.match(new RegExp(`^${arVerb}(?:\\s+لي|\\s+لنا)?\\s+(?:اسمه|اسمها)\\s+(.+)$`, 'i'));
+  if (!m) m = msg.match(/^(?:build|create|make|design|start)(?:\s+me)?\s+(?:a\s+|an\s+)?(?:new\s+)?brand\s+(?:called\s+|named\s+)?(.+)$/i);
+  if (!m) return null;
+  const parsed = splitNameSector(m[1].trim());
+  if (!parsed || !parsed.brand) return null;
+  /* a name that is only a sector word is not a name («ابنِ لي براند عطور») */
+  if (isSectorStart(parsed.brand) && !parsed.sentence) return null;
+  if (/^(جديد|جديدة|new)$/i.test(parsed.brand)) return null;
+  return { brand: parsed.brand, sentence: parsed.sentence.trim(), isNewBrand: true };
+}
+
 function assistantReply(input = {}) {
   const msg = String(input.message || '').trim();
   const lang = input.lang === 'en' || (input.lang !== 'ar' && detectLang(msg) === 'en') ? 'en' : 'ar';
@@ -2639,6 +2903,11 @@ function assistantReply(input = {}) {
     ? ' Tell me what you sell, or ask for a name, pricing, or publishing.'
     : ' قولّي بتبيع إيه، أو اطلب اسمًا أو الأسعار أو طريقة النشر.'));
   const brandName = String(input.brand || '').trim();
+  const newBrand = parseNewBrandRequest(msg);
+  if (newBrand) return reply(en
+    ? `Building a new brand: ${newBrand.brand}${newBrand.sentence ? ` — ${newBrand.sentence}` : ''}. Identity and website from its own name's story.`
+    : `أبني براندًا جديدًا: ${newBrand.brand}${newBrand.sentence ? ` — ${newBrand.sentence}` : ''}. هوية وموقع من قصة اسمه هو.`,
+    { type: 'build', brand: newBrand.brand, sentence: newBrand.sentence, isNewBrand: true });
   const ctx = inferIntent({ brand: brandName, sentence: input.sentence || msg });
   const who = brandName || (en ? 'your brand' : 'براندك');
   /* pricing YOUR product is not LUMEN pricing — answer the real question */
@@ -2704,10 +2973,10 @@ function assistantReply(input = {}) {
   if (named) nameMatch = [named[0], (named[2] && !isSectorWord(named[2])
     && !/^(فاخر|فخم|جديد|للحجز|ل|for|a|an|the)$/i.test(normalizeText(named[2])))
     ? `${named[1]} ${named[2]}` : named[1]];
-  if (!nameMatch) nameMatch = msg.match(/براند\s+([^\s،,]+)\s+(?:ل|for)\s/i);
-  const wantsBuild = /ابن|اعمل|اصنع|عايز|عاوز|اريد|build|make|create|want|need/.test(n);
+  if (!nameMatch) nameMatch = msg.match(/براند\s+([^\s،,]+)\s+(?:ل|for)(?:\s|(?=[\u0600-\u06FF]))/i);
+  const wantsBuild = /ابن|اعمل|اصنع|انشئ|عايز|عاوز|اريد|build|make|create|want|need/.test(n);
   if (wantsBuild || nameMatch) {
-    let brand = nameMatch ? nameMatch[1].replace(/[.!؟?]+$/,'').trim() : (input.brand || '');
+    let brand = nameMatch ? nameMatch[1].replace(/[.!؟?]+$/,'').trim() : (/براند|brand/.test(n) ? '' : (input.brand || ''));
     let rest = msg.replace(/^(ابنِ? لي|ابن لي|ابني لي|اعمل لي|اصنع لي|عايز|عاوز|اريد|build me|make me|create|i want|i need)\s*/i,'')
       .replace(/(?:براند\s+)?(?:اسمه|اسمها|called|named)\s+[^\s،,]+/i,'')
       .replace(/^(براند|brand)[\s،,]*/i,'')
@@ -3034,11 +3303,14 @@ function fitSize(ctx, text, maxW, baseSize, family, weight, maxLines) {
 /* Fit text into a box: shrink until it fits, never clip. Returns block height. */
 function fitText(ctx, text, x, bottomY, maxW, baseSize, family, weight, maxLines, align) {
   const { size, lines } = fitSize(ctx, text, maxW, baseSize, family, weight, maxLines);
-  const lineH = size * 1.24;
+  /* 1.42 line box + .42 descent: Arabic display faces ascend well past
+     1em (diacritics, tall alefs); the old 1.24/.38 box is what sheared
+     the top off titles (Noor) when a second line stacked upward. */
+  const lineH = size * 1.42;
   ctx.font = `${weight} ${size}px ${family}`;
   ctx.textAlign = align;
   lines.forEach((l, i) =>
-    ctx.fillText(l, x, bottomY - size * 0.38 - (lines.length - 1 - i) * lineH));
+    ctx.fillText(l, x, bottomY - size * 0.42 - (lines.length - 1 - i) * lineH));
   return lines.length * lineH;
 }
 /* Measure a text block at the largest size that fits its box. The identity
@@ -3046,13 +3318,13 @@ function fitText(ctx, text, x, bottomY, maxW, baseSize, family, weight, maxLines
    what kills both the huge empty panel and text riding over the product. */
 function measureFit(ctx, text, maxW, baseSize, family, weight, maxLines) {
   const { size, lines } = fitSize(ctx, text, maxW, baseSize, family, weight, maxLines);
-  const lineH = size * 1.3;
+  const lineH = size * 1.42; /* measured panels must reserve the Arabic ascent */
   return { text, size, lines, lineH, height: lines.length * lineH, family, weight };
 }
 function drawBlock(ctx, block, x, topY, align) {
   ctx.font = `${block.weight} ${block.size}px ${block.family}`;
   ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
-  block.lines.forEach((l, i) => ctx.fillText(l, x, topY + block.size * 0.95 + i * block.lineH));
+  block.lines.forEach((l, i) => ctx.fillText(l, x, topY + block.size * 1.12 + i * block.lineH)); /* baseline below the ascent: first line never clipped at the panel top */
   return topY + block.height;
 }
 async function markImage(spec, fg, accent) {
@@ -3101,16 +3373,57 @@ function lumHex(hex) {
   const v = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2) || '0', 16) / 255);
   return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
 }
+/* night14-contrast-start: every text color in the app layer is chosen by
+   measured WCAG contrast against its actual ground. The live defect was
+   Sidra's green subtitle (palette accent) drawn on its green deep ground:
+   accent-as-text is now blended toward white/black until it clears 4.5:1,
+   keeping the hue family instead of swapping to a foreign color. For any
+   ground, pure white or pure black always clears ~4.58:1, so the blend
+   search below is guaranteed to land at >=4.5:1. */
+function relLum(hex) {
+  let c = String(hex || '#000000').replace('#', '');
+  if (c.length === 3) c = c.split('').map(ch => ch + ch).join('');
+  const v = [0, 2, 4].map(i => {
+    const x = parseInt(c.slice(i, i + 2) || '0', 16) / 255;
+    return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+}
+function contrastRatio(a, b) {
+  const la = relLum(a), lb = relLum(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+function mixHex(a, b, t) {
+  const pa = [0, 2, 4].map(i => parseInt(String(a).replace('#', '').slice(i, i + 2) || '0', 16));
+  const pb = [0, 2, 4].map(i => parseInt(String(b).replace('#', '').slice(i, i + 2) || '0', 16));
+  return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * t)
+    .toString(16).padStart(2, '0')).join('');
+}
+function textOn(bg, preferred) {
+  const pref = /^#[0-9a-f]{6}$/i.test(String(preferred || '')) ? preferred : null;
+  if (pref && contrastRatio(pref, bg) >= 4.5) return pref;
+  const pole = contrastRatio('#ffffff', bg) >= contrastRatio('#000000', bg)
+    ? '#ffffff' : '#000000';
+  if (!pref) return pole;
+  for (let t = 0.08; t <= 1.001; t += 0.08) {
+    const c = mixHex(pref, pole, Math.min(1, t));
+    if (contrastRatio(c, bg) >= 4.5) return c;
+  }
+  return pole;
+}
+/* night14-contrast-end */
 function logoVariantColors(spec, variant) {
   const p = spec.palette;
-  if (variant === 'mono') return { bg: '#ffffff', fg: '#111111', accent: '#6f6f6f', trim: '#111111' };
+  if (variant === 'mono') return { bg: '#ffffff', fg: '#111111', accent: '#595959', trim: '#111111' };
   if (variant === 'light') {
     const lightest = [p.surface, p.bg, p.ink].filter(Boolean)
-      .sort((a, b) => lumHex(b) - lumHex(a))[0];
-    const bg = lumHex(lightest) > 0.45 ? lightest : '#f7f1e3';
-    return { bg, fg: readableOn(bg, p.deep), accent: p.accent, trim: p.accent };
+      .sort((a, b) => relLum(b) - relLum(a))[0];
+    const bg = relLum(lightest) > 0.45 ? lightest : '#f7f1e3';
+    /* accent/trim carry the mark + rules + tag rule on this ground, so
+       they are contrast-measured too — no gold-on-cream, no green-on-green. */
+    return { bg, fg: textOn(bg, p.deep), accent: textOn(bg, p.accent), trim: textOn(bg, p.accent) };
   }
-  return { bg: p.deep, fg: readableOn(p.deep, p.ink), accent: p.accent, trim: p.accent };
+  return { bg: p.deep, fg: textOn(p.deep, p.ink), accent: textOn(p.deep, p.accent), trim: textOn(p.deep, p.accent) };
 }
 const escSvgText = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -3152,42 +3465,42 @@ function logoLockupSvg(spec, variant, measureCtx) {
   const body = `'${spec.fonts.body}',system-ui,sans-serif`;
   const spacing = isArabic ? 0 : (variant === 'mono' ? 2 : 1.2);
   const text = (lines, x, firstBaseline, size, family, weight, ls, opacity) =>
-    lines.map((l, i) => `<text x="${x}" y="${Math.round((firstBaseline + i * size * 1.24) * 10) / 10}" text-anchor="middle" font-family="${family}" font-size="${size}" font-weight="${weight}" letter-spacing="${ls}" fill="${fg}"${opacity ? ` opacity="${opacity}"` : ''}>${escSvgText(l)}</text>`).join('');
+    lines.map((l, i) => `<text x="${x}" y="${Math.round((firstBaseline + i * size * 1.38) * 10) / 10}" text-anchor="middle" font-family="${family}" font-size="${size}" font-weight="${weight}" letter-spacing="${ls}" fill="${fg}"${opacity ? ` opacity="${opacity}"` : ''}>${escSvgText(l)}</text>`).join('');
   let inner = '';
   if (variant === 'light') {
     /* Horizontal lockup: mark on the reading-start side over an accent
        disc, name/tag stacked in the other column, divider between. */
     const rtl = spec.lang === 'ar';
     const markCx = rtl ? 146 : 54, colCx = rtl ? 58 : 142, divX = rtl ? 104 : 96;
-    const nameFit = measuredSvgText(measureCtx, name, 92, 23, display, 700, 3, spacing);
-    const tagFit = measuredSvgText(measureCtx, tag, 88, 10.5, body, 600, 3, 0);
-    const nameH = nameFit.lines.length * nameFit.size * 1.24;
-    const tagH = tagFit.lines.length * tagFit.size * 1.24;
+    const nameFit = measuredSvgText(measureCtx, name, 92, 26, display, 700, 3, spacing);
+    const tagFit = measuredSvgText(measureCtx, tag, 88, 11.5, body, 600, 3, 0);
+    const nameH = nameFit.lines.length * nameFit.size * 1.38;
+    const tagH = tagFit.lines.length * tagFit.size * 1.38;
     const blockH = nameH + 14 + tagH;
     const top = (200 - blockH) / 2;
-    inner = `<circle cx="${markCx}" cy="100" r="46" fill="${accent}" opacity=".16"/>`
-      + `<circle cx="${markCx}" cy="100" r="46" fill="none" stroke="${accent}" stroke-width="1.6" opacity=".55"/>`
-      + `<g transform="translate(${markCx} 100) scale(0.42) translate(-100 -100)">${markSvg(spec, fg, accent)}</g>`
+    inner = `<circle cx="${markCx}" cy="100" r="50" fill="${accent}" opacity=".16"/>`
+      + `<circle cx="${markCx}" cy="100" r="50" fill="none" stroke="${accent}" stroke-width="1.6" opacity=".55"/>`
+      + `<g transform="translate(${markCx} 100) scale(0.46) translate(-100 -100)">${markSvg(spec, fg, accent)}</g>`
       + `<rect x="${divX}" y="34" width="2" height="132" rx="1" fill="${trim}" opacity=".7"/>`
-      + text(nameFit.lines, colCx, top + nameFit.size * 0.92, nameFit.size, display, 700, spacing)
+      + text(nameFit.lines, colCx, top + nameFit.size * 1.08, nameFit.size, display, 700, spacing)
       + `<rect x="${colCx - 16}" y="${Math.round((top + nameH + 4) * 10) / 10}" width="32" height="2.6" rx="1.2" fill="${trim}"/>`
-      + text(tagFit.lines, colCx, top + nameH + 14 + tagFit.size * 0.92, tagFit.size, body, 600, 0, '.85');
+      + text(tagFit.lines, colCx, top + nameH + 14 + tagFit.size * 1.08, tagFit.size, body, 600, 0);
   } else {
     /* Centered stack, laid out from the bottom up so the mark gets
        exactly the room the measured type leaves it — never overlapping,
        never pushing type to an edge. Bottom pad 18, side margins >=32. */
     const nameFit = measuredSvgText(measureCtx, name, 136, 27, display, 700, 2, spacing);
     const tagFit = measuredSvgText(measureCtx, tag, 128, 11, body, 600, 2, 0);
-    const nameH = nameFit.lines.length * nameFit.size * 1.24;
-    const tagH = tagFit.lines.length * tagFit.size * 1.24;
+    const nameH = nameFit.lines.length * nameFit.size * 1.38;
+    const tagH = tagFit.lines.length * tagFit.size * 1.38;
     const tagTop = 200 - 18 - tagH;
     const ruleY = tagTop - 12;
     const nameTop = ruleY - 10 - nameH;
-    const markZoneH = nameTop - 14;
+    const markZoneH = nameTop - 22; /* clear air between mark and the name's ascent */
     const scale = Math.min(0.58, markZoneH / 196, 148 / 196);
-    const markCy = 12 + markZoneH / 2;
+    const markCy = 10 + markZoneH / 2;
     const ring = variant === 'primary'
-      ? `<circle cx="100" cy="${Math.round(markCy)}" r="${Math.round(88 * scale + 10)}" fill="none" stroke="${accent}" stroke-width="1.6" opacity=".5"/>`
+      ? `<circle cx="100" cy="${Math.round(markCy)}" r="${Math.round(80 * scale + 8)}" fill="none" stroke="${accent}" stroke-width="1.6" opacity=".5"/>`
         + `<rect x="12" y="12" width="176" height="176" rx="24" fill="none" stroke="${trim}" stroke-width="1.6" opacity=".55"/>`
       : '';
     const rule = variant === 'mono'
@@ -3195,9 +3508,9 @@ function logoLockupSvg(spec, variant, measureCtx) {
       : `<rect x="70" y="${Math.round(ruleY)}" width="60" height="2.6" rx="1.2" fill="${trim}"/>`;
     inner = ring
       + `<g transform="translate(100 ${Math.round(markCy * 10) / 10}) scale(${Math.round(scale * 1000) / 1000}) translate(-100 -100)">${markSvg(spec, fg, accent)}</g>`
-      + text(nameFit.lines, 100, nameTop + nameFit.size * 0.92, nameFit.size, display, 700, spacing)
+      + text(nameFit.lines, 100, nameTop + nameFit.size * 1.08, nameFit.size, display, 700, spacing)
       + rule
-      + text(tagFit.lines, 100, tagTop + tagFit.size * 0.92, tagFit.size, body, 600, 0, '.85');
+      + text(tagFit.lines, 100, tagTop + tagFit.size * 1.08, tagFit.size, body, 600, 0);
   }
   /* Full-bleed square background: no rounded rect, no transparent
      corners for a dark card to show through. */
@@ -3249,7 +3562,8 @@ async function drawIdentityAsset(spec, asset) {
   if (asset.id === 'profile') {
     /* Designed mark fills the frame over the sector visual, in a color
        measured against its ground — never a small mark lost in white. */
-    const fgP = readableOn(p.deep, p.ink);
+    const fgP = textOn(p.deep, p.ink);
+    const accentP = textOn(p.deep, p.accent); /* subtitle hue, measured: never green-on-green */
     /* No sector photo here: a dark garment ghost behind the mark read as
        clutter live. Clean deep ground, arch line, mark alone. */
     ctx.fillStyle = p.deep; ctx.fillRect(0, 0, 1080, 1080); /* opaque, full frame */
@@ -3265,52 +3579,60 @@ async function drawIdentityAsset(spec, asset) {
     ctx.moveTo(970, 560); ctx.lineTo(970, 920); ctx.stroke(); ctx.globalAlpha = 1;
     ctx.strokeStyle = p.accent; ctx.lineWidth = 5;
     ctx.strokeRect(32, 32, 1016, 1016);
-    /* Mark box 720 wide (the expanded viewBox keeps its strokes unclipped),
-       name and meaning stacked tight under it — no void top or bottom. */
-    const mark = await markImage(spec, fgP, p.accent);
-    if (mark) ctx.drawImage(mark, 140, 18, 800, 800);
+    /* Measured stack from the bottom: meaning + name heights are known
+       before anything is drawn, the mark takes exactly the room left
+       above them. No title sheared at the top, no void under the type. */
+    const meaningTxt = String(spec.story?.meaning || kit.handle).split(/[.:—-]/)[0];
+    const nameBlock = measureFit(ctx, spec.brand.toUpperCase(), 840, 100, serif, 700, 2);
+    const meanBlock = measureFit(ctx, meaningTxt, 800, 44, sans, 600, 2);
+    const stackTop = 1080 - 40 - meanBlock.height - 14 - nameBlock.height;
+    const markSize = Math.min(820, stackTop - 16);
+    const mark = await markImage(spec, fgP, accentP);
+    if (mark) ctx.drawImage(mark, 540 - markSize / 2, Math.max(8, (stackTop - markSize) / 2), markSize, markSize);
     ctx.fillStyle = fgP;
-    fitText(ctx, spec.brand.toUpperCase(), 540, 916, 820, 104, serif, 700, 2, 'center');
-    ctx.fillStyle = p.accent;
-    fitText(ctx, String(spec.story?.meaning || kit.handle).split(/[.:—-]/)[0],
-      540, 1002, 780, 44, sans, 600, 1, 'center');
+    drawBlock(ctx, nameBlock, 540, stackTop, 'center');
+    ctx.fillStyle = accentP;
+    drawBlock(ctx, meanBlock, 540, stackTop + nameBlock.height + 14, 'center');
   } else if (asset.id === 'card') {
     /* Designed card: deep panel with the mark fully contained on one side,
        filled text column on the other — no clipped watermark, no half void. */
     ctx.fillStyle = p.surface; ctx.fillRect(0, 0, asset.w, asset.h);
     const panelW = 360, panelX = rtl ? asset.w - panelW : 0;
     const pg = ctx.createLinearGradient(panelX, 0, panelX + panelW, asset.h);
-    pg.addColorStop(0, p.deep); pg.addColorStop(1, p.bg);
+    pg.addColorStop(0, p.deep); pg.addColorStop(1, mixHex(p.deep, p.bg, 0.30)); /* stays a dark ground under the tag */
     ctx.fillStyle = pg; ctx.fillRect(panelX, 0, panelW, asset.h);
     ctx.fillStyle = p.accent; ctx.fillRect(rtl ? panelX : panelW - 10, 0, 10, asset.h);
     ctx.save(); ctx.beginPath(); ctx.rect(panelX, 0, panelW, asset.h); ctx.clip();
-    await markPattern(ctx, spec, readableOn(p.deep, p.ink), p.accent, asset.w, asset.h, 190, 0.08, panelX);
+    await markPattern(ctx, spec, textOn(p.deep, p.ink), p.accent, asset.w, asset.h, 190, 0.08, panelX);
     ctx.fillStyle = p.accent; ctx.globalAlpha = .2;
     ctx.beginPath(); ctx.moveTo(panelX, asset.h); ctx.lineTo(panelX + panelW, asset.h - 150);
     ctx.lineTo(panelX + panelW, asset.h); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
     ctx.restore();
-    const mark = await markImage(spec, readableOn(p.deep, p.ink), p.accent);
-    if (mark) ctx.drawImage(mark, panelX + 70, 42, 220, 220); /* fully contained, safe margins */
+    const mark = await markImage(spec, textOn(p.deep, p.ink), textOn(p.deep, p.accent));
+    if (mark) ctx.drawImage(mark, panelX + 62, 52, 236, 236); /* fully contained, safe margins */
     [p.accent, p.ink, p.muted, p.bg].forEach((c, i) => {
       ctx.fillStyle = c; ctx.beginPath();
-      ctx.arc(panelX + 126 + i * 38, 330, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.arc(panelX + 126 + i * 38, 348, 13, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.stroke(); });
-    ctx.fillStyle = readableOn(p.deep, p.ink);
+    /* Panel gradient runs deep->bg downward; the tag sits over its lower
+       (lighter) end, so it is measured against BOTH ends and the blend
+       that clears the worse one wins. */
+    ctx.fillStyle = textOn(mixHex(p.deep, p.bg, 0.30), p.ink); /* measured vs the gradient's lightest end */
     const panelTag = String(spec.story?.meaning || '').split(/[.:—-]/)[0].trim();
-    fitText(ctx, panelTag, panelX + panelW / 2, 478, panelW - 72, 36, sans, 700, 2, 'center');
+    fitText(ctx, panelTag, panelX + panelW / 2, 524, panelW - 72, 36, sans, 700, 2, 'center');
     const x = rtl ? asset.w - panelW - 76 : panelW + 76;
     const align = rtl ? 'right' : 'left';
     const colW = asset.w - panelW - 164;
-    ctx.fillStyle = readableOn(p.surface, p.ink);
-    fitText(ctx, spec.brand, x, 156, colW, 82, serif, 700, 1, align);
-    ctx.fillStyle = readableOn(p.surface, p.muted);
-    fitText(ctx, spec.story?.meaning || spec.headline, x, 252, colW, 40, sans, 600, 2, align);
-    ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 292, 96, 6);
-    ctx.fillStyle = readableOn(p.surface, p.ink);
-    fitText(ctx, kit.email, x, 392, colW, 38, sans, 600, 1, align);
-    ctx.fillStyle = readableOn(p.surface, p.muted);
-    fitText(ctx, kit.domain, x, 458, colW, 37, sans, 600, 1, align);
-    fitText(ctx, kit.handle, x, 524, colW, 37, sans, 600, 1, align);
+    ctx.fillStyle = textOn(p.surface, p.ink);
+    fitText(ctx, spec.brand, x, 168, colW, 82, serif, 700, 1, align);
+    ctx.fillStyle = textOn(p.surface, p.muted);
+    fitText(ctx, spec.story?.meaning || spec.headline, x, 268, colW, 40, sans, 600, 2, align);
+    ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 308, 96, 6);
+    ctx.fillStyle = textOn(p.surface, p.ink);
+    fitText(ctx, kit.email, x, 408, colW, 38, sans, 600, 1, align);
+    ctx.fillStyle = textOn(p.surface, p.muted);
+    fitText(ctx, kit.domain, x, 474, colW, 37, sans, 600, 1, align);
+    fitText(ctx, kit.handle, x, 540, colW, 37, sans, 600, 1, align);
     ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 18, asset.w, 18);
   } else if (asset.id === 'banner' && img) {
     /* Full-bleed banner scene: the bottle is the hero, standing at full
@@ -3323,7 +3645,7 @@ async function drawIdentityAsset(spec, asset) {
     const bgG = ctx.createRadialGradient(asset.w * (rtl ? 0.18 : 0.82), asset.h * 0.42, 60, asset.w * 0.5, asset.h * 0.5, asset.w * 0.85);
     bgG.addColorStop(0, p.deep); bgG.addColorStop(1, p.bg);
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
-    await markPattern(ctx, spec, readableOn(p.deep, p.ink), p.accent, asset.w, asset.h, 300, 0.06, 120);
+    await markPattern(ctx, spec, textOn(p.deep, p.ink), p.accent, asset.w, asset.h, 300, 0.06, 120);
     const focus = spec.archetype === 'perfume-atelier' && !state.photos[0];
     const sx = focus ? img.naturalWidth * 0.30 : 0, sy = focus ? img.naturalHeight * 0.405 : 0;
     const sw = focus ? img.naturalWidth * 0.60 : img.naturalWidth;
@@ -3344,30 +3666,37 @@ async function drawIdentityAsset(spec, asset) {
     const x = rtl ? asset.w - pad : pad;
     const align = rtl ? 'right' : 'left';
     const maxW = asset.w * 0.40;
-    /* Scrim panel behind the type: text never rides over the product. */
+    /* Scrim panel behind the type, sized FROM the measured blocks and
+       drawn top-down inside it. The old fixed offsets (brand baseline at
+       scrimTop+168) sheared a two-line title through the panel top —
+       the clipped Noor title. Nothing here is positioned by a guess. */
     const brandBlock = measureFit(ctx, spec.brand.toUpperCase(), maxW, Math.round(asset.w * 0.062), serif, 700, 2);
     const meaningBlock = measureFit(ctx, spec.story?.meaning || '', maxW, Math.round(asset.w * 0.030), sans, 600, 2);
     const scrimW = maxW + pad * 1.1;
-    const scrimH = Math.min(asset.h * 0.62, brandBlock.height + meaningBlock.height + 150);
+    const scrimPadY = 46, scrimGap = 26;
+    const scrimH = scrimPadY * 2 + 6 + scrimGap + brandBlock.height
+      + (meaningBlock.lines.length && meaningBlock.text ? scrimGap + meaningBlock.height : 0);
     const scrimX = rtl ? asset.w - pad - maxW - pad * 0.55 : pad * 0.45;
-    ctx.fillStyle = 'rgba(5,5,8,.52)';
-    ctx.beginPath(); ctx.roundRect(scrimX, asset.h - pad - scrimH, scrimW, scrimH, 36); ctx.fill();
-    ctx.fillStyle = p.accent;
-    ctx.fillRect(rtl ? x - 84 : x, asset.h - pad - scrimH + 54, 84, 6);
+    const scrimTop = asset.h - pad - scrimH;
+    ctx.fillStyle = 'rgba(5,5,8,.68)'; /* white type clears 4.5:1 even over a bright photo area */
+    ctx.beginPath(); ctx.roundRect(scrimX, scrimTop, scrimW, scrimH, 36); ctx.fill();
+    ctx.fillStyle = textOn('#0b0b0e', p.accent);
+    ctx.fillRect(rtl ? x - 84 : x, scrimTop + scrimPadY, 84, 6);
     ctx.fillStyle = '#ffffff';
-    fitText(ctx, spec.brand.toUpperCase(), x, asset.h - pad - scrimH + 168, maxW,
-      Math.round(asset.w * 0.062), serif, 700, 2, align);
-    ctx.fillStyle = 'rgba(255,255,255,.92)';
-    fitText(ctx, spec.story?.meaning || '', x, asset.h - pad - 44, maxW,
-      Math.round(asset.w * 0.030), sans, 600, 2, align);
+    let cursorB = drawBlock(ctx, brandBlock, x, scrimTop + scrimPadY + 6 + scrimGap, align);
+    if (meaningBlock.text) {
+      ctx.fillStyle = '#ffffff'; /* full opacity: .92 alpha was unmeasured contrast */
+      drawBlock(ctx, meaningBlock, x, cursorB + scrimGap, align);
+    }
     /* no floating icon over the photograph — type lockup carries the brand */
   } else if (!img && asset.id === 'banner') {
     /* Banner scene (no photo): horizontal lockup at full bleed — type
        column on the reading-start side, a LARGE mark in an arch/disc on
        the end side, mark-pattern ground. Never a small mark in a void. */
-    const fgB = readableOn(p.deep, p.ink);
+    const fgB = textOn(p.deep, p.ink);
     const bgG = ctx.createLinearGradient(rtl ? asset.w : 0, 0, rtl ? 0 : asset.w, asset.h);
-    bgG.addColorStop(0, p.deep); bgG.addColorStop(1, p.bg);
+    bgG.addColorStop(0, p.deep); bgG.addColorStop(0.68, p.deep);
+    bgG.addColorStop(1, mixHex(p.deep, p.bg, 0.35)); /* type zone stays on deep */
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
     await markPattern(ctx, spec, fgB, p.accent, asset.w, asset.h, 300, 0.07, 40);
     const endCx = rtl ? asset.w * 0.24 : asset.w * 0.76;
@@ -3376,47 +3705,60 @@ async function drawIdentityAsset(spec, asset) {
     ctx.globalAlpha = 1; ctx.strokeStyle = p.accent; ctx.lineWidth = 4; ctx.globalAlpha = .6;
     ctx.beginPath(); ctx.arc(endCx, asset.h * 0.5, asset.h * 0.46, 0, Math.PI * 2); ctx.stroke();
     ctx.globalAlpha = 1;
-    const bigMark = await markImage(spec, fgB, p.accent);
+    const bigMark = await markImage(spec, fgB, textOn(p.deep, p.accent));
     if (bigMark) { const ms = asset.h * 0.94;
       ctx.drawImage(bigMark, endCx - ms / 2, asset.h * 0.5 - ms / 2, ms, ms); }
     ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 20, asset.w, 20);
-    dotField(ctx, rtl ? asset.w - 220 : 90, 70, 5, 3, 34, 5, p.accent, .8);
+    dotField(ctx, rtl ? asset.w - 220 : 90, 70, 5, 3, 34, 5, textOn(p.deep, p.accent), .8);
+    dotField(ctx, rtl ? asset.w - 220 : 90, asset.h - 138, 5, 3, 34, 5, textOn(p.deep, p.accent), .8); /* mirrored corner: centered type, anchored corners, no dead third */
     const pad = 110, x = rtl ? asset.w - pad : pad, align = rtl ? 'right' : 'left';
     const maxW = asset.w * 0.46;
-    ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 238, 96, 7);
+    /* Measured stack centered in the full height: the old fixed y=238..740
+       left the bottom third of a 1080 banner dead empty. */
+    const brandBlk = measureFit(ctx, spec.brand.toUpperCase(), maxW, 150, serif, 700, 2);
+    const meanBlk = measureFit(ctx, spec.story?.meaning || spec.headline, maxW, 52, sans, 600, 2);
+    const stackH = 7 + 34 + brandBlk.height + 30 + meanBlk.height + 56 + 30;
+    let cy = Math.max(64, (asset.h - stackH) / 2);
+    ctx.fillStyle = textOn(p.deep, p.accent); ctx.fillRect(rtl ? x - 96 : x, cy, 96, 7);
+    cy += 7 + 34;
     ctx.fillStyle = fgB;
-    fitText(ctx, spec.brand.toUpperCase(), x, 452, maxW, 118, serif, 700, 2, align);
-    ctx.fillStyle = fgB; ctx.globalAlpha = .92;
-    fitText(ctx, spec.story?.meaning || spec.headline, x, 640, maxW, 47, sans, 600, 2, align);
-    ctx.globalAlpha = 1;
-    paletteDots(ctx, p, rtl ? asset.w - pad - 70 : pad + 70, 740, 15);
+    cy = drawBlock(ctx, brandBlk, x, cy, align) + 30;
+    ctx.fillStyle = fgB; /* full opacity, measured on deep */
+    cy = drawBlock(ctx, meanBlk, x, cy, align) + 56;
+    paletteDots(ctx, p, rtl ? asset.w - pad - 70 : pad + 70, cy + 15, 15);
     ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
     ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
   } else if (!img && asset.id === 'story') {
     /* Story scene (no photo): the mark IS the scene — near full width
        over rings and pattern, name/meaning centered below, palette dots
        and a cropped watermark fill the lower third. No dark void. */
-    const fgS = readableOn(p.deep, p.ink);
+    const fgS = textOn(p.deep, p.ink);
     const bgG = ctx.createRadialGradient(540, 620, 80, 540, 960, 1250);
-    bgG.addColorStop(0, p.deep); bgG.addColorStop(1, p.bg);
+    bgG.addColorStop(0, p.deep); bgG.addColorStop(0.72, p.deep);
+    bgG.addColorStop(1, mixHex(p.deep, p.bg, 0.35));
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
     await markPattern(ctx, spec, fgS, p.accent, asset.w, asset.h, 340, 0.06, 0);
     ctx.strokeStyle = p.accent; ctx.globalAlpha = .5; ctx.lineWidth = 4;
     [470, 400].forEach(r => { ctx.beginPath(); ctx.arc(540, 600, r, 0, Math.PI * 2); ctx.stroke(); });
     ctx.globalAlpha = 1;
-    const bigMark = await markImage(spec, fgS, p.accent);
-    if (bigMark) ctx.drawImage(bigMark, 90, 150, 900, 900);
+    const bigMark = await markImage(spec, fgS, textOn(p.deep, p.accent));
+    if (bigMark) ctx.drawImage(bigMark, 80, 96, 920, 920);
     const wm = await markImage(spec, fgS, p.accent);
     if (wm) { ctx.save(); ctx.globalAlpha = .1;
       ctx.drawImage(wm, rtl ? -260 : 620, 1420, 720, 720); ctx.restore(); }
+    /* Top-down measured stack under the mark: a 3-line meaning used to
+       stack upward through the rule and into the title. */
+    const brandBlkS = measureFit(ctx, spec.brand.toUpperCase(), 880, 106, serif, 700, 2);
+    const meanBlkS = measureFit(ctx, spec.story?.meaning || spec.headline, 840, 48, sans, 600, 3);
+    let cyS = 1052;
     ctx.fillStyle = fgS;
-    fitText(ctx, spec.brand.toUpperCase(), 540, 1268, 860, 104, serif, 700, 2, 'center');
-    ctx.fillStyle = p.accent; ctx.fillRect(492, 1306, 96, 7);
-    ctx.fillStyle = fgS; ctx.globalAlpha = .92;
-    fitText(ctx, spec.story?.meaning || spec.headline, 540, 1478, 820, 47, sans, 600, 3, 'center');
-    ctx.globalAlpha = 1;
-    paletteDots(ctx, p, 540, 1608, 17);
-    dotField(ctx, 96, 1720, 6, 3, 36, 5, p.accent, .75);
+    cyS = drawBlock(ctx, brandBlkS, 540, cyS, 'center') + 30;
+    ctx.fillStyle = textOn(p.deep, p.accent); ctx.fillRect(492, cyS, 96, 7);
+    cyS += 7 + 34;
+    ctx.fillStyle = fgS;
+    cyS = drawBlock(ctx, meanBlkS, 540, cyS, 'center') + 58;
+    paletteDots(ctx, p, 540, Math.max(cyS + 17, asset.h - 300), 17); /* anchored low: no dead band above the dot field */
+    dotField(ctx, 96, asset.h - 150, 6, 3, 36, 5, textOn(p.deep, p.accent), .75);
     ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 24, asset.w, 24);
     ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
     ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
@@ -3424,27 +3766,34 @@ async function drawIdentityAsset(spec, asset) {
     /* Social poster (no photo): headline-led, mark offset to the start
        corner over a corner disc, cropped watermark opposite — a poster,
        not the story/banner composition shrunk. */
-    const fgS = readableOn(p.deep, p.ink);
+    const fgS = textOn(p.deep, p.ink);
     const bgG = ctx.createLinearGradient(0, 0, asset.w, asset.h);
-    bgG.addColorStop(0, p.bg); bgG.addColorStop(1, p.deep);
+    bgG.addColorStop(0, mixHex(p.deep, p.bg, 0.30)); bgG.addColorStop(0.45, p.deep);
+    bgG.addColorStop(1, p.deep); /* headline zone is deep, so fgS is measured */
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
     await markPattern(ctx, spec, fgS, p.accent, asset.w, asset.h, 320, 0.06, 90);
     ctx.fillStyle = p.accent; ctx.globalAlpha = .18;
     ctx.beginPath(); ctx.arc(rtl ? 60 : asset.w - 60, 40, 330, 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = 1;
-    const bigMark = await markImage(spec, fgS, p.accent);
-    if (bigMark) ctx.drawImage(bigMark, rtl ? asset.w - 96 - 440 : 96, 64, 440, 440);
+    const bigMark = await markImage(spec, fgS, textOn(p.deep, p.accent));
+    if (bigMark) ctx.drawImage(bigMark, rtl ? asset.w - 96 - 500 : 96, 52, 500, 500);
     const wm = await markImage(spec, fgS, p.accent);
     if (wm) { ctx.save(); ctx.globalAlpha = .1;
       ctx.drawImage(wm, rtl ? -240 : 700, 940, 620, 620); ctx.restore(); }
     const pad = 96, x = rtl ? asset.w - pad : pad, align = rtl ? 'right' : 'left';
-    ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 566, 96, 7);
+    /* Measured stack filling to the bottom edge (old fixed y ended at
+       1160 of 1350 — a dead band under the dots). */
+    const headBlk = measureFit(ctx, spec.headline, asset.w - pad * 2, 92, serif, 700, 3);
+    const brandBlkP = measureFit(ctx, spec.brand.toUpperCase(), asset.w - pad * 2, 54, sans, 700, 1);
+    let cyP = 596;
+    ctx.fillStyle = textOn(p.deep, p.accent); ctx.fillRect(rtl ? x - 96 : x, cyP, 96, 7);
+    cyP += 7 + 32;
     ctx.fillStyle = fgS;
-    fitText(ctx, spec.headline, x, 912, asset.w - pad * 2, 94, serif, 700, 3, align);
-    ctx.fillStyle = fgS; ctx.globalAlpha = .9;
-    fitText(ctx, spec.brand.toUpperCase(), x, 1046, asset.w - pad * 2, 52, sans, 700, 1, align);
-    ctx.globalAlpha = 1;
-    paletteDots(ctx, p, rtl ? asset.w - pad - 70 : pad + 70, 1160, 15);
+    cyP = drawBlock(ctx, headBlk, x, cyP, align) + 34;
+    ctx.fillStyle = fgS;
+    cyP = drawBlock(ctx, brandBlkP, x, cyP, align) + 54;
+    paletteDots(ctx, p, rtl ? asset.w - pad - 70 : pad + 70, Math.max(cyP + 15, asset.h - 190), 15);
+    dotField(ctx, rtl ? asset.w - 96 - 180 : 96, asset.h - 108, 6, 2, 36, 5, textOn(p.deep, p.accent), .7);
     ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 20, asset.w, 20);
     ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
     ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
@@ -3460,7 +3809,7 @@ async function drawIdentityAsset(spec, asset) {
     const x = rtl ? asset.w - pad : pad;
     const align = rtl ? 'right' : 'left';
     const maxW = asset.w - pad * 2;
-    const fgPanel = readableOn(p.deep, '#ffffff');
+    const fgPanel = textOn(p.deep, '#ffffff'); /* panel is solid deep: measured, full opacity */
     const blocks = [];
     if (asset.id === 'social') {
       blocks.push({ ...measureFit(ctx, spec.headline, maxW, Math.round(asset.w * 0.085), serif, 700, 3), color: fgPanel });
@@ -3468,7 +3817,7 @@ async function drawIdentityAsset(spec, asset) {
       blocks.push({ ...measureFit(ctx, spec.brand.toUpperCase(), maxW,
         Math.round(asset.w * (asset.id === 'story' ? 0.072 : 0.058)), serif, 700, 2), color: fgPanel });
       if (spec.story?.meaning) blocks.push({ ...measureFit(ctx, spec.story.meaning, maxW,
-        Math.round(asset.w * (asset.id === 'story' ? 0.036 : 0.032)), sans, 600, 2), color: fgPanel, alpha: 0.92 });
+        Math.round(asset.w * (asset.id === 'story' ? 0.036 : 0.032)), sans, 600, 2), color: fgPanel });
     }
     const ruleH = 30, gapH = 20;
     const contentH = ruleH + blocks.reduce((sum, b) => sum + b.height, 0) + gapH * (blocks.length - 1);
@@ -3482,7 +3831,7 @@ async function drawIdentityAsset(spec, asset) {
       asset.w / 2, asset.h * 0.5, Math.max(asset.w, asset.h) * 0.85);
     g2.addColorStop(0, p.deep); g2.addColorStop(1, p.bg);
     ctx.fillStyle = g2; ctx.fillRect(0, 0, asset.w, asset.h);
-    await markPattern(ctx, spec, readableOn(p.deep, p.ink), p.accent,
+    await markPattern(ctx, spec, textOn(p.deep, p.ink), p.accent,
       asset.w, asset.h, Math.round(asset.w * 0.3), 0.06, 30);
     ctx.strokeStyle = p.accent; ctx.globalAlpha = .45; ctx.lineWidth = 3;
     const ar = Math.min(zone.w, zone.h) * 0.46, ax = asset.w / 2, ay = zone.y + zone.h * 0.52;
@@ -3515,7 +3864,7 @@ async function drawIdentityAsset(spec, asset) {
       ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.roundRect(dx, dy, dw, dh, 34); ctx.stroke();
     } else {
-      const bigMark = await markImage(spec, readableOn(p.deep, p.ink), p.accent);
+      const bigMark = await markImage(spec, textOn(p.deep, p.ink), textOn(p.deep, p.accent));
       if (bigMark) {
         const ms = Math.min(zone.w, zone.h) * 1.0;
         ctx.drawImage(bigMark, zone.x + (zone.w - ms) / 2, zone.y + (zone.h - ms) / 2, ms, ms);
@@ -3525,6 +3874,7 @@ async function drawIdentityAsset(spec, asset) {
        the bottom edge — no bottom void, nothing over the product. */
     ctx.fillStyle = p.deep; ctx.fillRect(0, panelTop, asset.w, panelH);
     ctx.fillStyle = p.accent; ctx.fillRect(0, panelTop, asset.w, 6);
+    ctx.fillStyle = textOn(p.deep, p.accent);
     ctx.fillRect(rtl ? x - 84 : x, panelTop + panelPadY, 84, 6);
     let cursor = panelTop + panelPadY + ruleH;
     for (const b of blocks) {
@@ -3619,12 +3969,11 @@ async function renderIdentityKit(spec) {
   /* Fixed dark ground, chosen by measured luminance: the old deep->bg
      gradient lightened under near-white text until it vanished. The brand
      shows in the accent glow and the swatches; the ground stays dark. */
-  const lumOf = hex => { const c = String(hex || '#000').replace('#', '');
-    const v = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
-    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
   const darkest = [ip.deep, ip.ink, ip.bg].filter(Boolean)
-    .sort((a, b) => lumOf(a) - lumOf(b))[0];
-  const ground = lumOf(darkest) > 0.22 ? '#241a10' : darkest;
+    .sort((a, b) => relLum(a) - relLum(b))[0];
+  /* Ground must clear 4.5:1 under the kit-info cream text (#fff6e3),
+     measured — not a raw-luminance guess. */
+  const ground = contrastRatio('#fff6e3', darkest) >= 4.5 ? darkest : '#241a10';
   info.style.background =
     `radial-gradient(85% 90% at 50% 0%, ${ip.accent}40, transparent 62%),` +
     `linear-gradient(160deg, ${ground}, #14100a 88%)`;
