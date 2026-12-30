@@ -4639,19 +4639,19 @@ function hex(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16)/255,parseIn
 var A=hex(cfg.accent),D=hex(cfg.deep),S=hex(cfg.surface),I=hex(cfg.ink);
 var GOLD=[0.85,0.66,0.32],GREEN=[0.32,0.48,0.28],CREAM=[0.98,0.94,0.87],BROWN=[0.36,0.2,0.12];
 var vs='attribute vec3 p;attribute vec3 n;uniform mat4 m;uniform mat4 v;varying vec3 N;varying vec3 W;void main(){vec4 w=m*vec4(p,1.0);W=w.xyz;N=normalize(mat3(m)*n);gl_Position=v*w;gl_PointSize=3.5;}';
-var fs='precision mediump float;varying vec3 N;varying vec3 W;uniform vec3 c;uniform float e;uniform float rg;uniform float mt;uniform float al;'
+var fs='precision mediump float;varying vec3 N;varying vec3 W;uniform vec3 c;uniform vec3 c2;uniform float gr;uniform float fd;uniform float e;uniform float rg;uniform float mt;uniform float al;'
 +'void main(){vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;vec3 V=normalize(vec3(0.0,0.15,5.6)-W);'
 +'vec3 L1=normalize(vec3(0.55,0.85,0.65));vec3 L2=normalize(vec3(-0.7,0.25,0.45));vec3 L3=normalize(vec3(0.1,0.4,-0.9));'
 +'float d1=max(dot(n,L1),-dot(n,L1)*0.62);float d2=max(dot(n,L2),-dot(n,L2)*0.62);float d3=max(dot(n,L3),-dot(n,L3)*0.62);'
 +'vec3 H=normalize(L1+V);float sp=pow(max(dot(n,H),0.0),mix(90.0,10.0,rg))*(1.0-rg*0.75);'
 +'float fr=pow(1.0-abs(dot(n,V)),2.6);float env=0.5+0.5*n.y;'
-+'vec3 base=c*(0.60+0.40*d1+0.18*d2+0.12*d3+0.16*env);'
-+'vec3 specCol=mix(vec3(1.0,0.96,0.88),c*1.6,mt);'
-+'vec3 col=base+specCol*sp*mix(0.35,1.15,mt)+fr*vec3(1.0,0.9,0.74)*mix(0.16,0.5,mt)+e*c;'
-+'gl_FragColor=vec4(col,al);}';
++'vec3 cc=mix(c,c2,gr*smoothstep(-0.9,0.45,W.y));'+'vec3 base=cc*(0.56+0.44*d1+0.18*d2+0.12*d3+0.16*env);'
++'vec3 specCol=mix(vec3(1.0,0.96,0.88),cc*1.6,mt);'
++'vec3 col=base+specCol*sp*mix(0.35,1.15,mt)+fr*vec3(1.0,0.9,0.74)*mix(0.16,0.5,mt)+e*cc;'
++'float aa=al;if(fd>0.0){float rr=length(vec2(W.x,W.z/0.72));aa*=1.0-smoothstep(fd*0.45,fd,rr);}'+'gl_FragColor=vec4(col,aa);}';
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
 var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
-var aP=gl.getAttribLocation(pr,'p'),aN=gl.getAttribLocation(pr,'n'),uM=gl.getUniformLocation(pr,'m'),uV=gl.getUniformLocation(pr,'v'),uC=gl.getUniformLocation(pr,'c'),uE=gl.getUniformLocation(pr,'e'),uR=gl.getUniformLocation(pr,'rg'),uMt=gl.getUniformLocation(pr,'mt'),uA=gl.getUniformLocation(pr,'al');
+var aP=gl.getAttribLocation(pr,'p'),aN=gl.getAttribLocation(pr,'n'),uM=gl.getUniformLocation(pr,'m'),uV=gl.getUniformLocation(pr,'v'),uC=gl.getUniformLocation(pr,'c'),uC2=gl.getUniformLocation(pr,'c2'),uGr=gl.getUniformLocation(pr,'gr'),uFd=gl.getUniformLocation(pr,'fd'),uE=gl.getUniformLocation(pr,'e'),uR=gl.getUniformLocation(pr,'rg'),uMt=gl.getUniformLocation(pr,'mt'),uA=gl.getUniformLocation(pr,'al');
 function tri(g,a,b,c){var u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
 var n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];var l=Math.hypot(n[0],n[1],n[2])||1;n=n.map(function(x){return x/l;});
 [a,b,c].forEach(function(q){g.p.push(q[0],q[1],q[2]);g.n.push(n[0],n[1],n[2]);});}
@@ -4724,8 +4724,8 @@ parts.push(xform(cyl(r*0.22,r*0.22,0.3),0,0,0,0));return merge(parts);}
 var meshes=[],points={n:0,mode:'mist'};
 function M(geo,color,o){o=o||{};meshes.push({geo:geo,color:color,x:o.x||0,y:o.y||0,z:o.z||0,rx:o.rx||0,ry:o.ry||0,rz:o.rz||0,
 s:o.s||[1,1,1],spin:o.spin||[0,0.25,0],bob:o.bob||0,open:o.open||[0,0,0],e:o.e||0,ph:o.ph||0,
-rg:o.rg==null?0.55:o.rg,mt:o.mt||0,al:o.al==null?1:o.al,openRz:o.openRz||0});}
-function shadow(y,r,a){M(lathe(smoothProf([[0.001,0],[r*0.55,0],[r,0.012],[0.001,0.02]],10),48),[0.05,0.035,0.02],{y:y,s:[1,1,0.72],spin:[0,0,0],rg:1,al:a||0.30});}
+rg:o.rg==null?0.55:o.rg,mt:o.mt||0,al:o.al==null?1:o.al,openRz:o.openRz||0,c2:o.c2||o.color||color,gr:o.gr||0,fd:o.fd||0});}
+function shadow(y,r,a){M(lathe(smoothProf([[0.001,0],[r*0.55,0],[r,0.012],[0.001,0.02]],10),48),[0.04,0.028,0.016],{y:y,s:[1,1,0.72],spin:[0,0,0],rg:1,al:a||0.34,fd:r});}
 var sc=cfg.scene;
 if(sc==='bottle'){
 M(lathe(smoothProf([[0.001,-1.02],[0.40,-1.02],[0.52,-0.92],[0.55,-0.55],[0.55,0.18],[0.47,0.48],[0.28,0.68],[0.19,0.80],[0.19,0.98],[0.001,0.98]],36),64),D,{spin:[0,0,0],rg:0.10,mt:0.30});
@@ -4780,17 +4780,17 @@ M(sphere(0.37),[0.62,0.34,0.16],{y:0.42,s:[1,0.78,1],spin:[0,0,0],rg:0.5});
 M(lathe(smoothProf([[0.001,0.86],[0.34,0.80],[0.72,0.58],[0.96,0.28],[1.02,0.08],[0.001,0.05]],34),72),[0.74,0.51,0.27],{spin:[0,0,0],open:[-0.20,0.72,0],openRz:0.30,rg:0.30,mt:0.88,al:1});
 M(sphere(0.13),GOLD,{y:0.94,open:[-0.44,0.76,0],rg:0.22,mt:0.92});
 shadow(-0.48,1.45);points={n:75,mode:'steam'};}
-else if(sc==='cup'){var CERAMIC=[0.90,0.84,0.74];
-M(lathe(smoothProf([[0.001,-0.78],[0.38,-0.78],[0.54,-0.62],[0.64,-0.10],[0.66,0.34],[0.60,0.40],[0.52,-0.30],[0.001,-0.42]],36),64),CERAMIC,{spin:[0,0,0],rg:0.32});
+else if(sc==='cup'){var CERAMIC=[0.66,0.50,0.34],CERAMIC_TOP=[0.96,0.86,0.68];
+M(lathe(smoothProf([[0.001,-0.78],[0.38,-0.78],[0.54,-0.62],[0.64,-0.10],[0.66,0.34],[0.60,0.40],[0.52,-0.30],[0.001,-0.42]],36),64),CERAMIC,{spin:[0,0,0],rg:0.30,c2:CERAMIC_TOP,gr:1});
 M(xform3(torus(0.50,0.035),1.5708,0,0,0,-0.70,0,1),[0.76,0.68,0.56],{spin:[0,0,0],rg:0.45});
 M(cyl(0.56,0.56,0.045),BROWN,{y:0.32,spin:[0,0,0],rg:0.18,e:0.08});
-M(torus(0.28,0.078,Math.PI),CERAMIC,{x:0.56,y:0,rz:-1.5708,spin:[0,0,0],rg:0.34});
+M(torus(0.28,0.078,Math.PI),[0.78,0.63,0.45],{x:0.56,y:0,rz:-1.5708,spin:[0,0,0],rg:0.32,c2:CERAMIC_TOP,gr:0.85});
 M(xform3(torus(0.34,0.020),1.5708,0,0,0,0.345,0,1),[0.82,0.66,0.46],{spin:[0,0,0],rg:0.35});
 M(xform3(torus(0.18,0.016),1.5708,0,0,0,0.35,0,1),[0.88,0.74,0.54],{spin:[0,0,0],rg:0.35});
-M(lathe(smoothProf([[0.001,-1.02],[0.48,-1.02],[0.80,-0.92],[0.88,-0.82],[0.001,-0.78]],24),64),[0.87,0.80,0.69],{spin:[0,0,0],rg:0.40});
+M(lathe(smoothProf([[0.001,-1.02],[0.48,-1.02],[0.80,-0.92],[0.88,-0.82],[0.001,-0.78]],24),64),[0.82,0.69,0.52],{spin:[0,0,0],rg:0.38,c2:[0.94,0.84,0.66],gr:1});
 for(var bn=0;bn<9;bn++){var ba=-0.4+bn*0.42;M(sphere(0.105),[0.30,0.17,0.10],{x:Math.cos(ba)*0.74,y:-0.82+((bn*29)%10)/300,z:Math.sin(ba)*0.74,s:[1,0.62,0.78],rz:ba,spin:[0,0,0],rg:0.42,ph:bn});}
-M(lathe(smoothProf([[0.001,0],[0.42,0],[0.74,0.012],[0.001,0.02]],10),48),[0.04,0.025,0.015],{y:-1.045,s:[1,1,0.72],spin:[0,0,0],rg:1,al:0.52});
-shadow(-1.10,1.30,0.42);points={n:70,mode:'steam'};}
+M(lathe(smoothProf([[0.001,0],[0.42,0],[0.74,0.012],[0.001,0.02]],10),48),[0.04,0.025,0.015],{y:-1.045,s:[1,1,0.72],spin:[0,0,0],rg:1,al:0.74,fd:0.74});
+shadow(-1.10,1.42,0.62);points={n:70,mode:'steam'};}
 else if(sc==='gears'){M(torus(1.15,0.14),GOLD,{spin:[0,0.3,0],rg:0.25,mt:0.9});
 M(cyl(1.05,1.05,0.08),D,{rx:1.5708,spin:[0,0.3,0],rg:0.4});
 M(gear(0.52,10),A,{x:-0.32,y:0.22,z:0.16,spin:[0,0,0.9],open:[-0.35,0.3,0.55],rg:0.3,mt:0.8});
@@ -4879,7 +4879,7 @@ meshes.slice().sort(function(x,y){return (y.al<1?1:0)-(x.al<1?1:0);}).forEach(fu
 var mm=tr(m.x+m.open[0]*open,m.y+m.open[1]*open+bob,m.z+m.open[2]*open);
 mm=mul(mm,rz(m.rz+m.openRz*open+(reduced?0:t*m.spin[2])));mm=mul(mm,rx(m.rx+(reduced?0:t*m.spin[0])));
 mm=mul(mm,ry(m.ry+(reduced?0:t*m.spin[1])));mm=mul(mm,scl(m.s[0],m.s[1],m.s[2]));
-gl.uniformMatrix4fv(uM,false,mm);gl.uniform3fv(uC,m.color);gl.uniform1f(uE,m.e);gl.uniform1f(uR,m.rg);gl.uniform1f(uMt,m.mt);gl.uniform1f(uA,m.al);if(m.al<1)gl.depthMask(false);
+gl.uniformMatrix4fv(uM,false,mm);gl.uniform3fv(uC,m.color);gl.uniform3fv(uC2,m.c2);gl.uniform1f(uGr,m.gr);gl.uniform1f(uFd,m.fd);gl.uniform1f(uE,m.e);gl.uniform1f(uR,m.rg);gl.uniform1f(uMt,m.mt);gl.uniform1f(uA,m.al);if(m.al<1)gl.depthMask(false);
 gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);
 gl.bindBuffer(gl.ARRAY_BUFFER,m.nbuf);gl.enableVertexAttribArray(aN);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,0,0);
 gl.drawArrays(gl.TRIANGLES,0,m.count);gl.depthMask(true);});
@@ -4891,7 +4891,7 @@ else if(points.mode==='vortex'){a=q.a+t*(0.7+q.s);y=q.y*0.55+Math.sin(t*2+q.r*5)
 else{a=q.a+t*0.12*q.s;y=q.y+Math.sin(t*q.s+q.r*6)*0.12;}}
 var rr=points.mode==='steam'?q.r*0.34:q.r;pa[i*3]=Math.cos(a)*rr;pa[i*3+1]=y;pa[i*3+2]=Math.sin(a)*rr;});
 gl.bindBuffer(gl.ARRAY_BUFFER,pbuf);gl.bufferData(gl.ARRAY_BUFFER,pa,gl.DYNAMIC_DRAW);
-gl.uniformMatrix4fv(uM,false,mat());gl.uniform3fv(uC,points.mode==='steam'?[0.96,0.93,0.86]:A);gl.uniform1f(uE,0.55);gl.uniform1f(uR,0.6);gl.uniform1f(uMt,0);gl.uniform1f(uA,points.mode==='steam'?0.45:0.85);
+gl.uniformMatrix4fv(uM,false,mat());gl.uniform3fv(uC,points.mode==='steam'?[0.96,0.93,0.86]:A);gl.uniform3fv(uC2,A);gl.uniform1f(uGr,0);gl.uniform1f(uFd,0);gl.uniform1f(uE,0.55);gl.uniform1f(uR,0.6);gl.uniform1f(uMt,0);gl.uniform1f(uA,points.mode==='steam'?0.45:0.85);
 gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);
 gl.disableVertexAttribArray(aN);gl.vertexAttrib3f(aN,0,0,1);
 gl.drawArrays(gl.POINTS,0,pts.length);
@@ -4953,7 +4953,7 @@ function archetypeCss(spec) {
       .card,.note,.piece{background:${lightPalette ? p.surface : 'rgba(14,14,22,.72)'}!important;color:${lightPalette ? contrastText(p.surface, p.ink) : '#f2ecdf'}!important;border:1px solid ${p.accent}55!important;border-radius:20px!important;backdrop-filter:blur(10px)}
       .card p,.note p{color:${lightPalette ? contrastText(p.surface, p.muted) : '#d8d2c2'}!important}
       .card h3,.note h3,.piece h3{color:${lightPalette ? contrastText(p.surface, p.ink) : '#f2ecdf'}!important}.cta{border-radius:999px;background:transparent;border:1.5px solid ${p.accent};color:${contrastText(p.bg, p.ink)}}
-      .marquee{opacity:.75}section{padding-block:clamp(20px,3vh,36px)}section[data-kind] div[style*='display:grid']{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:8px}section[data-kind] article,section[data-kind] .card{flex:0 0 min(420px,82vw);scroll-snap-align:start}`,
+      .marquee{opacity:.75;padding-block:8px}section{padding-block:clamp(14px,2vh,24px)}section h2{line-height:1.32;padding-block:.03em}.sec-eyebrow{margin-bottom:8px}section p{line-height:1.8}section[data-kind] div[style*='display:grid']{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:4px}section[data-kind] article,section[data-kind] .card{flex:0 0 min(420px,82vw);scroll-snap-align:start;padding:20px 22px!important}section[data-kind] details{padding-block:13px!important}.row{padding-block:15px}`,
     'quiet-luxury': `nav{top:0;background:${p.bg}f5;border-bottom:1px solid ${p.accent}44;border-radius:0;justify-content:space-between;flex-direction:row;flex-wrap:nowrap;gap:14px;padding:12px 4vw}
       .lumen3d{inset-inline-end:5vw;width:min(46vw,640px);top:3%;height:90%}
       @media(min-width:861px){.hero:has(.lumen3d) .hero-copy{max-width:min(38vw,520px)!important}}
@@ -5302,7 +5302,7 @@ function assistantReply(input = {}) {
       return reply(buildText(selfNamed[1], sentence),
         { type: 'build', brand: selfNamed[1], sentence, isNewBrand: true });
   }
-  const otherIntent = /بعد الاشتراك|بعد ما اشترك|الخطوه التاليه|ماذا يحدث|after subscri|next step|what happens|اسعار|سعر|اشتراك|ملكي|ملكيه|املك|حقوق|نشر|انشر|كابشن|محتوي|اقترح|واتساب|بطيء|ترجم|امسح|صور|كارت|دفع|خط|price|pricing|publish|caption|content|suggest|whatsapp|slow|translate|delete|photo|card|payment|font|ownership|هامش|ربح|ايميل|زعلان|رتب يومي|محبط|تايه|stuck|margin|complaint|plan my day|organize my day/.test(n);
+  const otherIntent = /بعد الاشتراك|بعد ما اشترك|الخطوه التاليه|ماذا يحدث|after subscri|next step|what happens|اسعار|سعر|اشتراك|ملكي|ملكيه|املك|حقوق|نشر|انشر|كابشن|محتوي|اقترح|واتساب|بطيء|ترجم|امسح|صور|كارت|دفع|خط|price|pricing|publish|caption|content|suggest|whatsapp|slow|translate|delete|photo|card|payment|font|ownership|هامش|ربح|تكلفه|تسعير|cost|ايميل|زعلان|رتب يومي|محبط|تايه|stuck|margin|complaint|plan my day|organize my day/.test(n);
 
   const commandOnly = /^(ابني|ابن|اعمل|اصنع|انشئ|ابدا|يلا|تم|حاضر|موافق|build|create|make|start|go)( الان| حالا| لي| لنا| now| ahead)?[.!؟?]*$/.test(n)
     || /^(ابني لي|ابن لي|اعمل لي|اصنع لي)( براند)?( الان| حالا)?[.!؟?]*$/.test(n)
@@ -5387,9 +5387,33 @@ function assistantReply(input = {}) {
     return reply(en ? 'Paste the exact sentence and tell me the target language. I translate short brand lines honestly here; for long documents, a dedicated translator is safer than my local rules.'
                     : 'الصق الجملة بالضبط وقل اللغة المطلوبة. أترجم هنا سطور البراند القصيرة بصدق؛ أما المستندات الطويلة فمترجم متخصص أسلم من قواعدي المحلية.');
 
-  if (/(اسعر|تسعير|سعر منتج|سعر الخدم|price my|pricing my|charge)/.test(n)) return reply(en
-    ? `Pricing ${who}: (1) add every cost + your time, (2) check 3 competitors and sit in the middle unless your quality is visibly higher, (3) offer 3 tiers — entry, main (highlight it), premium; most people pick the middle, (4) never discount the price, add a bonus instead. Tell me your cost and competitors and I will sharpen it.`
-    : `تسعير ${who}: (1) اجمع كل التكلفة + وقتك، (2) قارن 3 منافسين وضع سعرك في المنتصف إلا إذا كانت جودتك أعلى بوضوح، (3) اعرض 3 مستويات — بداية، أساسي (علّم عليه)، بريميوم؛ أغلب الناس يختارون الأوسط، (4) لا تخفض السعر أبدًا، أضف ميزة بدلًا منه. أخبرني بتكلفتك ومنافسيك وأضبطه لك.`);
+  const lumenPlanQ = /(اشتراك|خطه|خطط|subscription|\bplans?\b)/.test(n)
+    || (/lumen/.test(n) && /(سعر|اسعار|price|pricing|cost|بكام)/.test(n));
+  const priceWord = /(اسعر|تسعير|سعر|اسعار|تكلفه|هامش|price|pricing|cost|margin|charge)/.test(n);
+  const productCtx = /(منتج|منتجي|منتجات|شمع|خدمه|خدمتي|ابيع|نبيع|اصنع|نصنع|يدوي|product|handmade|candle|item|sell|selling|make|making|service|goods|merch)/.test(n);
+  const costNum = (() => {
+    const t = msg.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    const m = t.match(/(?:costs?(?:\s+me)?|تكلف(?:تها|ته|ني|ت)?|تكلفه|بكلفني|يكلفني)[^\d$€£]{0,24}([$€£]?\s*\d+(?:\.\d+)?)/i)
+      || t.match(/([$€£]\s*\d+(?:\.\d+)?)\s*(?:to make|تكلفه|لصنع|لصناعه)/i)
+      || (/(تكلفه|cost)/.test(n) ? t.match(/([$€£]?\s*\d+(?:\.\d+)?)/) : null);
+    if (!m) return null;
+    const v = parseFloat(m[1].replace(/[$€£\s]/g, ''));
+    return v > 0 ? { v, cur: (m[1].match(/[$€£]/) || [''])[0] } : null;
+  })();
+  if (!lumenPlanQ && priceWord && (productCtx || costNum)) {
+    const fmt = x => (Math.round(x * 100) / 100).toString().replace(/\.0+$/, '');
+    if (costNum) {
+      const c = costNum.v, lo = c * 2.5, hi = c * 4;
+      const t1 = Math.round(lo), t2 = Math.round(c * 3.5);
+      const cur = costNum.cur;
+      return reply(en
+        ? `Price it from your cost, not from a guess: at ${cur}${fmt(c)} full cost, a direct-sale test range is ${cur}${fmt(lo)}–${cur}${fmt(hi)} (2.5–4× cost, roughly 60–75% gross margin). Test two prices first — ${cur}${t1} vs ${cur}${t2} — same photo and wording, and keep the one that sells without heavy discounting. Before you lock it, make sure that ${cur}${fmt(c)} already includes your time, packaging, fees and delivery; if it does not, add them to the cost and multiply again. That range is a starting test from your own numbers, not a market claim.`
+        : `سعّر من تكلفتك لا من تخمين: بتكلفة كاملة ${fmt(c)}${cur ? ' ' + cur : ''}، نطاق اختبار معقول للبيع المباشر هو ${fmt(lo)}–${fmt(hi)} (من 2.5 إلى 4 أضعاف التكلفة، أي هامش إجمالي يقارب 60–75%). اختبر سعرين أولًا — ${t1} مقابل ${t2} — بنفس الصورة والصياغة، واحتفظ بالسعر الذي يبيع دون خصومات كبيرة. وقبل أن تثبّت السعر تأكد أن ${fmt(c)} تشمل وقتك والتغليف والرسوم والتوصيل؛ وإن لم تشملها أضفها إلى التكلفة واضرب من جديد. هذا النطاق بداية اختبار من أرقامك أنت، لا ادعاء عن السوق.`);
+    }
+    return reply(en
+      ? `Pricing ${who} from cost: (1) write the full unit cost — materials, your time, packaging, fees, delivery; (2) for direct sales start testing at 2.5–4× that cost (about 60–75% gross margin), or divide cost by (1 − target margin); (3) test two prices with the same photo and wording before settling; (4) offer entry / main / premium tiers, and add a bonus instead of discounting. Give me your unit cost as a number and I will compute the exact range.`
+      : `تسعير ${who} من التكلفة: (1) اكتب تكلفة الوحدة الكاملة — خامات ووقتك وتغليف ورسوم وتوصيل؛ (2) للبيع المباشر ابدأ الاختبار من 2.5 إلى 4 أضعاف التكلفة (هامش إجمالي يقارب 60–75%)، أو اقسم التكلفة على (1 − الهامش المستهدف)؛ (3) اختبر سعرين بنفس الصورة والصياغة قبل التثبيت؛ (4) اعرض مستويات بداية/أساسي/بريميوم، وأضف ميزة بدل خفض السعر. أعطني تكلفة الوحدة رقمًا وأحسب لك النطاق بالضبط.`);
+  }
   if (/كابشن|caption|بوست|منشور|post/.test(n)) {
     const story = nameStory(brandName || 'براندك', input.sentence || '', lang);
     return reply(en
@@ -5417,7 +5441,7 @@ function assistantReply(input = {}) {
   if (/عملاء|تسويق|marketing|customers|clients|مبيعات|بيع اكتر/.test(n)) return reply(en
     ? `Getting customers for ${who}: (1) one clear offer for one clear person — not everyone, (2) show proof: process, close-ups, real words, (3) post daily where they already are, (4) DM 10 warm people a day with a specific observation, never a copy-paste blast, (5) follow up once after 4-5 days. No ads needed to start.`
     : `جلب عملاء لـ${who}: (1) عرض واحد واضح لشخص واحد واضح — لا للجميع، (2) اعرض إثباتًا: خطوات، تفاصيل عن قرب، كلام حقيقي، (3) انشر يوميًا حيث يوجد جمهورك، (4) راسل 10 أشخاص دافئين يوميًا بملاحظة محددة عنهم، لا رسالة منسوخة للكل، (5) متابعة واحدة بعد 4-5 أيام. لا إعلانات للبداية.`);
-  if (/رساله بيع|رسالة|dm|واتساب للعميل|sales message/.test(n) && !/نشر|publish/.test(n)) return reply(en
+  if (/رساله بيع|رسالة|\bdm\b|واتساب للعميل|sales message/.test(n) && !/نشر|publish/.test(n)) return reply(en
     ? `DM opener for ${who}: “Hi [name], I noticed [one specific thing about them]. We help people like you with [result] — want me to show you a quick example?” Specific, short, one question. Never open with price.`
     : `رسالة افتتاحية لـ${who}: «أهلًا [الاسم]، لاحظت [شيء محدد واحد عنهم]. نساعد أمثالك في [نتيجة] — هل أعرض عليك مثالًا سريعًا؟» محددة، قصيرة، سؤال واحد. ولا تبدأ بالسعر أبدًا.`);
   if (/بايو|bio/.test(n)) {
