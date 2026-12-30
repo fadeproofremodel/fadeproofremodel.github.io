@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night133">
+<meta name="lumen-build" content="2026-12-30-lumen-night134">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -68,7 +68,7 @@ html[dir=rtl] h1{font-size:clamp(38px,4.6vw,68px);line-height:1.38;text-wrap:bal
 @keyframes ringSpin{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
 .hero-marquee{position:absolute;z-index:1;left:0;right:0;bottom:0;overflow:hidden;border-top:1px solid rgba(185,138,62,.35);
   padding:13px 0;white-space:nowrap;background:rgba(250,246,239,.7);backdrop-filter:blur(8px)}
-.hero-marquee div{display:inline-block;animation:heroMarq 36s linear infinite;
+.hero-marquee div{display:inline-block;animation:none;
   font-family:var(--serif);letter-spacing:.22em;font-size:14px;color:var(--muted)}
 @keyframes heroMarq{to{transform:translateX(-50%)}}
 @media(max-width:980px){.orb{opacity:.45}.hero-word{display:none}}
@@ -1784,6 +1784,28 @@ body.fs-on .fs-btn span{display:inline!important}
 @media(min-width:981px){.hero-copy{align-self:start!important;margin-top:2.5vh!important}.hero h1{font-size:clamp(42px,3.6vw,66px)!important;line-height:1.28!important}.hero .lead{margin-block:10px!important;font-size:17.5px!important;padding:12px 18px!important}.hero .proof-row,.hero .hero-price,.hero .hero-try{display:none!important}.builder{padding:22px 26px!important}.builder input[type=text]{min-height:52px!important}}
 @media(max-width:760px){.builder{padding:20px!important}.hero .lead{padding:14px 16px}.ai-fab{bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}}
 </style>
+<style>
+.hero{height:auto!important;min-height:calc(100svh - 64px)!important}
+.builder .optional-more[open]{max-height:44svh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-inline-end:4px}
+.ai-fab{bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+.ai-panel{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+@media(min-width:981px){
+ .hero{grid-template-rows:auto auto!important;align-content:center!important;row-gap:18px!important;padding-block:3vh!important}
+ .hero-copy{align-self:end!important;margin-top:0!important}
+ .hero-copy h1{font-size:clamp(56px,5.2vw,96px)!important;line-height:1.14!important}
+ html[dir=rtl] .hero-copy h1{font-size:clamp(52px,4.8vw,88px)!important;line-height:1.26!important}
+ .hero .lead{font-size:17px!important;line-height:1.72!important;padding:11px 18px!important;margin-block:12px 0!important}
+ .builder{padding:20px 24px!important}
+ .builder input[type=text]{min-height:50px!important}
+ .hero-showcase figcaption{padding:80px 34px 158px!important}
+}
+@media(max-width:760px){.ai-fab{width:52px!important;height:52px!important;padding:0!important;justify-content:center}.ai-fab-label{display:none!important}}
+@media(max-width:980px){
+ .hero{min-height:0!important;padding-bottom:110px!important}
+ .builder .optional-more[open]{max-height:48svh}
+ .ai-fab{bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+}
+</style>
 </head>
 <body>
 <header>
@@ -1959,7 +1981,7 @@ body.fs-on .fs-btn span{display:inline!important}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night133</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night134</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -3318,7 +3340,7 @@ function buildSpec(input = {}) {
         cards: CARD_STYLES[((h >>> 8) + round) % CARD_STYLES.length] }; })(),
     motion: intent.archetype === 'cinematic-product' ? 'frame-scrub-explode'
       : intent.archetype === 'tech-grid' ? 'live-dashboard'
-      : intent.archetype === 'warm-editorial' ? 'marquee-steam'
+      : intent.archetype === 'warm-editorial' ? 'calm-steam'
       : intent.archetype === 'perfume-atelier' ? 'mist-parallax'
       : intent.archetype === 'fashion-editorial' ? 'fabric-flow' : 'kinetic-type',
 
@@ -3645,7 +3667,7 @@ function logoVariantSvg(spec, variant = 'primary', size = 800) {
 
 function laqtaGate(spec, html) {
   const checks = [
-    ['crafted-motion', /@keyframes|animation:|data-parallax|FRAMES|marquee/.test(html), 18],
+    ['crafted-motion', /@keyframes|animation:|data-parallax|FRAMES/.test(html), 18],
     ['scroll-details', /reveal|IntersectionObserver|scroll-progress/.test(html), 14],
     ['premium-imagery', /data:image\/|lumen-photo|photo-frame|hero-img|arch/.test(html), 16],
     ['cohesive-identity', html.includes(spec.palette.accent) && html.includes(spec.fonts.display), 14],
@@ -3896,8 +3918,9 @@ function deepSections(spec, L, en, b, ICONS, p, visual = {}) {
       : 'الطين والطلاء والحرق تُختار معًا، فتحتفظ القطعة بيد صانعها.',
     candles: en ? 'Scent, size and corner chosen together, so the light lands where it should.'
       : 'الرائحة والحجم والركن تُختار معًا، فيقع الضوء حيث يجب أن يقع.' };
+  const voicesBySector = en ? { flowers: 'What the bouquet says', fashion: 'What the piece carries', perfume: 'What the scent leaves', restaurant: 'What the table tells', coffee: 'What the cup holds', candles: 'What the light does' } : { flowers: 'ما يقوله البوكيه', fashion: 'ما تحمله القطعة', perfume: 'ما يتركه العطر', restaurant: 'ما تحكيه المائدة', coffee: 'ما يحمله الفنجان', candles: 'ما يفعله الضوء' };
   const T = en ? {
-    voices: 'What this presence stands for', quotes,
+    voices: voicesBySector[spec.intent.sector] || 'What this presence stands for', quotes,
     faq: 'Before you order', items: [
       ['How do I start with ' + spec.brand + '?', 'Tap “' + spec.cta + '” and tell us the occasion behind your request — we reply with the real options and price before anything is confirmed.'],
       ['What should I mention in my message?', 'The occasion, the date you have in mind, and which of ' + secs.slice(0,3).join(' / ') + ' you are asking about. One short message is enough.'],
@@ -3905,7 +3928,7 @@ function deepSections(spec, L, en, b, ICONS, p, visual = {}) {
     craft: 'The story of ' + spec.brand,
     craftP: craftBySector[spec.intent.sector] || 'Ask us about the details before you order — a clear answer, before any commitment.' }
   : {
-    voices: 'ما يقف خلف هذا الحضور', quotes,
+    voices: voicesBySector[spec.intent.sector] || 'ما يقف خلف هذا الحضور', quotes,
     faq: 'قبل أن تطلب', items: [
       ['كيف أبدأ مع ' + spec.brand + '؟', 'اضغط «' + spec.cta + '» وقل لنا المناسبة خلف طلبك — ونجهّز لك الخيارات التي تليق بها مع السعر، قبل أن تؤكد أي شيء.'],
       ['ماذا أكتب في رسالتي؟', 'المناسبة، والموعد الذي تفكر فيه، وأي قسم تسأل عنه: ' + secs.slice(0,3).join(' / ') + '. رسالة قصيرة واحدة تكفي.'],
@@ -3943,13 +3966,18 @@ function deepSections(spec, L, en, b, ICONS, p, visual = {}) {
     'bold-poster': [2, 2], 'masonry-gallery': [3, 2] };
   const [whyCount, stepsCount] = CARD_COUNTS[spec.archetypeV2] || [3, 3];
   const swatches = [p.deep, p.accent, p.surface, p.ink].filter((c, i, a) => a.indexOf(c) === i);
+  const deepImgs = (Array.isArray(visual.imgs) ? visual.imgs : []).filter(Boolean);
+  const imgStrip = (i, h = 168) => { if (!deepImgs.length) return '';
+    const pos = ['50% 32%', '68% 58%', '32% 72%', '50% 86%'][i % 4];
+    return `<span role="img" aria-label="${b}" style="position:relative;display:block;height:${h}px;border-radius:18px;overflow:hidden;margin-bottom:20px;box-shadow:0 18px 42px rgba(0,0,0,.20);background-image:var(--lumen-di${i % Math.min(3, deepImgs.length)});background-size:cover;background-position:${pos}">${visual.note ? `<span style="position:absolute;top:10px;inset-inline-start:10px;font-size:11.5px;font-weight:800;color:#fffaf0;background:rgba(18,11,5,.74);padding:5px 11px;border-radius:999px">${en ? 'Illustrative photo' : 'صورة توضيحية'}</span>` : ''}</span>`; };
+  const deepImgVars = deepImgs.slice(0, 3).map((src, i) => `--lumen-di${i}:url("${src}")`).join(';');
   const identityPanel = `<div style="border-radius:190px 190px 28px 28px;padding:56px 34px 34px;text-align:center;background:radial-gradient(90% 64% at 50% 0%,${p.accent}40,transparent 72%),linear-gradient(165deg,${p.deep},${p.deep});color:${readableOn(p.deep, p.ink)};box-shadow:0 34px 80px rgba(0,0,0,.20)"><svg viewBox="0 0 200 200" style="width:118px;height:118px;margin:auto" aria-hidden="true">${markSvg(spec, readableOn(p.deep, p.ink), p.accent)}</svg><div style="font-family:'${spec.fonts.display}','${spec.fonts.ar}',serif;font-size:40px;line-height:1.7;margin-top:10px">${b}</div><div style="display:flex;gap:9px;justify-content:center;margin-top:16px">${swatches.map(c => `<span style="width:40px;height:40px;border-radius:50%;background:${c};border:2px solid ${p.accent}88;display:block"></span>`).join('')}</div><p style="opacity:.92;font-size:16.5px;line-height:1.9;margin-top:16px">${en ? 'Identity colours & mark of ' : 'ألوان وعلامة هوية '}${b}</p></div>`;
   const storyVisual = visual.img
     ? `<figure style="position:relative;margin:0;border-radius:190px 190px 28px 28px;overflow:hidden;min-height:520px;box-shadow:0 34px 80px rgba(0,0,0,.22)"><img src="${esc(visual.img)}" alt="${b}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${visual.pos || '50% 50%'}">${visual.note ? `<span style="position:absolute;top:44px;inset-inline-start:44px;font-size:13px;font-weight:800;color:#fffaf0;background:rgba(18,11,5,.74);padding:7px 14px;border-radius:999px">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>` : ''}<figcaption style="position:absolute;bottom:0;inset-inline:0;padding:54px 30px 24px;background:linear-gradient(0deg,rgba(14,8,3,.82),transparent);color:#fffaf0;font-family:'${spec.fonts.display}','${spec.fonts.ar}',serif;font-size:34px;line-height:1.7">${b}</figcaption></figure>`
     : identityPanel;
   const storySection = spec.intent.sector === 'perfume' ? ''
     : `<section class="reveal lumen-story-grid" style="display:grid;grid-template-columns:1.08fr .92fr;gap:5vw;align-items:center"><div><div class="sec-eyebrow" style="line-height:2;padding-top:.25em">${esc(secs[0] || T.voices)}</div><h2 style="font-size:clamp(30px,4.4vw,54px);line-height:1.5;max-width:24ch">${esc(spec.story?.story || T.craft)}</h2><p style="color:${contrastText(p.bg, p.muted)};font-size:20px;line-height:1.95;margin-top:18px;max-width:44ch">${esc(T.craftP)}</p><div style="display:flex;gap:9px;margin-top:24px">${swatches.map(c => `<span style="width:44px;height:44px;border-radius:14px;background:${c};border:1.5px solid ${p.accent}77;display:block"></span>`).join('')}</div></div>${storyVisual}</section>`;
-  return `<style>@media(max-width:860px){.lumen-story-grid,.lumen-craft-grid{grid-template-columns:1fr!important;gap:34px!important}.lumen-story-grid figure{min-height:420px!important}}</style>${storySection}<section class="reveal"><div class="sec-eyebrow">${T.voices}</div>
+  return `<style>:root{${deepImgVars}}@media(max-width:860px){.lumen-story-grid,.lumen-craft-grid{grid-template-columns:1fr!important;gap:34px!important}.lumen-story-grid figure{min-height:420px!important}}</style>${storySection}<section class="reveal"><div class="sec-eyebrow">${T.voices}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px">
     ${T.quotes.map(([q, who], i) => {
       const styles = [
@@ -3958,7 +3986,7 @@ function deepSections(spec, L, en, b, ICONS, p, visual = {}) {
         `background:${p.bg}!important;border:1.5px dashed ${p.accent}99;border-radius:28px;padding:30px`];
       const fg = i === 0 ? contrastText(p.deep, p.ink) : contrastText(p.surface, p.muted);
       const qfg = i === 0 ? readableOn(p.deep, p.ink) : contrastText(p.surface, p.ink);
-      return `<article style="position:relative;overflow:hidden;display:flex;flex-direction:column;height:100%;color:${qfg}!important;${styles[i % 3]}"><span style="display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:${p.accent}2e;border:1.5px solid ${p.accent}88;margin-bottom:20px">${ICONS[i % ICONS.length]}</span><p style="font-size:21px;line-height:1.9;position:relative;color:${qfg}">${esc(q)}</p><span style="margin-top:auto;padding-top:22px;font-weight:900;color:${p.accent};letter-spacing:.06em">${b}</span></article>`;
+      return `<article style="position:relative;overflow:hidden;display:flex;flex-direction:column;height:100%;color:${qfg}!important;${styles[i % 3]}">${imgStrip(i + 1, 178)}<span style="display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:${p.accent}2e;border:1.5px solid ${p.accent}88;margin-bottom:20px">${ICONS[i % ICONS.length]}</span><p style="font-size:21px;line-height:1.9;position:relative;color:${qfg}">${esc(q)}</p><span style="margin-top:auto;padding-top:22px;font-weight:900;color:${p.accent};letter-spacing:.06em">${b}</span></article>`;
     }).join('')}
     </div></section>
     <section class="reveal" data-lumen-proof="ask-answer-decide"><div class="sec-eyebrow">${en ? 'How it works here' : 'كيف تسير الأمور هنا'}</div>
@@ -3987,11 +4015,11 @@ function deepSections(spec, L, en, b, ICONS, p, visual = {}) {
          [en?'2 · See the answer':'٢ · شاهد الإجابة', en?'You receive a clear answer about what is actually available, before any commitment.':'تصلك إجابة واضحة عما هو متاح، قبل أي التزام.'],
          [en?'3 · Decide':'٣ · قرّر', en?('Decide with the full picture, then start with '+(secs[1]||secs[0]||'the first step')+'.') : ('قرّر والصورة كاملة أمامك، ثم ابدأ بـ'+(secs[1]||secs[0]||'الخطوة الأولى')+'.')]];
     })().slice(0, stepsCount)
-      .map(([h,t],i)=>`<article style="position:relative;overflow:hidden;background:linear-gradient(165deg,${p.surface},${p.accent}22);border:1px solid ${p.accent}66;border-top:7px solid ${p.accent};border-radius:22px;padding:34px 30px"><span aria-hidden="true" style="position:absolute;top:-26px;inset-inline-end:14px;font-family:'${spec.fonts.display}','${spec.fonts.ar}',serif;font-size:118px;line-height:1;color:${p.accent};opacity:.18">${en ? i + 1 : ['١','٢','٣'][i]}</span><h3 style="position:relative;font-size:22px;margin-bottom:10px">${esc(h)}</h3><p style="position:relative;color:${contrastText(p.surface,p.muted)};font-size:18px;line-height:1.9">${esc(t)}</p></article>`).join('')}
+      .map(([h,t],i)=>`<article style="position:relative;overflow:hidden;background:linear-gradient(165deg,${p.surface},${p.accent}22);border:1px solid ${p.accent}66;border-top:7px solid ${p.accent};border-radius:22px;padding:34px 30px">${imgStrip(i + 2, 132)}<span aria-hidden="true" style="position:absolute;top:-26px;inset-inline-end:14px;font-family:'${spec.fonts.display}','${spec.fonts.ar}',serif;font-size:118px;line-height:1;color:${p.accent};opacity:.18">${en ? i + 1 : ['١','٢','٣'][i]}</span><h3 style="position:relative;font-size:22px;margin-bottom:10px">${esc(h)}</h3><p style="position:relative;color:${contrastText(p.surface,p.muted)};font-size:18px;line-height:1.9">${esc(t)}</p></article>`).join('')}
     </div></section>
     <section class="reveal" data-lumen-proof="specimen"><div class="sec-eyebrow">${en ? 'Why ' + esc(spec.brand) + '?' : 'لماذا ' + b + '؟'}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;align-items:stretch">
-      ${whyCards.slice(0, whyCount).map(([h, t], i) => `<article style="background:radial-gradient(90% 62% at 50% 0%,${p.accent}30,transparent 72%),linear-gradient(165deg,${p.surface},${p.accent}24);border:1px solid ${p.accent}66;border-radius:22px;padding:32px"><span style="display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:${p.deep};color:${readableOn(p.deep, p.ink)};margin-bottom:18px">${ICONS[i % ICONS.length]}</span><h3 style="font-size:22px;margin-bottom:10px">${esc(h)}</h3><p style="color:${contrastText(p.surface, p.muted)};font-size:17.5px;line-height:1.9">${esc(t)}</p></article>`).join('')}
+      ${whyCards.slice(0, whyCount).map(([h, t], i) => `<article style="background:radial-gradient(90% 62% at 50% 0%,${p.accent}30,transparent 72%),linear-gradient(165deg,${p.surface},${p.accent}24);border:1px solid ${p.accent}66;border-radius:22px;padding:32px">${imgStrip(i, 148)}<span style="display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:${p.deep};color:${readableOn(p.deep, p.ink)};margin-bottom:18px">${ICONS[i % ICONS.length]}</span><h3 style="font-size:22px;margin-bottom:10px">${esc(h)}</h3><p style="color:${contrastText(p.surface, p.muted)};font-size:17.5px;line-height:1.9">${esc(t)}</p></article>`).join('')}
     </div></section>
     <section class="reveal lumen-craft-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start">
     <div><div class="sec-eyebrow">${esc(secs[1] || T.faq)}</div><h2 style="font-size:clamp(32px,4.6vw,56px);line-height:1.25">${esc(T.craft)}</h2>
@@ -4001,7 +4029,6 @@ function deepSections(spec, L, en, b, ICONS, p, visual = {}) {
     </div></section>`;
 }
 
-const marqueeSeq = items => { const seq = [...new Set(items.filter(Boolean).map(String))].join(' · ') + ' · '; return seq + seq; };
 function buildOutputHtmlInner(spec, assets = {}) {
   const p = spec.palette, b = esc(spec.brand);
   const cleanSrc = x => (typeof x === 'string' && (x.startsWith('data:image/') || x.startsWith('https://'))) ? x : null;
@@ -4042,6 +4069,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
   const base = `:root{color-scheme:${lum(p.bg) < 0.35 ? 'dark' : 'light'}}html{scrollbar-width:thin;scrollbar-color:rgba(140,118,92,.55) transparent}::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(140,118,92,.55);border-radius:99px;border:2px solid transparent}*{box-sizing:border-box;margin:0}:focus-visible{outline:3px solid ${contrastText(p.bg,p.accent)};outline-offset:3px}body{background:${p.bg};color:${p.ink};font-family:'${spec.fonts.body}','${spec.fonts.ar}',system-ui,sans-serif;overflow-x:hidden;font-size:19px;line-height:1.8}section p{font-size:20px;line-height:1.95}.sub{font-size:clamp(18px,2.1vw,22px)!important;line-height:1.9}
     h1,h2,h3{font-family:'${spec.fonts.display}','${spec.fonts.ar}',serif;line-height:1.58;padding-block:.08em;font-weight:700;text-wrap:balance}p,li,.sub{text-wrap:pretty}
     .scroll-progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:${p.accent};z-index:50}
+    .calm-strip{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;border-block:1px solid ${p.accent}55;padding:16px 6vw;color:${contrastText(p.bg,p.accent)};font-weight:800;letter-spacing:.06em;text-align:center}.calm-strip i{opacity:.6;font-style:normal}
     .sec-eyebrow{color:${contrastText(p.bg, p.accent)};letter-spacing:.3em;font-size:13.5px;font-weight:800;margin-bottom:14px;text-transform:uppercase}
     .icon{display:block;width:30px;height:30px;color:${p.accent};margin-bottom:14px;flex:none}
     .cta{display:inline-block;background:${p.accent};color:${p.bg};padding:15px 34px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .35s cubic-bezier(.16,1,.3,1),filter .35s}.cta:hover{transform:translateY(-3px);filter:brightness(1.07)}
@@ -4251,7 +4279,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
         `<div class="spec">${ICONS[i % ICONS.length]}<b>${v}</b>${L.watchSpecs[i]}</div>`).join('')}</div></section>
     ${photos.length ? `<section class="reveal"><div class="specs">${photos.map((src, i) =>
       `<div class="photo-frame" style="aspect-ratio:4/5"><img class="lumen-photo" src="${esc(src)}" alt="${b} ${i + 1}"></div>`).join('')}</div></section>` : ''}
-    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || sectorPhoto || '', note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
+    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || sectorPhoto || '', imgs: [...new Set([...(photos.length ? photos : (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)), sectorPhoto].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
       <p class="sub" style="margin:18px auto 28px">${L.reserveSub}</p><a class="cta" href="#ask">${L.reserveNow}</a></section>
     ${foot}<script>
 
@@ -4398,9 +4426,6 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .piece .abaya{height:300px;animation-duration:9s}
     .scene-tag{position:absolute;bottom:14px;inset-inline-start:14px;z-index:2;background:rgba(10,8,6,.66);color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;backdrop-filter:blur(6px)}
     .piece h3{margin:16px 0 6px}.piece p{color:${p.muted};line-height:1.85}.price{color:${p.accent};font-weight:800;font-size:20px;margin-top:12px}
-    .marquee{overflow:hidden;border-block:1px solid ${p.accent}44;padding:10px 0;white-space:nowrap;opacity:.85}
-    .marquee div{display:inline-block;animation:marq 44s linear infinite;font-family:var(--display);font-size:18px;color:${p.muted}}
-    @keyframes marq{to{transform:translateX(-50%)}}
     @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:4vh}.stage{min-height:0}.abaya{height:56svh}}
     </style></head><body>${nav}
     <header class="hero"><div class="hero-copy"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><div class="eyebrow">${b} · ${esc(spec.sections[0])}</div>
@@ -4416,7 +4441,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
         return `<div class="piece">${pieceImg
         ? `<div class="photo-frame scene-${i}" style="aspect-ratio:3/4"><img class="lumen-photo" style="object-position:50% 28%;transform:scale(1);filter:contrast(1.08) saturate(1.06)" src="${esc(pieceImg)}" alt="${esc(pc[0])}">${photos.length > 1 ? '' : `<span class="scene-tag">${en ? 'Illustrative photo' : 'صورة توضيحية'}</span>`}</div>`
         : abaya(fills[i], p.accent, 'p' + i)}<h3>${esc(pc[0])}</h3><p>${esc(pc[1])}</p><div class="price">${esc(pc[2])}</div></div>`; }).join('')}</div></section>
-    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || sectorPhoto || '', note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}
+    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || sectorPhoto || '', imgs: [...new Set([...(photos.length ? photos : (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)), sectorPhoto].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}
     <section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
       <p class="sub" style="margin:18px auto 28px">${L.startSub}</p><a class="cta" href="#ask">${esc(spec.cta)}</a></section>
     ${foot}${revealJs}</body></html>`;
@@ -4485,8 +4510,6 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .arch .cap{position:absolute;bottom:0;inset-inline:0;padding:30px 26px 22px;color:#fff;font-size:22px;font-weight:700;
       background:linear-gradient(180deg,transparent,rgba(20,12,6,.78))}
     h1{font-size:clamp(44px,6.4vw,92px);max-width:12ch;text-wrap:balance;text-shadow:0 18px 60px rgba(0,0,0,.4)}.sub{color:${p.ink};opacity:.9;font-size:20px;line-height:1.9;margin:20px 0 30px;max-width:44ch}
-    .marquee{overflow:hidden;white-space:nowrap;border-block:1px solid ${p.accent};padding:14px 0;font-weight:800;color:${p.accent}}
-    .marquee div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{to{transform:translateX(50%)}}
     .menu{max-width:1080px;margin:auto}.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}@media(max-width:760px){.menu-grid{grid-template-columns:1fr}}.row{display:flex;justify-content:space-between;gap:20px;padding:24px 4px;border-bottom:1px dashed ${p.muted};font-size:21px}.menu-intro{color:${p.muted};font-size:18px;line-height:1.9;margin-bottom:14px;max-width:62ch}
     .row b{color:${p.accent}}.story{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}@media(max-width:760px){.story{grid-template-columns:1fr}}
     .story p{font-size:clamp(22px,3vw,36px);line-height:1.8}
@@ -4495,14 +4518,14 @@ function buildOutputHtmlInner(spec, assets = {}) {
       <div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>${heroImg && !photos[0] ? `<span class="photo-note">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>` : ''}
       <div class="hero-copy"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg></div><div class="sec-eyebrow">${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
       <a class="cta" href="#ask">${esc(spec.cta)}</a></div></header>
-    <div class="marquee"><div>${marqueeSeq([b, spec.intent.sector === 'coffee' ? (en ? 'from origin to cup' : 'من المحصول إلى الفنجان') : spec.intent.sector === 'restaurant' ? L.fresh : esc(spec.headline), ...spec.sections.map(esc), en ? 'identity from the name' : 'هوية من الاسم'])}</div></div>
+    <div class="calm-strip" aria-hidden="true">${[b, ...spec.sections.slice(0,3).map(esc), en ? 'identity from the name' : 'هوية من الاسم'].map(x=>`<span>${x}</span>`).join('<i>·</i>')}</div>
     <section class="reveal"><div class="menu"><h1 style="font-size:44px;margin-bottom:12px">${esc(spec.sections[0])}</h1>
       <p class="menu-intro">${esc(spec.sub)}</p><div class="menu-grid">
       ${menu.map(([n, pr], i) => { const pool = [...new Set([...(assets.sectorPhotos || []).map(cleanSrc).filter(Boolean), heroImg].filter(Boolean))]; const thumb = pool.length ? pool[i % pool.length] : ''; const pos = ['50% 38%','68% 58%','32% 66%','50% 82%'][i % 4];
         return `<div class="row" style="align-items:center">${thumb ? `<span style="position:relative;flex:none;width:104px;height:104px;border-radius:50% 50% 20px 20px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.20)"><img src="${esc(thumb)}" alt="${esc(n)}" style="width:100%;height:100%;object-fit:cover;object-position:${pos}">${photos.length ? '' : `<span style="position:absolute;bottom:6px;inset-inline:6px;text-align:center;font-size:10.5px;font-weight:800;color:#fffaf0;background:rgba(18,11,5,.72);padding:3px 8px;border-radius:999px">${en ? 'Illustrative' : 'توضيحية'}</span>`}</span>` : ''}<span style="flex:1"><b style="display:block;color:inherit;font-size:23px">${n}</b><span style="color:${p.accent};font-weight:800">${pr}</span></span></div>`; }).join('')}</div></div></section>
     <section class="story reveal"><p>${spec.intent.sector === 'coffee' ? (en ? 'From the farm to your cup: where this season\'s bean grew, and how it is roasted.' : 'من المزرعة إلى فنجانك: أين نبتت حبة هذا الموسم، وكيف تُحمَّص.') : spec.intent.sector === 'tea' ? (en ? 'From the leaf to the majlis: where today\'s tea comes from, and how it is poured.' : 'من الورقة إلى المجلس: من أين يأتي شاي اليوم، وكيف يُسكب لضيوفك.') : spec.intent.sector === 'crafts' ? (en ? 'Clay, wheel and hands: what is being shaped in the workshop this week.' : 'طين وعجلة وأيدٍ تصنع: ما يُشكَّل في الورشة هذا الأسبوع.') : L.storyP}</p>
       <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r2"></span><span class="scene-word" style="position:relative;order:2;font-size:clamp(40px,6vw,72px)">${b}</span><svg viewBox="0 0 200 200" style="width:46%;height:auto;order:1" aria-hidden="true">${markSvg(spec, '#fffaf0', p.accent)}</svg><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span></div></div>`}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
-    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || sectorPhoto || '', note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><div class="hero-mark" style="margin:0 auto 16px" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><h1>${spec.intent.sector === 'coffee' ? (en ? 'Your cup is waiting' : 'فنجانك في انتظارك') : spec.intent.sector === 'tea' ? (en ? 'Your cup is waiting' : 'كوبك في انتظارك') : spec.intent.sector === 'crafts' ? (en ? 'Your piece is waiting' : 'قطعتك في انتظارك') : spec.intent.sector === 'restaurant' ? (en ? 'Your table is waiting' : 'طاولتك في انتظارك') : (en ? 'One question is enough to start' : 'سؤال واحد يكفي لتبدأ')}</h1>
+    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || sectorPhoto || '', imgs: [...new Set([...(photos.length ? photos : (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)), sectorPhoto].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><div class="hero-mark" style="margin:0 auto 16px" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><h1>${spec.intent.sector === 'coffee' ? (en ? 'Your cup is waiting' : 'فنجانك في انتظارك') : spec.intent.sector === 'tea' ? (en ? 'Your cup is waiting' : 'كوبك في انتظارك') : spec.intent.sector === 'crafts' ? (en ? 'Your piece is waiting' : 'قطعتك في انتظارك') : spec.intent.sector === 'restaurant' ? (en ? 'Your table is waiting' : 'طاولتك في انتظارك') : (en ? 'One question is enough to start' : 'سؤال واحد يكفي لتبدأ')}</h1>
       <p class="sub" style="margin:18px auto 28px">${L.hours}</p><a class="cta" href="#ask">${en ? 'Ask us' : 'اسألنا'}</a></section>
     ${foot}${revealJs}</body></html>`;
   }
@@ -4551,7 +4574,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
            ['شاهد', 'اسألنا أن نريك مثالًا بأرقام تشبه أرقامك.'],
            ['قرر', 'اعرف السعر والشروط كتابةً قبل الاشتراك.']])
         .map(([h, d], i) => `<div class="card">${ICONS[(i + 1) % ICONS.length]}<h3>${h}</h3><p>${d}</p></div>`).join('')}</div></section>
-    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || sectorPhoto || '', note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><div class="price">${en ? 'Start' : 'ابدأ'}<span style="font-size:18px;color:${p.muted}">${L.perMonth}</span></div>
+    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || sectorPhoto || '', imgs: [...new Set([...(photos.length ? photos : (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)), sectorPhoto].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><div class="price">${en ? 'Start' : 'ابدأ'}<span style="font-size:18px;color:${p.muted}">${L.perMonth}</span></div>
       <p class="sub">${L.saasSub}</p><a class="cta" href="#ask">${esc(spec.cta)}</a></section>
     ${foot}${revealJs}</body></html>`;
   }
@@ -4650,14 +4673,12 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;padding:36px 0 18px}@media(max-width:820px){.rail{grid-template-columns:1fr}}
     .edition{min-width:0;width:100%}
     .edition .photo-frame{aspect-ratio:3/4}
-    .edition .row{display:flex;justify-content:space-between;gap:14px;padding:18px 4px 0;font-size:18px}
-    .edition .row b{color:${p.ink};opacity:.92;text-align:end}
+    .edition .row{display:flex;flex-direction:column;gap:6px;padding:18px 4px 0;font-size:19px;line-height:1.8}
+    .edition .row b{color:${p.accent};opacity:.95;text-align:start;font-size:16px}
     .ritual{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}@media(max-width:820px){.ritual{grid-template-columns:1fr}}
     .ritual .photo-frame{aspect-ratio:4/5;max-height:640px}
     .ritual p{font-size:clamp(23px,3.2vw,40px);line-height:1.75}
     .ritual .sizes{color:${p.ink};opacity:.92;letter-spacing:.14em;margin-top:24px;font-size:15px;font-weight:800}
-    .marquee{overflow:hidden;white-space:nowrap;border-block:1px solid ${p.accent}66;padding:16px 0;color:${p.accent};font-weight:700;letter-spacing:.2em}
-    .marquee div{display:inline-block;animation:mq 26s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
     .note{background:transparent;border:none;border-top:1px solid ${p.accent}55;border-radius:0;padding:26px 4px}
     .edition .photo-frame,.ritual .photo-frame{border:none;border-radius:0;box-shadow:none}
     </style></head><body>${nav}
@@ -4684,7 +4705,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       <div class="photo-frame">${detailImg ? `<img class="lumen-photo" data-parallax="0.08" style="object-position:30% 18%;filter:brightness(1.14) saturate(1.2) contrast(1.06)" src="${esc(detailImg)}" alt="${b}">` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r3"></span><span class="scene-word" style="position:relative;font-size:clamp(40px,6vw,72px)">${b}</span><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span></div></div>`}</div>
       <div><div class="eyebrow">${T.ritualH}</div><p>${T.ritualP}</p><div class="sizes">${T.sizes}</div></div>
     </section>
-    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || sectorPhoto || '', note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
+    ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || sectorPhoto || '', imgs: [...new Set([...(photos.length ? photos : (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)), sectorPhoto].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
       <p class="sub" style="margin:18px auto 30px">${T.orderSub}</p><a class="cta" href="#ask">${esc(spec.cta)}</a></section>
     ${foot}<script>
     addEventListener('scroll',()=>{document.querySelectorAll('[data-parallax]').forEach(el=>{
@@ -4796,7 +4817,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       ? { flowers: ['By occasion & colours','Confirmed before you order','One message is enough'], candles: ['By scent & size','Burn time confirmed first','Gift-ready on request'], perfume: ['By size','Try before you commit','Notes in writing first'], coffee: ['By origin & roast','Freshness confirmed first','Brew method matched'], fashion: ['By fabric & size','Measurements confirmed first','Details in writing'], restaurant: ["Ask for today's menu",'Prices before you book','Party size counted'], tea: ['By tea & majlis','Confirmed before you reserve','Guests counted'], crafts: ['By piece & clay','Glaze confirmed first','Made-to-order asked first'] }
       : { flowers: ['حسب المناسبة والألوان','يُؤكَّد قبل الطلب','رسالة واحدة تكفي'], candles: ['حسب الرائحة والحجم','مدة الاحتراق تُؤكَّد أولًا','جاهزة للإهداء عند الطلب'], perfume: ['حسب الحجم','جرّب قبل أن تلتزم','النوتات كتابةً أولًا'], coffee: ['حسب المحصول والتحميص','الطزاجة تُؤكَّد أولًا','على طريقة تحضيرك'], fashion: ['حسب الخامة والمقاس','القياس يُؤكَّد أولًا','التفاصيل كتابةً'], restaurant: ['اسأل عن قائمة اليوم','الأسعار قبل الحجز','ضيوفك محسوبون'], tea: ['حسب الشاي والمجلس','يُؤكَّد قبل الحجز','ضيوفك محسوبون'], crafts: ['حسب القطعة والطين','الطلاء يُؤكَّد أولًا','الطلب الخاص يُسأل عنه أولًا'] }
       )[spec.intent?.sector] || (en ? ['Price on request','Confirmed in writing','Ask before you decide'] : ['السعر عند الطلب','يُؤكَّد كتابةً','اسأل قبل أن تقرر']))[i % 3])}</span><a href="#ask" style="background:${p.accent};color:${p.bg};padding:12px 24px;min-height:48px;display:inline-flex;align-items:center;border-radius:999px;font-weight:800;text-decoration:none">${en ? ['Ask about ','Tell us about ','Details of '][i % 3] + esc(sec) : ['اسأل عن ','حدّثنا عن ','تفاصيل '][i % 3] + esc(sec)}</a></div></div>`; }).join('')}</div></section>
-  ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || sectorPhoto || '', note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
+  ${deepSections(spec, L, en, b, ICONS, p, { img: photos[0] || sectorPhoto || '', imgs: [...new Set([...(photos.length ? photos : (assets.sectorPhotos || []).map(cleanSrc).filter(Boolean)), sectorPhoto].filter(Boolean))], note: !photos.length, pos: spec.intent.sector === 'fashion' ? '50% 30%' : '50% 50%' })}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${en ? 'One question is enough to begin' : 'سؤال واحد يكفي لتبدأ'}</h1>
     <p class="sub" style="margin:18px auto 28px">${L.startSub}</p><a class="cta" href="#ask">${L.start}</a></section>
   ${foot}${revealJs}</body></html>`;
 }
@@ -4883,10 +4904,11 @@ function photoHeroHtml(spec, assets = {}) {
     .hero:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) .hero-copy h1{font-size:clamp(52px,min(5.6vw,9vh),88px)}
     .hero:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) .hero-word{display:block!important;position:absolute;left:3.5vw;right:auto;top:5vh;bottom:auto;z-index:2;max-width:30vw;overflow:hidden;font-size:clamp(72px,9vw,150px);line-height:1.05;color:transparent;-webkit-text-stroke:1.5px ${p.accent}44;opacity:.34;pointer-events:none;white-space:nowrap}
     [dir=ltr] .hero:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) .hero-word{left:auto;right:3.5vw}
-    body:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) nav{top:6px}
+    body:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) nav{top:0!important;margin:0!important;max-width:100vw!important;border-radius:0!important;background:rgba(253,248,244,.96)!important;box-shadow:0 10px 34px rgba(93,49,49,.10)!important;padding:12px 4vw!important}
+    body:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) nav .brand,body:has(.lumen-photo-hero[data-lumen-layout="magazine-bouquet"]) nav .nav-links a{overflow:visible!important}
     .hero:has(.lumen-photo-hero[data-lumen-layout="editorial-abaya"]){background:linear-gradient(90deg,#f4ead3 0%,#eadfc6 55%,#ddc9a4 100%)}
-    .lumen-photo-hero[data-lumen-layout="editorial-abaya"] .ph-main{width:46%;left:auto;right:5vw;object-fit:contain;object-position:50% 50%}
-    [dir=ltr] .lumen-photo-hero[data-lumen-layout="editorial-abaya"] .ph-main{right:auto;left:5vw}
+    .lumen-photo-hero[data-lumen-layout="editorial-abaya"] .ph-main{width:min(48vw,calc((100svh - 94px)*0.6667));left:auto;right:0;object-fit:contain;object-position:50% 50%}
+    [dir=ltr] .lumen-photo-hero[data-lumen-layout="editorial-abaya"] .ph-main{right:auto;left:0}
     .lumen-photo-hero[data-lumen-layout="editorial-abaya"] .ph-shade{display:none}
     .hero:has(.lumen-photo-hero[data-lumen-layout="editorial-abaya"]) .hero-copy{align-self:flex-start;margin:7vh auto 0 0;max-width:min(36vw,540px);border-inline-start:2px solid ${p.accent};padding-inline-start:30px!important}
     [dir=ltr] .hero:has(.lumen-photo-hero[data-lumen-layout="editorial-abaya"]) .hero-copy{margin:7vh 0 0 auto}
@@ -4901,10 +4923,10 @@ function photoHeroHtml(spec, assets = {}) {
     .hero:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) .hero-copy h1{font-size:clamp(52px,min(5.4vw,9vh),86px)}
     body:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) nav{background:#171106;color:#fffaf0}
     body:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) nav .brand,body:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) nav .nav-links a{color:#fffaf0!important;background:rgba(23,17,6,.78)!important;border:1px solid rgba(232,200,126,.55)!important}
-    .hero:has(.lumen-photo-hero[data-lumen-layout="fullbleed-pour"]){background:linear-gradient(180deg,#241407 0%,#180d04 34%,#0f0803 100%);align-items:flex-start;padding-top:3vh}
-    .lumen-photo-hero[data-lumen-layout="fullbleed-pour"]{inset:auto 0 0 0;height:64%}
-    .lumen-photo-hero[data-lumen-layout="fullbleed-pour"] .ph-main{object-fit:cover;object-position:62% 52%}
-    .lumen-photo-hero[data-lumen-layout="fullbleed-pour"] .ph-shade{background:linear-gradient(180deg,#180d04 0%,transparent 24%),linear-gradient(0deg,rgba(12,6,2,.5),transparent 38%)}
+    .hero:has(.lumen-photo-hero[data-lumen-layout="fullbleed-pour"]){background:#180d04;align-items:flex-start;padding-top:3vh}
+    .lumen-photo-hero[data-lumen-layout="fullbleed-pour"]{inset:0;height:100%}
+    .lumen-photo-hero[data-lumen-layout="fullbleed-pour"] .ph-main{object-fit:cover;object-position:62% 64%}
+    .lumen-photo-hero[data-lumen-layout="fullbleed-pour"] .ph-shade{background:linear-gradient(180deg,rgba(24,13,4,.94) 0%,rgba(24,13,4,.72) 30%,transparent 58%),linear-gradient(90deg,rgba(24,13,4,.55),transparent 52%),linear-gradient(0deg,rgba(12,6,2,.45),transparent 34%)}
     .hero:has(.lumen-photo-hero[data-lumen-layout="fullbleed-pour"]) .hero-copy{align-self:flex-start;margin:1vh auto 0 0;max-width:min(64vw,900px)}
     [dir=ltr] .hero:has(.lumen-photo-hero[data-lumen-layout="fullbleed-pour"]) .hero-copy{margin:1vh 0 0 auto}
     .hero:has(.lumen-photo-hero[data-lumen-layout="fullbleed-pour"]) .hero-copy h1{font-size:clamp(40px,min(3.8vw,6vh),60px);max-width:18ch;line-height:1.18}
@@ -4928,7 +4950,7 @@ function photoHeroHtml(spec, assets = {}) {
     .hero:has(.lumen-photo-hero[data-lumen-layout="atelier-bottle"]) .hero-copy{align-self:flex-end;margin:0 0 8vh auto;max-width:min(37vw,520px)}
     body:has(.lumen-photo-hero) .photo-frame:hover img,body:has(.lumen-photo-hero) .card:hover,body:has(.lumen-photo-hero) .spec:hover,body:has(.lumen-photo-hero) .note:hover,body:has(.lumen-photo-hero) .cta:hover{transform:none!important;filter:none!important}
     body:has(.lumen-photo-hero) .cta::after{display:none!important}
-    body:has(.lumen-photo-hero) .marquee div{animation:none}
+    .calm-strip{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;border-block:1px solid ${p.accent}55;padding:16px 6vw;color:${p.accent};font-weight:800;letter-spacing:.06em;text-align:center}.calm-strip i{opacity:.6;font-style:normal}
     body:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) nav{min-height:76px!important;padding:10px 4vw!important;flex-wrap:nowrap!important;overflow:visible!important;line-height:1.5!important}
     body:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) nav .brand{min-height:52px!important;padding:6px 18px!important;line-height:1.5!important;overflow:visible!important}
     body:has(.lumen-photo-hero[data-lumen-layout="dark-table"]) nav .brand svg{width:34px!important;height:34px!important}
@@ -4946,7 +4968,7 @@ function photoHeroHtml(spec, assets = {}) {
     body:has(.lumen-photo-hero) nav{position:sticky!important;top:0!important;min-height:88px!important;padding:12px 4vw!important;flex-wrap:nowrap!important;overflow:visible!important;line-height:1.7!important;z-index:60!important}
     body:has(.lumen-photo-hero) nav .brand{min-height:60px!important;display:inline-flex!important;align-items:center!important;padding-block:10px!important;line-height:1.9!important;overflow:visible!important}
     body:has(.lumen-photo-hero) nav .brand span{overflow:visible!important}
-    body:has(.lumen-photo-hero) nav .nav-links{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;padding-block:12px!important;margin-block:-12px!important;scrollbar-width:none}
+    body:has(.lumen-photo-hero) nav .nav-links{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:visible!important;padding-block:8px!important;margin-block:0!important;scrollbar-width:none}
     body:has(.lumen-photo-hero) nav .nav-links a{min-height:52px!important;display:inline-flex!important;align-items:center!important;padding-block:11px!important;line-height:1.75!important;white-space:nowrap!important;overflow:visible!important}
     .hero:has(.lumen-photo-hero) .hero-copy h1{overflow:visible!important;padding-block:.07em!important}
     body:has(.lumen-photo-hero[data-lumen-layout="fullbleed-pour"]) nav{background:#180d04!important;color:#fffaf0!important;border-bottom:1px solid rgba(232,200,126,.4)!important;justify-content:space-between!important}
@@ -5379,7 +5401,7 @@ function archetypeCss(spec) {
       .card,.note,.piece{background:${lightPalette ? p.surface : 'rgba(14,14,22,.72)'}!important;color:${lightPalette ? contrastText(p.surface, p.ink) : '#f2ecdf'}!important;border:1px solid ${p.accent}55!important;border-radius:20px!important;backdrop-filter:blur(10px)}
       .card p,.note p{color:${lightPalette ? contrastText(p.surface, p.muted) : '#d8d2c2'}!important}
       .card h3,.note h3,.piece h3{color:${lightPalette ? contrastText(p.surface, p.ink) : '#f2ecdf'}!important}.cta{border-radius:999px;background:transparent;border:1.5px solid ${p.accent};color:${contrastText(p.bg, p.ink)}}
-      .marquee{opacity:.75;padding-block:8px}section{padding-block:clamp(14px,2vh,24px)}section h2{line-height:1.32;padding-block:.03em}.sec-eyebrow{margin-bottom:8px}section p{line-height:1.8}section[data-kind] div[style*='display:grid']{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:4px}section[data-kind] article,section[data-kind] .card{flex:0 0 min(420px,82vw);scroll-snap-align:start;padding:20px 22px!important}section[data-kind] details{padding-block:13px!important}.row{padding-block:15px}`,
+      section{padding-block:clamp(14px,2vh,24px)}section h2{line-height:1.32;padding-block:.03em}.sec-eyebrow{margin-bottom:8px}section p{line-height:1.8}section[data-kind] div[style*='display:grid']{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:4px}section[data-kind] article,section[data-kind] .card{flex:0 0 min(420px,82vw);scroll-snap-align:start;padding:20px 22px!important}section[data-kind] details{padding-block:13px!important}.row{padding-block:15px}`,
     'quiet-luxury': `nav{top:0;background:${p.bg}f5;border-bottom:1px solid ${p.accent}44;border-radius:0;justify-content:space-between;flex-direction:row;flex-wrap:nowrap;gap:14px;padding:12px 4vw}
       .lumen3d{inset-inline-end:30vw;width:min(42vw,620px);top:0%;height:92%}
       @media(min-width:861px){.hero{align-items:center!important;padding-inline:5vw}.hero:has(.lumen3d) .hero-copy{max-width:min(30vw,440px)!important;margin-inline:0!important}}
@@ -5387,12 +5409,12 @@ function archetypeCss(spec) {
       .brand,.nav-links a{background:transparent;border:none;backdrop-filter:none}
       .card,.note,.piece{background:transparent!important;border:none!important;border-top:1px solid ${p.accent}66!important;border-radius:0!important;box-shadow:none!important}
       .cta{background:${p.accent};color:${readableOn(p.accent,'#fffaf0')};border:1px solid ${p.accent};border-radius:0;letter-spacing:.14em;font-weight:900}
-      .marquee{display:none}section{padding-block:clamp(34px,5vh,62px)}.hero h1{font-weight:500;letter-spacing:.02em}section[data-kind] div[style*='display:grid']{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;gap:44px!important}section[data-kind] article,section[data-kind] .card{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;padding:26px 2px!important}`,
+      section{padding-block:clamp(34px,5vh,62px)}.hero h1{font-weight:500;letter-spacing:.02em}section[data-kind] div[style*='display:grid']{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;gap:44px!important}section[data-kind] article,section[data-kind] .card{background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;padding:26px 2px!important}`,
     'swiss-minimal': `.lumen3d{inset-inline-end:8vw;width:min(44vw,600px);top:6%;height:88%}
       nav{top:0;background:${p.bg};border-bottom:2px solid ${p.ink};border-radius:0;padding:12px 4vw}
       .brand,.nav-links a{background:transparent;border:none;backdrop-filter:none;border-radius:0;text-transform:uppercase;letter-spacing:.12em}
       .card,.note,.piece{border-radius:0!important;border:1.5px solid ${p.ink}!important;box-shadow:6px 6px 0 ${p.accent}!important}
-      .cta{border-radius:0;letter-spacing:.14em;text-transform:uppercase}.marquee{display:none}
+      .cta{border-radius:0;letter-spacing:.14em;text-transform:uppercase}
       .hero h1{letter-spacing:-.02em;font-weight:800}`,
     'bold-poster': `.lumen3d{inset-inline:0;margin-inline:auto;width:min(70vw,920px);top:12%;height:82%}
       @media(min-width:861px){.hero{align-items:flex-start!important;padding-top:6vh}}
@@ -5414,10 +5436,10 @@ function archetypeCss(spec) {
   };
   const archExtra = {
     'organic-bloom': `section[data-kind="voices"]{background:linear-gradient(180deg,transparent,${p.accent}14,transparent)}section[data-kind="why"] article:nth-child(2){transform:translateY(26px)}section[data-kind="story"] h2{font-size:clamp(34px,4.6vw,58px);max-width:24ch}.sec-eyebrow{display:inline-block;border:1px solid ${p.accent}77;border-radius:999px;padding:5px 16px}#ask{background:radial-gradient(70% 90% at 50% 0%,${p.accent}22,transparent 70%);border-radius:60px 60px 0 0}#ask form{background:${p.surface};border:1px solid ${p.accent}55;border-radius:36px;padding:30px;box-shadow:0 30px 70px rgba(0,0,0,.14)}`,
-    'editorial-magazine': `section[data-kind="collection"] h2{font-size:clamp(38px,5vw,64px)}section[data-kind]{max-width:1180px;margin-inline:auto}section[data-kind="collection"] article{border-inline-start:10px solid ${p.accent}!important;padding-inline-start:28px!important}section[data-kind="story"]{border-block:3px double ${p.accent}}section[data-kind="story"] h2{font-size:clamp(32px,4.4vw,56px);max-width:26ch}section[data-kind="craftfaq"] details summary{font-size:21px}.sec-eyebrow{border-bottom:2px solid ${p.accent};display:inline-block;padding-bottom:6px}#ask{text-align:start!important;border-top:3px double ${p.accent}}#ask form{margin-inline:0!important;max-width:640px!important}#ask h2{text-align:start}`,
+    'editorial-magazine': `section[data-kind="collection"] h2{font-size:clamp(38px,5vw,64px)}section[data-kind]{max-width:1340px;margin-inline:auto}section[data-kind="collection"] article{border-inline-start:10px solid ${p.accent}!important;padding-inline-start:28px!important}section[data-kind="story"]{border-block:3px double ${p.accent}}section[data-kind="story"] h2{font-size:clamp(32px,4.4vw,56px);max-width:26ch}section[data-kind="craftfaq"] details summary{font-size:21px}.sec-eyebrow{border-bottom:2px solid ${p.accent};display:inline-block;padding-bottom:6px}#ask{text-align:start!important;border-top:3px double ${p.accent}}#ask form{margin-inline:0!important;max-width:640px!important}#ask h2{text-align:start}`,
     'hearth-editorial': `section[data-kind="offer"] .row{font-size:23px;padding-block:28px}section[data-kind="story"]{background:linear-gradient(180deg,transparent,${p.accent}12,transparent)}section[data-kind="why"] article{border-inline-start:5px solid ${p.accent};padding-inline-start:22px}.sec-eyebrow{text-align:center;display:block}section[data-kind] h2{text-align:center;margin-inline:auto}#ask{background:${p.deep};color:${readableOn(p.deep, p.ink)};border-radius:36px 36px 0 0}#ask h2,#ask p{color:${readableOn(p.deep, p.ink)}!important}#ask form{background:${p.bg};border-radius:24px;padding:28px}`,
     'cinematic-night': `section[data-kind="why"]{padding-block:clamp(10px,1.6vh,20px)}section[data-kind="offer"] .row{font-size:20px}section[data-kind="story"] h2{font-size:clamp(30px,4vw,50px);text-align:center;margin-inline:auto}.sec-eyebrow{letter-spacing:.5em;text-align:center;display:block}#ask{background:radial-gradient(80% 100% at 50% 100%,${p.accent}26,transparent 72%)}#ask form{background:rgba(14,12,10,.55);border:1px solid ${p.accent}66;border-radius:28px;padding:28px;backdrop-filter:blur(10px)}#ask label{color:${contrastText(p.bg, p.ink)}}`,
-    'quiet-luxury': `section[data-kind]{max-width:980px;margin-inline:auto;text-align:center}section[data-kind] h2{margin-inline:auto}section[data-kind="notes"] .note h3{font-size:32px}section[data-kind="collection"] .edition .row{border-top:1px solid ${p.accent}55;padding-top:16px}section[data-kind="ritual"] p{font-size:clamp(26px,3.4vw,44px)}.sec-eyebrow{letter-spacing:.46em}#ask{border-top:1px solid ${p.accent}66}#ask form{max-width:560px!important}#ask input,#ask textarea{border-radius:0!important;border:none!important;border-bottom:1.5px solid ${p.accent}!important;background:transparent!important}`,
+    'quiet-luxury': `section[data-kind]{max-width:1400px;margin-inline:auto;text-align:center}section[data-kind] h2{margin-inline:auto}section[data-kind="notes"] .note h3{font-size:32px}section[data-kind="collection"] .edition .row{border-top:1px solid ${p.accent}55;padding-top:16px}section[data-kind="ritual"] p{font-size:clamp(26px,3.4vw,44px)}.sec-eyebrow{letter-spacing:.46em}#ask{border-top:1px solid ${p.accent}66}#ask form{max-width:560px!important}#ask input,#ask textarea{border-radius:0!important;border:none!important;border-bottom:1.5px solid ${p.accent}!important;background:transparent!important}`,
     'swiss-minimal': `section[data-kind]{border-top:2px solid ${p.ink}}.sec-eyebrow{letter-spacing:.3em;text-transform:uppercase}#ask form{border:2px solid ${p.ink};padding:28px;box-shadow:8px 8px 0 ${p.accent}}`,
     'bold-poster': `section[data-kind] h2{font-size:clamp(40px,6vw,76px);text-transform:uppercase}.sec-eyebrow{background:${p.accent};color:${contrastText(p.accent, p.bg)};display:inline-block;padding:4px 14px;transform:rotate(-1.2deg)}#ask form{border:2.5px solid ${p.ink};border-radius:18px;padding:28px;box-shadow:8px 8px 0 ${p.ink}}`,
     'masonry-gallery': `section[data-kind="voices"] article{border-radius:10px}.sec-eyebrow{letter-spacing:.34em}#ask form{background:${p.surface};border-radius:22px;padding:28px;box-shadow:0 22px 54px rgba(0,0,0,.16)}`,
@@ -5477,7 +5499,13 @@ function buildOutputHtml(spec, assets = {}) {
     'bold-poster':        ['voices', 'offer', 'craftfaq', 'why', 'story', 'steps', 'go'],
     'masonry-gallery':    ['offer', 'story', 'voices', 'why', 'craftfaq', 'steps', 'go'],
   };
-  const SECTOR_COMP = { watch: ['story', 'voices', 'offer', 'why', 'steps', 'craftfaq', 'go'], saas: ['offer', 'story', 'voices', 'why', 'craftfaq', 'steps', 'go'] };
+  const SECTOR_COMP = { watch: ['story', 'voices', 'offer', 'why', 'steps', 'craftfaq', 'go'], saas: ['offer', 'story', 'voices', 'why', 'craftfaq', 'steps', 'go'],
+    flowers: ['offer', 'voices', 'story', 'why', 'steps', 'craftfaq', 'go'],
+    fashion: ['collection', 'story', 'voices', 'steps', 'why', 'craftfaq', 'go'],
+    perfume: ['notes', 'ritual', 'collection', 'voices', 'why', 'craftfaq', 'steps', 'go'],
+    restaurant: ['offer', 'story', 'steps', 'voices', 'why', 'craftfaq', 'go'],
+    coffee: ['offer', 'why', 'story', 'steps', 'voices', 'craftfaq', 'go'],
+    candles: ['offer', 'why', 'voices', 'story', 'steps', 'craftfaq', 'go'] };
   const comp = SECTOR_COMP[spec.intent?.sector] || COMPOSITIONS[spec.archetypeV2] || COMPOSITIONS['masonry-gallery'];
   const keptKinds = [];
   const kept = [];
@@ -5573,7 +5601,7 @@ function buildOutputHtml(spec, assets = {}) {
     + `.reveal{transform:translateY(${mp.revealDistance}px);transition:opacity ${mp.durationMs}ms ${mp.easing},transform ${mp.durationMs}ms ${mp.easing}}`
     + `.reveal.in>*:nth-child(2){transition-delay:${mp.staggerMs}ms}.reveal.in>*:nth-child(3){transition-delay:${mp.staggerMs * 2}ms}.reveal.in>*:nth-child(4){transition-delay:${mp.staggerMs * 3}ms}`
     + `.hero-copy,.hero>div:first-child{animation-duration:${mp.durationMs + 200}ms;animation-timing-function:${mp.easing}}`
-    + `.marquee div{animation-duration:${Math.round(46 - mp.parallax * 40)}s}`;
+    + ``;
 
   const sceneIdx = Math.abs(Math.trunc(Number(spec.round) || 0)) % 3;
   const sceneCss = [
@@ -7031,7 +7059,7 @@ async function renderOutput(spec) {
     const doc = frame.contentDocument; if (!doc) return;
   } catch {   } };
   frame.srcdoc = state.outputHtml.replace('</head>',
-    '<style>nav{position:sticky!important;top:0!important;min-height:88px!important;overflow:visible!important;z-index:60!important}nav .brand{min-height:60px!important;line-height:1.9!important;overflow:visible!important}nav .nav-links{overflow-x:auto!important;overflow-y:hidden!important;padding-block:12px!important;margin-block:-12px!important}nav .nav-links a{min-height:52px!important;line-height:1.75!important}html{scroll-padding-top:100px}section{scroll-margin-top:100px}.scroll-progress{display:none}.lumen-photo-hero .ph-note{top:18px!important;bottom:auto!important;z-index:9!important}</style></head>');
+    '<style>nav{position:sticky!important;top:0!important;min-height:88px!important;overflow:visible!important;z-index:60!important}nav .brand{min-height:60px!important;line-height:1.9!important;overflow:visible!important}nav .nav-links{overflow-x:auto!important;overflow-y:visible!important;padding-block:8px!important;margin-block:0!important}nav{margin:0!important;border-radius:0!important;max-width:100vw!important}nav .nav-links a{min-height:52px!important;line-height:1.75!important}html{scroll-padding-top:100px}section{scroll-margin-top:100px}.scroll-progress{display:none}.lumen-photo-hero .ph-note{top:18px!important;bottom:auto!important;z-index:9!important}</style></head>');
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 60));
   idle(() => renderIdentityKit(spec));
 }
