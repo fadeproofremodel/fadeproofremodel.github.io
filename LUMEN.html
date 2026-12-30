@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night79">
+<meta name="lumen-build" content="2026-12-30-lumen-night80">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1135,6 +1135,27 @@ header .topnav a{font-size:15px;font-weight:800}
 .pricing-terms{display:none}
 .ai-panel{width:min(368px,calc(100vw - 32px));max-height:min(520px,72svh)}
 @media(max-width:980px){.hero-copy,.builder,.hero-showcase{grid-column:1;grid-row:auto}.builder{max-width:560px}.hero-showcase{height:clamp(280px,52svh,420px)}}
+</style><style>
+.hero{grid-template-columns:1.22fr .78fr}
+html[dir=rtl] .hero-copy h1{font-size:clamp(52px,5.4vw,92px);line-height:1.22}
+.hero-copy h1{font-size:clamp(54px,5.6vw,96px)}
+.builder{max-width:520px}
+.hero-showcase{height:clamp(330px,42svh,440px)}
+.hero-showcase img{object-position:50% 26%}
+.hero-showcase figcaption{max-width:min(470px,calc(100% - 40px))}
+.proof-card::before{height:226px}
+.specimen figure{background:linear-gradient(160deg,#3a2a14,#171106)}
+.specimen figure img{background:#241a0c}
+.verify-line{display:none}
+.pricing-terms{display:block;max-width:78ch;margin:18px auto 4px;padding:16px 22px;border:1.5px solid rgba(185,138,62,.55);border-radius:18px;background:linear-gradient(160deg,#fffaf0,#f6ecd7);color:#3f3220;font-size:15.5px;line-height:1.95;font-weight:700;text-align:center}
+.palette i{width:56px;height:32px;border-radius:9px}
+.kit-swatches figcaption{font-size:14px}
+.kit-swatches figcaption small{font-size:12.5px}
+.ai-fab{width:46px!important;height:46px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px));inset-inline-end:14px;opacity:.9}
+footer{font-size:15.5px}
+footer small{font-size:15px;line-height:1.95;color:#e2d2ac}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.hero-showcase{height:clamp(300px,52svh,440px)}}
+@media(max-width:760px){.proof-card::before{height:190px}.palette i{width:44px;height:26px}}
 </style></head>
 <body>
 <header>
@@ -1301,7 +1322,7 @@ header .topnav a{font-size:15px;font-weight:800}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night79</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night80</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -5679,7 +5700,7 @@ applyLang();
   });
   document.querySelectorAll('.specimen figure').forEach((fig, i) => {
     const src = photos[order[i]]; if (!src) return;
-    const im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'eager'; fig.prepend(im);
+    const im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'eager'; im.decoding = 'sync'; im.fetchPriority = 'high'; fig.prepend(im);
 
     const svg = fig.querySelector('svg');
     if (svg) { svg.style.cssText = 'position:absolute;top:12px;inset-inline-start:12px;width:52px;height:52px;border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.35);opacity:.96'; } }); })();
