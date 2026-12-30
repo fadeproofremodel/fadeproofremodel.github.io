@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night93">
+<meta name="lumen-build" content="2026-12-30-lumen-night95">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1214,6 +1214,33 @@ header .logo{font-size:25px}
 footer small{font-size:15px;line-height:1.9}
 .proof-demo-cap{max-width:72ch;margin:22px auto 4px;text-align:center;font-size:16px;line-height:1.9;font-weight:800;color:#4a3a26}
 @media(max-width:760px){.proof .specimen{padding:20px 18px 18px}.result>.version-toast{inset-inline-start:14px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}}
+</style><style>
+header{position:sticky;top:0;z-index:70;grid-template-columns:auto 1fr auto auto;background:rgba(16,11,5,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(216,168,78,.30);padding-block:8px;box-shadow:0 14px 38px rgba(16,11,5,.35)}
+.nav-cta{display:inline-flex;align-items:center;min-height:42px;padding:9px 24px;border-radius:999px;background:linear-gradient(160deg,#f5d98c,#d9a441);color:#241a05;font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 12px 30px rgba(217,164,65,.40);white-space:nowrap}
+.nav-cta:hover{filter:brightness(1.08)}
+section[id]{scroll-margin-top:84px}
+.hero h1{font-size:clamp(52px,5.6vw,94px)}
+html[dir=rtl] .hero h1{font-size:clamp(48px,5.4vw,90px)}
+.hero-showcase{height:clamp(330px,42svh,440px)}
+.hero-price a{font-size:14px;opacity:.85}
+.proof-row{opacity:.82}
+.proof{background:linear-gradient(170deg,#1a1107,#2a1b0b 70%,#1a1107);border-radius:40px;color:#f3e7cf;margin-block:20px;box-shadow:0 34px 80px rgba(26,17,7,.35)}
+.proof h2{color:#f8eed6}
+.proof .sub{color:#dcc79e}
+.proof .proof-demo-cap{color:#ecd9ac}
+.proof .proof-honest{color:#e6d5ae;background:rgba(255,250,240,.07)}
+.proof .specimen figure{aspect-ratio:4/4.4}
+.proof .specimen figure svg{filter:saturate(1.18) brightness(1.10)}
+.ai-fab{height:40px!important;opacity:.82!important}
+.ai-fab:hover,.ai-fab:focus-visible{opacity:1!important}
+.result-head{justify-content:flex-start}
+#downloadBtn{background:linear-gradient(160deg,#f5d98c,#d9a441);color:#241a05;border:2px solid #f5d98c;border-radius:999px;padding:15px 30px;font-size:16.5px;font-weight:900;box-shadow:0 18px 44px rgba(217,164,65,.42);cursor:pointer}
+#downloadBtn:hover{filter:brightness(1.07)}
+.result>.version-toast{max-width:min(360px,calc(100vw - 32px));font-size:14.5px;padding:10px 18px;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+.pricing-proof{max-width:860px;margin:18px auto 6px;padding:16px 24px;border:2px solid rgba(185,138,62,.65);border-radius:20px;background:linear-gradient(160deg,#fffaf0,#f7ead0);color:#3a2b14;font-size:16.5px;line-height:1.9;font-weight:800;text-align:center;box-shadow:0 18px 44px rgba(60,44,16,.14)}
+.kit-swatches i{border:1.5px solid rgba(33,28,20,.28);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 8px 20px rgba(33,28,20,.18)}
+@media(max-width:980px){.hero-showcase{height:clamp(290px,46svh,400px)}}
+@media(max-width:760px){header{grid-template-columns:1fr auto auto}.nav-cta{min-height:38px;padding:7px 16px;font-size:13.5px}.hero h1{font-size:36px}html[dir=rtl] .hero h1{font-size:35px}.proof{border-radius:26px}}
 </style></head>
 <body>
 <header>
@@ -1224,6 +1251,7 @@ footer small{font-size:15px;line-height:1.9}
     <a href="#pricing" data-i18n="navPricing">Pricing</a>
     <a href="#faq" data-i18n="navFaq">FAQ</a>
   </nav>
+  <a class="nav-cta" href="#pricing" data-i18n="navCta">Subscribe</a>
   <button class="langbtn" id="langBtn" type="button" aria-label="Switch language / تبديل اللغة">العربية</button>
 </header>
 <main id="home">
@@ -1382,7 +1410,7 @@ footer small{font-size:15px;line-height:1.9}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night93</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night95</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -1431,10 +1459,10 @@ const SECTORS = [
   { id: 'grocery', archetype: 'warm-editorial', words: ['بقاله', 'سوبر ماركت', 'سوبرماركت', 'grocery', 'خضار وفاكهه', 'منتجات عضويه','supermarket','farmers market','produce','خضار','فواكه','عسل','تمر','تمور','مكسرات','زيت زيتون','honey','dates','nuts','olive oil']   },
   { id: 'travel', archetype: 'calm-trust', words: ['سفر', 'سياحه', 'رحلات', 'travel', 'tourism', 'غوص', 'diving','tours','tour','flights','travel agency','حجوزات سفر','وكاله سفر'] },
   { id: 'flowers', archetype: 'calm-trust', words: ['ورد', 'زهور', 'بوكيه', 'flowers', 'florist','flower','bouquet','floral','تنسيق ورد','بوكيهات'] },
-  { id: 'law', archetype: 'calm-trust', words: ['محاماه', 'محامي', 'قانون', 'law firm', 'استشارات قانونيه','attorney','lawyer','legal','محامون','استشاره قانونيه','accounting','bookkeeping','tax','محاسبه','ضرائب']   },
+  { id: 'law', archetype: 'calm-trust', words: ['محاماه', 'محامي', 'قانون', 'law firm', 'استشارات قانونيه','attorney','lawyer','legal','محامون','استشاره قانونيه']   },
   { id: 'construction', archetype: 'bold-poster', words: ['مقاولات', 'انشاءات', 'تشطيبات', 'construction', 'بناء','remodeling','remodeler','contractor','renovation','roofing','plumbing','plumber','hvac','landscaping','kitchen remodeling','سباكه','دهانات','ترميم','تنسيق حدائق','handyman','home repairs','moving company','صيانه منازل','نقل عفش']   },
   { id: 'kids', archetype: 'bold-poster', words: ['اطفال', 'العاب اطفال', 'kids', 'toys','children','child','baby','kids clothing','ملابس اطفال','العاب تعليميه'] },
-  { id: 'photography', archetype: 'bold-poster', words: ['تصوير', 'مصور', 'photography', 'فوتوغرافيا','photographer','wedding photography','videography','تصوير اعراس'] },
+  { id: 'photography', archetype: 'bold-poster', words: ['تصوير', 'مصور', 'photography', 'فوتوغرافيا','photographer','wedding photography','videography','تصوير اعراس','تصوير افراح','مصور افراح','تصوير زفاف','استوديو تصوير'] },
   { id: 'cleaning', archetype: 'calm-trust', words: ['تنظيف', 'نظافه', 'cleaning','maid','housekeeping','laundry','مغسله','تنظيف منازل'] },
   { id: 'realestate', archetype: 'calm-trust', words: ['عقار', 'شقق', 'real estate', 'فلل', 'سكني','realtor','property','apartments','عقارات','اداره املاك'] },
   { id: 'agency', archetype: 'brand-editorial', words: ['video editing','marketing agency','design studio','branding','social media','content creation','agency','مونتاج','وكاله تسويق','صناعه محتوى','تصميم شعارات','موشن جرافيك','اداره حسابات'] },
@@ -1442,7 +1470,7 @@ const SECTORS = [
   { id: 'crafts', archetype: 'calm-trust', words: ['خزف','فخار','ورشه فخار','ورشه خزف','طين','حرف يدويه','صناعات يدويه','منتجات يدويه','حرفي','حرفيه','يدوي','يدويه','pottery','ceramics','ceramic','clay','handmade','handcrafted','crafts','craft','artisan'] },
   { id: 'fitness', archetype: 'bold-poster', words: ['جيم', 'لياقه', 'fitness', 'gym', 'تمرين', 'كوتش','personal training','personal trainer','workout','yoga','pilates','crossfit','تدريب شخصي','يوغا','تخسيس'] },
   { id: 'architecture', archetype: 'brand-editorial', words: ['هندسه معماريه','معماري','معماريه','تصميم معماري','مخططات','architecture','architect','architectural','architecture studio','architects'] },
-  { id: 'finance', archetype: 'calm-trust', words: ['استشارات ماليه','استشاره ماليه','تخطيط مالي','اداره ثروات','استثمار','ثروات','financial consulting','financial advisor','financial planning','wealth management','finance','financial','investment'] },
+  { id: 'finance', archetype: 'calm-trust', words: ['استشارات ماليه','استشاره ماليه','تخطيط مالي','اداره ثروات','استثمار','ثروات','financial consulting','financial advisor','financial planning','wealth management','finance','financial','investment','accounting','bookkeeping','tax','محاسبه','مكتب محاسبه','ضرائب','محاسب'] },
   { id: 'logistics', archetype: 'tech-grid', words: ['شحن','لوجستيات','نقل بضائع','سلاسل امداد','مستودعات','شركه شحن','logistics','shipping','freight','courier','warehousing','supply chain'] },
 ];
 const FEELINGS = [
@@ -4390,7 +4418,7 @@ function assistantReply(input = {}) {
       return reply(buildText(selfNamed[1], sentence),
         { type: 'build', brand: selfNamed[1], sentence, isNewBrand: true });
   }
-  const otherIntent = /بعد الاشتراك|بعد ما اشترك|الخطوه التاليه|ماذا يحدث|after subscri|next step|what happens|اسعار|سعر|اشتراك|ملكي|ملكيه|املك|حقوق|نشر|انشر|كابشن|محتوي|اقترح|واتساب|بطيء|ترجم|امسح|صور|كارت|دفع|خط|price|pricing|publish|caption|content|suggest|whatsapp|slow|translate|delete|photo|card|payment|font|ownership/.test(n);
+  const otherIntent = /بعد الاشتراك|بعد ما اشترك|الخطوه التاليه|ماذا يحدث|after subscri|next step|what happens|اسعار|سعر|اشتراك|ملكي|ملكيه|املك|حقوق|نشر|انشر|كابشن|محتوي|اقترح|واتساب|بطيء|ترجم|امسح|صور|كارت|دفع|خط|price|pricing|publish|caption|content|suggest|whatsapp|slow|translate|delete|photo|card|payment|font|ownership|هامش|ربح|ايميل|زعلان|رتب يومي|محبط|تايه|stuck|margin|complaint|plan my day|organize my day/.test(n);
 
   const commandOnly = /^(ابني|ابن|اعمل|اصنع|انشئ|ابدا|يلا|تم|حاضر|موافق|build|create|make|start|go)( الان| حالا| لي| لنا| now| ahead)?[.!؟?]*$/.test(n)
     || /^(ابني لي|ابن لي|اعمل لي|اصنع لي)( براند)?( الان| حالا)?[.!؟?]*$/.test(n)
@@ -4442,13 +4470,46 @@ function assistantReply(input = {}) {
     ? 'Honestly: your generated site takes orders through its Ask-us form today; card checkout needs a merchant/payment account in your name, which only you can open. Once you have a payment link from your provider, it can be added to the published file — I will not invent a checkout or promise one.'
     : 'بصدق: موقعك المولّد يستقبل الطلبات اليوم عبر نموذج «اسألنا»؛ والدفع بالكارت يحتاج حساب تاجر/دفع باسمك، وأنت وحدك من يفتحه. ومتى حصلت على رابط دفع من مزوّدك يمكن إضافته إلى الملف المنشور — لن أخترع بوابة دفع أو أعد بها.');
 
+  if (/(هامش|margin|ربح|profit)/.test(n)) {
+    const nums = (msg.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).match(/\d+(?:\.\d+)?/g) || []).map(Number);
+    if (nums.length >= 2 && nums[0] > 0) {
+      const [price, cost] = nums; const profit = price - cost;
+      const pct = Math.round((profit / price) * 1000) / 10;
+      const markup = cost > 0 ? Math.round((profit / cost) * 1000) / 10 : 0;
+      return reply(en
+        ? `Margin math: price ${price}, cost ${cost} → profit ${profit} per unit. Gross margin ${pct}% of the price (markup ${markup}% on cost). Below ~30% margin, one return or ad click eats the profit — raise price or cut cost before scaling.`
+        : `حساب الهامش: السعر ${price} والتكلفة ${cost} ← الربح ${profit} لكل وحدة. هامش الربح ${pct}% من السعر (والزيادة على التكلفة ${markup}%). تحت 30% تقريبًا، مرتجع واحد أو إعلان واحد يأكل الربح — ارفع السعر أو خفّض التكلفة قبل التوسع.`);
+    }
+    return reply(en ? 'Give me two numbers — your selling price and your full cost — and I will compute profit, margin % and markup instantly.'
+                    : 'أعطني رقمين — سعر البيع والتكلفة الكاملة — وأحسب لك الربح ونسبة الهامش والزيادة فورًا.');
+  }
+  if (/(زعلان|غاضب|شكوي|شكوى|اعتذار|complaint|angry|upset|apolog)/.test(n) || /(ايميل|email).*(عميل|customer|client)/.test(n))
+    return reply(en
+      ? `Draft for an unhappy customer of ${who}: “Hello [name], I am sorry — this is not the experience we want for you. Here is exactly what I will do: [one concrete fix] by [date]. If that does not make it right, tell me and I will [refund/replace]. Thank you for telling me directly.” Send it fast, own it, one fix, one date — no excuses.`
+      : `مسودة لعميل غير راضٍ عن ${who}: «أهلًا [الاسم]، أعتذر لك — هذه ليست التجربة التي نريدها لك. ما سأفعله بالضبط: [حل واحد محدد] قبل [التاريخ]. وإن لم يُصلح ذلك الأمر، أخبرني وسأقوم بـ[الاسترداد/الاستبدال]. شكرًا أنك أخبرتني مباشرة.» أرسلها بسرعة، تحمّل المسؤولية، حل واحد وتاريخ واحد — بلا أعذار.`);
+  if (/(رتب يومي|تنظيم يومي|جدول يومي|plan my day|organize my day|schedule my day)/.test(n))
+    return reply(en
+      ? 'A day that works: (1) one money task first — message 10 warm people or ship one offer, (2) one building task — product, page or content, 90 minutes, phone away, (3) one content post filmed in 10 minutes, (4) 15-minute review: what moved, what is tomorrow\u2019s first task. Tell me your top 3 tasks and I will order them for you.'
+      : 'يوم يمشي: (1) مهمة مال أولًا — راسل 10 أشخاص دافئين أو أطلق عرضًا واحدًا، (2) مهمة بناء — منتج أو صفحة أو محتوى، 90 دقيقة والهاتف بعيد، (3) منشور واحد يُصوَّر في 10 دقائق، (4) مراجعة 15 دقيقة: ما الذي تحرك، وما أول مهمة غدًا. أخبرني بأهم 3 مهام عندك وأرتبها لك.');
+  if (/(محبط|تايه|مش عارف ابدا|فقدت الحماس|stuck|unmotivated|overwhelmed|give up)/.test(n))
+    return reply(en
+      ? 'Stuck usually means the next step is too big, not that you are lazy. Shrink it: today, one 15-minute action only — message one person, film one clip, or write one offer line. Momentum returns after movement, not before. Tell me what you sell and I will pick that one action with you.'
+      : 'التعطل غالبًا يعني أن الخطوة التالية كبيرة أكثر من اللازم، لا أنك كسول. صغّرها: اليوم فعل واحد 15 دقيقة فقط — راسل شخصًا واحدًا، صوّر مقطعًا واحدًا، أو اكتب سطر عرض واحدًا. الزخم يعود بعد الحركة، لا قبلها. قل لي ماذا تبيع ونختار هذا الفعل معًا.');
+  if (/(what should i post|post this week|انشر ايه|انشر ماذا|محتوي الاسبوع|content this week)/.test(n))
+    return reply(en
+      ? `This week for ${who}: Mon your story in 30 seconds, Tue behind the scenes, Wed one product close-up with price clarity, Thu answer a real question, Fri before/after, Sat a save-worthy tip, Sun one clear offer + DM call. One idea per post, hook in 2 seconds.`
+      : `هذا الأسبوع لـ${who}: الاثنين قصتك في 30 ثانية، الثلاثاء كواليس، الأربعاء منتج واحد عن قرب مع وضوح السعر، الخميس رد على سؤال حقيقي، الجمعة قبل/بعد، السبت نصيحة تُحفظ، الأحد عرض واحد واضح + دعوة للرسائل. فكرة واحدة لكل منشور، وخطاف في ثانيتين.`);
+  if (/^(ترجم|translate)\b/.test(n) && msg.split(/\s+/).length <= 5)
+    return reply(en ? 'Paste the exact sentence and tell me the target language. I translate short brand lines honestly here; for long documents, a dedicated translator is safer than my local rules.'
+                    : 'الصق الجملة بالضبط وقل اللغة المطلوبة. أترجم هنا سطور البراند القصيرة بصدق؛ أما المستندات الطويلة فمترجم متخصص أسلم من قواعدي المحلية.');
+
   if (/(اسعر|تسعير|سعر منتج|سعر الخدم|price my|pricing my|charge)/.test(n)) return reply(en
     ? `Pricing ${who}: (1) add every cost + your time, (2) check 3 competitors and sit in the middle unless your quality is visibly higher, (3) offer 3 tiers — entry, main (highlight it), premium; most people pick the middle, (4) never discount the price, add a bonus instead. Tell me your cost and competitors and I will sharpen it.`
     : `تسعير ${who}: (1) اجمع كل التكلفة + وقتك، (2) قارن 3 منافسين وضع سعرك في المنتصف إلا إذا كانت جودتك أعلى بوضوح، (3) اعرض 3 مستويات — بداية، أساسي (علّم عليه)، بريميوم؛ أغلب الناس يختارون الأوسط، (4) لا تخفض السعر أبدًا، أضف ميزة بدلًا منه. أخبرني بتكلفتك ومنافسيك وأضبطه لك.`);
   if (/كابشن|caption|بوست|منشور|post/.test(n)) {
     const story = nameStory(brandName || 'براندك', input.sentence || '', lang);
     return reply(en
-      ? `Caption for ${who}: “${story.headline || who} — ${story.meaning}. Ask us for details. DM us to order.” Add one real photo, post when your audience is awake, and reply to every comment in the first hour.`
+      ? `Caption for ${who}: “${(story.headline || who).replace(/،/g, ',')} — ${story.meaning.replace(/،/g, ',')}. Ask us for details. DM us to order.” Add one real photo, post when your audience is awake, and reply to every comment in the first hour.`
       : `كابشن لـ${who}: «${story.headline || who} — ${story.meaning}. اسألنا عن التفاصيل. راسلنا للطلب.» ضع صورة حقيقية واحدة، وانشر حين يكون جمهورك نشطًا، ورد على كل تعليق في أول ساعة.`);
   }
   if (/شعار لفظي|سلوجن|slogan|tagline|جمله تسويقيه|شعارات/.test(n)) {
@@ -4632,7 +4693,7 @@ const I18N = {
     j4h: 'عدّل بالكلام', j4p: 'قل «أغمق وأفخم» فتُعاد البناية من الأول، وحتى 12 إصدارًا محفوظًا لكل مشروع.',
     j5h: 'نزّل وانشر', j5p: 'ملف HTML واحد ترفعه على أي استضافة وتربط دومينك.',
     projectsH: 'مشاريعي (محفوظة على جهازك)', clearSaved: 'مسح المشاريع المحفوظة على هذا الجهاز', projectsHint: 'اضغط أي مشروع لاستعادته كما تركته — محفوظ على هذا الجهاز فقط.',
-    proofSpecimen: 'علامات تُرسم من معنى الاسم نفسه', specSidra: 'سدرة: شجرة السدر', specNoor: 'نور: ضوء', specKhait: 'خيط: بكرة وإبرة', specDar: 'دار: باب مفتوح', specQamar: 'قمر: هلال', navBuild: 'ابنِ براندك', navJourney: 'كيف يعمل', navProof: 'الإثبات', navFaq: 'الأسئلة', navPricing: 'الأسعار',
+    proofSpecimen: 'علامات تُرسم من معنى الاسم نفسه', specSidra: 'سدرة: شجرة السدر', specNoor: 'نور: ضوء', specKhait: 'خيط: بكرة وإبرة', specDar: 'دار: باب مفتوح', specQamar: 'قمر: هلال', navBuild: 'ابنِ براندك', navJourney: 'كيف يعمل', navProof: 'الإثبات', navFaq: 'الأسئلة', navPricing: 'الأسعار', navCta: 'اشترك',
     pricingH: 'اشتراك واحد… وبراند كامل',
     pricingSub: 'ابنِ براندك هنا أولًا واحكم بعينك، ثم اشترك: زر خطتك يفتح واتساب برسالة جاهزة، ونرتب الاشتراك معك مباشرة. حدود كل خطة بالأرقام أسفلها.',
     pricingProof: 'ابنِ براندك في هذه الصفحة أولًا واحكم بعينك — لا تشترك إلا بعد أن ترى الهوية والموقع.',
@@ -4671,7 +4732,7 @@ const I18N = {
     downloadImg: 'نزّل الصورة',
     marquee: 'LUMEN · هوية من معنى اسمك · موقع بحركة · عدّل بالكلام · عربي وإنجليزي · صورك في مكانها · نزّل وانشر · ',
     smartToggle: 'أسئلة ذكية اختيارية — نقرة واحدة لكل سؤال',
-    gatePass: '✓ بُنيت هويتك وموقعك — نزّلها واحكم بعينك',
+    gatePass: 'جاهز للتنزيل — احكم بعينك',
     gateFail: () => 'يحتاج جولة أخرى قبل أن يليق بك — جرّب اتجاهًا جديدًا' },
   en: { tagline: 'An identity and website around your name',
     h1: 'Your brand name,<br>an <em>identity &amp; website</em> around it',
@@ -4692,7 +4753,7 @@ const I18N = {
     j4h: 'Edit by talking', j4p: 'Say “darker, more luxurious” and it rebuilds from scratch. Versions saved.',
     j5h: 'Download & publish', j5p: 'One HTML file, any host, your domain — you are live.',
     projectsH: 'My projects (saved on this device)', clearSaved: 'Clear saved projects on this device', projectsHint: 'Tap any project to restore it exactly as you left it — saved on this device only.',
-    proofSpecimen: 'Marks drawn from the meaning of the name itself', specSidra: 'Sidra: lote tree', specNoor: 'Noor: light', specKhait: 'Khait: spool and needle', specDar: 'Dar: open door', specQamar: 'Qamar: crescent', navBuild: 'Build', navJourney: 'How it works', navProof: 'Proof', navFaq: 'FAQ', navPricing: 'Pricing',
+    proofSpecimen: 'Marks drawn from the meaning of the name itself', specSidra: 'Sidra: lote tree', specNoor: 'Noor: light', specKhait: 'Khait: spool and needle', specDar: 'Dar: open door', specQamar: 'Qamar: crescent', navBuild: 'Build', navJourney: 'How it works', navProof: 'Proof', navFaq: 'FAQ', navPricing: 'Pricing', navCta: 'Subscribe',
     pricingH: 'One subscription… a complete brand',
     pricingSub: 'Build and judge here first, then subscribe: your plan button opens WhatsApp and we arrange activation with you directly. Every plan limit is written in numbers below.',
     pricingProof: 'Build your brand on this page first and judge it with your own eye — you subscribe only after you have seen the identity and website.',
@@ -4731,7 +4792,7 @@ const I18N = {
     downloadImg: 'Download image',
     marquee: 'LUMEN · IDENTITY FROM YOUR NAME · WEBSITE WITH MOTION · EDIT BY TALKING · ARABIC & ENGLISH · YOUR PHOTOS, PREMIUM GRADE · DOWNLOAD & PUBLISH · ',
     smartToggle: 'Optional smart questions — one tap each',
-    gatePass: '✓ Your identity and website are built — download them and judge with your own eye',
+    gatePass: 'Ready to download — judge with your own eye',
     gateFail: () => 'One more pass before it earns your name — try a new direction' },
 };
 const t = () => I18N[state.lang];
@@ -5521,7 +5582,12 @@ async function renderIdentityKit(spec) {
   info.style.color = textOn(palGround, ip.ink);
   const swRoles = state.lang === 'ar' ? ['الخلفية','العميق','الأكسنت','الحبر','الهادئ'] : ['Ground','Deep','Accent','Ink','Muted'];
   const swAll = [ip.bg, ip.deep, ip.accent, ip.ink, ip.muted].map((c, i) => ({ c, role: swRoles[i] })).filter(x => x.c);
-  const sw = swAll.filter((x, i) => swAll.findIndex(y => y.c.toLowerCase() === x.c.toLowerCase()) === i);
+  const hexRgb = h => { const n = parseInt(h.replace('#', ''), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  const sw = [];
+  for (const x of swAll) { const rgb = hexRgb(x.c);
+    const near = sw.some(y => { const q = hexRgb(y.c);
+      return Math.hypot(rgb[0] - q[0], rgb[1] - q[1], rgb[2] - q[2]) < 46; });
+    if (!near || x.role === swRoles[2]) sw.push(x); }
   info.innerHTML = `<div class="kit-info">
     <b>${spec.brand}</b><span>${spec.story?.meaning || ''}</span>
     <div class="kit-swatches">${sw.map(x => `<figure><i style="background:${x.c}"></i><figcaption>${x.role}<small dir="ltr">${x.c.toUpperCase()}</small></figcaption></figure>`).join('')}</div>
@@ -5615,10 +5681,10 @@ function recordVersion() {
 
     const grew = n > beforeCount;
     toast.textContent = state.lang === 'ar'
-      ? (grew ? `✓ بُنيت هويتك وموقعك — وحُفظ هذا الإصدار من «${project.brand}» على جهازك` : `✓ بُنيت هويتك وموقعك — وهو نفس الإصدار المحفوظ من «${project.brand}» على جهازك`)
-      : (grew ? `✓ Your identity and website are built — this version of “${project.brand}” is saved on your device` : `✓ Your identity and website are built — same saved version of “${project.brand}” on your device`);
+      ? `✓ تم البناء — الناتج تحت`
+      : `✓ Built — see your result below`;
     toast.classList.add('show'); clearTimeout(toast._t);
-    toast._t = setTimeout(() => toast.classList.remove('show'), 5200); }
+    toast._t = setTimeout(() => toast.classList.remove('show'), 3800); }
   (window.requestIdleCallback || (fn => setTimeout(fn, 50)))(() => saveProjects());
 }
 function renderVersions() {
