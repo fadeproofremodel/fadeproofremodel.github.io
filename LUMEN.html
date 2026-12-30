@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night16">
+<meta name="lumen-build" content="2026-12-30-lumen-night17">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>/* Language before first paint: the visitor's saved choice wins;
    otherwise an Arabic browser opens in Arabic RTL, anything else English. */
@@ -131,11 +131,11 @@ iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}
 /* Identity board: masonry columns; every media area carries the asset's
    exact aspect ratio, so the artwork fills its card edge to edge —
    no side voids, no contained-in-a-wider-card look, ever. */
-.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start;margin:0 0 22px;max-width:100%}.kit-card[data-asset=banner]{grid-column:span 2}.kit-card[data-asset=story]{grid-row:span 2}.kit-card[data-asset=card]{grid-column:span 2}
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:14px;align-items:start;margin:0 0 22px;max-width:100%}.kit-card[data-asset=banner]{grid-column:span 2}.kit-card[data-asset=story]{grid-row:span 2}
 @media(max-width:1100px){.kit{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.kit{grid-template-columns:minmax(0,1fr)}.kit-card[data-asset=banner],.kit-card[data-asset=card]{grid-column:auto}}
-.kit-card{break-inside:avoid;margin:0 0 14px}
+@media(max-width:460px){.kit{grid-template-columns:minmax(0,1fr)}.kit-card[data-asset=banner]{grid-column:auto}}
+.kit-card{break-inside:avoid;margin:0}
 .kit-media{aspect-ratio:1}
 .kit-card[data-asset=banner] .kit-media{aspect-ratio:16/9}
 .kit-card[data-asset=card] .kit-media{aspect-ratio:7/4}
@@ -426,7 +426,7 @@ html[dir=rtl] h2,html[dir=rtl] h3{line-height:1.5}
 .eyebrow{color:#7c5a1e;margin-bottom:9px} /* measured on cream, was accent ~3:1 */
 .hero .lead{margin-top:9px}
 .identity h2{line-height:1.45;padding-block:.07em}
-.identity .mark{width:80px;height:80px}
+.identity .mark{width:60px;height:60px}.identity h2{font-size:21px}
 .kit-head h3,.kit-info b{line-height:1.45;padding-top:.06em}
 iframe#output{vertical-align:top}
 .frame-wrap{padding-top:0}
@@ -452,7 +452,7 @@ iframe#output{vertical-align:top}
 @media(max-width:980px){.specimen{margin-inline:0}}
 /* Dead space out of previews and sections. */
 .kit{column-gap:10px;margin-bottom:14px}
-.kit-card{margin-bottom:10px}
+.kit-card{margin-bottom:0}
 .kit-info{min-height:0;padding:22px;gap:11px}
 .kit-info span{opacity:1;color:#fff6e3}
 .kit-info small{opacity:1;color:#f3e3bd}
@@ -894,6 +894,13 @@ const SECTOR_PALETTES = {
     { bg: '#f3e9dc', surface: '#fffaf1', ink: '#33241a', muted: '#7d675c', accent: '#9c5a24', deep: '#4a2c14', family: 'fashion-clay', mood: 'warm' },
     { bg: '#ece7da', surface: '#fbf8f0', ink: '#2b2118', muted: '#6f6250', accent: '#8a6d1f', deep: '#2b2118', family: 'fashion-sand-bronze', mood: 'light' },
   ],
+  flowers: [
+    { bg: '#fdf3f1', surface: '#fffaf7', ink: '#3a1f24', muted: '#7d565e', accent: '#b04a5a', deep: '#4a2028', family: 'flowers-rose-cream', mood: 'light' },
+    { bg: '#f7eef0', surface: '#fff8f6', ink: '#33202a', muted: '#755663', accent: '#c2617a', deep: '#5c2e3d', family: 'flowers-blush', mood: 'light' },
+    { bg: '#f2f4ea', surface: '#fbfcf4', ink: '#26301f', muted: '#5f6d52', accent: '#a85751', deep: '#33401f', family: 'flowers-garden', mood: 'sage' },
+    { bg: '#1d1216', surface: '#2b1a20', ink: '#f7e8ea', muted: '#c9a3ab', accent: '#d98a97', deep: '#120a0d', family: 'flowers-night-rose', mood: 'night' },
+    { bg: '#fdf6ec', surface: '#fffaf1', ink: '#38241c', muted: '#7d5f52', accent: '#c06a4d', deep: '#4a2c1e', family: 'flowers-peach', mood: 'warm' },
+  ],
   jewelry: [
     { bg: '#0d0a07', surface: '#1a130c', ink: '#f5ead6', muted: '#c4b294', accent: '#d8a84e', deep: '#241708', family: 'jewelry-ink-gold', mood: 'night' },
     { bg: '#f7f1e7', surface: '#fffaf1', ink: '#2b2118', muted: '#6f5f4c', accent: '#a67c37', deep: '#3a2410', family: 'jewelry-ivory-gold', mood: 'light' },
@@ -1114,6 +1121,13 @@ const SECTOR_LAYOUTS = {
   pets: ['companion-split', 'paw-rail', 'care-center', 'shelf-columns'],
   furniture: ['room-split', 'material-rail', 'home-center', 'piece-columns'],
   education: ['campus-split', 'course-rail', 'learn-center', 'path-columns'],
+  flowers: [
+    { bg: '#fdf3f1', surface: '#fffaf7', ink: '#3a1f24', muted: '#7d565e', accent: '#b04a5a', deep: '#4a2028', family: 'flowers-rose-cream', mood: 'light' },
+    { bg: '#f7eef0', surface: '#fff8f6', ink: '#33202a', muted: '#755663', accent: '#c2617a', deep: '#5c2e3d', family: 'flowers-blush', mood: 'light' },
+    { bg: '#f2f4ea', surface: '#fbfcf4', ink: '#26301f', muted: '#5f6d52', accent: '#a85751', deep: '#33401f', family: 'flowers-garden', mood: 'sage' },
+    { bg: '#1d1216', surface: '#2b1a20', ink: '#f7e8ea', muted: '#c9a3ab', accent: '#d98a97', deep: '#120a0d', family: 'flowers-night-rose', mood: 'night' },
+    { bg: '#fdf6ec', surface: '#fffaf1', ink: '#38241c', muted: '#7d5f52', accent: '#c06a4d', deep: '#4a2c1e', family: 'flowers-peach', mood: 'warm' },
+  ],
   jewelry: ['vitrine-split', 'gem-rail', 'shine-center', 'piece-rail'],
   beauty: ['salon-split', 'mirror-rail', 'glow-center', 'ritual-columns'],
   travel: ['journey-split', 'map-rail', 'horizon-center', 'route-columns'],
@@ -1178,14 +1192,14 @@ const COPY = {
     cta: 'اسألنا عن الدورات', sections: ['الدورات', 'المدربون', 'المواعيد', 'سجّل'] },
   jewelry: { headline: ['لمعة تليق باسمك', 'قطعة تُحفظ، ولا تُنسى'], sub: ['مجوهرات تُقدَّم حول اسمك ومناسبتك، واسألنا عن التفاصيل.'],
     cta: 'اسألنا عن قطعة', sections: ['المجموعة', 'التصميم الخاص', 'العناية', 'تواصل'] },
-  beauty: { headline: ['جمالك، بعناية هادئة', 'إطلالة تُشبهك'], sub: ['عناية وتجميل في مكان يليق بك، وخدمة تُختار على مقاسك.'],
+  beauty: { headline: ['جمالك، بعناية هادئة', 'إطلالة تُشبهك'], sub: ['عناية وتجميل في مكان يليق بك — اسألنا عن الخدمات المتاحة.'],
     cta: 'احجز موعدك', sections: ['الخدمات', 'الفريق', 'التفاصيل', 'الحجز'] },
   electronics: { headline: ['تقنية تسبق يومك', 'أجهزة تُشبه طموحك'], sub: ['اسألنا عن الجهاز الذي يناسبك، وعن الضمان والدعم قبل الشراء.'],
     cta: 'اسألنا عن الأجهزة', sections: ['الأجهزة', 'التفاصيل', 'اسألنا', 'اطلب'] },
   travel: { headline: ['رحلة تُروى طويلًا', 'وجهتك القادمة تبدأ هنا'], sub: ['اسألنا عن الوجهة والإقامة اللتين تناسبان رحلتك.'],
     cta: 'احجز رحلتك', sections: ['الوجهات', 'الباقات', 'الإقامة', 'احجز'] },
-  flowers: { headline: ['ورد يقول ما لا يُقال', 'بوكيه يُشبه المناسبة'], sub: ['اسألنا عن الزهور المتاحة وموعد التوصيل قبل الطلب.'],
-    cta: 'اطلب بوكيهك', sections: ['البوكيهات', 'المناسبات', 'التوصيل', 'اطلب'] },
+  flowers: { headline: ['ورد يقول ما لا يُقال', 'بوكيه يُشبه المناسبة'], sub: ['اسألنا عن الزهور المتاحة والخيارات قبل الطلب.'],
+    cta: 'اطلب بوكيهك', sections: ['البوكيهات', 'المناسبات', 'اسألنا', 'اطلب'] },
   law: { headline: ['حقك، وسؤالك أولًا', 'استشارة تليق بقضيتك'], sub: ['اسألنا عن قضيتك، واعرف الخطوة التالية قبل أن تبدأ.'],
     cta: 'احجز استشارة', sections: ['المجالات', 'الفريق', 'الأسئلة', 'تواصل'] },
   construction: { headline: ['مشروع يليق ببيتك', 'تشطيب يُشبه ذوقك'], sub: ['اسألنا عن الخطوات والخامات والمواعيد قبل أن تبدأ.'],
@@ -1252,7 +1266,7 @@ const COPY_EN = {
     cta: 'Ask about devices', sections: ['Devices', 'Details', 'Ask us', 'Order'] },
   travel: { headline: ['A journey told for years', 'Your next destination starts here'], sub: ['Ask us which destination and stay fit your trip.'],
     cta: 'Book your trip', sections: ['Destinations', 'Packages', 'Stays', 'Book'] },
-  flowers: { headline: ['Flowers say the unsaid', 'A bouquet worthy of the moment'], sub: ['Ask us which flowers are available and when they can arrive, before you order.'],
+  flowers: { headline: ['Flowers say the unsaid', 'A bouquet worthy of the moment'], sub: ['Ask us which flowers and options are available, before you order.'],
     cta: 'Order your bouquet', sections: ['Bouquets', 'Occasions', 'Delivery', 'Order'] },
   law: { headline: ['Your rights, and your question first', 'Advice worthy of your case'], sub: ['Ask us about your case, and know the next step before you begin.'],
     cta: 'Book a consultation', sections: ['Practice areas', 'Team', 'Questions', 'Contact'] },
@@ -1467,9 +1481,13 @@ function nameMarkSvg(root, fg, accent) {
     'موج': `<path d="M16 78 C48 42 82 112 114 76 C136 52 160 58 184 84 L184 106 C160 80 136 74 114 98 C82 134 48 64 16 100Z" fill="${fg}"/>
       <path d="M16 132 C48 98 82 166 114 132 C136 110 160 114 184 138 L184 158 C160 134 136 130 114 152 C82 186 48 118 16 152Z" fill="${accent}"/>
       <circle cx="156" cy="38" r="11" fill="${accent}"/>`,
-    'ورد': `<path d="M100 30 a46 46 0 1 1 -46 46 a34 34 0 1 0 34 -34 a23 23 0 1 1 -23 23 a13 13 0 1 0 13 -13" fill="none" stroke="${accent}" stroke-width="13" stroke-linecap="round"/>
-      <circle cx="100" cy="76" r="8" fill="${fg}"/>
-      <path d="M100 124 C97 148 97 166 101 188 M100 158 C76 152 62 138 59 118 C80 121 95 134 100 158Z" fill="${fg}"/>`,
+    'ورد': `<g fill="${accent}"><path d="M100 26 C122 40 128 66 114 84 C104 96 88 96 79 84 C67 68 76 38 100 26Z"/>
+      <path d="M58 58 C80 54 98 68 100 88 C101 102 92 112 78 110 C60 106 50 78 58 58Z" opacity=".72"/>
+      <path d="M142 58 C150 78 140 106 122 110 C108 112 99 102 100 88 C102 68 120 54 142 58Z" opacity=".72"/>
+      <path d="M100 62 C112 72 114 90 104 100 C96 107 84 103 81 92 C78 78 87 64 100 62Z" fill="${fg}" opacity=".38"/></g>
+      <circle cx="100" cy="86" r="7" fill="${fg}"/>
+      <path d="M100 112 C98 138 98 162 102 188" fill="none" stroke="${fg}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M100 154 C76 150 62 136 58 116 C79 119 95 132 100 154Z M101 168 C122 162 134 150 138 134 C120 137 106 149 101 168Z" fill="${fg}"/>`,
     'عود': `<path d="M62 188 C74 132 92 84 134 32" fill="none" stroke="${fg}" stroke-width="11" stroke-linecap="round"/>
       <path d="M84 148 C104 144 122 132 132 112 C112 112 94 124 84 148Z M76 112 C94 112 110 102 120 86 C102 84 86 94 76 112Z" fill="${accent}"/>
       <path d="M134 32 C124 56 150 64 140 90 C132 110 154 118 146 142" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round" opacity=".85"/>`,
@@ -2054,15 +2072,15 @@ function deepSections(spec, L, en, b, ICONS, p) {
     fashion: en ? [
       'Cuts and drape presented around your presence, from morning to evening.',
       'Ask us which fabrics are available, and how each one falls and feels.',
-      'Tell us the fit you love and the occasion, and ask what is available for you.']
+      'Ask about the available pieces and sizes before you decide.']
     : (women ? [
       'قصّات وانسياب يُقدَّمان حول حضورك، من الصباح حتى السهرة.',
       'قارني الخامات المتاحة، وكيف ينساب كل قماش ويُلمس.',
-      'أخبرينا بالقصّة التي تحبينها والمناسبة، وسنعرض عليك المتاح.']
+      'اسألي عن القطع والمقاسات المتاحة قبل أن تقرري.']
     : [
       'قصّات وانسياب يُقدَّمان حول حضورك، من الصباح حتى السهرة.',
       'قارن الخامات المتاحة، وكيف ينساب كل قماش ويُلمس.',
-      'أخبرنا بالقصّة التي تحبها والمناسبة، وسنعرض عليك المتاح.']),
+      'اسألنا عن القطع والمقاسات المتاحة قبل أن تقرر.']),
     watch: en ? [
       'Click the watch and watch the movement open before you, gear by gear.',
       'Ask us for the real specifications, materials and availability before you reserve.',
@@ -2080,13 +2098,13 @@ function deepSections(spec, L, en, b, ICONS, p) {
       women ? 'للنساء اللواتي يعرفن ذوقهن، ويخترن حضورًا يشبههن.' : 'لمن سُمّي لأجلهم، وحضور يشبههم.',
       women ? 'اطلعي على العطور المتاحة قبل أن تطلبي.' : 'اطّلع على العطور المتاحة قبل أن تطلب.'],
     coffee: en ? [
-      'A cup that resembles your morning, and a place that knows your order.',
+      'A cup that resembles your morning — ask us for our real menu.',
       'Ask us for our real menu, and choose your cup your way.',
-      'Tell us how you take it, and ask what is fresh today before you order.']
+      'Tell us how you take it, and ask what is available before you order.']
     : [
-      'فنجان يُشبه صباحك، ومكان يعرف طلبك من أول مرة.',
+      'فنجان يُشبه صباحك، واسألنا عن قائمتنا الحقيقية.',
       'اسألنا عن قائمتنا الحقيقية، واختر فنجانك على ذوقك.',
-      'أخبرنا كيف تحب قهوتك، واسألنا عما هو طازج اليوم قبل أن تطلب.'],
+      'أخبرنا كيف تحب قهوتك، واسألنا عن المتاح قبل أن تطلب.'],
     saas: en ? [
       'Ask us to show you how your numbers would look inside, before you commit.',
       'Tell us the repetitive work that slows you, and ask what the tool can take on.',
@@ -2103,10 +2121,10 @@ function deepSections(spec, L, en, b, ICONS, p) {
     : ['قطعة تُختار على مهل، وتُحفظ للمناسبات التي تستحقها.',
       'اسألنا عن القطع المتاحة والخامات والمقاسات قبل أن تقرر.',
       'أخبرنا بالمناسبة، واسألنا عما يليق بها أكثر.'],
-    beauty: en ? ['Care chosen for you, in a place that respects your time.',
+    beauty: en ? ['Care chosen from what is available, in a place that respects your time.',
       'Ask us which service fits you, and what it includes, before you book.',
       'Tell us the look you love, and ask what is available for you.']
-    : ['عناية تُختار على مقاسك، في مكان يحترم وقتك.',
+    : ['عناية تُختار من المتاح، في مكان يحترم وقتك.',
       'اسألنا عن الخدمة التي تناسبك وما تشمله، قبل أن تحجز.',
       'أخبرنا بالإطلالة التي تحبها، واسألنا عن المتاح لك.'],
     clinic: en ? ['Care that starts with listening, before any decision.',
@@ -2115,18 +2133,18 @@ function deepSections(spec, L, en, b, ICONS, p) {
     : ['رعاية تبدأ بالإصغاء، قبل أي قرار.',
       'اسألنا عن الخدمة التي تحتاجها والمواعيد المتاحة.',
       'أخبرنا بما يقلقك، واسألنا عن الخطوة التالية بوضوح.'],
-    hospitality: en ? ['A stay that begins before you arrive, and a welcome that knows your name.',
+    hospitality: en ? ['A stay that begins with a clear answer on rooms and dates.',
       'Ask us about the available rooms, dates and every detail before you book.',
-      'Tell us who is coming with you, and ask what would make the stay yours.']
-    : ['إقامة تبدأ قبل الوصول، واستقبال يعرف اسمك.',
+      'Tell us who is coming with you, and ask about available rooms and dates.']
+    : ['إقامة تبدأ بسؤال واضح عن الغرف والتواريخ المتاحة.',
       'اسألنا عن الغرف المتاحة والتواريخ وكل التفاصيل قبل الحجز.',
-      'أخبرنا بمن يرافقك، واسألنا عما يجعل الإقامة على مقاسك.'],
+      'أخبرنا بمن يرافقك، واسألنا عن الغرف والتواريخ المتاحة.'],
     flowers: en ? ['Flowers chosen for the moment, not just for the vase.',
-      'Ask us what is fresh today, and what suits your occasion.',
-      'Tell us who they are for, and ask us to prepare them your way.']
+      'Ask us what is available, and what suits your occasion.',
+      'Tell us who they are for and the occasion, and ask about the available options.']
     : ['ورد يُختار للمناسبة، لا للمزهرية فقط.',
-      'اسألنا عما هو طازج اليوم، وما يليق بمناسبتك.',
-      'أخبرنا لمن الورد، واسألنا أن نجهّزه على ذوقك.'],
+      'اسألنا عن المتاح، وما يليق بمناسبتك.',
+      'أخبرنا لمن الورد والمناسبة، واسألنا عن الخيارات المتاحة.'],
   };
   Object.assign(sectorQuotes, moreSectorQuotes);
   const genericQuotes = en ? [
@@ -2176,6 +2194,12 @@ function deepSections(spec, L, en, b, ICONS, p) {
        [en?'2 · See the answer':'٢ · شاهد الإجابة', en?'You receive a clear answer about what is actually available, before any commitment.':'تصلك إجابة واضحة عما هو متاح فعلًا، قبل أي التزام.'],
        [en?'3 · Decide':'٣ · قرّر', en?('Decide with the full picture, then start with '+(secs[1]||secs[0]||'the first step')+'.') : ('قرّر والصورة كاملة أمامك، ثم ابدأ بـ'+(secs[1]||secs[0]||'الخطوة الأولى')+'.')]]
       .map(([h,t])=>`<article style="background:${p.surface};border:1px solid ${p.accent}55;border-radius:22px;padding:28px"><h3 style="font-size:21px;margin-bottom:10px">${esc(h)}</h3><p style="color:${contrastText(p.surface,p.muted)};font-size:18px;line-height:1.9">${esc(t)}</p></article>`).join('')}
+    </div></section>
+    <section class="reveal" data-lumen-proof="specimen"><div class="sec-eyebrow">${en ? 'Proof you can see on this page' : 'دليل تراه على هذه الصفحة'}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:stretch">
+      <article style="background:${p.surface};border:1px solid ${p.accent}55;border-radius:22px;padding:28px;display:grid;place-items:center"><svg viewBox="0 0 200 200" style="width:118px;height:118px" aria-hidden="true">${markSvg(spec, contrastText(p.surface, p.ink), p.accent)}</svg><p style="color:${contrastText(p.surface, p.muted)};font-size:17px;line-height:1.85;text-align:center;margin-top:12px">${en ? 'The mark above is drawn from the meaning of the name — the same mark in the identity files.' : 'العلامة أعلاه مرسومة من معنى الاسم — وهي نفسها في ملفات الهوية.'}</p></article>
+      <article style="background:${p.surface};border:1px solid ${p.accent}55;border-radius:22px;padding:28px"><div style="display:flex;gap:8px;margin-bottom:16px">${[p.bg, p.deep, p.accent, p.ink, p.muted].map(c => `<i style="flex:1;height:44px;border-radius:10px;background:${c};border:1px solid ${p.accent}44;display:block"></i>`).join('')}</div><p style="color:${contrastText(p.surface, p.muted)};font-size:17px;line-height:1.85">${en ? 'These are the exact colors of this page, and the type you are reading is ' + esc(spec.fonts.display) + '.' : 'هذه ألوان هذه الصفحة نفسها، والخط الذي تقرأه الآن هو ' + esc(spec.fonts.display) + '.'}</p></article>
+      <article style="background:${p.surface};border:1px solid ${p.accent}55;border-radius:22px;padding:28px"><p style="font-size:19px;line-height:1.9">${esc(spec.story?.meaning || '')}</p><p style="color:${contrastText(p.surface, p.muted)};font-size:17px;line-height:1.85;margin-top:10px">${en ? 'No invented customers or numbers here — ask us, and decide from the answer.' : 'لا عملاء ولا أرقام مخترعة هنا — اسألنا، وقرّر من الإجابة.'}</p></article>
     </div></section>
     <section class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start">
     <div><div class="sec-eyebrow">${esc(secs[1] || T.faq)}</div><h2 style="font-size:clamp(32px,4.6vw,56px);line-height:1.25">${T.craft}</h2>
@@ -2251,14 +2275,14 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .reveal>*{transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
     .reveal:not(.in)>*{opacity:0;transform:translateY(26px)}.reveal.in>*:nth-child(2){transition-delay:.09s}.reveal.in>*:nth-child(3){transition-delay:.18s}.reveal.in>*:nth-child(4){transition-delay:.27s}
     [data-tilt]{transition:transform .45s cubic-bezier(.16,1,.3,1);will-change:transform}
-    .scene-art{position:relative;display:grid;place-items:center;width:min(38vw,470px);aspect-ratio:1}
+    .scene-art{position:relative;display:grid;place-items:center;width:min(38vw,470px);aspect-ratio:1}.scene-art::after{content:'';position:absolute;bottom:1%;left:22%;right:22%;height:5%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.34),transparent 70%)}
     .scene-art svg{width:66%!important;height:auto;position:relative;z-index:2}
     .scene-ring{position:absolute;inset:2%;border:1px solid ${p.accent}88;border-radius:50%}
     .scene-ring.r2{inset:11%;border-style:dashed;opacity:.65;animation:sceneSpin 46s linear infinite}
     .scene-ring.r3{inset:-4% 16%;border-color:${p.accent}44;border-radius:999px}
     @keyframes sceneSpin{to{transform:rotate(360deg)}}
     .scene-word{position:absolute;bottom:4%;inset-inline:0;text-align:center;z-index:3;color:#fffaf0;
-      font-family:'${spec.fonts.display}',serif;font-size:clamp(18px,2.4vw,30px);letter-spacing:.14em;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+      font-family:'${spec.fonts.display}',serif;font-size:clamp(18px,2.4vw,30px);letter-spacing:.14em;text-shadow:0 2px 10px rgba(0,0,0,.35)}
     .hero .designed-scene{padding-inline-start:47%}
     .arch .designed-scene,.photo-frame .designed-scene{padding:0}
     .arch .scene-art,.photo-frame .scene-art{width:min(78%,420px)}
@@ -2558,10 +2582,10 @@ function buildOutputHtmlInner(spec, assets = {}) {
        terms, ready for their real pieces and photos. */
     const womenAud = spec.intent.audience === 'women';
     const pieces = en
-      ? [['Your measure', 'Tell us the fit you love and the occasion, and ask what is available', 'ask us'], ['Your fabric', 'Ask us which fabrics are available, and how each one falls', 'ask us'], ['Your occasion', 'Tell us about the day, and ask which piece fits it', 'ask us']]
+      ? [['Available pieces', 'Ask about the available pieces and sizes before you decide', 'ask us'], ['Fabrics', 'Ask us which fabrics are available, and how each one falls', 'ask us'], ['Your occasion', 'Tell us about the occasion, and ask what suits it from what is available', 'ask us']]
       : (womenAud
-        ? [['مقاسك', 'أخبرينا بالقصّة التي تحبينها والمناسبة، وسنعرض عليك المتاح', 'اسألي'], ['قماشك', 'قارني الخامات المتاحة، وكيف ينساب كل قماش ويُلمس', 'قارني'], ['مناسبتك', 'حدّثينا عن اليوم، وسنقترح القطعة التي تليق به', 'حدّثينا']]
-        : [['مقاسك', 'أخبرنا بالقصّة التي تحبها والمناسبة، وسنعرض عليك المتاح', 'اسألنا'], ['قماشك', 'قارن الخامات المتاحة، وكيف ينساب كل قماش ويُلمس', 'قارن'], ['مناسبتك', 'حدّثنا عن اليوم، وسنقترح القطعة التي تليق به', 'حدّثنا']]);
+        ? [['القطع المتاحة', 'اسألي عن القطع المتاحة والمقاسات قبل أن تقرري', 'اسألي'], ['الخامات', 'قارني الخامات المتاحة، وكيف ينساب كل قماش ويُلمس', 'قارني'], ['المناسبة', 'حدّثينا عن المناسبة، واسألي عما يناسبها من المتاح', 'حدّثينا']]
+        : [['القطع المتاحة', 'اسألنا عن القطع المتاحة والمقاسات قبل أن تقرر', 'اسألنا'], ['الخامات', 'قارن الخامات المتاحة، وكيف ينساب كل قماش ويُلمس', 'قارن'], ['المناسبة', 'حدّثنا عن المناسبة، واسألنا عما يناسبها من المتاح', 'حدّثنا']]);
     const fills = [p.deep, '#3a2a3f', '#24382c'];
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
     .hero{min-height:96svh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:3vw;padding:4vh 5vw 6vh;
@@ -2632,7 +2656,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .hero-copy{position:relative;z-index:3;max-width:min(44vw,600px)}
     .designed-scene{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(52% 68% at 72% 44%,${p.accent}40,transparent 70%),linear-gradient(160deg,${p.deep},${p.bg})}
     [dir=rtl] .designed-scene{background:radial-gradient(52% 68% at 28% 44%,${p.accent}40,transparent 70%),linear-gradient(160deg,${p.deep},${p.bg})}
-    .designed-scene svg{width:min(46vw,560px);height:auto;opacity:.96;filter:drop-shadow(0 34px 70px rgba(0,0,0,.4));animation:floaty 7s ease-in-out infinite alternate}
+    .designed-scene svg{width:min(46vw,560px);height:auto;opacity:.96;filter:drop-shadow(0 18px 34px rgba(0,0,0,.28));animation:floaty 7s ease-in-out infinite alternate}
     .arch .designed-scene svg{width:72%}
     .hero-mark{width:76px;height:76px;margin-bottom:14px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45));animation:floaty 6s ease-in-out infinite alternate}
     .hero-mark svg{width:100%;height:100%;display:block}
@@ -2684,7 +2708,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       <p class="menu-intro">${esc(spec.sub)}</p><div class="menu-grid">
       ${menu.map(([n, pr]) => `<div class="row"><span>${n}</span><b>${pr}</b></div>`).join('')}</div></div></section>
     <section class="story reveal"><p>${L.storyP}</p>
-      <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r2"></span><span class="scene-word" style="position:relative;font-size:clamp(44px,7vw,84px)">${b}</span><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span><span class="scene-word">${b}</span></div></div>`}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
+      <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r2"></span><span class="scene-word" style="position:relative;font-size:clamp(44px,7vw,84px)">${b}</span><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span></div></div>`}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
     ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><div class="hero-mark" style="margin:0 auto 16px" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><h1>${en ? 'Your table is waiting' : 'طاولتك في انتظارك'}</h1>
       <p class="sub" style="margin:18px auto 28px">${L.hours}</p><a class="cta" href="#ask">${en ? 'Ask us' : 'اسألنا'}</a></section>
     ${foot}${revealJs}</body></html>`;
@@ -2805,7 +2829,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     [dir=rtl] .hero-shade{background:linear-gradient(-90deg,${p.bg}e6 0%,${p.bg}99 38%,transparent 68%),linear-gradient(180deg,transparent 58%,${p.bg}d9 100%)}
     .designed-scene{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(50% 66% at 74% 44%,${p.accent}42,transparent 70%),linear-gradient(160deg,${p.deep},${p.bg})}
     [dir=rtl] .designed-scene{background:radial-gradient(50% 66% at 26% 44%,${p.accent}42,transparent 70%),linear-gradient(160deg,${p.deep},${p.bg})}
-    .designed-scene svg{width:min(44vw,540px);height:auto;filter:drop-shadow(0 34px 70px rgba(0,0,0,.45));animation:heroBreath 9s ease-in-out infinite alternate}
+    .designed-scene svg{width:min(44vw,540px);height:auto;filter:drop-shadow(0 18px 34px rgba(0,0,0,.3));animation:heroBreath 9s ease-in-out infinite alternate}
     .photo-frame .designed-scene svg{width:68%}
     .mist{position:absolute;width:70vw;height:34vh;border-radius:50%;filter:blur(46px);pointer-events:none;
       background:radial-gradient(closest-side,${p.accent}3d,transparent);animation:drift 11s ease-in-out infinite alternate}
@@ -2856,7 +2880,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
         <div class="row"><span>${esc(name)}</span><b>${esc(price)}</b></div></article>`).join('')}
     </div></section>
     <section class="ritual reveal">
-      <div class="photo-frame">${detailImg ? `<img class="lumen-photo" data-parallax="0.08" src="${esc(detailImg)}" alt="${b}">` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r3"></span><span class="scene-word" style="position:relative;font-size:clamp(40px,6vw,72px)">${b}</span><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span><span class="scene-word">${b}</span></div></div>`}</div>
+      <div class="photo-frame">${detailImg ? `<img class="lumen-photo" data-parallax="0.08" src="${esc(detailImg)}" alt="${b}">` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r3"></span><span class="scene-word" style="position:relative;font-size:clamp(40px,6vw,72px)">${b}</span><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span></div></div>`}</div>
       <div><div class="eyebrow">${T.ritualH}</div><p>${T.ritualP}</p><div class="sizes">${T.sizes}</div></div>
     </section>
     ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${esc(spec.cta)}</h1>
@@ -2876,7 +2900,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
   .hero{min-height:88svh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;position:relative;overflow:hidden}
   .blob{position:absolute;width:56vw;height:56vw;border-radius:50%;background:radial-gradient(circle,${p.accent}55,transparent 65%);
     inset-inline-end:-14vw;top:-14vw;animation:float 9s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(46px) scale(1.08)}}
-  h1{font-size:clamp(${bold ? '56px,11vw,150px' : '42px,7vw,92px'});max-width:12ch;position:relative}
+  h1{font-size:clamp(${bold ? '48px,8vw,104px' : '40px,5.6vw,76px'});max-width:12ch;position:relative}
   .sub{color:${p.muted};font-size:20px;line-height:1.9;margin:22px 0 32px;max-width:46ch;position:relative}
   .hero-copy{position:relative;z-index:3;max-width:min(52vw,640px)}@media(max-width:860px){.hero-copy{max-width:100%}.hero-scene{opacity:.34}}
   .hero-scene{position:absolute;inset-inline-end:4vw;top:50%;transform:translateY(-50%);z-index:1}
@@ -2927,8 +2951,8 @@ function buildOutputHtml(spec, assets = {}) {
   const heroCss = {
     'split-scene': '',
     'center-stage': `.hero-copy{margin-inline:auto;text-align:center;background:${p.bg}cc;backdrop-filter:blur(10px);padding:34px 38px;border-radius:28px}.hero-copy h1,.hero h1{margin-inline:auto}.hero .designed-scene{padding-inline-start:0;opacity:.55}`,
-    'editorial-offset': `.hero-copy{margin-inline-start:5vw}.hero h1{font-size:clamp(48px,7.4vw,108px)}.scene-art{transform:scale(.92)}`,
-    'fullbleed-type': `.hero h1{font-size:clamp(54px,8.6vw,124px);max-width:13ch}.hero-copy{max-width:min(58vw,760px)}.scene-art{transform:scale(.86);opacity:.9}`,
+    'editorial-offset': `.hero-copy{margin-inline-start:5vw}.hero h1{font-size:clamp(42px,6vw,84px)}.scene-art{transform:scale(.92)}`,
+    'fullbleed-type': `.hero h1{font-size:clamp(44px,6.4vw,92px);max-width:13ch}.hero-copy{max-width:min(58vw,760px)}.scene-art{transform:scale(.86);opacity:.9}`,
   }[plan.hero] || '';
   const cardCss = {
     'arch-cards': `.card,.note,.piece,.spec{border-radius:999px 999px 24px 24px!important}`,
@@ -2973,13 +2997,13 @@ function buildOutputHtml(spec, assets = {}) {
       <button class="cta" type="submit" style="border:none;cursor:pointer;font:inherit;font-weight:800">${askEn ? 'Prepare my message' : 'جهّز رسالتي'}</button>
       <output id="askOut" style="white-space:pre-wrap;font-size:17px;line-height:1.8"></output>
     </form></section>
-    <script>document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);var t=id&&document.getElementById(id);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});if(id==='ask'){var f=document.getElementById('askName');if(f)setTimeout(function(){f.focus({preventScroll:true})},650);}}});});
+    <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);var t=id&&document.getElementById(id);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});if(id==='ask'){var f=document.getElementById('askName');if(f)setTimeout(function(){f.focus({preventScroll:true})},650);}}},true);
     document.getElementById('askForm').addEventListener('submit',function(e){e.preventDefault();
       var n=document.getElementById('askName').value.trim(),m=document.getElementById('askMsg').value.trim();
-      var text=(n?(${askEn ? "'Hello, I am '" : "'مرحبًا، أنا '"}+n+'.\n'):'')+m;
+      var text=(n?(${askEn ? "'Hello, I am '" : "'مرحبًا، أنا '"}+n+'.\\n'):'')+m;
       var out=document.getElementById('askOut');out.textContent=text;
       if(navigator.clipboard)navigator.clipboard.writeText(text).catch(function(){});
-      out.textContent=text+'\n'+${askEn ? "'(Copied — paste it into WhatsApp or email to send.)'" : "'(نُسخت — الصقها في واتساب أو البريد للإرسال.)'"};
+      out.textContent=text+'\\n'+${askEn ? "'(Copied — paste it into WhatsApp or email to send.)'" : "'(نُسخت — الصقها في واتساب أو البريد للإرسال.)'"};
     });<\/script>`;
   html = html.replace('</body>', askForm + '</body>');
   html = html.replace('<body>', `<body data-lumen-cta="ask-form" data-lumen-flow="${plan.flow.join('>')}" data-lumen-hero="${plan.hero}" data-lumen-cards="${plan.cards}" data-lumen-layout="${esc(spec.layout || '')}" data-lumen-layout-geometry="${geometryIndex}" data-lumen-motion="${esc(mp.name)}" data-lumen-motion-duration="${mp.durationMs}" data-lumen-palette="${esc(spec.palette?.id || '')}" data-lumen-font="${esc(spec.fonts?.display || '')}">`);
@@ -4052,11 +4076,9 @@ async function renderIdentityKit(spec) {
   const token = ++kitToken;
   const kit = identityKit(spec);
   const fragment = document.createDocumentFragment();
-  const orderBySector = { fashion: ['story','profile','social','banner','card'],
-    perfume: ['banner','story','profile','social','card'],
-    restaurant: ['social','banner','profile','card','story'],
-    watch: ['profile','banner','story','card','social'] };
-  const lead = orderBySector[spec.intent.sector] || [];
+  /* One balanced board order for every sector: sector-led ordering left
+     holes and a giant business card. Dense grid + this order packs tight. */
+  const lead = ['banner','profile','story','social','card','logo-primary','logo-light','logo-mono'];
   const orderedAssets = [...kit.assets].sort((a, b) =>
     ((lead.indexOf(a.id) + 1) || 99) - ((lead.indexOf(b.id) + 1) || 99));
   for (const asset of orderedAssets) {
@@ -4151,7 +4173,18 @@ async function renderOutput(spec) {
   /* Honest quality signal without a demoralizing or inflated number:
      the structural audit either passes the floor or names what to fix. */
   if (badge) badge.textContent = gate.pass ? t().gatePass : t().gateFail(gate.failed.join(', '));
-  $('#output').srcdoc = state.outputHtml;
+  const frame = $('#output');
+  frame.onload = () => { try {
+    const doc = frame.contentDocument; if (!doc) return;
+    doc.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute('href').slice(1);
+      const t = id && doc.getElementById(id);
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }, true);
+  } catch { /* cross-origin guard: generated script still handles it */ } };
+  frame.srcdoc = state.outputHtml;
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 60));
   idle(() => renderIdentityKit(spec));
 }
