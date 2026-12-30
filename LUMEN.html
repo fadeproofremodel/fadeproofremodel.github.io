@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night74">
+<meta name="lumen-build" content="2026-12-30-lumen-night75">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1013,6 +1013,34 @@ footer{padding:26px 6vw 78px}
 .plan li,.pricing .sub,.legal p{text-wrap:pretty}
 .pricing h2,.proof h2,.journey h2,.faq h2,.legal h2{text-wrap:balance}
 .build-btn{background:linear-gradient(160deg,#7a5718,#5d4210);color:#fffaf0}
+</style><style>
+.hero-showcase button{background:linear-gradient(160deg,#f5d98c,#d9a441)!important;color:#241a05!important;text-shadow:none}
+.hero-try{background:transparent!important;border:none!important;box-shadow:none!important;color:#f3d894!important;text-decoration:underline;text-underline-offset:6px;padding:6px 2px;min-height:44px;font-size:16px}
+.hero-try:hover{background:transparent!important;color:#ffe9b8!important}
+.proof .specimen{margin:4px 0 30px;text-align:start}
+.proof .specimen figure{aspect-ratio:16/10}
+.proof-card::before{display:none}
+.proof-card i{width:64px;height:64px;margin-bottom:18px}
+.proof-card i svg{width:32px;height:32px}
+.proof-demos{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:980px){.proof-demos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.proof-demos{grid-template-columns:1fr}}
+.activate-steps{gap:26px}
+.activate-steps li{border:none;background:none;border-radius:0;padding:4px 2px;border-bottom:2px solid rgba(185,138,62,.55);font-size:15px}
+.foot-nav{gap:28px;margin:18px 0 10px}
+.foot-nav a{border:none;border-radius:0;padding:6px 2px;border-bottom:2px solid rgba(216,168,78,.55)}
+.foot-honest{display:none}
+.legal-grid{padding:14px 6vw 0}
+.legal-grid .legal{padding:14px 20px}
+.legal p{font-size:13.5px}
+footer{padding:20px 6vw 44px}
+.foot-word{font-size:clamp(26px,3vw,38px)}
+.foot-tag{font-size:14.5px}
+footer small{font-size:13.5px;color:#e2d3ae}
+.ai-fab{width:auto!important;height:52px!important;border-radius:999px;padding:0 20px;grid-auto-flow:column;gap:9px}
+.ai-fab-label{font-size:15.5px;font-weight:900;line-height:1}
+:root{--muted:#57492f}
+.proof-card p,.proof .sub,.journey .sub{color:#4a3a26}
 </style></head>
 <body>
 <header>
@@ -1058,14 +1086,7 @@ footer{padding:26px 6vw 78px}
       <button class="build-btn" type="submit" data-i18n="build">Build my identity and website</button>
     </form>
     <figure class="hero-showcase"><img id="heroShowImg" alt=""><figcaption><b data-i18n="showH">Rumman — perfume from the meaning of the name</b><span data-i18n="showP">An example LUMEN built on this page, not a client: the identity and website come from the name itself. Build yours above, or watch this one being built.</span><button type="button" data-demo="رمان|براند عطور فاخرة" data-i18n="showBtn">Build “Rumman” in front of me</button></figcaption></figure>
-    <div class="specimen" aria-label="identity specimen"><small data-i18n="proofSpecimen">Marks drawn from the meaning of the name itself</small>
-      <div class="specimen-row">
-        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#232d1c"/><circle cx="100" cy="82" r="66" fill="#8fae5a" opacity=".14"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><path d="M40 94a60 60 0 0 1 120 0" fill="none" stroke="#f3ead9" stroke-width="4" stroke-linecap="round"/><path d="M54 94a46 46 0 0 1 92 0" fill="none" stroke="#d8a84e" stroke-width="3" stroke-linecap="round"/><path d="M68 94a32 32 0 0 1 64 0" fill="none" stroke="#a8c686" stroke-width="3" stroke-linecap="round"/><path d="M100 94v54M100 122 74 98M100 122l26-24" fill="none" stroke="#f3ead9" stroke-width="4" stroke-linecap="round"/><path d="M62 154h76" stroke="#d8a84e" stroke-width="4" stroke-linecap="round"/><g fill="#e8c87e"><circle cx="54" cy="60" r="4.5"/><circle cx="100" cy="36" r="4.5"/><circle cx="146" cy="60" r="4.5"/><circle cx="78" cy="76" r="3.5"/><circle cx="124" cy="76" r="3.5"/></g></svg><figcaption data-i18n="specSidra">Sidra: lote tree</figcaption></figure>
-        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#2b2118"/><circle cx="100" cy="86" r="70" fill="#d8a84e" opacity=".16"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><circle cx="100" cy="86" r="62" fill="none" stroke="#e8c87e" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 15"/><circle cx="100" cy="86" r="46" fill="none" stroke="#f3ead9" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="86 24 40 24" transform="rotate(-24 100 86)"/><path d="M100 54l24 32-24 32-24-32Z" fill="#d8a84e"/><path d="M100 68l11 18-11 18-11-18Z" fill="#fff4dc"/><g stroke="#fff4dc" stroke-width="4" stroke-linecap="round"><path d="M100 16v12M164 34l-9 9M36 34l9 9M172 86h-12M28 86h12"/></g><circle cx="100" cy="86" r="4" fill="#2b2118"/></svg><figcaption data-i18n="specNoor">Noor: light</figcaption></figure>
-        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#33231f"/><circle cx="104" cy="88" r="68" fill="#d8a84e" opacity=".13"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><g stroke="#f3ead9" stroke-width="5" stroke-linecap="round"><path d="M34 56h52M34 136h52"/></g><path d="M46 56v80M74 56v80" stroke="#f3ead9" stroke-width="3.5"/><path d="M46 72l28 14M46 92l28 14M46 112l28 14" stroke="#d8a84e" stroke-width="3.5" stroke-linecap="round"/><path d="M60 96c12 2 21 6 29 11" fill="none" stroke="#e8c87e" stroke-width="4" stroke-linecap="round"/><path d="M166 40 94 122q-9 10-18 7-7-8 3-18l72-82q8-9 15 11Z" fill="#f3ead9"/><ellipse cx="89" cy="107" rx="14" ry="5.5" fill="#33231f" stroke="#d8a84e" stroke-width="2.5" transform="rotate(-47 94 120)"/><path d="M89 107c18 18 40 20 58 39" fill="none" stroke="#e8c87e" stroke-width="4" stroke-linecap="round"/></svg><figcaption data-i18n="specKhait">Khait: spool and needle</figcaption></figure>
-        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#26301f"/><circle cx="100" cy="88" r="68" fill="#d8a84e" opacity=".12"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><path d="M48 150V86a52 52 0 0 1 104 0v64" fill="none" stroke="#f7efe3" stroke-width="4.5"/><path d="M66 150V92a34 34 0 0 1 68 0v58" fill="none" stroke="#d8a84e" stroke-width="3"/><path d="M100 58l30 20v72h-30Z" fill="#d8a84e"/><path d="M100 150h52l-22-54Z" fill="#fff4dc" opacity=".28"/><circle cx="120" cy="112" r="4.5" fill="#26301f"/><path d="M38 158h124M52 168h96" stroke="#e8c87e" stroke-width="4" stroke-linecap="round"/></svg><figcaption data-i18n="specDar">Dar: open door</figcaption></figure>
-        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#0d0a07"/><rect x="14" y="14" width="172" height="172" rx="24" fill="none" stroke="#d8a84e" stroke-opacity=".4" stroke-width="1.5"/><g transform="translate(100 92) scale(0.62) translate(-100 -100)"><path d="M138 24 a78 78 0 1 0 38 128 a62 62 0 0 1 -38 -128Z" fill="#d8a84e"/><path d="M126 40 a62 62 0 1 0 28 104" fill="none" stroke="#f5ead6" stroke-width="3" opacity=".55" stroke-linecap="round"/><path d="M158 34 l3.5 10.5 L172 48 l-10.5 3.5 L158 62 l-3.5 -10.5 L144 48 l10.5 -3.5Z" fill="#f5ead6"/><path d="M52 176 H148" stroke="#f5ead6" stroke-width="3" stroke-linecap="round" opacity=".6"/></g></svg><figcaption data-i18n="specQamar">Qamar: crescent</figcaption></figure>
-      </div></div>    <div class="building" id="building">
+    <div class="building" id="building">
       <div class="ring"></div>
       <p id="buildingStep">Understanding what you mean…</p>
       <small data-i18n="buildingSub">LUMEN builds your identity and website from zero, around your name and sector.</small>
@@ -1133,6 +1154,14 @@ footer{padding:26px 6vw 78px}
       <div class="proof-card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12a7 7 0 1 0 2-4.9M5 4v5h5"/></svg></i><h3 data-i18n="pf3h">Edit by talking</h3><p data-i18n="pf3p">Say “darker and more luxurious” and LUMEN rebuilds from scratch in a new direction. up to 12 saved versions per project, and the local assistant inside this page can build and edit with you.</p></div>
       <div class="proof-card"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v3h16v-3"/></svg></i><h3 data-i18n="pf4h">Yours to take and publish</h3><p data-i18n="pf4p">One complete HTML file with your photos inside it. Upload it to any static host, connect your domain, and you are live — no lock-in to us.</p></div>
     </div>
+    <div class="specimen" aria-label="identity specimen"><small data-i18n="proofSpecimen">Marks drawn from the meaning of the name itself</small>
+      <div class="specimen-row">
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#232d1c"/><circle cx="100" cy="82" r="66" fill="#8fae5a" opacity=".14"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><path d="M40 94a60 60 0 0 1 120 0" fill="none" stroke="#f3ead9" stroke-width="4" stroke-linecap="round"/><path d="M54 94a46 46 0 0 1 92 0" fill="none" stroke="#d8a84e" stroke-width="3" stroke-linecap="round"/><path d="M68 94a32 32 0 0 1 64 0" fill="none" stroke="#a8c686" stroke-width="3" stroke-linecap="round"/><path d="M100 94v54M100 122 74 98M100 122l26-24" fill="none" stroke="#f3ead9" stroke-width="4" stroke-linecap="round"/><path d="M62 154h76" stroke="#d8a84e" stroke-width="4" stroke-linecap="round"/><g fill="#e8c87e"><circle cx="54" cy="60" r="4.5"/><circle cx="100" cy="36" r="4.5"/><circle cx="146" cy="60" r="4.5"/><circle cx="78" cy="76" r="3.5"/><circle cx="124" cy="76" r="3.5"/></g></svg><figcaption data-i18n="specSidra">Sidra: lote tree</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#2b2118"/><circle cx="100" cy="86" r="70" fill="#d8a84e" opacity=".16"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><circle cx="100" cy="86" r="62" fill="none" stroke="#e8c87e" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 15"/><circle cx="100" cy="86" r="46" fill="none" stroke="#f3ead9" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="86 24 40 24" transform="rotate(-24 100 86)"/><path d="M100 54l24 32-24 32-24-32Z" fill="#d8a84e"/><path d="M100 68l11 18-11 18-11-18Z" fill="#fff4dc"/><g stroke="#fff4dc" stroke-width="4" stroke-linecap="round"><path d="M100 16v12M164 34l-9 9M36 34l9 9M172 86h-12M28 86h12"/></g><circle cx="100" cy="86" r="4" fill="#2b2118"/></svg><figcaption data-i18n="specNoor">Noor: light</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#33231f"/><circle cx="104" cy="88" r="68" fill="#d8a84e" opacity=".13"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><g stroke="#f3ead9" stroke-width="5" stroke-linecap="round"><path d="M34 56h52M34 136h52"/></g><path d="M46 56v80M74 56v80" stroke="#f3ead9" stroke-width="3.5"/><path d="M46 72l28 14M46 92l28 14M46 112l28 14" stroke="#d8a84e" stroke-width="3.5" stroke-linecap="round"/><path d="M60 96c12 2 21 6 29 11" fill="none" stroke="#e8c87e" stroke-width="4" stroke-linecap="round"/><path d="M166 40 94 122q-9 10-18 7-7-8 3-18l72-82q8-9 15 11Z" fill="#f3ead9"/><ellipse cx="89" cy="107" rx="14" ry="5.5" fill="#33231f" stroke="#d8a84e" stroke-width="2.5" transform="rotate(-47 94 120)"/><path d="M89 107c18 18 40 20 58 39" fill="none" stroke="#e8c87e" stroke-width="4" stroke-linecap="round"/></svg><figcaption data-i18n="specKhait">Khait: spool and needle</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" rx="36" fill="#26301f"/><circle cx="100" cy="88" r="68" fill="#d8a84e" opacity=".12"/><rect x="14" y="14" width="172" height="172" rx="28" fill="none" stroke="#d8a84e" stroke-opacity=".35" stroke-width="1.5"/><path d="M48 150V86a52 52 0 0 1 104 0v64" fill="none" stroke="#f7efe3" stroke-width="4.5"/><path d="M66 150V92a34 34 0 0 1 68 0v58" fill="none" stroke="#d8a84e" stroke-width="3"/><path d="M100 58l30 20v72h-30Z" fill="#d8a84e"/><path d="M100 150h52l-22-54Z" fill="#fff4dc" opacity=".28"/><circle cx="120" cy="112" r="4.5" fill="#26301f"/><path d="M38 158h124M52 168h96" stroke="#e8c87e" stroke-width="4" stroke-linecap="round"/></svg><figcaption data-i18n="specDar">Dar: open door</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><rect width="200" height="200" fill="#0d0a07"/><rect x="14" y="14" width="172" height="172" rx="24" fill="none" stroke="#d8a84e" stroke-opacity=".4" stroke-width="1.5"/><g transform="translate(100 92) scale(0.62) translate(-100 -100)"><path d="M138 24 a78 78 0 1 0 38 128 a62 62 0 0 1 -38 -128Z" fill="#d8a84e"/><path d="M126 40 a62 62 0 1 0 28 104" fill="none" stroke="#f5ead6" stroke-width="3" opacity=".55" stroke-linecap="round"/><path d="M158 34 l3.5 10.5 L172 48 l-10.5 3.5 L158 62 l-3.5 -10.5 L144 48 l10.5 -3.5Z" fill="#f5ead6"/><path d="M52 176 H148" stroke="#f5ead6" stroke-width="3" stroke-linecap="round" opacity=".6"/></g></svg><figcaption data-i18n="specQamar">Qamar: crescent</figcaption></figure>
+      </div></div>
     <div class="proof-demos"><button type="button" data-demo="ورد|أبيع وردًا طبيعيًا" data-i18n="demo1">جرّب حيًا: ورد — زهور</button><button type="button" data-demo="سدرة|براند عبايات فخم" data-i18n="demo2">جرّب حيًا: سدرة — عبايات</button><button type="button" data-demo="دار|مطعم فاخر للحجز" data-i18n="demo3">جرّب حيًا: دار — مطعم</button><button type="button" data-demo="رمان|براند عطور فاخرة" data-i18n="demoRuman">جرّب حيًا: رمان — عطور من معنى الاسم</button></div>
     <div class="proof-metrics" hidden><span data-i18n="proofM1">8 identity assets per brand</span><span data-i18n="proofM2">3 logo variants</span><span data-i18n="proofM3">1 HTML file you own</span><span data-i18n="proofM4">Up to 12 saved versions per project</span></div>
     <p class="proof-honest" data-i18n="proofHonest">Our honesty rule: LUMEN never invents your email, handle, clients, prices or testimonials. Where your own data belongs, it leaves a clear place for you to add it. Capability examples above describe what the tool builds — they are not client claims.</p>
@@ -1166,7 +1195,7 @@ footer{padding:26px 6vw 78px}
     </div>
   </section>
 </main>
-<button type="button" class="ai-fab" id="aiFab" aria-label="LUMEN assistant"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8Z" fill="currentColor"/></svg></button>
+<button type="button" class="ai-fab" id="aiFab" aria-label="LUMEN assistant"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8Z" fill="currentColor"/></svg><span class="ai-fab-label" data-i18n="aiFabLabel">Assistant</span></button>
 <section class="ai-panel" id="aiPanel" aria-label="LUMEN assistant">
   <div class="ai-head"><div><b data-i18n="aiTitle">LUMEN local assistant</b><small data-i18n="aiSub">Local assistant — no internet, no external model</small></div>
   <button type="button" class="ai-close" id="aiClose" aria-label="close">×</button></div>
@@ -1177,7 +1206,7 @@ footer{padding:26px 6vw 78px}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night74</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night75</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -4002,7 +4031,7 @@ function buildOutputHtml(spec, assets = {}) {
   const featuredCss = `.card.card-featured{background:linear-gradient(160deg,${p.deep},${p.deep})!important;color:${readableOn(p.deep, p.ink)}!important;border:1.5px solid ${p.accent}!important}.card.card-featured h3{color:${readableOn(p.deep, p.ink)}!important}.card.card-featured p{color:${readableOn(p.deep, p.ink)}!important;opacity:1!important;font-weight:600}.card.card-featured .price-tag{background:#fffaf0!important;color:${p.deep}!important;padding:7px 16px;border-radius:999px}`;
   const goCss = `#go{overflow:hidden;padding-inline:max(6vw,24px)}#go h1{font-size:clamp(34px,4.6vw,58px)!important;max-width:min(18ch,92vw);margin-inline:auto;text-wrap:balance;line-height:1.35}body{overflow-x:hidden}h2{text-wrap:balance;max-width:22ch}`;
   const panelCss = `@media(min-width:861px){.hero:has(.hero-photo) .hero-copy,.hero:has(.hero-img) .hero-copy{margin-inline:0!important;max-width:min(44vw,620px)!important;text-align:start!important}.hero:has(.hero-photo) .hero-copy h1,.hero:has(.hero-img) .hero-copy h1{margin-inline:0!important}}`;
-  html = html.replace('</style>', `${heroCss}${cardCss}${featuredCss}${geometries[geometryIndex]}${motionCss}${sceneCss}${panelCss}${mobile}${goCss}</style>`);
+  html = html.replace('</style>', `${heroCss}${cardCss}${featuredCss}${geometries[geometryIndex]}${motionCss}${sceneCss}${panelCss}${mobile}${goCss}.hero-chips{gap:22px}.hero-chips span{border:none;border-bottom:2px solid currentColor;border-radius:0;background:transparent;padding:4px 2px}</style>`);
 
   { let si = 0; html = html.replace(/<section\b([^>]*)>/g, (m, attrs) =>
       /id=/.test(attrs) ? m : `<section id="sec-${si++}"${attrs}>`); }
@@ -4430,7 +4459,7 @@ const I18N = {
     fq3: 'كيف أعدّل موقعي وأنشره؟', fa3: 'عدّل بالكلام مع المساعد داخل هذه الصفحة أو من صندوق التعديل — وحتى 12 إصدارًا محفوظًا لكل مشروع. وللنشر، نزّل ملف HTML الواحد وارفعه على أي استضافة ثابتة باسم index.html، واربط دومينك وفعّل HTTPS. الطريق خطوة بخطوة يظهر داخل الأداة بعد البناء.',
     fq4: 'هل تخترع LUMEN أسعاري أو عملائي أو بياناتي؟', fa4: 'أبدًا. حيث تخص بياناتك الحقيقية — قائمتك ومنتجاتك وأسعارك وبريدك وحسابك — تترك LUMEN مكانًا واضحًا تضيفها فيه. لا نخترع شهادات ولا أعداد عملاء ولا ادعاءات لبراندك، ولا نعرض إثباتًا مخترعًا لـLUMEN نفسها.',
     fq5: 'كيف يعمل الاشتراك؟', fa5: 'اختر خطة البداية بـ149 دولارًا شهريًا (براند واحد، 8 أصول هوية، ملف موقع واحد، حتى 12 إصدارًا محفوظًا لكل مشروع)، أو الاستوديو بـ349 (حتى 5 براندات)، أو الإمبراطورية بـ899 (حتى 20 براندًا)، ويُرتب الاشتراك والتفعيل معنا مباشرة على واتساب. والمساعد داخل هذه الصفحة محلي — يعمل في متصفحك بلا نموذج خارجي — ويبني ويعدّل ويكتب الكابشن ويساعدك في التسعير والبيع.',
-    aiTitle: 'مساعد LUMEN المحلي', aiSub: 'يعمل داخل هذه الصفحة — بلا إنترنت وبلا نموذج خارجي', aiPh: 'اسألني…', aiSend: 'أرسل',
+    aiTitle: 'مساعد LUMEN المحلي', aiFabLabel: 'المساعد', aiSub: 'يعمل داخل هذه الصفحة — بلا إنترنت وبلا نموذج خارجي', aiPh: 'اسألني…', aiSend: 'أرسل',
     fc1: 'الهوية', fc1s: 'شعار · ألوان · خطوط', fc2: 'الموقع', fc2s: 'حركة · قصة · أقسام', fc3: 'حول اسمك', fc3s: 'من اسمك وقطاعك',
     kitH: 'هوية بصرية للمراجعة والتنزيل',
     kitSub: 'شعار ونسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال — مولدة معًا، نزّل كل واحدة صورة.',
@@ -4490,7 +4519,7 @@ const I18N = {
     fq3: 'How do I edit and publish my website?', fa3: 'Edit by talking to the assistant inside this page or the feedback box — up to 12 saved versions per project. To publish, download the single HTML file, upload it to any static host as index.html, connect your domain and enable HTTPS. The step-by-step path is shown in the tool after you build.',
     fq4: 'Does LUMEN invent my prices, clients or contact details?', fa4: 'Never. Where your real data belongs — menu, products, prices, email, handle — LUMEN leaves a clear place for you to add it. We do not invent testimonials, client counts or claims for your brand, and we show no invented proof for LUMEN either.',
     fq5: 'How does the subscription work?', fa5: 'Choose Starter ($149/month: 1 brand, 8 identity assets, 1 website file, up to 12 saved versions per project), Studio ($349/month: up to 5 brands) or Empire ($899/month: up to 20 brands), and subscription is arranged with us directly on WhatsApp. The assistant inside this page is local — it runs in your browser with no external model — and it can build, edit, write captions and help you price and sell.',
-    aiTitle: 'LUMEN local assistant', aiSub: 'Runs inside this page — no internet, no external model', aiPh: 'Ask me…', aiSend: 'Send',
+    aiTitle: 'LUMEN local assistant', aiFabLabel: 'Assistant', aiSub: 'Runs inside this page — no internet, no external model', aiPh: 'Ask me…', aiSend: 'Send',
     fc1: 'Identity', fc1s: 'LOGO · COLORS · TYPE', fc2: 'Website', fc2s: 'MOTION · STORY · SECTIONS', fc3: 'Only for you', fc3s: 'NO READY TEMPLATE',
     kitH: 'Visual identity to review and download',
     kitSub: 'Logo and variants, profile picture, banner, social post, story and business card — generated together, download each as an image.',
@@ -5540,7 +5569,7 @@ applyLang();
   const showImg = document.getElementById('heroShowImg');
   if (showImg && photos.__pomegranate) showImg.src = photos.__pomegranate;
   const demoPhoto = { 'ورد': photos.flowers, 'سدرة': photos.fashion, 'دار': photos.restaurant, 'قمر': photos.coffee, 'لمسة': photos.candles, 'رمان': photos.__pomegranate };
-  document.querySelectorAll('[data-demo]').forEach(btn => {
+  document.querySelectorAll('.proof-demos button[data-demo]').forEach(btn => {
     const src = demoPhoto[String(btn.dataset.demo || '').split('|')[0]];
     if (src) btn.style.backgroundImage = `linear-gradient(180deg,rgba(23,17,6,.05),rgba(23,17,6,.78)),url(${src})`;
   });
