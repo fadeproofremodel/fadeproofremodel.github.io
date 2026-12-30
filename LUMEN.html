@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night53">
+<meta name="lumen-build" content="2026-12-30-lumen-night54">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -767,6 +767,7 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(40px,4.3vw,68px)}
 .hero-try,.proof-demos button{background:linear-gradient(160deg,#d98a12,#a86a08)!important;color:#fff7e6!important;border:2px solid #7c4f04!important;font-weight:900!important;text-shadow:0 1px 2px rgba(60,35,0,.45)}
 .kit{grid-auto-flow:dense}
 .specimen-row{border:1px solid rgba(217,138,18,.55);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.version-toast{top:calc(76px + env(safe-area-inset-top,0px));bottom:auto!important}.ai-fab{width:48px!important;height:48px!important;font-size:13px}
 </style>
 </head>
 <body>
@@ -927,7 +928,7 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(40px,4.3vw,68px)}
   <form class="ai-form" id="aiForm"><input type="text" id="aiInput" data-i18n-ph="aiPh" placeholder="Ask me anything…" autocomplete="off">
   <button type="submit" data-i18n="aiSend">Send</button></form>
 </section>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="build-stamp">night53</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="build-stamp">night54</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -1754,12 +1755,67 @@ const NAME_ROOTS = [
   ['رمان','pomegranate','الرمان: قشرة صلبة وقلب مليء بالحَبّ الأحمر، غنى يختبئ خلف هدوء','the pomegranate: a firm shell hiding a heart full of ruby seeds','pomegranate','#9e2b3a','serif','قلب مليء بالحَبّ، كالرمان','A heart full of seeds, like the pomegranate'],
   ['سدر','sidra','شجرة السدر: ظل وارف وثمر نافع، حضور يظل من حوله','the lote tree: generous shade and nourishing fruit','rose','#5f7a3a','serif','ظل يليق بحضورك','Shade worthy of your presence'],
   ['ندى','dew','الندى: قطرة الفجر الأولى على ورقة خضراء، بداية هادئة ونقاء يلمع','dew: the first dawn drop on a green leaf, a quiet beginning','dew','#7a9a5b','serif','قطرة فجر تليق ببدايتك','A dawn drop for your beginning'],
-  ['aurelle','golden','أوريل: ذهبية كالفجر','golden as dawn','gold','#c8a24a','serif','ذهبية كالفجر','Golden as dawn'],
+  ['aurelle','golden','أوريل: ذهبية كالفجر','golden as dawn','gold','#c8a24a','serif','ذهبية كالفجر','Golden as dawn'],  ['زهر','bloom','الزهر: أول ما يفتح من النبات، وعدٌ قبل الثمر','the bloom: first to open, a promise before fruit','rose','#c25e7a','serif','زهر يفتح، ووعد يثمر','A bloom opens, a promise fruits'],
+  ['عسل','honey','العسل: حلاوة صُنعت على مهل، قطرة فوق قطرة','honey: sweetness made slowly, drop upon drop','gold','#d99a26','serif','عسل صُنع على مهل','Honey, made slowly'],
+  ['مسك','musk','المسك: عطر يثبت على الجلد والذاكرة معًا','musk: a scent that stays on skin and memory alike','droplet','#6e4a2f','serif','مسك يثبت، ولا يُنسى','Musk that stays, unforgettable'],
+  ['عنبر','amber','العنبر: دفء ذهبي حفظ الزمن في داخله','amber: golden warmth that kept time inside it','gold','#c47b2a','serif','عنبر حفظ الدفء والزمن','Amber, holding warmth and time'],
+  ['فيروز','turquoise','الفيروز: حجر بلون البحر الصافي وسماء صافية','turquoise: a stone the colour of clear sea and sky','wave','#1e9a8c','serif','فيروز بلون البحر الصافي','Turquoise, clear as the sea'],
+  ['صقر','falcon','الصقر: عين حادة وحضور لا يخطئ هدفه','the falcon: a sharp eye, a presence that never misses','star','#8a5a2b','sans','صقر لا يخطئ هدفه','A falcon that never misses'],
+  ['نخل','palm','النخل: قامة ثابتة وظل وثمر في أرض صعبة','the palm: a steady stature, shade and fruit in hard land','rose','#5f7a3a','serif','نخل ثابت، وثمره يليق','A steady palm, worthy fruit'],
+  ['زيتون','olive','الزيتون: شجرة تعمّر وزيت يضيء ويطعم','the olive: a long-lived tree, oil that lights and feeds','rose','#6b7a3a','serif','زيتون يعمّر، وزيته يضيء','Olive that lasts, oil that lights'],
+  ['زعفران','saffron','الزعفران: خيوط حمراء قليلة تغيّر الطبق كله','saffron: few red threads that change the whole dish','thread','#c2541e','serif','زعفران قليل، وأثره كبير','Little saffron, great trace'],
+  ['هيل','cardamom','الهيل: حبة صغيرة تفتح رائحة القهوة كلها','cardamom: a small pod that opens the whole coffee aroma','droplet','#7a8c4a','serif','هيل يفتح رائحة القهوة','Cardamom opens the coffee'],
+  ['كنز','treasure','الكنز: قيمة مخبأة لمن يعرف أين يبحث','treasure: hidden value, for who knows where to look','gold','#b8860b','serif','كنز لمن يعرف قيمته','Treasure, for who knows its worth'],
+  ['صدى','echo','الصدى: صوت يعود إليك من بعيد، أخف وأعمق','the echo: a voice returning from afar, lighter and deeper','wave','#5b6b9a','serif','صدى يعود، أعمق مما ذهب','An echo returns, deeper than it left'],
+  ['همس','whisper','الهمس: كلام خفيف يصل أبعد من الصراخ','the whisper: light words that travel farther than shouting','wave','#8a5a6b','serif','همس يصل، بلا صراخ','A whisper that arrives, no shouting'],
+  ['فراشه','butterfly','الفراشة: خفة ملونة وُلدت من صبر طويل','the butterfly: coloured lightness born of long patience','fabric','#b04a8c','serif','فراشة وُلدت من صبر','A butterfly born of patience'],
+  ['اصاله','authenticity','الأصالة: جذر ثابت لا يتبدل مع المواسم','authenticity: a steady root that seasons cannot change','arch','#8a5a2b','serif','أصالة لا تتبدل مع المواسم','Authenticity seasons cannot change'],
+  ['تراث','heritage','التراث: ما تركه الأوائل حيًا بين أيدينا','heritage: what the first ones left alive in our hands','arch','#a67c37','serif','تراث حي بين أيدينا','Heritage, alive in our hands'],
+  ['ميزان','balance','الميزان: عدل يُوزن بدقة، لا يميل لأحد','the balance: justice weighed precisely, leaning to no one','arch','#31517d','sans','ميزان لا يميل لأحد','A balance leaning to no one'],
+  ['كرم','generosity','الكرم: يد تفتح قبل أن تُسأل','generosity: a hand that opens before it is asked','light','#b3541e','serif','كرم يفتح قبل السؤال','Generosity that opens before asking'],
+  ['جود','bounty','الجود: عطاء واسع بلا حساب ضيق','bounty: wide giving, without narrow counting','light','#1e7a66','serif','جود بلا حساب ضيق','Bounty without narrow counting'],
+  ['امل','hope','الأمل: ضوء صغير يكفي لعبور الطريق','hope: a small light, enough to cross the road','light','#e0a44e','sans','أمل يكفي لعبور الطريق','Hope enough to cross the road'],
+  ['سلام','peace','السلام: طمأنينة تصل قبل الكلام','peace: a calm that arrives before words','dome','#1e7a66','serif','سلام يصل قبل الكلام','Peace that arrives before words'],
+  ['تاج','crown','التاج: ما يُوضع على الرأس ويُحمل بثقله','the crown: worn on the head, carried with its weight','gold','#c8a24a','serif','تاج يُحمل بثقله','A crown carried with its weight'],
+  ['جوهره','jewel','الجوهرة: حجر صغير يحمل نورًا كبيرًا','the jewel: a small stone carrying great light','gold','#7c6bb0','serif','جوهرة تحمل نورًا كبيرًا','A jewel carrying great light'],
+  ['رخام','marble','الرخام: حجر بارد الملمس، دافئ الحضور','marble: cool to the touch, warm in presence','arch','#9aa3ad','serif','رخام بارد الملمس، دافئ الحضور','Marble, cool touch, warm presence'],
+  ['فضه','silver','الفضة: لمعة هادئة لا تحتاج ذهبًا لتُرى','silver: a quiet shine that needs no gold to be seen','star','#a8b0b8','serif','فضة تلمع بهدوء','Silver shining quietly'],
+  ['ريحان','basil','الريحان: خضرة عطرة تملأ المكان قبل أن تُلمس','basil: fragrant green that fills a place before touch','rose','#3a7a4a','serif','ريحان يملأ المكان عطرًا','Basil filling the place with scent'],
+  ['تمر','dates','التمر: حلاوة النخلة وطاقة الطريق الطويل','dates: the palm sweetness, energy for the long road','droplet','#7a4a22','serif','تمر يليق بالطريق الطويل','Dates worthy of the long road'],
+  ['مطر','rain','المطر: خير ينزل فيحيي الأرض كلها','rain: good that falls and revives the whole land','wave','#31517d','serif','مطر يحيي الأرض','Rain that revives the land'],
+  ['غيث','rainfall','الغيث: مطر يأتي بعد انتظار، فيُغيث','rainfall: rain after waiting, that relieves','wave','#1e7a8c','serif','غيث يأتي بعد الانتظار','Rain that comes after waiting'],
+  ['برق','lightning','البرق: ومضة سريعة تخطف العين وتعلن المطر','lightning: a fast flash that catches the eye and heralds rain','star','#e0a44e','sans','برق يخطف العين','Lightning that catches the eye'],
+  ['ضياء','radiance','الضياء: نور منتشر يملأ المكان بلا مصدر واحد','radiance: spread light filling a place, no single source','light','#d8b36a','serif','ضياء يملأ المكان','Radiance filling the place'],
 ];
+function matchNameRoot(norm) {
+  const words = norm.split(/[^a-z0-9\u0600-\u06ff]+/).filter(Boolean);
+  const prefixes = ['وال', 'بال', 'فال', 'لل', 'ال'];
+  const suffixes = new Set(['ه', 'ي', 'يه', 'ين', 'ات', 'ها', 'هم', 'نا', 's', 'es', 'ly', 'ing', 'er', 'ette', 'ine', 'ia']);
+  let best = null;
+  words.forEach((word, wi) => {
+    const variants = new Set([word]);
+    let grew = true;
+    while (grew) {
+      grew = false;
+      for (const v of [...variants]) for (const p of prefixes)
+        if (v.startsWith(p) && v.length - p.length >= 2 && !variants.has(v.slice(p.length))) {
+          variants.add(v.slice(p.length)); grew = true;
+        }
+    }
+    for (const v of variants) for (const entry of NAME_ROOTS) {
+      const root = normalizeText(entry[0]);
+      const exact = v === root;
+      if (!exact && !(v.startsWith(root) && suffixes.has(v.slice(root.length)))) continue;
+      const score = (exact ? 1000 : 0) + root.length * 10 - wi * 100;
+      if (!best || score > best.score) best = { entry, score };
+    }
+  });
+  return best ? best.entry : null;
+}
 function nameStory(brand = '', sentence = '', lang = 'ar') {
   const raw = String(brand || '').trim();
   const norm = normalizeText(raw);
-  const hit = NAME_ROOTS.find(([root]) => norm.includes(normalizeText(root)) || raw.toLowerCase().includes(root));
+  const hit = matchNameRoot(norm);
   const en = lang === 'en';
   if (hit) {
     const [, motifEn, meaningAr, meaningEn, motif, accent, fontMood, headAr, headEn] = hit;
@@ -1852,15 +1908,16 @@ function nameMarkSvg(root, fg, accent) {
       <path d="M100 156 C99 168 100 180 101 192" fill="none" stroke="${fg}" stroke-width="7" stroke-linecap="round"/>
       <path d="M100 178 C84 180 70 172 62 156 C79 153 94 162 100 178Z" fill="${accent}"/>
       <path d="M101 186 C116 188 130 180 138 164 C121 161 107 170 101 186Z" fill="${fg}" opacity=".85"/>`,
-    'ندى': `<path d="M100 18 C100 18 52 78 52 116 a48 48 0 0 0 96 0 C148 78 100 18 100 18Z" fill="${accent}"/>
-      <path d="M74 108 a26 30 0 0 0 20 34" fill="none" stroke="#fffaf0" stroke-width="8" stroke-linecap="round"/>
-      <path d="M40 178 C70 160 130 160 160 178 C130 192 70 192 40 178Z" fill="${fg}"/>`,
-    'رمان': `<path d="M70 40 L82 14 L100 34 L118 14 L130 40 C118 50 82 50 70 40Z" fill="${accent}"/>
-      <path d="M100 52 C138 52 162 84 162 120 a62 62 0 1 1 -124 0 C38 84 62 52 100 52Z" fill="${fg}"/>
-      <path d="M100 52 C138 52 162 84 162 120 a62 62 0 0 1 -62 62Z" fill="${accent}" opacity=".35"/>
-      <path d="M62 96 C78 118 122 118 138 96 C130 140 70 140 62 96Z" fill="${accent}"/>
-      <g fill="#fff4dc"><circle cx="82" cy="108" r="6"/><circle cx="100" cy="116" r="6.5"/><circle cx="118" cy="108" r="6"/><circle cx="91" cy="126" r="5.5"/><circle cx="109" cy="126" r="5.5"/></g>
-      `,
+    'ندى': `<path d="M34 150 C60 84 124 44 176 40 C172 104 132 162 66 172 C52 173 40 164 34 150Z" fill="${fg}"/>
+      <path d="M44 158 C84 116 128 82 168 52" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M86 118 C104 102 128 88 150 78 M70 138 C92 124 114 110 132 98" fill="none" stroke="${accent}" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+      <path d="M100 14 C100 14 78 40 78 56 a22 22 0 0 0 44 0 C122 40 100 14 100 14Z" fill="${accent}"/>
+      <path d="M90 52 a11 13 0 0 0 8 14" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/>`,
+    'رمان': `<path d="M78 46 L86 18 L100 38 L114 18 L122 46 C112 54 88 54 78 46Z" fill="${accent}"/>
+      <path d="M100 50 C132 50 156 76 156 112 C156 150 132 182 100 182 C68 182 44 150 44 112 C44 76 68 50 100 50Z" fill="${fg}"/>
+      <path d="M100 62 C124 78 132 104 124 132 C118 154 108 168 100 174 C92 168 82 154 76 132 C68 104 76 78 100 62Z" fill="${accent}"/>
+      <g fill="#fff4dc"><circle cx="88" cy="96" r="7"/><circle cx="106" cy="90" r="7.5"/><circle cx="96" cy="112" r="7"/><circle cx="114" cy="110" r="6.5"/><circle cx="86" cy="128" r="6"/><circle cx="104" cy="130" r="6.5"/><circle cx="96" cy="148" r="6"/></g>
+      <path d="M58 84 C52 104 56 128 68 146" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round" opacity=".55"/>`,
     'عود': `<path d="M62 188 C74 132 92 84 134 32" fill="none" stroke="${fg}" stroke-width="11" stroke-linecap="round"/>
       <path d="M84 148 C104 144 122 132 132 112 C112 112 94 124 84 148Z M76 112 C94 112 110 102 120 86 C102 84 86 94 76 112Z" fill="${accent}"/>
       <path d="M134 32 C124 56 150 64 140 90 C132 110 154 118 146 142" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round" opacity=".85"/>`,
@@ -1908,6 +1965,37 @@ function nameMarkSvg(root, fg, accent) {
     'orbit': `<circle cx="100" cy="100" r="24" fill="${accent}"/><ellipse cx="100" cy="100" rx="78" ry="34" fill="none" stroke="${fg}" stroke-width="8" transform="rotate(-24 100 100)"/><circle cx="164" cy="66" r="11" fill="${fg}"/>`,
     'pulse': `<path d="M18 104 H62 L82 58 L112 150 L132 104 H182" fill="none" stroke="${accent}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="132" cy="104" r="9" fill="${fg}"/>`,
     'nova': `<path d="M100 12 L116 72 L184 88 L116 104 L100 188 L84 104 L16 88 L84 72Z" fill="${accent}"/><circle cx="100" cy="100" r="15" fill="${fg}"/>`,
+    'زهر': `<g fill="${accent}"><ellipse cx="100" cy="56" rx="20" ry="34"/><ellipse cx="100" cy="56" rx="20" ry="34" transform="rotate(72 100 96)"/><ellipse cx="100" cy="56" rx="20" ry="34" transform="rotate(144 100 96)"/><ellipse cx="100" cy="56" rx="20" ry="34" transform="rotate(216 100 96)"/><ellipse cx="100" cy="56" rx="20" ry="34" transform="rotate(288 100 96)"/></g><circle cx="100" cy="96" r="15" fill="${fg}"/><path d="M100 128 C98 150 100 168 102 188 M100 160 C82 162 68 150 62 134 C80 132 94 142 100 160Z" fill="${fg}"/>`,
+    'عسل': `<path d="M100 26 L158 60 V128 L100 162 L42 128 V60Z" fill="none" stroke="${fg}" stroke-width="10" stroke-linejoin="round"/><path d="M100 62 L128 79 V113 L100 130 L72 113 V79Z" fill="${accent}"/><path d="M100 162 C100 176 92 182 92 190 a8 8 0 0 0 16 0 C108 182 100 176 100 162Z" fill="${accent}"/>`,
+    'مسك': `<path d="M100 20 C126 56 146 82 146 112 a46 46 0 1 1 -92 0 C54 82 74 56 100 20Z" fill="${fg}"/><path d="M100 20 C126 56 146 82 146 112 a46 46 0 0 1 -46 46Z" fill="${accent}" opacity=".55"/><circle cx="100" cy="112" r="14" fill="${accent}"/>`,
+    'عنبر': `<circle cx="100" cy="100" r="66" fill="${accent}"/><path d="M100 34 a66 66 0 0 1 0 132Z" fill="${fg}" opacity=".3"/><path d="M64 128 C84 104 116 104 136 128 M74 82 C90 66 110 66 126 82" fill="none" stroke="${fg}" stroke-width="7" stroke-linecap="round"/>`,
+    'فيروز': `<path d="M100 24 L164 74 L100 178 L36 74Z" fill="${accent}"/><path d="M36 74 H164 M100 24 L72 74 L100 178 L128 74 L100 24" fill="none" stroke="${fg}" stroke-width="6" stroke-linejoin="round"/>`,
+    'صقر': `<path d="M28 62 C70 30 130 30 172 62 C140 58 118 70 104 92 L100 168 L84 96 C66 72 48 62 28 62Z" fill="${fg}"/><path d="M104 92 C126 78 148 78 168 92 C144 92 124 100 112 116Z" fill="${accent}"/><circle cx="96" cy="72" r="7" fill="${accent}"/>`,
+    'نخل': `<path d="M100 188 C96 140 96 104 100 72" fill="none" stroke="${fg}" stroke-width="11" stroke-linecap="round"/><path d="M100 72 C72 44 44 40 22 56 C48 66 76 78 100 72 M100 72 C128 44 156 40 178 56 C152 66 124 78 100 72 M100 72 C88 40 66 26 42 28 C62 46 82 60 100 72 M100 72 C112 40 134 26 158 28 C138 46 118 60 100 72" fill="${accent}"/><g fill="${fg}"><circle cx="86" cy="86" r="8"/><circle cx="114" cy="86" r="8"/><circle cx="100" cy="98" r="8"/></g>`,
+    'زيتون': `<path d="M100 188 C100 140 100 96 100 54" fill="none" stroke="${fg}" stroke-width="8" stroke-linecap="round"/><g fill="${accent}"><path d="M100 70 C76 54 54 56 38 72 C58 84 84 84 100 70Z"/><path d="M100 70 C124 54 146 56 162 72 C142 84 116 84 100 70Z"/><path d="M100 108 C78 94 58 96 44 110 C62 120 86 120 100 108Z"/><path d="M100 108 C122 94 142 96 156 110 C138 120 114 120 100 108Z"/></g><g fill="${fg}"><ellipse cx="84" cy="142" rx="13" ry="17"/><ellipse cx="116" cy="142" rx="13" ry="17"/></g>`,
+    'زعفران': `<path d="M100 188 C100 140 100 110 100 84" fill="none" stroke="${fg}" stroke-width="8" stroke-linecap="round"/><g fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round"><path d="M100 84 C84 62 66 52 44 54"/><path d="M100 84 C100 58 92 40 76 28"/><path d="M100 84 C116 62 134 52 156 54"/><path d="M100 84 C100 58 108 40 124 28"/></g><g fill="${fg}"><circle cx="44" cy="54" r="9"/><circle cx="76" cy="28" r="9"/><circle cx="156" cy="54" r="9"/><circle cx="124" cy="28" r="9"/></g>`,
+    'هيل': `<path d="M100 22 C136 58 150 104 138 150 C130 178 70 178 62 150 C50 104 64 58 100 22Z" fill="${accent}"/><path d="M100 34 V166 M78 58 C70 96 72 132 82 162 M122 58 C130 96 128 132 118 162" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>`,
+    'كنز': `<path d="M36 88 H164 V168 H36Z" fill="${fg}"/><path d="M36 88 C36 54 66 36 100 36 C134 36 164 54 164 88Z" fill="${accent}"/><path d="M88 88 H112 V168 H88Z" fill="${accent}"/><circle cx="100" cy="118" r="13" fill="${fg}"/><path d="M100 118 V140" stroke="${fg}" stroke-width="8" stroke-linecap="round"/>`,
+    'صدى': `<circle cx="62" cy="100" r="14" fill="${accent}"/><path d="M96 62 a54 54 0 0 1 0 76 M124 40 a86 86 0 0 1 0 120 M152 20 a118 118 0 0 1 0 160" fill="none" stroke="${fg}" stroke-width="9" stroke-linecap="round"/>`,
+    'همس': `<path d="M34 66 C66 44 104 44 134 62 C104 80 66 84 34 66Z" fill="${accent}"/><path d="M52 108 C80 92 112 92 138 104 C112 118 80 120 52 108Z" fill="${fg}" opacity=".8"/><path d="M72 146 C92 136 114 136 132 144 C114 154 92 154 72 146Z" fill="${accent}" opacity=".65"/>`,
+    'فراشه': `<path d="M96 92 C60 40 22 44 26 82 C29 112 64 116 94 104Z" fill="${accent}"/><path d="M104 92 C140 40 178 44 174 82 C171 112 136 116 106 104Z" fill="${accent}"/><path d="M94 112 C62 112 40 128 48 150 C55 170 84 160 96 132Z" fill="${fg}" opacity=".85"/><path d="M106 112 C138 112 160 128 152 150 C145 170 116 160 104 132Z" fill="${fg}" opacity=".85"/><path d="M100 76 V164" stroke="${fg}" stroke-width="10" stroke-linecap="round"/><path d="M100 76 C88 58 74 50 60 50 M100 76 C112 58 126 50 140 50" fill="none" stroke="${fg}" stroke-width="6" stroke-linecap="round"/>`,
+    'اصاله': `<path d="M100 188 V96" stroke="${fg}" stroke-width="11" stroke-linecap="round"/><path d="M100 120 C78 112 62 96 56 72 M100 104 C122 96 138 80 144 56 M100 140 C82 146 66 158 58 176 M100 140 C118 146 134 158 142 176" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="62" r="24" fill="${accent}"/>`,
+    'تراث': `<path d="M28 66 L100 28 L172 66" fill="none" stroke="${fg}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 84 V160 M78 84 V160 M122 84 V160 M156 84 V160" stroke="${accent}" stroke-width="11" stroke-linecap="round"/><path d="M26 178 H174" stroke="${fg}" stroke-width="11" stroke-linecap="round"/>`,
+    'ميزان': `<path d="M100 26 V158 M40 52 H160" stroke="${fg}" stroke-width="10" stroke-linecap="round"/><path d="M40 52 L18 104 H62Z M160 52 L138 104 H182Z" fill="${accent}"/><path d="M64 178 H136 M100 158 V178" stroke="${fg}" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="40" r="10" fill="${accent}"/>`,
+    'كرم': `<path d="M30 128 C58 104 84 100 100 112 C116 100 142 104 170 128 C150 160 124 176 100 176 C76 176 50 160 30 128Z" fill="${fg}"/><circle cx="100" cy="76" r="26" fill="${accent}"/><path d="M100 50 a26 26 0 0 1 0 52Z" fill="${fg}" opacity=".3"/>`,
+    'جود': `<path d="M100 24 C118 58 140 84 140 116 a40 40 0 1 1 -80 0 C60 84 82 58 100 24Z" fill="${accent}"/><path d="M100 78 C110 94 118 104 118 118 a18 18 0 1 1 -36 0 C82 104 90 94 100 78Z" fill="${fg}"/><path d="M40 182 H160" stroke="${fg}" stroke-width="8" stroke-linecap="round"/>`,
+    'امل': `<path d="M36 158 a64 64 0 0 1 128 0Z" fill="${accent}"/><path d="M100 94 a64 64 0 0 1 64 64 H100Z" fill="${fg}" opacity=".26"/><path d="M20 158 H180 M52 182 H148" stroke="${fg}" stroke-width="9" stroke-linecap="round"/><path d="M100 30 V58 M48 52 L66 72 M152 52 L134 72" stroke="${accent}" stroke-width="8" stroke-linecap="round"/>`,
+    'سلام': `<path d="M34 150 a66 60 0 0 1 132 0Z" fill="${fg}"/><path d="M100 90 a66 60 0 0 1 66 60 H100Z" fill="${accent}" opacity=".45"/><path d="M84 150 V116 a16 16 0 0 1 32 0 V150Z" fill="${accent}"/><path d="M100 34 C112 46 128 48 144 42 C134 56 118 60 104 54Z" fill="${accent}"/><path d="M22 170 H178" stroke="${fg}" stroke-width="9" stroke-linecap="round"/>`,
+    'تاج': `<path d="M34 148 L26 66 L72 104 L100 44 L128 104 L174 66 L166 148Z" fill="${accent}"/><path d="M34 148 H166 V170 H34Z" fill="${fg}"/><g fill="${fg}"><circle cx="26" cy="54" r="10"/><circle cx="100" cy="32" r="11"/><circle cx="174" cy="54" r="10"/></g>`,
+    'جوهره': `<path d="M58 36 H142 L172 84 L100 176 L28 84Z" fill="${accent}"/><path d="M28 84 H172 M58 36 L84 84 L100 176 L116 84 L142 36" fill="none" stroke="${fg}" stroke-width="6" stroke-linejoin="round"/>`,
+    'رخام': `<rect x="44" y="28" width="112" height="144" rx="8" fill="${fg}"/><path d="M44 76 C76 60 96 92 128 72 L156 60 M44 128 C72 112 104 140 156 116" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>`,
+    'فضه': `<circle cx="100" cy="100" r="62" fill="${accent}"/><circle cx="100" cy="100" r="44" fill="none" stroke="${fg}" stroke-width="6"/><path d="M100 70 L108 92 L132 94 L114 108 L120 132 L100 118 L80 132 L86 108 L68 94 L92 92Z" fill="${fg}"/>`,
+    'ريحان': `<path d="M100 188 C100 140 100 100 100 62" fill="none" stroke="${fg}" stroke-width="8" stroke-linecap="round"/><g fill="${accent}"><path d="M100 84 C74 66 50 68 34 86 C54 100 82 100 100 84Z"/><path d="M100 84 C126 66 150 68 166 86 C146 100 118 100 100 84Z"/><path d="M100 124 C78 108 56 110 42 124 C60 136 84 136 100 124Z"/><path d="M100 124 C122 108 144 110 158 124 C140 136 116 136 100 124Z"/><path d="M100 62 C88 42 88 28 100 14 C112 28 112 42 100 62Z"/></g>`,
+    'تمر': `<path d="M100 30 C108 54 108 74 100 92" fill="none" stroke="${fg}" stroke-width="8" stroke-linecap="round"/><g fill="${accent}"><ellipse cx="72" cy="104" rx="20" ry="30" transform="rotate(-18 72 104)"/><ellipse cx="128" cy="104" rx="20" ry="30" transform="rotate(18 128 104)"/><ellipse cx="100" cy="128" rx="21" ry="32"/></g><path d="M64 88 C50 66 34 56 16 58 C30 76 48 86 64 88 M136 88 C150 66 166 56 184 58 C170 76 152 86 136 88" fill="${fg}"/>`,
+    'مطر': `<path d="M58 118 a36 36 0 0 1 6-71 a46 46 0 0 1 84 14 a32 32 0 0 1 -8 57Z" fill="${fg}"/><g stroke="${accent}" stroke-width="9" stroke-linecap="round"><path d="M62 140 l-10 26 M100 140 l-10 26 M138 140 l-10 26"/></g>`,
+    'غيث': `<path d="M100 22 C124 56 142 80 142 108 a42 42 0 1 1 -84 0 C58 80 76 56 100 22Z" fill="${accent}"/><path d="M40 176 C66 160 134 160 160 176" fill="none" stroke="${fg}" stroke-width="9" stroke-linecap="round"/><path d="M62 192 C84 182 116 182 138 192" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>`,
+    'برق': `<path d="M116 14 L48 112 H92 L74 188 L156 76 H110Z" fill="${accent}"/><path d="M116 14 L92 112 H48 M110 76 H156 L74 188" fill="none" stroke="${fg}" stroke-width="6" stroke-linejoin="round"/>`,
+    'ضياء': `<circle cx="100" cy="100" r="34" fill="${accent}"/><g stroke="${fg}" stroke-width="9" stroke-linecap="round"><path d="M100 18 V40 M100 160 V182 M18 100 H40 M160 100 H182 M42 42 L58 58 M142 142 L158 158 M158 42 L142 58 M58 142 L42 158"/></g>`,
   };
   return M[root] || null;
 }
@@ -2006,7 +2094,7 @@ function buildSpec(input = {}) {
 
   const ROOT_SECTORS = { 'خيط': ['fashion'], 'دار': ['restaurant', 'hospitality'],
     'قمر': ['perfume', 'jewelry', 'watch'], 'نور': ['perfume', 'coffee', 'candles'],
-    'سدر': ['fashion', 'hospitality'], 'عود': ['perfume'], 'رمان': ['perfume', 'sweets', 'restaurant'] };
+    'سدر': ['fashion', 'hospitality'], 'عود': ['perfume'], 'رمان': ['perfume', 'sweets', 'restaurant'], 'ندى': ['candles', 'beauty', 'perfume'] };
   const sectorLed = !['brand', 'store'].includes(intent.sector)
     && !(ROOT_SECTORS[story.root] || []).includes(intent.sector);
   let headline = isGoldenWater && intent.sector === 'perfume' ? copyAdj.headline[0]
@@ -2213,7 +2301,7 @@ function markSvgRaw(spec, fg, accent, variant = 'primary') {
     ? marks.coffee + (spec.story?.root === 'قمر'
         ? `<path d="M158 30 a26 26 0 1 0 12 44 a20 20 0 0 1 -12 -44Z" fill="${fg}"/>` : '')
     : null;
-  const base = (sector === 'candles' ? marks.candles : null) || coffeeMark || byName || marks[sector] || generic;
+  const base = (['ندى','رمان'].includes(spec.story?.root) ? byName : null) || (sector === 'candles' ? marks.candles : null) || coffeeMark || byName || marks[sector] || generic;
 
   if (spec.story?.root === 'ورد' || sector === 'flowers') {
     const bloom = (cx, cy, s, o = 1) => `<g transform="translate(${cx} ${cy}) scale(${s}) translate(-100 -86)" opacity="${o}">${base}</g>`;
@@ -3060,7 +3148,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       <h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
       <a class="cta" href="#go">${esc(spec.cta)}</a></div>
       <div class="stage" data-tilt>${(photos[0] || sectorPhoto)
-        ? `<div class="photo-frame fashion-hero" style="background-image:url(${esc(photos[0] || sectorPhoto)})"><img class="lumen-photo" src="${esc(photos[0] || sectorPhoto)}" alt="${b}">${photos[0] ? '' : `<span class="scene-tag">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>`}</div>`
+        ? `<div class="photo-frame fashion-hero"><img class="lumen-photo" decoding="sync" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;opacity:1;display:block" src="${esc(photos[0] || sectorPhoto)}" alt="${b}">${photos[0] ? '' : `<span class="scene-tag">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>`}</div>`
         : abaya(p.deep, p.accent)}</div></header>
     <div class="marquee"><div>${marqueeSeq([b, ...spec.sections.map(esc), esc(spec.cta)])}</div></div>
     <section class="reveal"><h2 style="font-size:clamp(30px,4.4vw,54px);margin-bottom:28px">${esc(spec.sections[0])}</h2>
