@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night63">
+<meta name="lumen-build" content="2026-12-30-lumen-night64">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -883,6 +883,13 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(48px,5.4vw,88px);line-height:1.3}
 .value-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1100px;margin:26px auto 8px}
 .value-strip span{background:linear-gradient(160deg,#2a1e0e,#1d1408);color:#fff6e3;border:1px solid rgba(232,200,126,.55);border-radius:18px;padding:18px 20px;font-weight:900;font-size:16.5px;line-height:1.7;text-align:center}
 @media(max-width:760px){.value-strip{grid-template-columns:1fr}.hero .specimen figure{aspect-ratio:16/10}}
+.value-strip{align-items:stretch}.value-strip span{display:flex;align-items:center;justify-content:center;min-height:84px}
+.pricing-proof,.value-line{display:none}
+.hero{align-items:center}.hero-copy{align-self:center}.builder{align-self:center;max-width:560px}
+.hero .proof-row{margin-top:20px}
+.proof-card::before{height:196px}
+.proof-demos button{min-height:176px}
+@media(max-width:760px){.value-strip span{min-height:0}.builder{max-width:100%}}
 </style></head>
 <body>
 <header>
@@ -1044,7 +1051,7 @@ html[dir=rtl] .hero-copy h1{font-size:clamp(48px,5.4vw,88px);line-height:1.3}
   <form class="ai-form" id="aiForm"><input type="text" id="aiInput" data-i18n-ph="aiPh" placeholder="Ask me anything…" autocomplete="off">
   <button type="submit" data-i18n="aiSend">Send</button></form>
 </section>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="build-stamp">night63</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="build-stamp">night64</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -3503,7 +3510,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .hero-media{position:absolute;inset:0;overflow:hidden}
 
     .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 62%;filter:blur(26px) brightness(.62) saturate(1.3);transform:scale(1.12)}
-    .hero-img{position:absolute;top:0;bottom:0;inset-inline-end:0;height:100%;width:min(58vw,980px);
+    .hero-img{position:absolute;top:0;bottom:0;inset-inline-end:0;height:100%;width:min(62vw,1040px);
       object-fit:contain;object-position:center 100%;
       -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%);mask-image:linear-gradient(90deg,transparent,#000 6%);
       filter:contrast(1.12) saturate(1.22) brightness(1.05);
@@ -3585,9 +3592,9 @@ function buildOutputHtmlInner(spec, assets = {}) {
   return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
   .hero{min-height:min(88svh,820px);display:flex;flex-direction:column;justify-content:center;padding:4vh 6vw;position:relative;overflow:hidden;background:radial-gradient(58% 88% at 22% 42%,${p.accent}45,transparent 72%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
   [dir=rtl] .hero{background:radial-gradient(58% 88% at 78% 42%,${p.accent}45,transparent 72%),linear-gradient(155deg,${p.surface},${p.bg} 72%)}
-  .hero-photo{position:absolute;top:-28px;inset-inline-end:0;width:min(58vw,980px);height:calc(100% + 56px);object-fit:cover;object-position:24% 42%;filter:contrast(1.22) saturate(1.62) brightness(1.02);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%);mask-image:linear-gradient(90deg,transparent,#000 8%)}
+  .hero-photo{position:absolute;top:-28px;inset-inline-end:0;width:min(62vw,1040px);height:calc(100% + 56px);object-fit:cover;object-position:24% 42%;filter:contrast(1.22) saturate(1.62) brightness(1.02);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%);mask-image:linear-gradient(90deg,transparent,#000 8%)}
   [dir=rtl] .hero-photo{-webkit-mask-image:linear-gradient(270deg,transparent,#000 8%);mask-image:linear-gradient(270deg,transparent,#000 8%)}
-  .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,${p.bg}f0 0%,${p.bg}8c 30%,transparent 52%)}[dir=rtl] .hero-veil{background:linear-gradient(270deg,${p.bg}f0 0%,${p.bg}8c 30%,transparent 52%)}.hero-word{position:absolute;inset-inline-start:-1vw;bottom:1vh;z-index:0;pointer-events:none;white-space:nowrap;font-family:'${spec.fonts.display}',serif;font-size:clamp(90px,13vw,210px);line-height:1;color:transparent;-webkit-text-stroke:1.5px ${p.accent}66;opacity:.55}.hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.hero-chips span{border:1px solid ${p.accent}88;color:${p.ink};background:${p.bg}b3;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:800}
+  .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,${p.bg}f0 0%,${p.bg}8c 26%,transparent 44%)}[dir=rtl] .hero-veil{background:linear-gradient(270deg,${p.bg}f0 0%,${p.bg}8c 26%,transparent 44%)}.hero-word{position:absolute;inset-inline-start:-1vw;bottom:1vh;z-index:0;pointer-events:none;white-space:nowrap;font-family:'${spec.fonts.display}',serif;font-size:clamp(90px,13vw,210px);line-height:1;color:transparent;-webkit-text-stroke:1.5px ${p.accent}66;opacity:.55}.hero-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.hero-chips span{border:1px solid ${p.accent}88;color:${p.ink};background:${p.bg}b3;border-radius:999px;padding:8px 15px;font-size:14px;font-weight:800}
   .photo-note{position:absolute;bottom:18px;inset-inline-end:18px;z-index:4;font-size:12.5px;color:#fffaf0;background:rgba(20,12,6,.62);padding:5px 12px;border-radius:999px}
   @media(max-width:860px){.hero-photo{width:100%;object-position:50% 44%;-webkit-mask-image:none;mask-image:none}}
   .blob{position:absolute;width:56vw;height:56vw;border-radius:50%;background:radial-gradient(circle,${p.accent}55,transparent 65%);
@@ -3614,7 +3621,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
   .grid .card:nth-child(2) p{color:${readableOn(p.deep, p.ink)};opacity:1;font-weight:600}
   .grid .card:nth-child(3){border:1.5px dashed ${p.accent}99;background:transparent}
   </style></head><body>${nav}
-  <header class="hero${spec.intent.sector === 'candles' ? ' hero-candles' : '' }">${(photos[0] || sectorPhoto) ? `<img class="hero-photo lumen-photo" data-parallax="0.12" src="${esc(photos[0] || sectorPhoto)}" alt="${b}"><div class="hero-veil"></div>${photos[0] ? '' : `<span class="photo-note">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>`}` : '<div class="blob"></div>'}${(photos[0] || sectorPhoto) ? `<div class="hero-word" aria-hidden="true">${b}</div>` : ''}${photos[0] || sectorPhoto ? '' : `<div class="hero-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg><span class="scene-word" style="color:${p.ink}">${b}</span></div></div>`}<div class="hero-copy"><div class="sec-eyebrow"><svg viewBox="0 0 200 200" style="width:52px;height:52px;vertical-align:middle;margin-inline-end:12px" aria-hidden="true">${markSvg(spec, p.ink, p.accent)}</svg>${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
+  <header class="hero${spec.intent.sector === 'candles' ? ' hero-candles' : '' }">${(photos[0] || sectorPhoto) ? `<img class="hero-photo lumen-photo" data-parallax="0.12" src="${esc(photos[0] || sectorPhoto)}" alt="${b}"><div class="hero-veil"></div>${photos[0] ? '' : `<span class="photo-note">${en ? 'Illustrative photo — replaced by your own' : 'صورة توضيحية — تُستبدل بصورك'}</span>`}` : '<div class="blob"></div>'}${(photos[0] || sectorPhoto) ? `<div class="hero-word" aria-hidden="true">${b}</div>` : ''}${photos[0] || sectorPhoto ? '' : `<div class="hero-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg><span class="scene-word" style="color:${p.ink}">${b}</span></div></div>`}<div class="hero-copy"><div class="sec-eyebrow"><svg viewBox="0 0 200 200" style="width:64px;height:64px;vertical-align:middle;margin-inline-end:12px" aria-hidden="true">${markSvg(spec, p.ink, p.accent)}</svg>${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
     <div><a class="cta" href="#go">${esc(spec.cta)}</a></div><div class="hero-chips">${spec.sections.slice(0,3).map(sec=>`<span>${esc(sec)}</span>`).join('')}</div></div>
     ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;max-width:860px;margin-top:44px"><img class="lumen-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}</header>
   <section class="reveal"><div class="grid">${spec.sections.slice(0, 3).map((sec, i) => {
@@ -3789,12 +3796,20 @@ function buildOutputHtml(spec, assets = {}) {
     });<\/script>`;
   html = html.includes('<footer') ? html.replace('<footer', askForm + '<footer') : html.replace('</body>', askForm + '</body>');
   if (spec.intent?.audience === 'women' && spec.lang !== 'en') {
-    const FEM = [['اسألنا','اسألينا'],['أخبرنا','أخبرينا'],['قل لنا','قولي لنا'],['حدّثنا','حدّثينا'],
+    const FEM = [['ما الذي تحبه','ما الذي تحبينه'],['تراها قبل أن تشمها','ترينها قبل أن تشمينها'],
+      ['فترى العطر قبل أن تشمه','فترين العطر قبل أن تشمينه'],['الموعد الذي تفكر فيه','الموعد الذي تفكرين فيه'],
+      ['وأي قسم تسأل عنه','وأي قسم تسألين عنه'],['قبل أن تلتزم','قبل أن تلتزمي'],['يكفي لتبدأ','يكفي لتبدئي'],
+      ['متى تلبسه','متى تلبسينه'],['اللحظات التي تلبسه','اللحظات التي تلبسينه'],['جرّبه','جرّبيه'],
+      ['تحبه','تحبينه'],['تلبسه','تلبسينه'],['تشمها','تشمينها'],['تشمه','تشمينه'],['تراها','ترينها'],['فترى','فترين'],
+      ['اسألنا','اسألينا'],['أخبرنا','أخبرينا'],['قل لنا','قولي لنا'],['حدّثنا','حدّثينا'],
       ['اسأل عن','اسألي عن'],['اسأل ','اسألي '],['اختر','اختاري'],['جرّب','جرّبي'],['اطلب','اطلبي'],
       ['شاهد','شاهدي'],['قرّر','قرّري'],['وافق','وافقي'],['اكتب','اكتبي'],['اضغط','اضغطي'],
       ['قبل أن تطلب','قبل أن تطلبي'],['قبل أن تحجز','قبل أن تحجزي'],['قبل أن تقرر','قبل أن تقرري'],
       ['قبل أن تختار','قبل أن تختاري'],['قبل أن تؤكد','قبل أن تؤكدي'],['جهّز رسالتي','جهّزي رسالتي']];
-    for (const [m, f] of FEM) html = html.split(m).join(f);
+    const escRe = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    for (const [m, f] of FEM.sort((a, b) => b[0].length - a[0].length))
+      html = html.replace(new RegExp(escRe(m) + '(?![يى])', 'g'), f);
+    html = html.replace(/(تطلبي|اطلبي|جرّبي|اسألي|شاهدي|اكتبي|اضغطي|قرّري|وافقي)ي(?=[\s.،؛:!?؟»")\]]|$)/g, '$1');
   }
   html = html.replace('<body>', `<body data-lumen-cta="ask-form" data-lumen-flow="${plan.flow.join('>')}" data-lumen-hero="${plan.hero}" data-lumen-cards="${plan.cards}" data-lumen-layout="${esc(spec.layout || '')}" data-lumen-layout-geometry="${geometryIndex}" data-lumen-scene="${sceneIdx}" data-lumen-motion="${esc(mp.name)}" data-lumen-motion-duration="${mp.durationMs}" data-lumen-palette="${esc(spec.palette?.id || '')}" data-lumen-font="${esc(spec.fonts?.display || '')}">`);
   return html;
