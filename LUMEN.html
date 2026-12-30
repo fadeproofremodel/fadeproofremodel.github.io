@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night26">
+<meta name="lumen-build" content="2026-12-30-lumen-night27">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>/* Language before first paint: the visitor's saved choice wins;
    otherwise an Arabic browser opens in Arabic RTL, anything else English. */
@@ -509,11 +509,33 @@ footer{padding:64px 6vw 40px}
 .foot-nav a:hover{background:rgba(216,168,78,.16)}
 .foot-tag{max-width:52ch;margin:14px auto 0;line-height:1.95}
 .foot-honest{display:block;margin-top:20px}
+
+/* night27: cinematic hero stage — deep brown/gold scene, giant type,
+   specimen as large proof; no beige void with a form floating in it. */
+.hero{background:radial-gradient(62% 90% at 86% 18%,rgba(216,168,78,.38),transparent 62%),radial-gradient(46% 70% at 4% 96%,rgba(185,138,62,.20),transparent 65%),linear-gradient(165deg,#2a1e0e,#171106 72%);border-radius:0 0 36px 36px;color:#f7ecd9}
+.hero-copy h1{color:#fdf6e7;font-size:clamp(46px,5.4vw,84px)}
+html[dir=rtl] .hero-copy h1{font-size:clamp(42px,5vw,78px);line-height:1.42}
+.hero .lead{color:#e3d3ae;font-size:clamp(16px,1.25vw,18px)}
+.hero .eyebrow{color:#e8c87e}
+.hero .proof-row span{background:rgba(255,248,230,.10);border-color:rgba(232,200,126,.5);color:#f7ecd9}
+.hero .proof-row span::before{color:#e8c87e}
+.hero-try{display:inline-flex;align-items:center;gap:10px;margin-top:20px;border:1.5px solid #e8c87e;background:rgba(232,200,126,.14);color:#fdf6e7;border-radius:999px;padding:14px 26px;font:inherit;font-weight:800;cursor:pointer;min-height:52px;transition:.3s}
+.hero-try:hover{background:#e8c87e;color:#2a1e0e;transform:translateY(-2px)}
+.hero .specimen{background:linear-gradient(160deg,rgba(255,250,240,.10),rgba(255,250,240,.04));border-color:rgba(232,200,126,.45);box-shadow:0 34px 84px rgba(0,0,0,.45)}
+.hero .specimen small{color:#f7ecd9;font-size:15px}
+.hero .specimen figure{aspect-ratio:4/5}
+.hero .hero-marquee{background:rgba(23,17,6,.72);border-top-color:rgba(232,200,126,.4)}
+.hero .hero-marquee div{color:#e3d3ae}
+.hero-word{opacity:.28}
+/* night27: subscribe buttons never break over two lines */
+.plan a{white-space:nowrap;font-size:15.5px;padding-inline:10px}
+/* night27: price value line — what the money buys, in plain words */
+.value-line{max-width:74ch;margin:0 auto 30px;border:1px solid rgba(185,138,62,.5);background:linear-gradient(160deg,#fffaf0,#f6ecd7);border-radius:18px;padding:18px 24px;line-height:1.95;font-weight:700;color:var(--text)}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night26</sup><small data-i18n="tagline">An identity and website… only for you</small></span></div>
+  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night27</sup><small data-i18n="tagline">An identity and website… only for you</small></span></div>
   <nav class="topnav" aria-label="LUMEN">
     <a href="#journey" data-i18n="navJourney">How it works</a>
     <a href="#proof" data-i18n="navProof">Proof</a>
@@ -529,6 +551,7 @@ footer{padding:64px 6vw 40px}
     <div class="hero-copy"><div class="eyebrow">LUMEN</div>
     <h1 data-i18n-html="h1">Write your brand name,<br>get an <em>identity and website</em> only for&nbsp;you</h1>
     <p class="lead" data-i18n="lead">One simple sentence is enough. LUMEN understands what you mean and builds a complete identity and a website with structure, motion and content built from your name, sector and answers — no complex settings. Dislike it? Tell us what to change and we rebuild from scratch.</p>
+    <button type="button" class="hero-try" data-demo="ورد|أبيع وردًا طبيعيًا" data-i18n="heroTry">Try it live now: build “Ward” in front of you</button>
     <div class="proof-row" aria-hidden="true"><span data-i18n="proof1">Complete identity A–Z</span><span data-i18n="proof2">Website with designed motion</span><span data-i18n="proof3">Edit by talking</span><span data-i18n="proof4">Your photos, premium grade</span></div>
     </div>
     <form class="builder" id="builderForm">
@@ -637,6 +660,7 @@ footer{padding:64px 6vw 40px}
     <p class="sub" data-i18n="pricingSub">Pay monthly and activate with an activation key on WhatsApp. Every plan limit is written in numbers below, with no vague wording.</p>
     <p class="pricing-proof" data-i18n="pricingProof">Build your brand on this page first and judge it with your own eye — you subscribe only after you have seen the identity and website. No invented clients, no borrowed proof.</p>
     <ol class="activate-steps"><li data-i18n="act1">1 · Build and judge here first</li><li data-i18n="act2">2 · One ready WhatsApp message with your plan name</li><li data-i18n="act3">3 · Send it, and we reply with your activation key</li></ol>
+    <p class="value-line" data-i18n="valueLine">What the subscription actually buys: an 8-file identity ready to download + a complete motion website whose file you own + rebuilds by talking with saved versions — build your brand here first, and pay only after you have seen it.</p>
     <div class="plans">
       <div class="plan"><h3 data-i18n="plan1">Starter</h3><div class="price">$149<small data-i18n="perMonth">/month</small></div>
         <p class="per-brand" data-i18n="per1">1 brand, complete</p><ul><li data-i18n="feat1">1 brand: 8 complete identity assets</li><li data-i18n="feat2">1 website file with designed motion and your photos</li><li data-i18n="feat3">Up to 12 saved versions per project</li></ul>
@@ -1566,16 +1590,20 @@ function nameMarkSvg(root, fg, accent) {
     'موج': `<path d="M16 78 C48 42 82 112 114 76 C136 52 160 58 184 84 L184 106 C160 80 136 74 114 98 C82 134 48 64 16 100Z" fill="${fg}"/>
       <path d="M16 132 C48 98 82 166 114 132 C136 110 160 114 184 138 L184 158 C160 134 136 130 114 152 C82 186 48 118 16 152Z" fill="${accent}"/>
       <circle cx="156" cy="38" r="11" fill="${accent}"/>`,
-    'ورد': `<!-- night26: luxury line-art rose seen from above — three
-         scalloped petal rings closing into a spiral heart; no flat
-         clipart petals, no stem, no ambiguous swirl alone -->
-      <g fill="none" stroke="${fg}" stroke-width="5.5" stroke-linejoin="round">
+    'ورد': `<!-- night27: luxury line-art rose — three scalloped petal
+         rings over a stem with two leaves, so it reads as a rose at a
+         glance, never a shell or an abstract swirl -->
+      <g transform="translate(100 84) scale(.82) translate(-100 -100)">
+      <g fill="none" stroke="${fg}" stroke-width="6.5" stroke-linejoin="round">
         <path d="M100 20 a34 34 0 0 1 57 23 a34 34 0 0 1 23 57 a34 34 0 0 1 -23 57 a34 34 0 0 1 -57 23 a34 34 0 0 1 -57 -23 a34 34 0 0 1 -23 -57 a34 34 0 0 1 23 -57 a34 34 0 0 1 57 -23Z" fill="${accent}" fill-opacity=".16"/>
         <path d="M100 44 a24 24 0 0 1 40 16 a24 24 0 0 1 16 40 a24 24 0 0 1 -16 40 a24 24 0 0 1 -40 16 a24 24 0 0 1 -40 -16 a24 24 0 0 1 -16 -40 a24 24 0 0 1 16 -40 a24 24 0 0 1 40 -16Z" stroke="${accent}"/>
         <path d="M100 66 a15 15 0 0 1 24 10 a15 15 0 0 1 10 24 a15 15 0 0 1 -10 24 a15 15 0 0 1 -24 10 a15 15 0 0 1 -24 -10 a15 15 0 0 1 -10 -24 a15 15 0 0 1 10 -24 a15 15 0 0 1 24 -10Z"/>
       </g>
-      <path d="M100 88 a12 12 0 1 1 -12 12 a7.5 7.5 0 1 0 7.5 -7.5" fill="none" stroke="${accent}" stroke-width="6" stroke-linecap="round"/>
-      <circle cx="100" cy="100" r="4.5" fill="${fg}"/>`,
+      <path d="M100 88 a12 12 0 1 1 -12 12 a7.5 7.5 0 1 0 7.5 -7.5" fill="none" stroke="${accent}" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="4.5" fill="${fg}"/></g>
+      <path d="M100 158 C99 170 100 180 100 192" fill="none" stroke="${fg}" stroke-width="7" stroke-linecap="round"/>
+      <path d="M99 176 C84 178 70 170 63 155 C79 152 93 160 99 176Z" fill="${accent}"/>
+      <path d="M101 184 C116 186 130 178 137 163 C121 160 107 168 101 184Z" fill="${fg}" opacity=".85"/>`,
     'عود': `<path d="M62 188 C74 132 92 84 134 32" fill="none" stroke="${fg}" stroke-width="11" stroke-linecap="round"/>
       <path d="M84 148 C104 144 122 132 132 112 C112 112 94 124 84 148Z M76 112 C94 112 110 102 120 86 C102 84 86 94 76 112Z" fill="${accent}"/>
       <path d="M134 32 C124 56 150 64 140 90 C132 110 154 118 146 142" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round" opacity=".85"/>`,
@@ -1653,6 +1681,17 @@ function buildSpec(input = {}) {
   let palette = { ...palettes[paletteIndex],
     id: `${intent.sector}-${paletteIndex}`,
     family: palettes[paletteIndex].family || intent.archetype };
+  /* night27: the name's meaning can outrank the sector family — بحر/موج
+     is sea (deep teal / foam) even when it sells perfume; sector brown
+     never swallows the sea. Round rotates inside the sea family. */
+  if (['بحر', 'موج'].includes(storyEarly.root)) {
+    const SEA = [
+      { bg: '#06222b', surface: '#0b323d', ink: '#eaf6f4', muted: '#a8c8c4', accent: '#2aa198', deep: '#04161c', family: 'sea-deep-teal', mood: 'deep' },
+      { bg: '#eef7f4', surface: '#ffffff', ink: '#0b2e35', muted: '#4d7370', accent: '#1e7a8c', deep: '#0b3d47', family: 'sea-foam', mood: 'light' },
+      { bg: '#0a2e3a', surface: '#113f4d', ink: '#f2f8f5', muted: '#b5d2cc', accent: '#d8a84e', deep: '#06222b', family: 'sea-night-gold', mood: 'night' },
+    ];
+    palette = { ...SEA[(divHash + round) % SEA.length], id: `sea-${(divHash + round) % SEA.length}` };
+  }
   if (intent.adjust.color) palette.accent = intent.adjust.color;
   if (intent.adjust.darker) { palette.bg = '#0a0a0c'; palette.surface = '#141418'; palette.ink = '#f4f1ea'; palette.muted = '#a8a29a'; }
   if (intent.adjust.lighter) { palette.bg = '#faf7f1'; palette.surface = '#ffffff'; palette.ink = '#1c1917'; palette.muted = '#6f675c'; }
@@ -1751,11 +1790,14 @@ function buildSpec(input = {}) {
     sections: rootIdentity
       ? [(lang === 'en' ? rootIdentity.labelEn : rootIdentity.labelAr), ...copyAdj.sections.slice(1)]
       : copyAdj.sections,
-    structure: (() => { const h = hashSeed(`${brand}|${intent.sector}|${story.root || ''}|${round}`);
-      return { flow: SECTION_FLOWS[h % SECTION_FLOWS.length],
-        flowIndex: h % SECTION_FLOWS.length,
-        hero: HERO_VARIANTS[(h >>> 4) % HERO_VARIANTS.length],
-        cards: CARD_STYLES[(h >>> 8) % CARD_STYLES.length] }; })(),
+    /* night27: rebuild redesigns the scene, not just the colour — flow,
+       hero shape and card language each rotate one step per round, so
+       round N+1 can never be round N recoloured. */
+    structure: (() => { const h = hashSeed(`${brand}|${intent.sector}|${story.root || ''}`);
+      const fi = (h + round) % SECTION_FLOWS.length;
+      return { flow: SECTION_FLOWS[fi], flowIndex: fi,
+        hero: HERO_VARIANTS[((h >>> 4) + round) % HERO_VARIANTS.length],
+        cards: CARD_STYLES[((h >>> 8) + round) % CARD_STYLES.length] }; })(),
     motion: intent.archetype === 'cinematic-product' ? 'frame-scrub-explode'
       : intent.archetype === 'tech-grid' ? 'live-dashboard'
       : intent.archetype === 'warm-editorial' ? 'marquee-steam'
@@ -3416,7 +3458,7 @@ const I18N = {
     steps: ['بنفهم قصدك…', 'بنختار ألوانك وخطوطك…', 'بنرسم شعارك…', 'بنحط صورك وبنبني موقعك وحرّكته…', 'بنظبط اللمسات الأخيرة…'],
     identity: s => `هوية ${s.brand} · ${s.story?.meaning || ''} · خط العناوين ${s.fonts?.display || '—'}`,
     fullscreen: '⛶ ملء الشاشة — الموقع بس', exitFull: '✕ اخرج من ملء الشاشة',
-    hot: 'خطة الاستوديو', perMonth: ' / شهر', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'الإمبراطورية',
+    valueLine: 'ماذا يشتري الاشتراك فعلًا؟ هوية من 8 ملفات جاهزة للتنزيل + موقع كامل بحركة مصممة تملك ملفه + إعادة بناء بالكلام وإصدارات محفوظة — ابنِ براندك هنا أولًا، ولا تدفع إلا بعد أن تراه بعينك.', heroTry: 'جرّب حيًا الآن: ابنِ «ورد» أمامك', hot: 'خطة الاستوديو', perMonth: ' / شهر', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'الإمبراطورية',
     feat1: 'براند واحد: 8 أصول هوية كاملة', feat2: 'ملف موقع واحد بحركة مصممة وصور منتجك', feat3: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat4: 'حتى 5 براندات بهويات ومواقع كاملة', feat5: '8 أصول هوية وملف موقع لكل براند', feat6: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat7: 'حتى 20 براندًا بهويات ومواقع كاملة', feat8: '8 أصول هوية وملف موقع لكل براند', feat9: 'تواصل واتساب مباشر',
@@ -3475,7 +3517,7 @@ const I18N = {
     steps: ['Understanding what you mean…', 'Choosing your colors and fonts…', 'Drawing your logo…', 'Placing your photos, building your website and motion…', 'Final touches…'],
     identity: s => `${s.brand} identity · ${s.story?.meaning || ''} · display font ${s.fonts?.display || '—'}`,
     fullscreen: '⛶ Full screen — website only', exitFull: '✕ Exit full screen',
-    hot: 'Studio plan', perMonth: ' / month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Empire',
+    valueLine: 'What the subscription actually buys: an 8-file identity ready to download + a complete motion website whose file you own + rebuilds by talking with saved versions — build your brand here first, and pay only after you have seen it.', heroTry: 'Try it live now: build “Ward” in front of you', hot: 'Studio plan', perMonth: ' / month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Empire',
     feat1: '1 brand: 8 complete identity assets', feat2: '1 website file with designed motion and your photos', feat3: 'Up to 12 saved versions per project',
     feat4: 'Up to 5 brands with complete identities and websites', feat5: '8 identity assets and 1 website file per brand', feat6: 'Up to 12 saved versions per project',
     feat7: 'Up to 20 brands with complete identities and websites', feat8: '8 identity assets and 1 website file per brand', feat9: 'Direct WhatsApp contact',
@@ -3891,10 +3933,22 @@ async function markPattern(ctx, spec, fg, accent, w, h, cell, alpha, phase) {
       ctx.drawImage(tile, x, y, cell * 0.82, cell * 0.82);
   ctx.restore();
 }
+/* night27: the corner dressing is derived from the brand itself —
+   dots / dashes / arcs / diamonds by name hash — so two brands never
+   share the same dot-grid template across every asset. */
+let patternStyle = 0;
 function dotField(ctx, x, y, cols, rows, gap, r, color, alpha) {
-  ctx.save(); ctx.fillStyle = color; ctx.globalAlpha = alpha;
+  ctx.save(); ctx.fillStyle = color; ctx.strokeStyle = color; ctx.globalAlpha = alpha;
   for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-    ctx.beginPath(); ctx.arc(x + i * gap, y + j * gap, r, 0, Math.PI * 2); ctx.fill();
+    const cx = x + i * gap, cy = y + j * gap;
+    ctx.beginPath();
+    if (patternStyle === 1) { ctx.lineWidth = r * 0.9; ctx.lineCap = 'round';
+      ctx.moveTo(cx - r * 1.8, cy); ctx.lineTo(cx + r * 1.8, cy); ctx.stroke(); }
+    else if (patternStyle === 2) { ctx.lineWidth = r * 0.8;
+      ctx.arc(cx, cy, r * 1.7, Math.PI * 0.15, Math.PI * 1.15); ctx.stroke(); }
+    else if (patternStyle === 3) { ctx.moveTo(cx, cy - r * 1.8); ctx.lineTo(cx + r * 1.8, cy);
+      ctx.lineTo(cx, cy + r * 1.8); ctx.lineTo(cx - r * 1.8, cy); ctx.closePath(); ctx.fill(); }
+    else { ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); }
   }
   ctx.restore();
 }
@@ -3907,6 +3961,7 @@ function paletteDots(ctx, p, cx, y, r) {
 }
 
 async function drawIdentityAsset(spec, asset) {
+  patternStyle = Math.abs([...String(spec.brand || '')].reduce((s, c) => s * 31 + c.codePointAt(0), 7)) % 4; /* night27 */
   await ensureBrandFonts(spec);
   const kit = identityKit(spec), p = spec.palette;
   const canvas = document.createElement('canvas');
@@ -4451,7 +4506,11 @@ function recordVersion() {
   /* night22: immediate visible confirmation beside the result, not buried below the fold */
   const toast = $('#versionToast');
   if (toast) { const n = dedupeVersions(project.versions).length;
-    toast.textContent = (state.lang === 'ar' ? '✓ حُفظ إصدار جديد — إصدار ' : '✓ New version saved — version ') + n + ' / ' + n;
+    const others = state.projects.filter(p => p.id !== project.id)
+      .map(p => `${p.brand} (${dedupeVersions(p.versions).length})`).join('، ');
+    toast.textContent = (state.lang === 'ar'
+      ? `✓ حُفظ إصدار جديد من «${project.brand}» — إصدار ${n} / ${n}` + (others ? ` · مشاريعك السابقة محفوظة: ${others}` : '')
+      : `✓ New version of “${project.brand}” saved — version ${n} / ${n}` + (others ? ` · earlier projects kept: ${others}` : ''));
     toast.classList.add('show'); clearTimeout(toast._t);
     toast._t = setTimeout(() => toast.classList.remove('show'), 6000); }
   (window.requestIdleCallback || (fn => setTimeout(fn, 50)))(() => saveProjects());
@@ -4470,6 +4529,17 @@ function renderVersions() {
     b.textContent = `${t().version(i + 1)} / ${versions.length}` +
       (when ? ` · ${when}` : '') + (v.feedback ? ` · ${v.feedback}` : '');
     b.onclick = () => applyVersion(v);
+    box.appendChild(b);
+  });
+  /* night27: a new brand never hides the old one's versions — every
+     saved project stays one tap away inside the versions box itself. */
+  state.projects.filter(p => p.id !== project.id).slice(0, 6).forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'vbtn other-project';
+    b.textContent = `${p.brand} · ${dedupeVersions(p.versions).length} ${state.lang === 'ar' ? 'إصدار محفوظ' : 'saved versions'}`;
+    b.onclick = () => { state.currentProjectId = p.id;
+      const v = restoreVersion(p, p.currentVersionId) || p.versions[p.versions.length - 1];
+      if (v) applyVersion(v); };
     box.appendChild(b);
   });
 }
