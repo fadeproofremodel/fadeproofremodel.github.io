@@ -2,8 +2,14 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night9">
+<meta name="lumen-build" content="2026-12-30-lumen-night10">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>/* Language before first paint: the visitor's saved choice wins;
+   otherwise an Arabic browser opens in Arabic RTL, anything else English. */
+(function(){try{var saved=localStorage.getItem('lumen.lang');
+var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);
+var lang=(saved==='ar'||saved==='en')?saved:(langs.some(function(l){return /^ar([\-_]|$)/i.test(l||'')})?'ar':'en');
+document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';}catch(e){}})();</script>
 <title>LUMEN — Write your brand name, get an identity and website only for you</title>
 <style>
 :root{--bg:#faf6ef;--panel:#fffdf8;--line:#e7dcc6;--text:#211c14;--muted:#6b5f4a;--accent:#b98a3e;--serif:'Playfair Display','Cormorant Garamond',Georgia,serif;
@@ -19,10 +25,12 @@ html[dir=rtl] .topnav{display:flex;visibility:visible}
 .logo{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:600;letter-spacing:.34em;font-size:22px;line-height:1.05;direction:ltr;text-align:start}.logo svg{width:44px;height:44px;flex:none}.logo sup{color:var(--accent);font-size:10px}
 .logo small{display:block;letter-spacing:0;font-weight:400;color:var(--muted);font-size:11px;line-height:1.6;margin-top:6px;unicode-bidi:plaintext}
 html[dir=rtl] .logo{text-align:right}
-.langbtn{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;
-  padding:9px 18px;cursor:pointer;font-family:var(--font);min-height:44px}
-.hero{position:relative;min-height:78svh;display:grid;grid-template-columns:1fr 1fr;gap:4vw;max-width:1480px;margin-inline:auto;align-items:center;
-  padding:clamp(18px,3vh,34px) 6vw 64px;text-align:start;overflow:hidden;
+.langbtn{background:var(--panel);border:1.5px solid var(--accent);color:var(--text);border-radius:999px;
+  padding:12px 30px;cursor:pointer;font-family:var(--font);min-height:52px;min-width:148px;
+  font-size:18px;font-weight:800;box-shadow:0 10px 28px rgba(122,95,45,.16)}
+.langbtn:hover{background:rgba(185,138,62,.12)}
+.hero{position:relative;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:4vw;max-width:1480px;margin-inline:auto;align-items:center;
+  padding:clamp(10px,2vh,22px) 6vw 58px;text-align:start;overflow:hidden;
   background:radial-gradient(58% 80% at 84% 42%,rgba(185,138,62,.22),transparent 68%),
              radial-gradient(42% 60% at 6% 88%,rgba(185,138,62,.12),transparent 65%),
              linear-gradient(180deg,#fdfaf3,#faf6ef 82%)}
@@ -133,16 +141,16 @@ iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}
 .kit-card[data-asset=card] .kit-media{aspect-ratio:7/4}
 .kit-card[data-asset=social] .kit-media{aspect-ratio:4/5}
 .kit-card[data-asset=story] .kit-media{aspect-ratio:9/16}
-.kit-info{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:26px;color:#fffaf0;text-align:start}
+.kit-info{flex:1;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px;color:#fffaf0;text-align:start;background:#1d160d}
 .kit-info b{font-family:var(--serif);font-size:clamp(24px,2.4vw,38px);line-height:1.3;overflow-wrap:anywhere}
-.kit-info span{opacity:.88;line-height:1.8;font-size:15px}
+.kit-info span{opacity:.94;line-height:1.8;font-size:15px}
 .kit-swatches{display:flex;gap:8px}.kit-swatches i{width:44px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.4);display:block}
-.kit-info small{opacity:.75;letter-spacing:.04em}
+.kit-info small{opacity:.88;letter-spacing:.04em}
 .kit-card{min-height:0;position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;
   display:flex;flex-direction:column;min-width:0;
   background:radial-gradient(90% 120% at 50% 0%,#f3e9d2,#e9dfc9 70%)}
 .kit-media{position:relative;min-height:0;min-width:0;padding:0;overflow:hidden}
-.kit-card canvas{width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;display:block}
+.kit-card canvas{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;display:block}
 .kit-card .logo-prev{width:100%;height:100%;min-width:0;min-height:0;display:grid;place-items:center}
 .kit-card .logo-prev svg{width:100%;height:100%;display:block}
 .kit-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -231,8 +239,14 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
 .projects{display:none}.projects.show{display:block}
 @media(max-width:640px){.feedback .row{flex-direction:column}iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}}
 
-.specimen{margin-top:26px;max-width:520px}.specimen small{color:var(--muted);font-size:12.5px;letter-spacing:.06em}.specimen-row{display:flex;gap:14px;margin-top:12px}.specimen figure{flex:1}.specimen svg{width:100%;aspect-ratio:1;display:block;border-radius:18px;box-shadow:0 18px 44px rgba(60,44,16,.22);transition:transform .5s cubic-bezier(.16,1,.3,1)}.specimen figure:hover svg{transform:translateY(-6px) rotate(-1deg)}.specimen figcaption{text-align:center;color:var(--muted);font-size:12.5px;margin-top:8px}
-.proof-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.specimen{margin-top:22px;max-width:680px;background:rgba(255,253,248,.72);border:1px solid rgba(185,138,62,.40);border-radius:24px;padding:18px 18px 14px;box-shadow:0 24px 60px rgba(122,95,45,.14)}
+.specimen small{color:var(--text);font-size:13.5px;font-weight:800;letter-spacing:.04em}
+.specimen-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+.specimen figure{min-width:0}.specimen svg{width:100%;aspect-ratio:1;display:block;border-radius:18px;box-shadow:0 18px 44px rgba(60,44,16,.26);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.specimen figure:hover svg{transform:translateY(-6px) rotate(-1deg)}
+.specimen figcaption{text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;margin-top:8px}
+@media(max-width:560px){.specimen{padding:14px 12px 10px}.specimen-row{gap:8px}.specimen figcaption{font-size:11px}}
+.proof-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .proof-row span{border:1px solid rgba(185,138,62,.45);background:rgba(255,253,248,.72);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;color:var(--text)}
 .smart-q{margin:2px 0 10px;display:grid;gap:6px}
 .smart-toggle{width:100%;background:transparent;border:1px dashed rgba(185,138,62,.55);color:var(--muted);
@@ -281,7 +295,7 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
     <a href="#faq" data-i18n="navFaq">FAQ</a>
     <a href="#pricing" data-i18n="navPricing">Pricing</a>
   </nav>
-  <button class="langbtn" id="langBtn">العربية</button>
+  <button class="langbtn" id="langBtn" type="button" aria-label="Switch language / تبديل اللغة">العربية</button>
 </header>
 <main id="home">
   <section class="hero">
@@ -290,12 +304,14 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
     <div class="hero-copy"><div class="eyebrow">LUMEN</div>
     <h1 data-i18n-html="h1">Write your brand name,<br>get an <em>identity and website</em> only for&nbsp;you</h1>
     <p class="lead" data-i18n="lead">One simple sentence is enough. LUMEN understands what you mean and builds a complete identity and a website with structure, motion and content made for you — no ready template, no complex settings. Dislike it? Tell us what to change and we rebuild from scratch.</p>
-    <div class="proof-row" aria-hidden="true"><span data-i18n="proof1">Complete identity A–Z</span><span data-i18n="proof2">Website with designed motion</span><span data-i18n="proof3">Edit by talking</span></div>
+    <div class="proof-row" aria-hidden="true"><span data-i18n="proof1">Complete identity A–Z</span><span data-i18n="proof2">Website with designed motion</span><span data-i18n="proof3">Edit by talking</span><span data-i18n="proof4">Your photos, premium grade</span></div>
     <div class="specimen" aria-label="identity specimen"><small data-i18n="proofSpecimen">A live specimen of the identity shapes LUMEN draws</small>
       <div class="specimen-row">
         <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="#2b2118"/><path d="M44 186 V98 C44 54 68 24 100 24 C132 24 156 54 156 98 V186" fill="none" stroke="#f3ead9" stroke-width="11" stroke-linecap="round"/><path d="M100 42 C92 78 108 114 100 150" fill="none" stroke="#c8a24a" stroke-width="5" stroke-linecap="round"/></svg><figcaption data-i18n="specFashion">Fashion</figcaption></figure>
         <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="#26301f"/><path d="M34 146 a66 58 0 0 1 132 0Z" fill="#f7efe3"/><path d="M22 160 H178" stroke="#d8a84e" stroke-width="10" stroke-linecap="round"/><path d="M100 56 C92 44 108 38 100 20" fill="none" stroke="#d8a84e" stroke-width="4" stroke-linecap="round"/></svg><figcaption data-i18n="specFood">Restaurant</figcaption></figure>
         <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="#120d08"/><path d="M100 22 C126 58 146 82 146 112 a46 46 0 1 1 -92 0 C54 82 74 58 100 22Z" fill="#d8a84e"/></svg><figcaption data-i18n="specPerfume">Perfume</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="#101418"/><path d="M82 18 h36 l6 34 H76Z M76 148 h48 l-6 34 H82Z" fill="#2c3644"/><circle cx="100" cy="100" r="52" fill="#f4ecd9"/><circle cx="100" cy="100" r="52" fill="none" stroke="#c8a24a" stroke-width="7"/><path d="M100 100 V66 M100 100 L124 112" stroke="#211c14" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#c8a24a"/></svg><figcaption data-i18n="specWatch">Watches</figcaption></figure>
+        <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" rx="36" fill="#1d1626"/><path d="M52 44 H148 L178 88 L100 172 L22 88Z" fill="none" stroke="#e9ddc4" stroke-width="9" stroke-linejoin="round"/><path d="M22 88 H178 M52 44 L78 88 L100 172 M148 44 L122 88 L100 172 M78 88 H122" fill="none" stroke="#c8a24a" stroke-width="6" stroke-linejoin="round"/><circle cx="100" cy="64" r="7" fill="#c8a24a"/></svg><figcaption data-i18n="specJewelry">Jewelry</figcaption></figure>
       </div></div></div>
     <form class="builder" id="builderForm">
       <label for="brand" data-i18n="brandLabel">Brand name</label>
@@ -393,15 +409,15 @@ footer{padding:36px 6vw;color:var(--muted);border-top:1px solid var(--line);text
     <h2 data-i18n="pricingH">One subscription… a complete brand</h2>
     <p class="sub" data-i18n="pricingSub">Pay monthly and activate with an activation key. Starter covers one brand; Studio and Empire grow with you.</p>
     <div class="plans">
-      <div class="plan"><h3>Starter</h3><div class="price">$149<small data-i18n="perMonth">/month</small></div>
+      <div class="plan"><h3 data-i18n="plan1">Starter</h3><div class="price">$149<small data-i18n="perMonth">/month</small></div>
         <ul><li data-i18n="feat1">Complete identity for one brand</li><li data-i18n="feat2">Website with designed motion and your product photos</li><li data-i18n="feat3">Rebuilds from your feedback</li></ul>
-        <a href="https://wa.me/201042249255?text=LUMEN%20Starter%20%24149" target="_blank" rel="noopener"><span data-i18n="subscribe">Subscribe</span><bdi>Starter</bdi></a></div>
-      <div class="plan hot"><h3>Studio</h3><div class="price">$349<small data-i18n="perMonth">/month</small></div>
+        <a href="https://wa.me/201042249255?text=LUMEN%20Starter%20%24149" target="_blank" rel="noopener"><span data-i18n="subscribe">Subscribe</span><bdi data-i18n="plan1">Starter</bdi></a></div>
+      <div class="plan hot"><h3 data-i18n="plan2">Studio</h3><div class="price">$349<small data-i18n="perMonth">/month</small></div>
         <ul><li data-i18n="feat4">Identities and websites for several brands</li><li data-i18n="feat5">Full Arabic/English font library</li><li data-i18n="feat6">Priority building and support</li></ul>
-        <a href="https://wa.me/201042249255?text=LUMEN%20Studio%20%24349" target="_blank" rel="noopener"><span data-i18n="subscribe">Subscribe</span><bdi>Studio</bdi></a></div>
-      <div class="plan"><h3>Empire</h3><div class="price">$899<small data-i18n="perMonth">/month</small></div>
+        <a href="https://wa.me/201042249255?text=LUMEN%20Studio%20%24349" target="_blank" rel="noopener"><span data-i18n="subscribe">Subscribe</span><bdi data-i18n="plan2">Studio</bdi></a></div>
+      <div class="plan"><h3 data-i18n="plan3">Empire</h3><div class="price">$899<small data-i18n="perMonth">/month</small></div>
         <ul><li data-i18n="feat7">Highest brand capacity</li><li data-i18n="feat8">Custom creative directions</li><li data-i18n="feat9">Direct WhatsApp contact</li></ul>
-        <a href="https://wa.me/201042249255?text=LUMEN%20Empire%20%24899" target="_blank" rel="noopener"><span data-i18n="subscribe">Subscribe</span><bdi>Empire</bdi></a></div>
+        <a href="https://wa.me/201042249255?text=LUMEN%20Empire%20%24899" target="_blank" rel="noopener"><span data-i18n="subscribe">Subscribe</span><bdi data-i18n="plan3">Empire</bdi></a></div>
     </div>
   </section>
 </main>
@@ -793,130 +809,131 @@ const LAYOUTS = {
 };
 
 const COPY = {
-  watch: { headline: ['الوقت، كما يجب أن يُقاس', 'حركة تُولد من الدقة', 'ثوانٍ تحمل توقيعك'],
-    sub: ['انقر على الساعة لتنقلب وتنفتح أمامك على قلبها الميكانيكي.', 'كل ترس في مكانه، وكل ثانية محسوبة.'],
-    cta: 'احجز إصدارك', sections: ['الحركة الداخلية', 'الحرفة', 'المواصفات', 'الحجز'] },
-  restaurant: { headline: ['طعم يُروى قبل أن يُذاق', 'مائدة تليق بذاكرتك', 'من نار هادئة… نكهة لا تُنسى'],
-    sub: ['مائدة تُبنى حول قصتك ومناسبتك، وتُقدَّم كما لو كانت أول مرة.', 'مائدة تُحجز على مهل، وتُقدَّم بعناية تليق بمناسبتك.'],
+  watch: { headline: ['الوقت، كما يُرى من الداخل', 'حركة تنفتح أمامك', 'ثوانٍ تحمل توقيعك'],
+    sub: ['انقر على الساعة لتنقلب وتنفتح أمامك على قلبها الميكانيكي.', 'اسألنا عن المواصفات الحقيقية قبل أن تحجز.'],
+    cta: 'اسألنا عن التفاصيل', sections: ['الحركة الداخلية', 'الحكاية', 'التفاصيل', 'الحجز'] },
+  restaurant: { headline: ['طعم يُروى قبل أن يُذاق', 'مائدة تليق بذاكرتك', 'نكهة تبقى في الحكاية'],
+    sub: ['مائدة تُبنى حول قصتك ومناسبتك، واسألنا عن قائمتنا الحقيقية.', 'أخبرنا بمناسبتك، واسألنا عن التفاصيل قبل الحجز.'],
     cta: 'احجز طاولتك', sections: ['القائمة', 'حكايتنا', 'أوقات العمل', 'الحجز'] },
-  coffee: { headline: ['قهوة تُشبه صباحك', 'حبة واحدة… وحكاية كاملة'],
-    sub: ['تحميص صغير الدفعات، وطحن عند الطلب.'], cta: 'اطلب الآن',
-    sections: ['المحاصيل', 'التحميص', 'الاشتراك', 'زرنا'] },
-  saas: { headline: ['شغلك كله، في شاشة واحدة', 'قرارات أسرع… بأرقام واضحة', 'أتمتة تعمل وأنت تنام'],
-    sub: ['لوحة حية تجمع بياناتك وتحوّلها لقرارات في ثوانٍ.', 'ابدأ في دقائق، دون إعداد معقد.'],
-    cta: 'ابدأ مجانًا', sections: ['المزايا', 'كيف يعمل', 'الأسعار', 'ابدأ'] },
-  clinic: { headline: ['رعاية تليق بثقتك', 'ابتسامتك… بعناية هادئة'],
-    sub: ['حجز سريع وفريق يشرح قبل أن يبدأ.'], cta: 'احجز موعدك',
+  coffee: { headline: ['قهوة تُشبه صباحك', 'حبة واحدة، وحكاية كاملة'],
+    sub: ['اسألنا عن قائمتنا، واختر فنجانك على ذوقك.'], cta: 'اسألنا عن القائمة',
+    sections: ['القائمة', 'حكاية المكان', 'اسألنا', 'زرنا'] },
+  saas: { headline: ['شغلك، في مكان واحد تراه بوضوح', 'قرارات أهدأ، بأرقام أمامك', 'أداة تُشبه طريقة عملك'],
+    sub: ['اسألنا أن نريك كيف تبدو أرقامك داخل الأداة قبل أن تبدأ.', 'ابدأ بسؤال واحد، واكتشف إن كانت تناسبك.'],
+    cta: 'اسألنا عن البداية', sections: ['المزايا', 'كيف يعمل', 'الأسعار', 'ابدأ'] },
+  clinic: { headline: ['رعاية تليق بثقتك', 'ابتسامتك، بعناية هادئة'],
+    sub: ['اسألنا عن الخدمة التي تحتاجها قبل أن تحجز موعدك.'], cta: 'احجز موعدك',
     sections: ['الخدمات', 'الفريق', 'المواعيد', 'تواصل'] },
-  perfume: { headline: ['ماءٌ من ذهب… وأثرٌ لا يُنسى', 'عطر يسبق حضورك ويبقى بعدك', 'حيث يتحول العود إلى توقيع'],
-    sub: ['عطرٌ يُقدَّم كما يُقدَّم الاسم: بهدوء، وبأثرٍ يبقى.', 'حضورٌ يسبقك بخطوة… ويبقى بعدك.'],
-    cta: 'اطلب زجاجتك', sections: ['الحكاية', 'المجموعة', 'الطقوس', 'اطلب'] },
+  perfume: { headline: ['ماءٌ من ذهب، وأثرٌ لا يُنسى', 'عطر يسبق حضورك ويبقى بعدك', 'اسم يتحول إلى توقيع'],
+    sub: ['عطرٌ يُقدَّم كما يُقدَّم الاسم: بهدوء، وبأثرٍ يبقى.', 'حضورٌ يسبقك بخطوة، ويبقى بعدك. اسألينا عن التفاصيل.'],
+    cta: 'اسألينا', sections: ['الحكاية', 'المنتجات', 'اسألينا', 'اطلب'] },
   realestate: { headline: ['بيت يبدأ منه العمر', 'سكن يليق بطموحك'],
-    sub: ['وحدات مختارة بعناية ومواقع تصنع الفرق.'], cta: 'احجز معاينة',
-    sections: ['الوحدات', 'الموقع', 'التمويل', 'تواصل'] },
+    sub: ['اسألنا عن الوحدات المتاحة ومواقعها قبل المعاينة.'], cta: 'احجز معاينة',
+    sections: ['الوحدات', 'الموقع', 'اسألنا', 'تواصل'] },
   fitness: { headline: ['جسمك مشروعك الأهم', 'قوة تُبنى كل يوم'],
-    sub: ['برامج قصيرة، نتائج تُقاس، ومتابعة لا تتركك.'], cta: 'ابدأ اليوم',
+    sub: ['اسألنا عن البرنامج الذي يناسب هدفك ووقتك.'], cta: 'اسألنا عن البرامج',
     sections: ['البرامج', 'المدربون', 'الاشتراك', 'ابدأ'] },
-  fashion: { headline: ['عباية تُخاط على حضورك', 'أناقة هادئة… بخيط واحد', 'قطعة تليق بوقارك'],
-    sub: ['قصّات مدروسة وانسياب يليق بحضورك، على مقاسك ولمناسبتك.', 'عبايات وأزياء محتشمة تُشكَّل حول حضورك، قطعة بعد قطعة.'],
-    cta: 'اطلبي قطعتك', sections: ['المجموعة', 'الخامات', 'المقاسات', 'اطلبي'] },
-  sweets: { headline: ['حلوى تُشبه المناسبة', 'من الفرن… إلى قلبك'], sub: ['حلويات ومخبوزات طازجة كل صباح، بوصفات تُحفظ عن ظهر قلب.'],
-    cta: 'اطلب الآن', sections: ['الأصناف', 'طلبات المناسبات', 'التوصيل', 'اطلب'] },
-  furniture: { headline: ['بيت يُشبهك… قطعة قطعة', 'راحة تُصنع لتدوم'], sub: ['أثاث وديكور بخامات صادقة وتشطيب يليق ببيتك.'],
+  fashion: { headline: ['عباية تليق بحضورك', 'أناقة هادئة، بخيط واحد', 'قطعة تليق بوقارك'],
+    sub: ['قصّات وانسياب يليقان بحضورك، واسألينا عن القصّة والخامة المتاحتين.', 'عبايات وأزياء محتشمة تُقدَّم حول حضورك، قطعة بعد قطعة.'],
+    cta: 'اسألينا عن القطعة', sections: ['المجموعة', 'الخامات', 'اسألينا', 'اطلبي'] },
+  sweets: { headline: ['حلوى تُشبه المناسبة', 'مناسبة لها طعمها'], sub: ['اسألنا عن أصنافنا، واختر ما يليق بمناسبتك.'],
+    cta: 'اسألنا عن الأصناف', sections: ['الأصناف', 'طلبات المناسبات', 'التوصيل', 'اطلب'] },
+  furniture: { headline: ['بيت يُشبهك، قطعة قطعة', 'راحة تليق ببيتك'], sub: ['أثاث وديكور يُقدَّمان حول ذوقك، واسألنا عن الخامة والتفاصيل.'],
     cta: 'احجز معاينة', sections: ['المجموعات', 'الخامات', 'التصميم', 'تواصل'] },
-  cars: { headline: ['قيادة تليق بطموحك', 'سيارتك القادمة… هنا'], sub: ['سيارات مختارة وفحص موثّق وتمويل واضح من أول يوم.'],
-    cta: 'احجز تجربة قيادة', sections: ['السيارات', 'التمويل', 'الضمان', 'تواصل'] },
-  education: { headline: ['تعلّم يفتح أبوابًا', 'خطوة اليوم… مستقبل الغد'], sub: ['دورات عملية ومتابعة شخصية حتى تصل لهدفك.'],
-    cta: 'سجّل الآن', sections: ['الدورات', 'المدربون', 'المواعيد', 'سجّل'] },
-  jewelry: { headline: ['لمعة تليق باسمك', 'قطعة تُورَّث… لا تُنسى'], sub: ['مجوهرات مصنوعة بعناية، من أول رسمة لآخر لمسة.'],
+  cars: { headline: ['قيادة تليق بطموحك', 'سيارتك القادمة، هنا'], sub: ['اسألنا عن السيارة التي تناسبك، وعن الفحص والتمويل والضمان قبل القرار.'],
+    cta: 'احجز تجربة قيادة', sections: ['السيارات', 'التفاصيل', 'اسألنا', 'تواصل'] },
+  education: { headline: ['تعلّم يفتح أبوابًا', 'خطوة اليوم، مستقبل الغد'], sub: ['اسألنا عن الدورة التي تناسب هدفك ومستواك.'],
+    cta: 'اسألنا عن الدورات', sections: ['الدورات', 'المدربون', 'المواعيد', 'سجّل'] },
+  jewelry: { headline: ['لمعة تليق باسمك', 'قطعة تُحفظ، ولا تُنسى'], sub: ['مجوهرات تُقدَّم حول اسمك ومناسبتك، واسألنا عن التفاصيل.'],
     cta: 'احجز موعدك', sections: ['المجموعة', 'التصميم الخاص', 'العناية', 'تواصل'] },
-  beauty: { headline: ['جمالك… بعناية هادئة', 'إطلالة تُشبهك'], sub: ['عناية وتجميل بخبرة ومواد موثوقة، في مكان يليق بك.'],
-    cta: 'احجزي موعدك', sections: ['الخدمات', 'الفريق', 'العروض', 'احجزي'] },
-  electronics: { headline: ['تقنية تسبق يومك', 'أجهزة تُشبه طموحك'], sub: ['أحدث الأجهزة بضمان حقيقي ودعم لا يتركك.'],
-    cta: 'تسوّق الآن', sections: ['الأجهزة', 'العروض', 'الضمان', 'اطلب'] },
-  travel: { headline: ['رحلة تُروى طويلًا', 'وجهتك القادمة تبدأ هنا'], sub: ['رحلات وإقامات مختارة بعناية، من الحجز حتى العودة.'],
+  beauty: { headline: ['جمالك، بعناية هادئة', 'إطلالة تُشبهك'], sub: ['عناية وتجميل في مكان يليق بك، واسألينا عن الخدمة التي تناسبك.'],
+    cta: 'احجزي موعدك', sections: ['الخدمات', 'الفريق', 'اسألينا', 'احجزي'] },
+  electronics: { headline: ['تقنية تسبق يومك', 'أجهزة تُشبه طموحك'], sub: ['اسألنا عن الجهاز الذي يناسبك، وعن الضمان والدعم قبل الشراء.'],
+    cta: 'اسألنا عن الأجهزة', sections: ['الأجهزة', 'التفاصيل', 'اسألنا', 'اطلب'] },
+  travel: { headline: ['رحلة تُروى طويلًا', 'وجهتك القادمة تبدأ هنا'], sub: ['اسألنا عن الوجهة والإقامة اللتين تناسبان رحلتك.'],
     cta: 'احجز رحلتك', sections: ['الوجهات', 'الباقات', 'الإقامة', 'احجز'] },
-  flowers: { headline: ['ورد يقول ما لا يُقال', 'بوكيه يُشبه المناسبة'], sub: ['زهور طازجة تُنسَّق يوم طلبك وتصل في وقتها.'],
+  flowers: { headline: ['ورد يقول ما لا يُقال', 'بوكيه يُشبه المناسبة'], sub: ['اسألنا عن الزهور المتاحة وموعد التوصيل قبل الطلب.'],
     cta: 'اطلب بوكيهك', sections: ['البوكيهات', 'المناسبات', 'التوصيل', 'اطلب'] },
-  law: { headline: ['حقك… بأيدٍ تعرف الطريق', 'استشارة تليق بقضيتك'], sub: ['خبرة قانونية ومتابعة واضحة في كل خطوة.'],
+  law: { headline: ['حقك، وسؤالك أولًا', 'استشارة تليق بقضيتك'], sub: ['اسألنا عن قضيتك، واعرف الخطوة التالية قبل أن تبدأ.'],
     cta: 'احجز استشارة', sections: ['المجالات', 'الفريق', 'الأسئلة', 'تواصل'] },
-  construction: { headline: ['نبني ما يدوم', 'تشطيب يليق ببيتك'], sub: ['تنفيذ دقيق ومواعيد تُحترم وخامات تُختار بعناية.'],
+  construction: { headline: ['مشروع يليق ببيتك', 'تشطيب يُشبه ذوقك'], sub: ['اسألنا عن الخطوات والخامات والمواعيد قبل أن تبدأ.'],
     cta: 'اطلب معاينة', sections: ['الأعمال', 'الخدمات', 'الخطوات', 'تواصل'] },
-  kids: { headline: ['لعب يتعلّم منه طفلك', 'فرحة صغيرة… كل يوم'], sub: ['منتجات أطفال آمنة ومختارة بعناية لكل عمر.'],
-    cta: 'تسوّق الآن', sections: ['الأعمار', 'الأكثر مبيعًا', 'التوصيل', 'اطلب'] },
-  pets: { headline: ['رفيقك يستحق الأفضل', 'عناية تُشبه حبك له'], sub: ['طعام وعناية ورعاية بيطرية لحيوانك الأليف.'],
-    cta: 'اطلب الآن', sections: ['المنتجات', 'العناية', 'البيطري', 'اطلب'] },
-  photography: { headline: ['لحظة تبقى… كما كانت', 'صور تحكي قصتك'], sub: ['تصوير احترافي للمناسبات والبراندات بإحساس سينمائي.'],
+  kids: { headline: ['لعب يتعلّم منه طفلك', 'فرحة صغيرة، كل يوم'], sub: ['اسألنا عن المنتج المناسب لعمر طفلك قبل الشراء.'],
+    cta: 'اسألنا عن المنتجات', sections: ['الأعمار', 'الاختيار', 'اسألنا', 'اطلب'] },
+  pets: { headline: ['رفيقك يستحق الأفضل', 'عناية تُشبه حبك له'], sub: ['اسألنا عن الطعام والعناية المناسبين لحيوانك الأليف.'],
+    cta: 'اسألنا عن العناية', sections: ['المنتجات', 'العناية', 'اسألنا', 'اطلب'] },
+  photography: { headline: ['لحظة تبقى، كما كانت', 'صور تحكي قصتك'], sub: ['اسألنا عن جلسة التصوير التي تناسب مناسبتك أو براندك.'],
     cta: 'احجز جلستك', sections: ['الأعمال', 'الباقات', 'المواعيد', 'احجز'] },
-  cleaning: { headline: ['نظافة تُلاحَظ من أول خطوة', 'بيت يلمع… دون تعب'], sub: ['تنظيف عميق بفريق موثوق ومواد آمنة.'],
+  cleaning: { headline: ['نظافة تُلاحَظ من أول خطوة', 'بيت يلمع، دون تعب'], sub: ['اسألنا عن خدمة التنظيف التي تناسب بيتك وموعدك.'],
     cta: 'احجز الآن', sections: ['الخدمات', 'الأسعار', 'المواعيد', 'احجز'] },
-  store: { headline: ['اختيارات تُشبهك', 'جودة تصل لبابك'],
-    sub: ['منتجات منتقاة وتوصيل سريع ودفع آمن.'], cta: 'تسوّق الآن',
-    sections: ['المنتجات', 'لماذا نحن', 'التوصيل', 'اطلب'] },
-  brand: { headline: ['حضور يُلاحَظ… ويُذكَر', 'صُنع ليكون مختلفًا', 'بداية تليق بك'],
+  store: { headline: ['اختيارات تُشبهك', 'منتجات تصل لبابك'],
+    sub: ['اسألنا عن المنتج والتوصيل والدفع قبل الطلب.'], cta: 'اسألنا عن المنتجات',
+    sections: ['المنتجات', 'حكايتنا', 'التوصيل', 'اطلب'] },
+  brand: { headline: ['حضور يُلاحَظ، ويُذكَر', 'صُنع ليكون مختلفًا', 'بداية تليق بك'],
     sub: ['حضورٌ يُبنى على اسمك، قسمًا بعد قسم.','من الاسم تبدأ الحكاية، وبها يكتمل الحضور.','هوية تتكلم بلغتك قبل أن تتكلم أنت.'], cta: 'ابدأ الآن',
     sections: ['القصة', 'الخدمات', 'الأعمال', 'تواصل'] },
 };
 
 const COPY_EN = {
-  watch: { headline: ['Time, as it should be measured', 'A movement born of precision', 'Seconds that carry your signature'],
-    sub: ['Click the watch to flip it open onto its mechanical heart.', 'Every gear in place, every second accounted for.'],
-    cta: 'Reserve your edition', sections: ['The movement', 'Craft', 'Specifications', 'Reserve'] },
-  restaurant: { headline: ['A taste told before it is tasted', 'A table worthy of memory', 'From a slow fire… an unforgettable flavor'],
-    sub: ['Recipes cooked slowly, served as if for the first time.', 'Seasonal ingredients and a hand that knows its secret.'],
+  watch: { headline: ['Time, seen from the inside', 'A movement that opens before you', 'Seconds that carry your signature'],
+    sub: ['Click the watch to flip it open onto its mechanical heart.', 'Ask us for the real specifications before you reserve.'],
+    cta: 'Ask for details', sections: ['The movement', 'The story', 'Details', 'Reserve'] },
+  restaurant: { headline: ['A taste told before it is tasted', 'A table worthy of memory', 'A flavor that stays in the story'],
+    sub: ['A table built around your story and occasion. Ask us for our real menu.', 'Tell us the occasion, and ask for the details before you book.'],
     cta: 'Book your table', sections: ['Menu', 'Our story', 'Hours', 'Reserve'] },
-  coffee: { headline: ['Coffee that resembles your morning', 'One bean… a whole story'],
-    sub: ['Small-batch roasting, ground to order.'], cta: 'Order now', sections: ['Origins', 'Roasting', 'Subscription', 'Visit'] },
-  saas: { headline: ['Your whole business, one screen', 'Faster decisions… clear numbers', 'Automation that works while you sleep'],
-    sub: ['A live dashboard that turns your data into decisions in seconds.', 'Start in minutes, no complex setup.'],
-    cta: 'Start free', sections: ['Features', 'How it works', 'Pricing', 'Start'] },
-  clinic: { headline: ['Care worthy of your trust', 'Your smile… gently cared for'],
-    sub: ['Fast booking and a team that explains before it begins.'], cta: 'Book a visit', sections: ['Services', 'Team', 'Appointments', 'Contact'] },
-  perfume: { headline: ['Golden water… an unforgettable trace', 'A scent that arrives before you, and stays after', 'Where oud becomes a signature'],
-    sub: ['A concentrated blend of oud, amber and musk, made in small batches and bottled as a work of art.', 'Notes that open slowly, leaving a trace worthy of your name.'],
-    cta: 'Order your bottle', sections: ['The notes', 'Collection', 'The ritual', 'Order'] },
+  coffee: { headline: ['Coffee that resembles your morning', 'One bean, a whole story'],
+    sub: ['Ask us for our menu, and choose your cup your way.'], cta: 'Ask for the menu', sections: ['Menu', 'Our story', 'Ask us', 'Visit'] },
+  saas: { headline: ['Your work, in one place you can see clearly', 'Calmer decisions, with numbers in front of you', 'A tool that fits how you work'],
+    sub: ['Ask us to show you how your numbers would look inside before you start.', 'Start with one question, and see if it fits you.'],
+    cta: 'Ask how to start', sections: ['Features', 'How it works', 'Pricing', 'Start'] },
+  clinic: { headline: ['Care worthy of your trust', 'Your smile, gently cared for'],
+    sub: ['Ask us about the service you need before you book.'], cta: 'Book a visit', sections: ['Services', 'Team', 'Appointments', 'Contact'] },
+  perfume: { headline: ['Golden water, an unforgettable trace', 'A scent that arrives before you, and stays after', 'A name that becomes a signature'],
+    sub: ['A scent presented as a name is: quietly, with a trace that stays.', 'A presence one step ahead of you, and still there after. Ask us for details.'],
+    cta: 'Ask us', sections: ['The story', 'Products', 'Ask us', 'Order'] },
   realestate: { headline: ['A home where life begins', 'Living worthy of your ambition'],
-    sub: ['Carefully chosen units in locations that make the difference.'], cta: 'Book a viewing', sections: ['Units', 'Location', 'Financing', 'Contact'] },
+    sub: ['Ask us which units are available, and where, before you view.'], cta: 'Book a viewing', sections: ['Units', 'Location', 'Ask us', 'Contact'] },
   fitness: { headline: ['Your body is your main project', 'Strength built daily'],
-    sub: ['Short programs, measured results, follow-up that never leaves you.'], cta: 'Start today', sections: ['Programs', 'Coaches', 'Membership', 'Start'] },
-  fashion: { headline: ['An abaya tailored to your presence', 'Quiet elegance… in a single thread', 'A piece worthy of your poise'],
-    sub: ['Considered cuts and flowing fabrics, made to your measure for every occasion.', 'Modest fashion with hand-finished detail and a thread that never misses.'],
-    cta: 'Order your piece', sections: ['Collection', 'Fabrics', 'Sizing', 'Order'] },
-  sweets: { headline: ['Sweets worthy of the occasion', 'From the oven… to your heart'], sub: ['Fresh sweets and bakes every morning, from recipes known by heart.'],
-    cta: 'Order now', sections: ['Selection', 'Celebrations', 'Delivery', 'Order'] },
-  furniture: { headline: ['A home that resembles you', 'Comfort made to last'], sub: ['Furniture and interiors in honest materials, finished to fit your home.'],
+    sub: ['Ask us which program fits your goal and your time.'], cta: 'Ask about programs', sections: ['Programs', 'Coaches', 'Membership', 'Start'] },
+  fashion: { headline: ['An abaya worthy of your presence', 'Quiet elegance, in a single thread', 'A piece worthy of your poise'],
+    sub: ['Cuts and drape worthy of your presence. Ask us which cuts and fabrics are available.', 'Modest fashion presented around your presence, piece by piece.'],
+    cta: 'Ask about a piece', sections: ['Collection', 'Fabrics', 'Ask us', 'Order'] },
+  sweets: { headline: ['Sweets worthy of the occasion', 'An occasion with its own taste'], sub: ['Ask us what we offer, and choose what fits your occasion.'],
+    cta: 'Ask about the selection', sections: ['Selection', 'Celebrations', 'Delivery', 'Order'] },
+  furniture: { headline: ['A home that resembles you, piece by piece', 'Comfort worthy of your home'], sub: ['Furniture and interiors presented around your taste. Ask us about materials and details.'],
     cta: 'Book a viewing', sections: ['Collections', 'Materials', 'Design', 'Contact'] },
-  cars: { headline: ['Driving worthy of your ambition', 'Your next car… is here'], sub: ['Chosen cars, documented inspection, clear financing from day one.'],
-    cta: 'Book a test drive', sections: ['Cars', 'Financing', 'Warranty', 'Contact'] },
-  education: { headline: ['Learning that opens doors', 'Today\'s step… tomorrow\'s future'], sub: ['Practical courses with personal follow-up until you reach your goal.'],
-    cta: 'Enroll now', sections: ['Courses', 'Instructors', 'Schedule', 'Enroll'] },
-  jewelry: { headline: ['A shine worthy of your name', 'A piece to inherit… never forget'], sub: ['Jewelry made with care, from first sketch to final touch.'],
+  cars: { headline: ['Driving worthy of your ambition', 'Your next car is here'], sub: ['Ask us which car fits you, and about inspection, financing and warranty before you decide.'],
+    cta: 'Book a test drive', sections: ['Cars', 'Details', 'Ask us', 'Contact'] },
+  education: { headline: ['Learning that opens doors', 'Today\'s step, tomorrow\'s future'], sub: ['Ask us which course fits your goal and level.'],
+    cta: 'Ask about courses', sections: ['Courses', 'Instructors', 'Schedule', 'Enroll'] },
+  jewelry: { headline: ['A shine worthy of your name', 'A piece to keep, never forget'], sub: ['Jewelry presented around your name and occasion. Ask us for details.'],
     cta: 'Book an appointment', sections: ['Collection', 'Bespoke', 'Care', 'Contact'] },
-  beauty: { headline: ['Your beauty… gently cared for', 'A look that resembles you'], sub: ['Beauty and care with trusted products, in a place worthy of you.'],
-    cta: 'Book your visit', sections: ['Services', 'Team', 'Offers', 'Book'] },
-  electronics: { headline: ['Tech ahead of your day', 'Devices that match your ambition'], sub: ['The latest devices with real warranty and support that stays.'],
-    cta: 'Shop now', sections: ['Devices', 'Offers', 'Warranty', 'Order'] },
-  travel: { headline: ['A journey told for years', 'Your next destination starts here'], sub: ['Trips and stays chosen with care, from booking to return.'],
+  beauty: { headline: ['Your beauty, gently cared for', 'A look that resembles you'], sub: ['Beauty and care in a place worthy of you. Ask us which service fits you.'],
+    cta: 'Book your visit', sections: ['Services', 'Team', 'Ask us', 'Book'] },
+  electronics: { headline: ['Tech ahead of your day', 'Devices that match your ambition'], sub: ['Ask us which device fits you, and about warranty and support before you buy.'],
+    cta: 'Ask about devices', sections: ['Devices', 'Details', 'Ask us', 'Order'] },
+  travel: { headline: ['A journey told for years', 'Your next destination starts here'], sub: ['Ask us which destination and stay fit your trip.'],
     cta: 'Book your trip', sections: ['Destinations', 'Packages', 'Stays', 'Book'] },
-  flowers: { headline: ['Flowers say the unsaid', 'A bouquet worthy of the moment'], sub: ['Fresh flowers arranged the day you order, delivered on time.'],
+  flowers: { headline: ['Flowers say the unsaid', 'A bouquet worthy of the moment'], sub: ['Ask us which flowers are available and when they can arrive, before you order.'],
     cta: 'Order your bouquet', sections: ['Bouquets', 'Occasions', 'Delivery', 'Order'] },
-  law: { headline: ['Your rights… in knowing hands', 'Advice worthy of your case'], sub: ['Legal experience with clear follow-up at every step.'],
+  law: { headline: ['Your rights, and your question first', 'Advice worthy of your case'], sub: ['Ask us about your case, and know the next step before you begin.'],
     cta: 'Book a consultation', sections: ['Practice areas', 'Team', 'Questions', 'Contact'] },
-  construction: { headline: ['We build what lasts', 'Finishing worthy of your home'], sub: ['Precise execution, respected deadlines, carefully chosen materials.'],
+  construction: { headline: ['A project worthy of your home', 'Finishing that resembles your taste'], sub: ['Ask us about steps, materials and timing before you begin.'],
     cta: 'Request a visit', sections: ['Work', 'Services', 'Process', 'Contact'] },
-  kids: { headline: ['Play your child learns from', 'A small joy… every day'], sub: ['Safe kids products chosen with care for every age.'],
-    cta: 'Shop now', sections: ['By age', 'Best sellers', 'Delivery', 'Order'] },
-  pets: { headline: ['Your companion deserves the best', 'Care that matches your love'], sub: ['Food, care and veterinary support for your pet.'],
-    cta: 'Order now', sections: ['Products', 'Care', 'Vet', 'Order'] },
-  photography: { headline: ['A moment kept… as it was', 'Photos that tell your story'], sub: ['Professional photography for occasions and brands, with a cinematic feel.'],
+  kids: { headline: ['Play your child learns from', 'A small joy, every day'], sub: ['Ask us which product fits your child\'s age before you buy.'],
+    cta: 'Ask about products', sections: ['By age', 'Choosing', 'Ask us', 'Order'] },
+  pets: { headline: ['Your companion deserves the best', 'Care that matches your love'], sub: ['Ask us which food and care fit your pet.'],
+    cta: 'Ask about care', sections: ['Products', 'Care', 'Ask us', 'Order'] },
+  photography: { headline: ['A moment kept, as it was', 'Photos that tell your story'], sub: ['Ask us which session fits your occasion or brand.'],
     cta: 'Book your session', sections: ['Work', 'Packages', 'Availability', 'Book'] },
-  cleaning: { headline: ['Clean you notice at the door', 'A shining home… without the work'], sub: ['Deep cleaning by a trusted team with safe products.'],
+  cleaning: { headline: ['Clean you notice at the door', 'A shining home, without the work'], sub: ['Ask us which cleaning service fits your home and schedule.'],
     cta: 'Book now', sections: ['Services', 'Pricing', 'Schedule', 'Book'] },
-  store: { headline: ['Choices that resemble you', 'Quality at your door'],
-    sub: ['Curated products, fast delivery, secure payment.'], cta: 'Shop now', sections: ['Products', 'Why us', 'Delivery', 'Order'] },
-  brand: { headline: ['A presence noticed… and remembered', 'Made to be different', 'A beginning worthy of you'],
+  store: { headline: ['Choices that resemble you', 'Products at your door'],
+    sub: ['Ask us about the product, delivery and payment before you order.'], cta: 'Ask about products', sections: ['Products', 'Our story', 'Delivery', 'Order'] },
+  brand: { headline: ['A presence noticed, and remembered', 'Made to be different', 'A beginning worthy of you'],
     sub: ['An identity and website made only for you, first letter to last motion.'], cta: 'Start now', sections: ['Story', 'Services', 'Work', 'Contact'] },
 };
+
 
 /* Output language follows the user's own words: Arabic input builds an
    Arabic identity/website even when the tool UI is in English, and vice
@@ -975,19 +992,19 @@ function detectLang(text) {
    Unknown names get a story from their sound/length/sector, honestly framed
    as an interpretation, so every brand still differs. */
 const NAME_ROOTS = [
-  ['خيط','thread','الخيط الذي يربط القطعة بصاحبتها','the thread that binds a piece to its wearer','thread','#c8a24a','serif','خيط واحد… يربط الحضور كله','One thread… holding the whole presence'],
-  ['دار','home','الدار: بيت يُفتح للضيف قبل أن يُفتح الباب','the house opened to a guest before the door','dome','#b3541e','serif','دار تُفتح… قبل أن يُطرق الباب','A house that opens… before the knock'],
-  ['نور','light','النور الذي يكشف التفاصيل دون أن يصرخ','light that reveals detail without shouting','light','#c8a24a','serif','نور هادئ… يكشف كل التفاصيل','Quiet light… revealing every detail'],
+  ['خيط','thread','الخيط الذي يربط القطعة بصاحبتها','the thread that binds a piece to its wearer','thread','#c8a24a','serif','خيط واحد، يربط الحضور كله','One thread، holding the whole presence'],
+  ['دار','home','الدار: بيت يُفتح للضيف قبل أن يُفتح الباب','the house opened to a guest before the door','dome','#b3541e','serif','دار تُفتح، قبل أن يُطرق الباب','A house that opens، before the knock'],
+  ['نور','light','النور الذي يكشف التفاصيل دون أن يصرخ','light that reveals detail without shouting','light','#c8a24a','serif','نور هادئ، يكشف كل التفاصيل','Quiet light، revealing every detail'],
   ['lumen','light','لومن: وحدة قياس النور','lumen: a measure of light','light','#c8a24a','serif','نور يُقاس بجمال','Light, measured beautifully'],
-  ['قمر','moon','القمر وحضوره الهادئ في الليل','the moon and its calm night presence','moon','#8fa3c7','serif','حضور كالقمر… هادئ ولا يُنسى','A presence like the moon… calm, unforgettable'],
-  ['شمس','sun','الشمس وبداية كل يوم','the sun and the start of every day','sun','#e08a2c','sans','بداية مشرقة… كل يوم','A bright beginning… every day'],
-  ['بحر','sea','البحر واتساعه وعمقه','the sea, its breadth and depth','wave','#1e7a8c','serif','اتساع البحر… وعمقه','The breadth of the sea… and its depth'],
+  ['قمر','moon','القمر وحضوره الهادئ في الليل','the moon and its calm night presence','moon','#8fa3c7','serif','حضور كالقمر، هادئ ولا يُنسى','A presence like the moon، calm, unforgettable'],
+  ['شمس','sun','الشمس وبداية كل يوم','the sun and the start of every day','sun','#e08a2c','sans','بداية مشرقة، كل يوم','A bright beginning، every day'],
+  ['بحر','sea','البحر واتساعه وعمقه','the sea, its breadth and depth','wave','#1e7a8c','serif','اتساع البحر، وعمقه','The breadth of the sea، and its depth'],
   ['نجم','star','النجم الذي يُهتدى به','the star one navigates by','star','#c8a24a','serif','نجم يُهتدى به','A star to navigate by'],
-  ['ورد','rose','الورد ورقته التي لا تضعف','the rose, delicate yet never weak','rose','#b04a5a','serif','رقة الورد… وقوته','The delicacy of the rose… and its strength'],
-  ['عود','oud','العود وأثره الذي يبقى','oud and the trace it leaves','droplet','#a67c37','serif','أثر يبقى… كالعود','A trace that stays… like oud'],
+  ['ورد','rose','الورد ورقته التي لا تضعف','the rose, delicate yet never weak','rose','#b04a5a','serif','رقة الورد، وقوته','The delicacy of the rose، and its strength'],
+  ['عود','oud','العود وأثره الذي يبقى','oud and the trace it leaves','droplet','#a67c37','serif','أثر يبقى، كالعود','A trace that stays، like oud'],
   ['ذهب','gold','الذهب ولمعته التي لا تبهت','gold and a shine that never fades','gold','#c8a24a','serif','لمعة لا تبهت','A shine that never fades'],
-  ['ليل','night','الليل وسكونه وعمقه','night, its stillness and depth','moon','#5b6b9a','serif','سكون الليل… وعمقه','The stillness of night… and its depth'],
-  ['فجر','dawn','الفجر وأول النور','dawn and the first light','sun','#e0a44e','serif','أول النور… بداية جديدة','First light… a new beginning'],
+  ['ليل','night','الليل وسكونه وعمقه','night, its stillness and depth','moon','#5b6b9a','serif','سكون الليل، وعمقه','The stillness of night، and its depth'],
+  ['فجر','dawn','الفجر وأول النور','dawn and the first light','sun','#e0a44e','serif','أول النور، بداية جديدة','First light، a new beginning'],
   ['حلم','dream','الحلم الذي يتحول لخطة','the dream turned into a plan','star','#7c6bb0','sans','حلم يتحول إلى خطة','A dream turned into a plan'],
   ['روح','soul','الروح التي تسكن التفاصيل','the soul living in the details','light','#1e7a66','serif','روح تسكن التفاصيل','A soul in every detail'],
   ['باب','door','الباب الذي يفتح فرصة','the door that opens an opportunity','arch','#a67c37','serif','باب يفتح فرصة','A door that opens opportunity'],
@@ -998,18 +1015,18 @@ const NAME_ROOTS = [
   ['vel','velvet','فيل: نعومة المخمل','vel-: velvet softness','fabric','#8a5a6b','serif','نعومة لها هيكل','Softness with structure'],
   ['atelier','atelier','المشغل حيث تسكن الحرفة','the workshop where craft lives','arch','#a67c37','serif','حيث تسكن الحرفة','Where craft lives'],
   ['maison','maison','دار للحرفة','a house of craft','dome','#a67c37','serif','دار للحرفة','A house of craft'],
-  ['زاد','provision','الزاد الذي يُحمل للطريق ويكفي','provision carried for the road, and enough','arch','#b3541e','serif','زاد يكفي الطريق… ويزيد','Provision for the road… and more'],
-  ['بيت','home','البيت الذي يحتضن أهله','the home that holds its people','arch','#8a5a2b','serif','بيت يحتضن… لا يُنسى','A home that holds you'],
+  ['زاد','provision','الزاد الذي يُحمل للطريق ويكفي','provision carried for the road, and enough','arch','#b3541e','serif','زاد يكفي الطريق، ويزيد','Provision for the road، and more'],
+  ['بيت','home','البيت الذي يحتضن أهله','the home that holds its people','arch','#8a5a2b','serif','بيت يحتضن، لا يُنسى','A home that holds you'],
   ['عدسه','lens','العدسة التي ترى ما لا يُرى','the lens that sees the unseen','light','#31517d','sans','نرى ما لا يُرى','We see the unseen'],
   ['مفتاح','key','المفتاح الذي يفتح الباب الصحيح','the key that opens the right door','arch','#a67c37','serif','مفتاح الباب الصحيح','The key to the right door'],
-  ['حكايه','story','الحكاية التي تُروى وتُعاش','the story told and lived','fabric','#8a5a6b','serif','حكاية تُروى… وتُعاش','A story told… and lived'],
+  ['حكايه','story','الحكاية التي تُروى وتُعاش','the story told and lived','fabric','#8a5a6b','serif','حكاية تُروى، وتُعاش','A story told، and lived'],
   ['لمعه','gleam','اللمعة الأولى التي تخطف العين','the first gleam that catches the eye','star','#c8a24a','serif','لمعة تخطف العين','A gleam that catches the eye'],
   ['امان','safety','الأمان الذي يُبنى عليه كل شيء','the safety everything is built on','arch','#31517d','serif','أمان يُبنى عليه','Safety to build on'],
   ['عمار','building','العمار الذي يبقى بعدنا','building that outlives us','arch','#b3541e','sans','عمار يبقى','Building that lasts'],
   ['رشاقه','grace','الرشاقة: قوة خفيفة الحركة','grace: strength that moves lightly','wave','#1e7a66','sans','قوة خفيفة الحركة','Strength, moving lightly'],
   ['شراره','spark','الشرارة التي تبدأ كل شيء','the spark that starts everything','star','#e06a2c','sans','شرارة تبدأ كل شيء','The spark that starts it all'],
   ['نعومه','softness','النعومة التي تُلمس قبل أن تُرى','softness felt before it is seen','fabric','#b04a5a','serif','نعومة تُلمس أولًا','Softness you feel first'],
-  ['سرعه','speed','السرعة بلا فوضى','speed without chaos','wave','#c22f4e','sans','سرعة… بلا فوضى','Speed… without chaos'],
+  ['سرعه','speed','السرعة بلا فوضى','speed without chaos','wave','#c22f4e','sans','سرعة، بلا فوضى','Speed، without chaos'],
   ['اثر','trace','الأثر الذي يبقى بعد الرحيل','the trace that remains','thread','#7d8450','serif','أثر يبقى','A trace that remains'],
   ['وصل','connection','الوصل بين من يبحث ومن يقدّم','the connection between seeker and maker','thread','#1e7a8c','sans','وصلٌ يقرّب','Connection, closer'],
   ['جسر','bridge','الجسر الذي يختصر المسافة','the bridge that shortens distance','arch','#31517d','sans','جسر يختصر المسافة','A bridge over distance'],
@@ -1020,7 +1037,7 @@ const NAME_ROOTS = [
   ['سكر','sugar','السكر وحلاوة اللحظة','sugar and the sweetness of a moment','star','#e0a44e','sans','حلاوة اللحظة','Sweetness of the moment'],
   ['قهوه','coffee','القهوة وطقسها الذي يجمع','coffee and the ritual that gathers','dome','#6b3a1f','serif','طقس يجمعنا','A ritual that gathers us'],
   ['atlas','atlas','أطلس: من يحمل العالم','Atlas, who carries the world','arch','#31517d','serif','نحمل عالمك','We carry your world'],
-  ['orbit','orbit','المدار: دوران حول مركز واحد','orbit: circling one centre','star','#31517d','sans','حولك… دائمًا','Around you, always'],
+  ['orbit','orbit','المدار: دوران حول مركز واحد','orbit: circling one centre','star','#31517d','sans','حولك، دائمًا','Around you, always'],
   ['pulse','pulse','النبض الذي لا يهدأ','the pulse that never rests','wave','#c22f4e','sans','نبض لا يهدأ','A pulse that never rests'],
   ['velora','velvet','فيلورا: مخمل ونور','velvet and light','fabric','#8a5a6b','serif','مخمل ونور','Velvet and light'],
   ['سدر','sidra','شجرة السدر: ظلٌّ وارف وثمرٌ نافع، حضور يظلّل من حوله','the lote tree: generous shade and nourishing fruit','rose','#5f7a3a','serif','ظلٌّ يليق بحضورك','Shade worthy of your presence'],
@@ -1036,21 +1053,21 @@ function nameStory(brand = '', sentence = '', lang = 'ar') {
     return { known: true, root: hit[0], motif, accent, fontMood,
       meaning: en ? meaningEn : meaningAr,
       headline: en ? headEn : headAr,
-      story: en ? `${raw} — ${meaningEn}. That single idea shapes the mark, the colors and every section that follows.`
-                : `${raw} — ${meaningAr}. هذه الفكرة الواحدة تشكّل العلامة والألوان وكل قسم يليها.` };
+      story: en ? `${raw} — ${meaningEn}.`
+                : `${raw} — ${meaningAr}.` };
   }
   const seed = hashSeed(raw + '|' + sentence);
   const motifs = ['arch','light','wave','star','fabric'];
   const accents = ['#a67c37','#1e7a66','#b3541e','#5b6b9a','#8a5a6b'];
   const motif = motifs[seed % motifs.length];
-  const meaningsAr = ['اسمٌ له وقعُه الخاص في الأذن','حروفٌ قصيرة… وحضورٌ طويل','اسمٌ يبدأ خفيفًا ويبقى','وقعٌ لا يشبه أحدًا','اسمٌ يُقال مرة فيُحفظ','حروفٌ تحمل صاحبها'];
+  const meaningsAr = ['اسمٌ له وقعُه الخاص في الأذن','حروفٌ قصيرة، وحضورٌ طويل','اسمٌ يبدأ خفيفًا ويبقى','وقعٌ لا يشبه أحدًا','اسمٌ يُقال مرة فيُحفظ','حروفٌ تحمل صاحبها'];
   const meaningsEn = ['a name with its own ring','short letters, long presence','a light start that stays','a sound like no other','said once, remembered','letters that carry their owner'];
   const mi = (seed >>> 4) % meaningsAr.length;
   return { known: false, root: raw, motif, accent: accents[(seed >>> 3) % accents.length],
     fontMood: seed % 2 ? 'serif' : 'sans', meaning: en ? meaningsEn[mi] : meaningsAr[mi],
     headline: null,
-    story: en ? `${raw} — ${meaningsEn[mi]}. The mark, colors and motion here grow out of that character and what you do.`
-              : `${raw} — ${meaningsAr[mi]}. العلامة والألوان والحركة هنا تنمو من هذه الشخصية ومن ما تفعله.` };
+    story: en ? `${raw} — ${meaningsEn[mi]}.`
+              : `${raw} — ${meaningsAr[mi]}.` };
 }
 
 function buildSpec(input = {}) {
@@ -1089,18 +1106,19 @@ function buildSpec(input = {}) {
     if (story.fontMood === 'sans' && lang === 'ar' && intent.feeling !== 'luxury') arFont = 'IBM Plex Sans Arabic';
   }
   const isGoldenWater = /ماء الذهب|al dhahab|maa althahab|golden water/i.test(`${brand} ${input.sentence || ''}`);
-  const headline = isGoldenWater && intent.sector === 'perfume' ? copy.headline[0]
+  let headline = isGoldenWater && intent.sector === 'perfume' ? copy.headline[0]
     : (story.known && story.headline && round === 0) ? story.headline
     : copy.headline[(seed + round) % copy.headline.length];
+  if (intent.sector === 'perfume' && !isGoldenWater && headline === copy.headline[0]) headline = copy.headline[1];
   if (isGoldenWater && intent.sector === 'perfume' && !intent.adjust.lighter) {
     palette = { bg: '#120d08', surface: '#1e160d', ink: '#f5ead6', muted: '#b8a586', accent: '#d8a84e', deep: '#3a2410' };
   }
+  /* sub never repeats story.story: deepSections tells the name story once. */
   let sub = pick(r, copy.sub);
-  sub = story.story + ' ' + sub;
-  if (intent.audience === 'women') sub += lang === 'en' ? ' Made with women in mind, in every detail.' : ' صُنع والمرأة في الحسبان، في كل تفصيلة.';
-  if (intent.audience === 'families') sub += lang === 'en' ? ' Warmth the whole family feels.' : ' دفء تشعر به العائلة كلها.';
-  if (intent.audience === 'businesses') sub += lang === 'en' ? ' Built for teams that decide fast.' : ' بُني لفرق تقرر بسرعة.';
-  if (intent.audience === 'youth') sub += lang === 'en' ? ' Energy that speaks your language.' : ' طاقة تتكلم لغتك.';
+  if (intent.audience === 'women') sub += lang === 'en' ? ' For the woman who knows her taste.' : ' حضور يليق بالمرأة التي تعرف ذوقها.';
+  if (intent.audience === 'families') sub += lang === 'en' ? ' For the family, in the moments that gather it.' : ' للعائلة، في لحظاتها التي تجمعها.';
+  if (intent.audience === 'businesses') sub += lang === 'en' ? ' For teams looking for clearer answers.' : ' لفرق تبحث عن إجابات أوضح.';
+  if (intent.audience === 'youth') sub += lang === 'en' ? ' In a language close to young people.' : ' بلغة قريبة من الشباب.';
   /* The user's raw sentence is input, never copy: it never appears
      verbatim inside the generated website. */
   const logoShapes = { 'cinematic-product': 'bezel-ring', 'warm-editorial': 'arch', 'tech-grid': 'grid-mark',
@@ -1362,7 +1380,7 @@ function laqtaGate(spec, html) {
   const score = checks.reduce((sum, [, ok, pts]) => sum + (ok ? pts : 0), 0);
   /* Strip every data URI (images AND the watch video): base64 payloads
      contain substrings like "NaN" by chance and must never read as leaks. */
-  const prose = html.replace(/data:[^"')\s]+/g, 'data:…');
+  const prose = html.replace(/data:[^"')\s]+/g, 'data:[stripped]');
   const leaks = /\$\{[A-Za-z]/.test(prose) || prose.includes('undefined') || prose.includes('NaN');
   /* Structural audit only: capped at 88. It is NOT a visual quality score
      and never claims 100/100; عبدالله's eye and live inspection decide. */
@@ -1446,79 +1464,85 @@ function deepSections(spec, L, en, b, ICONS, p) {
      and never invented people, numbers or guarantees. */
   const secs = spec.sections.filter(Boolean);
   const sentence = String(spec.sentence || '').trim();
+  /* Honest depth: no invented process, quality, notes, batches or ritual
+     the owner never gave. Cards speak from name, meaning, audience and a
+     clear invitation to ask, so beauty never becomes a false claim. */
+  const women = spec.intent.audience === 'women';
   const sectorQuotes = {
     restaurant: en ? [
-      'Dishes cooked slowly and served hot, exactly as they left the fire — no rushing, no compromise on flavor.',
-      'The story starts at the table: a guest received like family, and a taste that stays after the last bite.',
-      'Your table is ready before you arrive, and every detail is confirmed with you directly.']
+      'The story starts at the table: an occasion, the people around it, and a taste worth telling.',
+      'Ask us for our real menu, and choose what fits your occasion.',
+      'Tell us the time you have in mind, and ask for every detail before you book.']
     : [
-      'أطباق تُطهى على مهل وتُقدَّم ساخنة كما خرجت من النار — بلا استعجال وبلا تنازل عن النكهة.',
-      'الحكاية تبدأ من المائدة: ضيف يُستقبل كأهل البيت، وطعم يبقى في الذاكرة بعد آخر لقمة.',
-      'طاولتك تُجهَّز قبل وصولك، وكل التفاصيل تُؤكَّد معك مباشرة حتى تأتي وأنت مطمئن.'],
+      'الحكاية تبدأ من المائدة: مناسبة، ومن حولها، وطعم يستحق أن يُروى.',
+      'اسألنا عن قائمتنا الحقيقية، واختر ما يليق بمناسبتك.',
+      'أخبرنا بالموعد الذي تفكر فيه، واسأل عن كل التفاصيل قبل الحجز.'],
     fashion: en ? [
-      'Cuts that flow with the body and hold their poise from morning to evening.',
-      'Fabrics chosen by touch first: weight, drape and a finish that survives washing.',
-      'Sizing is personal here — tell us your measure and the piece is finished for you alone.']
+      'Cuts and drape presented around your presence, from morning to evening.',
+      'Ask us which fabrics are available, and how each one falls and feels.',
+      'Tell us the fit you love and the occasion, and ask what is available for you.']
     : [
-      'قصّات تنساب مع الجسم وتحفظ وقارها من الصباح حتى السهرة.',
-      'خامات تُختار باللمس أولًا: وزن وانسياب وتشطيب يصمد مع الغسيل.',
-      'المقاس هنا شخصي — أخبرينا بمقاسك وتُنهى القطعة لك وحدك.'],
+      'قصّات وانسياب يُقدَّمان حول حضورك، من الصباح حتى السهرة.',
+      'اسألينا عن الخامات المتاحة، وكيف ينساب كل قماش ويُلمس.',
+      'أخبرينا بالقصّة التي تحبينها والمناسبة، واسألينا عما هو متاح لك.'],
     watch: en ? [
-      'A movement assembled by hand, regulated until every second earns its place.',
-      'The case is polished until light behaves; the dial stays calm under it.',
-      'Editions are reserved by name, so the watch arrives already knowing its owner.']
+      'Click the watch and watch the movement open before you, gear by gear.',
+      'Ask us for the real specifications, materials and availability before you reserve.',
+      'Tell us your name and ask how reserving works, step by step.']
     : [
-      'حركة تُجمَع يدويًا وتُضبط حتى تستحق كل ثانية مكانها.',
-      'العلبة تُصقل حتى يستقيم الضوء عليها، والمينا تبقى هادئة تحتها.',
-      'الإصدارات تُحجز بالاسم، فتصل الساعة وهي تعرف صاحبها.'],
+      'انقر على الساعة وشاهد الحركة تنفتح أمامك، ترسًا بعد ترس.',
+      'اسألنا عن المواصفات والخامات والتوفر الحقيقي قبل أن تحجز.',
+      'أخبرنا باسمك واسألنا كيف يتم الحجز، خطوة بخطوة.'],
     perfume: en ? [
-      'Notes open in order: a bright first breath, then the heart, then the trace.',
-      'Small batches, rested before bottling, so the blend arrives settled.',
-      'One spray on the pulse points is enough; the base does the talking.']
+      'The name comes first: ' + spec.brand + ', and the meaning it carries.',
+      women ? 'For women who know their taste, and choose a presence that resembles them.' : 'For the people it was named for, and a presence that resembles them.',
+      'Ask us about the available scents and every detail, in writing, before you order.']
     : [
-      'النوتات تُفتح بترتيبها: نفَس أول مشرق، ثم القلب، ثم الأثر.',
-      'دفعات صغيرة تُترك لترتاح قبل التعبئة، فتصل التركيبة مستقرة.',
-      'رشة واحدة على مواضع النبض تكفي؛ والقاعدة تتكلم عنك.'],
+      'الاسم أولًا: ' + spec.brand + '، والمعنى الذي يحمله.',
+      women ? 'للنساء اللواتي يعرفن ذوقهن، ويخترن حضورًا يشبههن.' : 'لمن سُمّي لأجلهم، وحضور يشبههم.',
+      'اسألينا عن العطور المتاحة وكل التفاصيل، كتابةً، قبل أن تطلبي.'],
     saas: en ? [
-      'Your numbers update as work happens, not in a report at month end.',
-      'Repetitive tasks run themselves and leave a clear log behind.',
-      'Permissions follow the team, so each person sees only their part.']
+      'Ask us to show you how your numbers would look inside, before you commit.',
+      'Tell us the repetitive work that slows you, and ask what the tool can take on.',
+      'Ask who on your team would see what, and decide with the full picture.']
     : [
-      'أرقامك تتحدث أثناء العمل، لا في تقرير آخر الشهر.',
-      'المهام المتكررة تُنجز وحدها وتترك سجلًا واضحًا خلفها.',
-      'الصلاحيات تتبع الفريق، فيرى كل شخص ما يخصه فقط.'],
+      'اسألنا أن نريك كيف تبدو أرقامك داخل الأداة، قبل أن تلتزم.',
+      'أخبرنا بالعمل المتكرر الذي يبطئك، واسألنا عما تستطيع الأداة أن تتولاه.',
+      'اسألنا عمن سيرى ماذا في فريقك، وقرر والصورة كاملة أمامك.'],
   };
   const genericQuotes = en ? [
-    (secs[0] || 'The start') + ' is the first promise a visitor meets at ' + b + ' — and it is kept in the open.',
-    'Behind ' + (secs[1] || 'the work') + ' there is a simple rule: details are finished, never approximated.',
-    'The next step is deliberately small: one message, and ' + b + ' answers with the details in writing.']
+    (secs[0] || 'The start') + ' is where a visitor first meets ' + spec.brand + ', and its story.',
+    'Behind ' + (secs[1] || 'the work') + ' is a simple invitation: ask, and know the details before you decide.',
+    'The next step is deliberately small: one message to ' + spec.brand + ', with your question.']
   : [
-    (secs[0] || 'البداية') + ' هي أول وعد يقابله الزائر عند ' + b + ' — ووعد يُوفى به على المكشوف.',
-    'خلف ' + (secs[1] || 'العمل') + ' قاعدة بسيطة: التفاصيل تُنهى ولا تُقرَّب.',
-    'الخطوة التالية صغيرة عمدًا: رسالة واحدة، ويرد ' + b + ' بالتفاصيل كتابةً.'];
+    (secs[0] || 'البداية') + ' هي أول ما يقابل الزائر عند ' + spec.brand + '، وحكايته.',
+    'خلف ' + (secs[1] || 'العمل') + ' دعوة بسيطة: اسأل، واعرف التفاصيل قبل أن تقرر.',
+    'الخطوة التالية صغيرة عمدًا: رسالة واحدة إلى ' + spec.brand + '، بسؤالك.'];
   const quotes = (sectorQuotes[spec.intent.sector] || genericQuotes)
     .map((q, i) => [q, secs[i] || b]);
   const T = en ? {
     voices: 'What ' + b + ' stands for', quotes,
     faq: 'Before you order', items: [
-      ['How do I start?', 'Use the button on this page and ' + b + ' confirms the details with you directly — no surprises after.'],
-      ['Can I ask first?', 'Yes. Ask about ' + (secs[0] || 'anything') + ' before you commit, and get the answer in writing.'],
-      ['What if I change my mind?', 'Tell ' + b + ' what you need and it is handled case by case, honestly and directly.']],
-    craft: 'Made for ' + b + ', and only ' + b,
-    craftP: 'Every section of this site, from ' +
-      (secs[0] || 'the first') + ' to ' + (secs[secs.length - 1] || 'the last') +
-      ', was composed around that single idea: structure, motion, type and color chosen for this brand alone.' }
+      ['How do I start?', 'Use the button on this page to reach ' + spec.brand + ', and ask for the details before you commit.'],
+      ['Can I ask first?', 'Yes. Ask about ' + (secs[0] || 'anything') + ' before you commit, and decide with the answer in front of you.'],
+      ['What if I change my mind?', 'Ask ' + spec.brand + ' what options are open in your case, before you decide.']],
+    craft: 'An identity built from the name ' + b,
+    craftP: 'From ' + (secs[0] || 'the first section') + ' to ' + (secs[secs.length - 1] || 'the last') +
+      ', the colors, type and motion were chosen to resemble the meaning of ' + spec.brand + ', not to copy a generic template.' }
   : {
     voices: 'ما يقف خلفه ' + b, quotes,
     faq: 'قبل أن تطلب', items: [
-      ['كيف أبدأ؟', 'استخدم الزر في هذه الصفحة وسيؤكد لك ' + b + ' التفاصيل مباشرة — دون مفاجآت بعدها.'],
-      ['هل أستطيع السؤال أولًا؟', 'نعم. اسأل عن ' + (secs[0] || 'أي شيء') + ' قبل أن تلتزم، وستصلك الإجابة كتابةً.'],
-      ['ماذا لو غيّرت رأيي؟', 'أخبر ' + b + ' بما تحتاجه وسيُعالج الأمر حالة بحالة، بصدق ومباشرة.']],
-    craft: 'صُنع لـ' + b + '، ولـ' + b + ' وحده',
-    craftP: 'كل قسم في هذا الموقع، من ' +
-      (secs[0] || 'الأول') + ' إلى ' + (secs[secs.length - 1] || 'الأخير') +
-      '، رُكّب حول هذه الفكرة الواحدة: هيكل وحركة وخط ولون اختيروا لهذا البراند وحده.' };
-  return `<section class="reveal"><div class="sec-eyebrow">${esc(secs[0] || T.voices)}</div><h2 style="font-size:clamp(28px,4.2vw,50px);line-height:1.35;max-width:26ch">${esc(spec.story?.story || T.craft)}</h2></section><section class="reveal"><div class="sec-eyebrow">${T.voices}</div>
+      ['كيف أبدأ؟', 'استخدم الزر في هذه الصفحة لتصل إلى ' + spec.brand + '، واسأل عن التفاصيل قبل أن تلتزم.'],
+      ['هل أستطيع السؤال أولًا؟', 'نعم. اسأل عن ' + (secs[0] || 'أي شيء') + ' قبل أن تلتزم، وقرر والإجابة أمامك.'],
+      ['ماذا لو غيّرت رأيي؟', 'اسأل ' + spec.brand + ' عن الخيارات المتاحة لحالتك، قبل أن تقرر.']],
+    craft: 'هوية بُنيت من اسم ' + b,
+    craftP: 'من ' + (secs[0] || 'القسم الأول') + ' إلى ' + (secs[secs.length - 1] || 'الأخير') +
+      '، اختيرت الألوان والخط والحركة لتشبه معنى ' + spec.brand + '، لا لتكون نسخة من قالب عام.' };
+  /* Perfume already tells name+meaning in its story cards, so deep does
+     not repeat the same idea a second time. */
+  const storySection = spec.intent.sector === 'perfume' ? ''
+    : `<section class="reveal"><div class="sec-eyebrow">${esc(secs[0] || T.voices)}</div><h2 style="font-size:clamp(28px,4.2vw,50px);line-height:1.35;max-width:26ch">${esc(spec.story?.story || T.craft)}</h2></section>`;
+  return `${storySection}<section class="reveal"><div class="sec-eyebrow">${T.voices}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
     ${T.quotes.map(([q, who], i) => `<article style="background:${p.surface};border-radius:20px;padding:28px">${ICONS[i % ICONS.length]}<p style="font-size:19px;line-height:1.8">${esc(q)}</p><p style="color:${p.muted};margin-top:14px;font-size:14px">${esc(who)}</p></article>`).join('')}
     </div></section>
@@ -1541,28 +1565,28 @@ function buildOutputHtml(spec, assets = {}) {
   const photoAt = (i, fallback) => photos.length ? photos[i % photos.length] : fallback;
   const en = spec.lang === 'en';
   const L = en ? { dir: 'ltr', foot: 'identity and website made exclusively for this brand by LUMEN',
-      watchLabels: ['Sapphire crystal', 'Sunburst dial', 'Mainspring barrel', 'Balance wheel'],
-      watchHint: 'Click the watch to open its heart', watchHintClose: 'Click again to close it', watchStory: 'A hand-assembled automatic movement in a case polished to reflect light as it should.',
-      watchSpecs: ['movement, assembled by hand', 'case, polished to a mirror', 'crystal, scratch-resistant', 'edition, reserved by name'],
-      reserveSub: 'A limited edition, reserved by name.', reserveNow: 'Reserve now',
-      fresh: 'a table with a story', storyP: 'Here the house tells its own story, in its owners’ words — honest flavor needs no advertising.',
+      watchLabels: ['The case', 'The dial', 'Mainspring barrel', 'Balance wheel'],
+      watchHint: 'Click the watch to open its heart', watchHintClose: 'Click again to close it', watchStory: 'Click to see the movement inside, and ask us for the real specifications before you reserve.',
+      watchSpecs: ['a movement you watch open', 'details confirmed with you directly', 'ask us about materials and specs', 'reserving, explained step by step'],
+      reserveSub: 'Ask us about availability and details, and how reserving works.', reserveNow: 'Ask us',
+      fresh: 'a table with a story', storyP: 'Here is the place for the house story, in its owners’ own words, added as they are.',
       since: 'our story', hours: 'Tell us the time and we confirm the details with you directly.', bookNow: 'Book now',
-      kpis: ['reports as they happen', 'repetitive work, handled', 'permissions per team'],
-      cards: [['Live reports', 'Your numbers speak every minute, not at month end.'], ['Smart automation', 'Repetitive tasks done and logged on their own.'], ['Safe permissions', 'Each team sees only what concerns it.']],
-      perMonth: '/month', saasSub: 'Start today, cancel anytime.',
-      genericCard: 'Details made to the measure of', genericOnly: 'alone, a copy of no one.',
+      kpis: ['your numbers, seen clearly', 'repetitive work, ask about it', 'your team, who sees what'],
+      cards: [['Your numbers', 'Ask us to show you how your numbers would look inside.'], ['Your repetitive work', 'Tell us what slows you, and ask what the tool can take on.'], ['Your team', 'Ask who would see what, before you start.']],
+      perMonth: '/month', saasSub: 'Ask us about starting and cancelling before you subscribe.',
+      genericCard: 'An identity built from the name', genericOnly: ', not a copy of anyone.',
       startSub: 'One step and you begin.', start: 'Start' }
     : { dir: 'rtl', foot: 'هوية وموقع صُنعا خصيصًا لهذا البراند بواسطة LUMEN',
-      watchLabels: ['كريستال ياقوتي', 'مينا صن بيرست', 'برميل النابض', 'عجلة التوازن'],
-      watchHint: 'انقر على الساعة لتنفتح على قلبها', watchHintClose: 'انقر مرة أخرى لإغلاقها', watchStory: 'حركة أوتوماتيكية تُجمَع يدويًا، وعلبة تُصقل حتى تعكس الضوء كما يجب.',
-      watchSpecs: ['حركة تُجمَع يدويًا', 'علبة مصقولة كالمرآة', 'كريستال مقاوم للخدش', 'إصدار يُحجز بالاسم'],
-      reserveSub: 'إصدار محدود، يُحجز بالاسم.', reserveNow: 'احجز الآن',
-      fresh: 'مائدة لها حكاية', storyP: 'هنا تُروى حكاية الدار بكلمات أصحابها — فالنكهة الصادقة لا تحتاج إعلانًا.',
+      watchLabels: ['العلبة', 'المينا', 'برميل النابض', 'عجلة التوازن'],
+      watchHint: 'انقر على الساعة لتنفتح على قلبها', watchHintClose: 'انقر مرة أخرى لإغلاقها', watchStory: 'انقر لترى الحركة من الداخل، واسألنا عن المواصفات الحقيقية قبل الحجز.',
+      watchSpecs: ['حركة تراها تنفتح أمامك', 'تفاصيل تُؤكَّد معك مباشرة', 'اسألنا عن الخامة والمواصفات', 'الحجز يُشرح خطوة بخطوة'],
+      reserveSub: 'اسألنا عن التوفر والتفاصيل، وكيف يتم الحجز.', reserveNow: 'اسألنا',
+      fresh: 'مائدة لها حكاية', storyP: 'هنا مكان حكاية الدار بكلمات أصحابها، تُضاف كما هي.',
       since: 'حكايتنا', hours: 'أخبرنا بالموعد وسنؤكد لك التفاصيل مباشرة.', bookNow: 'احجز الآن',
-      kpis: ['تقارير لحظة بلحظة', 'مهام متكررة تُنجز وحدها', 'صلاحيات لكل فريق'],
-      cards: [['تقارير لحظية', 'أرقامك تتحدث كل دقيقة، لا آخر الشهر.'], ['أتمتة ذكية', 'مهام متكررة تُنجز وحدها وتُسجَّل.'], ['صلاحيات آمنة', 'كل فريق يرى ما يخصه فقط.']],
-      perMonth: '/شهر', saasSub: 'ابدأ اليوم، وألغِ متى شئت.',
-      genericCard: 'تفاصيل صُنعت على مقاس', genericOnly: 'وحده، لا نسخة من أحد.',
+      kpis: ['أرقامك تراها بوضوح', 'عملك المتكرر، اسأل عنه', 'فريقك، من يرى ماذا'],
+      cards: [['أرقامك', 'اسألنا أن نريك كيف تبدو أرقامك داخل الأداة.'], ['عملك المتكرر', 'أخبرنا بما يبطئك، واسألنا عما تستطيع الأداة أن تتولاه.'], ['فريقك', 'اسألنا عمن سيرى ماذا، قبل أن تبدأ.']],
+      perMonth: '/شهر', saasSub: 'اسألنا عن البداية والإلغاء قبل الاشتراك.',
+      genericCard: 'هوية بُنيت من اسم', genericOnly: '، لا نسخة من أحد.',
       startSub: 'خطوة واحدة وتبدأ.', start: 'ابدأ' };
   const fontFams = [...new Set([spec.fonts.display, spec.fonts.body, spec.fonts.ar, spec.fonts.en])];
   const fontLink = `<link href="https://fonts.googleapis.com/css2?${fontFams.map(f => `family=${encodeURIComponent(f)}:wght@400;600;800`).join('&')}&display=swap" rel="stylesheet">`;
@@ -1755,7 +1779,7 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="hint" id="watchHint">${L.watchHint}</div></div></header>
     <section class="reveal"><p class="story">${L.watchStory}</p></section>
     <section class="reveal"><div class="specs">
-      ${[['Automatic',0],['Hand-finished',1],['Sapphire',2],['Numbered',3]].map(([v,i]) =>
+      ${[[en ? 'Open' : 'افتح',0],[en ? 'Look' : 'شاهد',1],[en ? 'Ask' : 'اسأل',2],[en ? 'Reserve' : 'احجز',3]].map(([v,i]) =>
         `<div class="spec">${ICONS[i % ICONS.length]}<b>${v}</b>${L.watchSpecs[i]}</div>`).join('')}</div></section>
     ${photos.length ? `<section class="reveal"><div class="specs">${photos.map((src, i) =>
       `<div class="photo-frame" style="aspect-ratio:4/5"><img class="lumen-photo" src="${esc(src)}" alt="${b} ${i + 1}"></div>`).join('')}</div></section>` : ''}
@@ -1886,8 +1910,8 @@ function buildOutputHtml(spec, assets = {}) {
        never mentioned — the rail is the atelier journey in the client's own
        terms, ready for their real pieces and photos. */
     const pieces = en
-      ? [['Your measure', 'Tell us the fit you love and the occasion it is for', 'start with a conversation'], ['Your fabric', 'Choose the drape and weight that feel like you', 'guided, step by step'], ['Your occasion', 'A piece shaped around the day you will wear it', 'made only for you']]
-      : [['مقاسك', 'أخبرينا بالقصّة التي تحبينها والمناسبة التي تليق بها', 'نبدأ بمحادثة'], ['قماشك', 'اختاري الانسياب والوزن اللذين يشبهانك', 'خطوة بخطوة معك'], ['مناسبتك', 'قطعة تُشكَّل حول اليوم الذي سترتدينها فيه', 'صُنعت لك وحدك']];
+      ? [['Your measure', 'Tell us the fit you love and the occasion, and ask what is available', 'ask us'], ['Your fabric', 'Ask us which fabrics are available, and how each one falls', 'ask us'], ['Your occasion', 'Tell us about the day, and ask which piece fits it', 'ask us']]
+      : [['مقاسك', 'أخبرينا بالقصّة التي تحبينها والمناسبة، واسألينا عما هو متاح', 'اسألينا'], ['قماشك', 'اسألينا عن الخامات المتاحة، وكيف ينساب كل قماش', 'اسألينا'], ['مناسبتك', 'أخبرينا عن اليوم، واسألينا عن القطعة التي تليق به', 'اسألينا']];
     const fills = [p.deep, '#3a2a3f', '#24382c'];
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
     .hero{min-height:96svh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:3vw;padding:4vh 5vw 6vh;
@@ -1921,7 +1945,7 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="stage" data-tilt>${(photos[0] || assets.abaya)
         ? `<div class="photo-frame fashion-hero"><img class="lumen-photo" data-parallax="0.07" src="${esc(photos[0] || assets.abaya)}" alt="${b}"></div>`
         : abaya(p.deep, p.accent)}</div></header>
-    <div class="marquee"><div>${marqueeSeq([b, ...spec.sections.map(esc), esc(spec.story?.meaning || ''), esc(spec.cta)])}</div></div>
+    <div class="marquee"><div>${marqueeSeq([b, ...spec.sections.map(esc), esc(spec.cta)])}</div></div>
     <section class="reveal"><h2 style="font-size:clamp(30px,4.4vw,54px);margin-bottom:28px">${esc(spec.sections[0])}</h2>
       <div class="rail">${pieces.map((pc, i) => `<div class="piece">${(photos.length > 1 || assets.abaya)
         ? `<div class="photo-frame scene-${i}" style="aspect-ratio:3/4"><img class="lumen-photo" style="object-position:${['50% 10%','34% 46%','64% 90%'][i]};transform:scale(${[1.02,1.6,2.15][i]});filter:${['contrast(1.07) saturate(1.1)','contrast(1.12) saturate(.92) sepia(.22)','contrast(1.15) brightness(1.06) sepia(.34)'][i]}" src="${esc(photos.length > 1 ? photos[(i + 1) % photos.length] : assets.abaya)}" alt="${esc(pc[0])}"><span class="scene-tag">${esc(pc[0])}</span></div>`
@@ -1938,11 +1962,11 @@ function buildOutputHtml(spec, assets = {}) {
        client's real menu, filled with story and process instead of fiction. */
     const menu = en
       ? (spec.intent.sector === 'coffee'
-        ? [['Your cup, your way', 'tell us how you take it'], ['The house story', 'why this place exists'], ['Sit a while', 'a corner that slows the day'], ['Your menu here', 'your real drinks, in your words']]
-        : [['The welcome', 'a table prepared before you arrive'], ['The house story', 'why this kitchen exists'], ['The occasion', 'tell us what you are celebrating'], ['Your menu here', 'your real dishes, in your words']])
+        ? [['Your cup', 'ask us for our real menu'], ['The house story', 'why this place exists'], ['Sit a while', 'a corner that slows the day'], ['Your menu here', 'your real drinks, in your words']]
+        : [['The welcome', 'tell us about your occasion'], ['The house story', 'why this kitchen exists'], ['The occasion', 'tell us what you are celebrating'], ['Your menu here', 'your real dishes, in your words']])
       : (spec.intent.sector === 'coffee'
-        ? [['فنجانك على ذوقك', 'أخبرنا كيف تحبه'], ['حكاية المكان', 'لماذا وُجد هذا الركن'], ['اجلس على مهل', 'زاوية تُبطئ اليوم'], ['قائمتك هنا', 'مشروباتك الحقيقية بكلماتك']]
-        : [['الاستقبال', 'طاولة تُجهَّز قبل وصولك'], ['حكاية الدار', 'لماذا وُجد هذا المطبخ'], ['المناسبة', 'أخبرنا بما تحتفل به'], ['قائمتك هنا', 'أطباقك الحقيقية بكلماتك']]);
+        ? [['فنجانك', 'اسألنا عن قائمتنا الحقيقية'], ['حكاية المكان', 'لماذا وُجد هذا الركن'], ['اجلس على مهل', 'زاوية تُبطئ اليوم'], ['قائمتك هنا', 'مشروباتك الحقيقية بكلماتك']]
+        : [['الاستقبال', 'أخبرنا عن مناسبتك'], ['حكاية الدار', 'لماذا وُجد هذا المطبخ'], ['المناسبة', 'أخبرنا بما تحتفل به'], ['قائمتك هنا', 'أطباقك الحقيقية بكلماتك']]);
     const heroImg = photoAt(0, assets.food), storyImg = photoAt(1, assets.food);
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
     .hero{min-height:96svh;position:relative;overflow:hidden;display:flex;align-items:center;padding:6vh 6vw 8vh;
@@ -1998,9 +2022,9 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="hero-copy"><div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg></div><div class="sec-eyebrow">${b}</div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
       <a class="cta" href="#go">${esc(spec.cta)}</a></div></header>
-    <div class="marquee"><div>${marqueeSeq([b, L.fresh, ...spec.sections.map(esc), esc(spec.story?.meaning || ''), esc(spec.cta)])}</div></div>
+    <div class="marquee"><div>${marqueeSeq([b, L.fresh, ...spec.sections.map(esc), esc(spec.cta)])}</div></div>
     <section class="reveal"><div class="menu"><h1 style="font-size:44px;margin-bottom:12px">${esc(spec.sections[0])}</h1>
-      <p class="menu-intro">${esc(spec.story?.story || spec.sub)}</p><div class="menu-grid">
+      <p class="menu-intro">${esc(spec.sub)}</p><div class="menu-grid">
       ${menu.map(([n, pr]) => `<div class="row"><span>${n}</span><b>${pr}</b></div>`).join('')}</div></div></section>
     <section class="story reveal"><p>${L.storyP}</p>
       <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : ''}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
@@ -2036,22 +2060,22 @@ function buildOutputHtml(spec, assets = {}) {
     <header class="hero"><div><h1>${esc(spec.headline)}</h1><p class="sub">${esc(spec.sub)}</p>
       <a class="cta" href="#go">${esc(spec.cta)}</a></div>
       <div class="dash"><div class="live"><i></i>${b} · Live</div>
-      ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;margin-bottom:18px"><img class="lumen-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}<div class="kpis"><div class="kpi"><b>${en ? 'Live' : 'لحظي'}</b>${L.kpis[0]}</div>
-      <div class="kpi"><b>${en ? 'Auto' : 'تلقائي'}</b>${L.kpis[1]}</div><div class="kpi"><b>${en ? 'Safe' : 'آمن'}</b>${L.kpis[2]}</div></div>
+      ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;margin-bottom:18px"><img class="lumen-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}<div class="kpis"><div class="kpi"><b>${en ? 'See' : 'شاهد'}</b>${L.kpis[0]}</div>
+      <div class="kpi"><b>${en ? 'Ask' : 'اسأل'}</b>${L.kpis[1]}</div><div class="kpi"><b>${en ? 'Decide' : 'قرر'}</b>${L.kpis[2]}</div></div>
       <div class="bars">${[42, 58, 50, 72, 64, 86, 78, 96].map((h, i) => `<i style="height:${h}%;animation-delay:${i * 0.09}s"></i>`).join('')}</div>
       <svg class="chart" viewBox="0 0 320 92" preserveAspectRatio="none"><polyline points="0,78 45,62 90,68 135,44 180,52 225,28 270,34 320,10"/></svg>
-      <div class="toast" style="top:-18px;inset-inline-end:22px">+${en ? 'New client' : 'عميل جديد'} ✓</div>
-      <div class="toast" style="bottom:-16px;inset-inline-start:22px;animation-delay:1.2s">${en ? 'Report ready' : 'التقرير جاهز'} ✓</div></div></header>
+      <div class="toast" style="top:-18px;inset-inline-end:22px">${en ? 'Ask us how to start' : 'اسألنا عن البداية'}</div>
+      <div class="toast" style="bottom:-16px;inset-inline-start:22px;animation-delay:1.2s">${en ? 'See an example first' : 'شاهد مثالًا أولًا'}</div></div></header>
     <section class="reveal"><div class="grid">
       ${L.cards.map(([h, d], i) => `<div class="card">${ICONS[i % ICONS.length]}<h3>${h}</h3><p>${d}</p></div>`).join('')}</div></section>
     <section class="reveal"><div class="sec-eyebrow">02 · ${b}</div>
       <div class="grid">${(en
-        ? [['Connect', 'Plug in your tools in minutes — no migration project.'],
-           ['Automate', `${b} watches the numbers and acts before problems grow.`],
-           ['Grow', 'Weekly insight briefs your whole team actually reads.']]
-        : [['اربط', 'وصّل أدواتك في دقائق — بلا مشروع ترحيل.'],
-           ['أتمت', 'يراقب الأرقام ويتصرف قبل أن تكبر المشاكل.'],
-           ['انمُ', 'ملخصات أسبوعية يقرأها فريقك فعلًا.']])
+        ? [['Ask', 'Tell us how you work today, and ask what fits it.'],
+           ['See', `Ask ${b} to show you an example with numbers like yours.`],
+           ['Decide', 'Know the price and terms in writing before you subscribe.']]
+        : [['اسأل', 'أخبرنا كيف تعمل اليوم، واسألنا عما يناسبك.'],
+           ['شاهد', 'اسألنا أن نريك مثالًا بأرقام تشبه أرقامك.'],
+           ['قرر', 'اعرف السعر والشروط كتابةً قبل الاشتراك.']])
         .map(([h, d], i) => `<div class="card">${ICONS[(i + 1) % ICONS.length]}<h3>${h}</h3><p>${d}</p></div>`).join('')}</div></section>
     ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><div class="price">${en ? 'Start' : 'ابدأ'}<span style="font-size:18px;color:${p.muted}">${L.perMonth}</span></div>
       <p class="sub">${L.saasSub}</p><a class="cta" href="#">${esc(spec.cta)}</a></section>
@@ -2061,33 +2085,44 @@ function buildOutputHtml(spec, assets = {}) {
   if (spec.archetype === 'perfume-atelier') {
     const heroImg = photoAt(0, perfumeImgs[0]);
     const detailImg = photoAt(1, perfumeImgs[1] || perfumeImgs[0]);
-    const railImgs = photos.length ? photos : perfumeImgs;
-    /* Honest by construction: no invented notes pyramid, products, sizes
-       or shipping. Cards speak from the brand name, its meaning and its
-       audience; real products replace them when the owner adds photos. */
+    /* Honest by construction: no invented editions, products, notes,
+       batches or ritual. Without the owner's own photos the rail is a
+       clear placeholder for their real products; with their photos it
+       shows those photos under no invented product names. Cards speak
+       from the name, its meaning, its audience and an invitation to ask. */
     const women = spec.intent.audience === 'women';
+    const hasUserPhotos = photos.length > 0;
     const notes = en
       ? [['The name', spec.brand, spec.story?.meaning || 'A name chosen to be remembered.'],
-         ['For whom', women ? 'Made for women' : 'Made for its people', women ? 'Composed with her presence in mind, in every detail.' : 'Composed for the people it was named for.'],
-         ['The ritual', 'One spray, then patience', 'Let it settle on skin; the trace is the signature.']]
+         ['For whom', women ? 'Made for women' : 'For its people', women ? 'For the woman who knows her taste and chooses a presence that resembles her.' : 'For the people it was named for, and a presence that resembles them.'],
+         ['Ask us', 'Details, in writing', 'Ask us about the available scents and every detail before you order.']]
       : [['الاسم', spec.brand, spec.story?.meaning || 'اسمٌ اختير ليُحفظ.'],
-         ['لمن؟', women ? 'صُنع للنساء' : 'صُنع لأهله', women ? 'رُكّب وحضورها في الحسبان، في كل تفصيلة.' : 'رُكّب لمن سُمّي لأجلهم.'],
-         ['الطقوس', 'رشة واحدة… ثم صبر', 'دعيه يستقر على الجلد؛ فالأثر هو التوقيع.']];
-    const editions = en
-      ? [[spec.brand + ' — first edition', 'Ask us'], [spec.brand + ' — gift edition', 'Ask us'], ['Discovery — ask us', 'Ask us']]
-      : [[spec.brand + ' — الإصدار الأول', 'اسألينا'], [spec.brand + ' — إصدار الهدية', 'اسألينا'], ['الاكتشاف — اسألينا', 'اسألينا']];
+         ['لمن؟', women ? 'صُنع للنساء' : 'لأهله', women ? 'للمرأة التي تعرف ذوقها وتختار حضورًا يشبهها.' : 'لمن سُمّي لأجلهم، وحضور يشبههم.'],
+         ['اسألينا', 'التفاصيل، كتابةً', 'اسألينا عن العطور المتاحة وكل التفاصيل قبل أن تطلبي.']];
+    const editions = hasUserPhotos
+      ? photos.slice(0, 3).map((src, i) => [en ? 'From the products of ' + spec.brand : 'من منتجات ' + spec.brand,
+          en ? 'Ask us' : 'اسألينا', src])
+      : (en
+        ? [['Your products here', 'Add your real product photos and names', ''],
+           ['Your products here', 'Nothing is invented in their place', ''],
+           ['Ask us', 'Details, in writing, before you order', '']]
+        : [['منتجاتك هنا', 'أضيفي صور منتجاتك الحقيقية وأسماءها', ''],
+           ['منتجاتك هنا', 'لا يُخترع شيء مكانها', ''],
+           ['اسألينا', 'التفاصيل، كتابةً، قبل أن تطلبي', '']]);
     const particles = Array.from({ length: 26 }, (_, i) => {
       const left = (((spec.seed >>> (i % 13)) + i * 37) % 100);
       const top = (((spec.seed >>> (i % 7)) + i * 53) % 100);
       return `<i style="left:${left}%;top:${top}%;animation-delay:${(i % 9) * 0.7}s;animation-duration:${7 + (i % 6)}s"></i>`;
     }).join('');
-    const T = en ? { eyebrow: 'MAISON DE PARFUM', notesH: 'The story', collH: 'The collection',
-        ritualH: 'The ritual', ritualP: 'One spray on the pulse points. Wait for the heart to open. Let the base write your name in the room.',
-        sizes: 'Details confirmed with you directly', orderSub: 'Message us and every detail — size, price, delivery — is confirmed with you in writing before you commit.',
+    const T = en ? { eyebrow: 'MAISON DE PARFUM', notesH: 'The story',
+        collH: hasUserPhotos ? 'From the products of ' + spec.brand : 'Your products here',
+        ritualH: 'Ask us', ritualP: 'Ask us which scent fits you, and know its name and every detail in writing before you order.',
+        sizes: 'Details, in writing, before you order', orderSub: 'Message us and ask about the available scents, size, price and delivery before you commit.',
         scroll: 'Scroll into the mist' }
-      : { eyebrow: 'دار عطور', notesH: 'الحكاية', collH: 'المجموعة',
-        ritualH: 'الطقوس', ritualP: 'رشة واحدة على مواضع النبض. انتظر قلب العطر حتى يُفتح. ودع القاعدة تكتب اسمك في المكان.',
-        sizes: 'التفاصيل تُؤكَّد معك مباشرة', orderSub: 'راسلينا وكل التفاصيل — الحجم والسعر والتوصيل — تُؤكَّد معك كتابةً قبل أن تلتزمي.',
+      : { eyebrow: 'دار عطور', notesH: 'الحكاية',
+        collH: hasUserPhotos ? 'من منتجات ' + spec.brand : 'منتجاتك هنا',
+        ritualH: 'اسألينا', ritualP: 'اسألينا عن العطر الذي يناسبك، واعرفي اسمه وكل تفاصيله كتابةً قبل أن تطلبي.',
+        sizes: 'التفاصيل، كتابةً، قبل الطلب', orderSub: 'راسلينا واسألي عن العطور المتاحة والحجم والسعر والتوصيل قبل أن تلتزمي.',
         scroll: 'مرّر داخل الضباب' };
     return `<!DOCTYPE html><html lang="${spec.lang}" dir="${L.dir}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${b}</title>${fontLink}<style>${base}
     .hero{min-height:96svh;position:relative;display:flex;align-items:center;overflow:hidden;padding:6vh 6vw 9vh}
@@ -2149,14 +2184,15 @@ function buildOutputHtml(spec, assets = {}) {
       <div class="hero-media">${heroImg ? `<img class="hero-bg" src="${esc(heroImg)}" alt="" aria-hidden="true"><img class="hero-img lumen-photo" src="${esc(heroImg)}" alt="${b}">` : ''}
       <div class="hero-shade"></div></div>
       <div class="scroll-hint">${T.scroll} ↓</div></header>
-    <div class="marquee"><div>${marqueeSeq([b, ...spec.sections.map(esc), esc(spec.story?.meaning || ''), esc(spec.cta)])}</div></div>
+    <div class="marquee"><div>${marqueeSeq([b, ...spec.sections.map(esc), esc(spec.cta)])}</div></div>
     <section class="reveal"><div class="sec-eyebrow">01 · ${b}</div><h2 class="sec">${T.notesH}</h2><div class="notes">
       ${notes.map(([k, h, d], i) => `<div class="note">${ICONS[i % ICONS.length]}<small>${k}</small><h3>${h}</h3><p>${d}</p></div>`).join('')}
     </div></section>
     <section class="reveal"><div class="sec-eyebrow">02 · ${b}</div><h2 class="sec">${T.collH}</h2><div class="rail">
-      ${editions.map(([name, price], i) => `<article class="edition">
-        <div class="photo-frame">${railImgs.length ? `<img class="lumen-photo" src="${esc(railImgs[i % railImgs.length])}" alt="${esc(name)}">` : ''}</div>
-        <div class="row"><span>${name}</span><b>${price}</b></div></article>`).join('')}
+      ${editions.map(([name, price, src]) => `<article class="edition">
+        <div class="photo-frame">${src ? `<img class="lumen-photo" src="${esc(src)}" alt="${esc(name)}">`
+          : `<div style="height:100%;display:grid;place-items:center;padding:28px;text-align:center"><div><svg viewBox="0 0 200 200" style="width:92px;height:92px;margin:auto">${markSvg(spec, p.ink, p.accent)}</svg><p style="color:${p.muted};line-height:1.9;margin-top:14px">${esc(price)}</p></div></div>`}</div>
+        <div class="row"><span>${esc(name)}</span><b>${esc(price)}</b></div></article>`).join('')}
     </div></section>
     <section class="ritual reveal">
       <div class="photo-frame">${detailImg ? `<img class="lumen-photo" data-parallax="0.08" src="${esc(detailImg)}" alt="${b}">` : ''}</div>
@@ -2189,7 +2225,7 @@ function buildOutputHtml(spec, assets = {}) {
     ${photos.length ? `<div class="photo-frame" style="aspect-ratio:16/9;max-width:860px;margin-top:44px"><img class="lumen-photo" src="${esc(photos[0])}" alt="${b}"></div>` : ''}</header>
   <section class="reveal"><div class="grid">${spec.sections.slice(0, 3).map((sec, i) =>
     `<div class="card">${photos.length ? `<div class="photo-frame" style="aspect-ratio:4/3;margin-bottom:18px"><img class="lumen-photo" src="${esc(photos[i % photos.length])}" alt="${esc(sec)}"></div>` : ICONS[i % ICONS.length]}<h3>${esc(sec)}</h3><p>${esc([en ? sec + ' at ' + b + ' starts from the visitor, not from a template.' : sec + ' عند ' + b + ' تبدأ من الزائر، لا من قالب جاهز.',
-      en ? 'The details behind ' + sec + ' are finished by hand and checked twice.' : 'التفاصيل خلف ' + sec + ' تُنهى يدويًا وتُراجع مرتين.',
+      en ? 'Ask about ' + sec + ' and know the details before you decide.' : 'اسأل عن ' + sec + ' واعرف التفاصيل قبل أن تقرر.',
       en ? 'One clear step from ' + sec + ' to talking with ' + b + ' directly.' : 'خطوة واحدة واضحة من ' + sec + ' إلى الكلام مع ' + b + ' مباشرة.'][i % 3])}</p></div>`).join('')}</div></section>
   ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${esc(spec.cta)}</h1>
     <p class="sub" style="margin:18px auto 28px">${L.startSub}</p><a class="cta" href="#">${L.start}</a></section>
@@ -2230,14 +2266,14 @@ function assistantReply(input = {}) {
   if (/كابشن|caption|بوست|منشور|post/.test(n)) {
     const story = nameStory(brandName || 'براندك', input.sentence || '', lang);
     return reply(en
-      ? `Caption for ${who}: “${story.headline || who} — ${story.meaning}. Made for you, finished by hand. DM us to order.” Add one real photo, post when your audience is awake, and reply to every comment in the first hour.`
-      : `كابشن لـ${who}: «${story.headline || who} — ${story.meaning}. صُنع لك، وأُنهي يدويًا. راسلنا للطلب.» حط صورة حقيقية واحدة، انشر وقت ما جمهورك صاحي، ورد على كل تعليق في أول ساعة.`);
+      ? `Caption for ${who}: “${story.headline || who} — ${story.meaning}. Ask us for details. DM us to order.” Add one real photo, post when your audience is awake, and reply to every comment in the first hour.`
+      : `كابشن لـ${who}: «${story.headline || who} — ${story.meaning}. اسألنا عن التفاصيل. راسلنا للطلب.» حط صورة حقيقية واحدة، انشر وقت ما جمهورك صاحي، ورد على كل تعليق في أول ساعة.`);
   }
   if (/شعار لفظي|سلوجن|slogan|tagline|جمله تسويقيه|شعارات/.test(n)) {
     const story = nameStory(brandName || 'براندك', input.sentence || '', lang);
     return reply((en ? `Slogans for ${who}: ` : `شعارات لفظية لـ${who}: `)
-      + [story.headline, en ? `${who}, made to be remembered` : `${who}… يُصنع ليُتذكَّر`,
-         en ? `Less noise. More ${who}.` : `ضجيج أقل… ${who} أكثر`].filter(Boolean).join(' · '));
+      + [story.headline, en ? `${who}, made to be remembered` : `${who}، اسم يُتذكَّر`,
+         en ? `Less noise. More ${who}.` : `ضجيج أقل، و${who} أكثر`].filter(Boolean).join(' · '));
   }
   if (/محتوي|content|خطه نشر|افكار بوستات|reels|ريلز/.test(n)) return reply(en
     ? `7-day content for ${who}: Day1 your story (why you started), Day2 behind the scenes, Day3 one product close-up, Day4 answer a real customer question, Day5 before/after or process, Day6 a tip your audience saves, Day7 an offer with a clear DM call. Film vertical, hook in 2 seconds, one idea per video.`
@@ -2333,7 +2369,20 @@ window.__LUMEN_PERFUME__ = ["data:image/webp;base64,UklGRqqLAABXRUJQVlA4IJ6LAAAw
    No side editor, no template panel. */
 
 const $ = s => document.querySelector(s);
-const state = { lang: 'en', langChoice: null, brand: '', sentence: '', taps: new Set(), answers: {}, round: 0, spec: null,
+/* Language default: the visitor's saved choice wins; otherwise an Arabic
+   browser opens in Arabic RTL and any other browser in English. The same
+   rule runs inline in index.html before first paint, so no flash. */
+const LANG_KEY = 'lumen.lang';
+function initialLang() {
+  let saved = null;
+  try { saved = localStorage.getItem(LANG_KEY); } catch { /* private mode */ }
+  if (saved === 'ar' || saved === 'en') return { lang: saved, choice: saved };
+  const langs = (navigator.languages && navigator.languages.length)
+    ? navigator.languages : [navigator.language || 'en'];
+  return { lang: langs.some(l => /^ar([-_]|$)/i.test(l || '')) ? 'ar' : 'en', choice: null };
+}
+const __initialLang = initialLang();
+const state = { lang: __initialLang.lang, langChoice: __initialLang.choice, brand: '', sentence: '', taps: new Set(), answers: {}, round: 0, spec: null,
   outputHtml: '', lastFeedback: '', photos: [], projects: [], currentProjectId: null, currentVersionId: null };
 const STORE_KEY = 'lumen.projects.v1';
 const LEGACY_STORE_KEY = 'kova.projects.v1';
@@ -2358,20 +2407,20 @@ const I18N = {
     j4h: 'عدّل بالكلام', j4p: 'قل «أغمق وأفخم» وLUMEN تعيد البناء من الأول. وكل إصدار محفوظ.',
     j5h: 'نزّل وانشر', j5p: 'خذ ملف HTML واحدًا كاملًا، ارفعه على أي استضافة، اربط دومينك — وبقيت حي.',
     projectsH: 'مشاريعي (محفوظة على جهازك)', projectsHint: 'اضغط أي مشروع لاستعادته كما تركته — محفوظ على هذا الجهاز فقط.',
-    proofSpecimen: 'نموذج حي لأشكال الهوية التي ترسمها LUMEN', specFashion: 'أزياء', specFood: 'مطعم', specPerfume: 'عطور', navJourney: 'كيف يعمل', navProof: 'الإثبات', navFaq: 'الأسئلة', navPricing: 'الأسعار',
+    proofSpecimen: 'خمسة أشكال هوية حية ترسمها LUMEN — لكل قطاع شكله', specFashion: 'أزياء', specFood: 'مطعم', specPerfume: 'عطور', specWatch: 'ساعات', specJewelry: 'مجوهرات', navJourney: 'كيف يعمل', navProof: 'الإثبات', navFaq: 'الأسئلة', navPricing: 'الأسعار',
     pricingH: 'اشتراك واحد… وبراند كامل',
-    pricingSub: 'ادفع باشتراك شهري، فعّل بمفتاح التفعيل، وابنِ هويات ومواقع بصورك، عدّل بالكلام، وخذ ملفك وانشره.',
+    pricingSub: 'ادفع باشتراك شهري وفعّل بمفتاح التفعيل على واتساب، وابنِ هويات ومواقع بصورك، عدّل بالكلام، وخذ ملفك وانشره.',
     steps: ['بنفهم قصدك…', 'بنختار ألوانك وخطوطك…', 'بنرسم شعارك…', 'بنحط صورك وبنبني موقعك وحرّكته…', 'بنظبط اللمسات الأخيرة…'],
     identity: s => `هوية ${s.brand} · ${s.story?.meaning || ''} · خط العناوين ${s.fonts?.display || '—'}`,
     fullscreen: '⛶ ملء الشاشة — الموقع بس', exitFull: '✕ اخرج من ملء الشاشة',
-    hot: 'خطة الاستوديو', perMonth: '/شهر', subscribe: 'اشترك',
+    hot: 'خطة الاستوديو', perMonth: '/شهر', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'الإمبراطورية',
     feat1: 'هوية كاملة لبراند واحد', feat2: 'موقع بحركة مصممة وصور منتجك', feat3: 'إعادة بناء بالتعديلات وإصدارات محفوظة',
     feat4: 'هويات ومواقع لعدة براندات', feat5: 'مكتبة خطوط عربي/إنجليزي كاملة', feat6: 'مشاريع محفوظة وتنزيل ونشر',
     feat7: 'أعلى سعة براندات', feat8: 'اتجاهات إبداعية مخصصة', feat9: 'تواصل واتساب مباشر',
     footer: 'LUMEN — اكتب اسم براندك، جاوب بجملة، واستلم هوية وموقعًا لك وحدك.',
     appProfile: 'صورة البروفايل', appSocial: 'منشور سوشيال', appBiz: 'بطاقة أعمال',
     appTag: 'هوية صُنعت لك وحدك', version: n => `إصدار ${n}`,
-    proof1: 'هوية كاملة من الألف للياء', proof2: 'موقع بحركة مصممة', proof3: 'تعديل بالكلام',
+    proof1: 'هوية كاملة من الألف للياء', proof2: 'موقع بحركة مصممة', proof3: 'تعديل بالكلام', proof4: 'صورك بدرجة احترافية',
     proofH: 'ما تبنيه LUMEN فعلًا — إثبات لا وعود',
     proofSub: 'لا عملاء مخترعون ولا أرقام مستعارة. هذا بالضبط ما تنتجه الأداة لبراندك، وتحكم عليه بعينك قبل أن تدفع اشتراكًا.',
     pf1h: 'هوية كاملة من الألف للياء', pf1p: 'شعار بثلاث نسخ، صورة بروفايل، بانر، منشور سوشيال، ستوري وبطاقة أعمال — مرسومة من قصة اسم براندك، وكل واحدة قابلة للتنزيل صورة.',
@@ -2384,7 +2433,7 @@ const I18N = {
     fq2: 'هل هو قالب جاهز وعليه اسمي؟', fa2: 'لا. LUMEN تقرأ معنى اسمك وقصته وقطاعك وإجاباتك، ثم تبني الهوية والموقع حولها. المطعم ومشغل العبايات والساعة يخرج كلٌّ منها بقصة وشكل وحركة مختلفة — ولو لم يعجبك، تقول ما نغيّره فتعيد البناء من الأول.',
     fq3: 'كيف أعدّل موقعي وأنشره؟', fa3: 'عدّل بالكلام مع المساعد داخل هذه الصفحة أو من صندوق التعديل — وكل إصدار محفوظ. وللنشر، نزّل ملف HTML الواحد وارفعه على أي استضافة ثابتة باسم index.html، واربط دومينك وفعّل HTTPS. الطريق خطوة بخطوة يظهر داخل الأداة بعد البناء.',
     fq4: 'هل تخترع LUMEN أسعاري أو عملائي أو بياناتي؟', fa4: 'أبدًا. حيث تخص بياناتك الحقيقية — قائمتك ومنتجاتك وأسعارك وبريدك وحسابك — تترك LUMEN مكانًا واضحًا تضيفها فيه. لا نخترع شهادات ولا أعداد عملاء ولا ادعاءات لبراندك، ولا نعرض إثباتًا مخترعًا لـLUMEN نفسها.',
-    fq5: 'كيف يعمل الاشتراك؟', fa5: 'اختر Starter بـ149 دولارًا شهريًا (براند واحد) أو Studio بـ349 (عدة براندات) أو Empire بـ899 (أعلى سعة براندات) وفعّل بمفتاح التفعيل على واتساب. والمساعد داخل هذه الصفحة محلي — يعمل في متصفحك بلا نموذج خارجي — ويبني ويعدّل ويكتب الكابشن ويساعدك في التسعير والبيع.',
+    fq5: 'كيف يعمل الاشتراك؟', fa5: 'اختر خطة البداية بـ149 دولارًا شهريًا (براند واحد) أو الاستوديو بـ349 (عدة براندات) أو الإمبراطورية بـ899 (أعلى سعة براندات) وفعّل بمفتاح التفعيل على واتساب. والمساعد داخل هذه الصفحة محلي — يعمل في متصفحك بلا نموذج خارجي — ويبني ويعدّل ويكتب الكابشن ويساعدك في التسعير والبيع.',
     aiSub: 'مساعد محلي — بلا إنترنت وبلا نموذج خارجي', aiPh: 'اسألني أي شيء…', aiSend: 'أرسل',
     fc1: 'الهوية', fc1s: 'شعار · ألوان · خطوط', fc2: 'الموقع', fc2s: 'حركة · قصة · أقسام', fc3: 'لك وحدك', fc3s: 'لا قالب جاهز',
     kitH: 'هوية بصرية كاملة — من الألف للياء',
@@ -2413,20 +2462,20 @@ const I18N = {
     j4h: 'Edit by talking', j4p: 'Say “darker, more luxurious” and LUMEN rebuilds from scratch. Every version is saved.',
     j5h: 'Download & publish', j5p: 'Take one complete HTML file, upload it to any host, connect your domain — you are live.',
     projectsH: 'My projects (saved on this device)', projectsHint: 'Tap any project to restore it exactly as you left it — saved on this device only.',
-    proofSpecimen: 'A live specimen of the identity shapes LUMEN draws', specFashion: 'Fashion', specFood: 'Restaurant', specPerfume: 'Perfume', navJourney: 'How it works', navProof: 'Proof', navFaq: 'FAQ', navPricing: 'Pricing',
+    proofSpecimen: 'Five live identity shapes LUMEN draws — a shape for every sector', specFashion: 'Fashion', specFood: 'Restaurant', specPerfume: 'Perfume', specWatch: 'Watches', specJewelry: 'Jewelry', navJourney: 'How it works', navProof: 'Proof', navFaq: 'FAQ', navPricing: 'Pricing',
     pricingH: 'One subscription… a complete brand',
-    pricingSub: 'Pay monthly, activate with an activation key, and build identities and websites with your photos, edit by talking, download and publish.',
+    pricingSub: 'Pay monthly, activate with an activation key on WhatsApp, and build identities and websites with your photos, edit by talking, download and publish.',
     steps: ['Understanding what you mean…', 'Choosing your colors and fonts…', 'Drawing your logo…', 'Placing your photos, building your website and motion…', 'Final touches…'],
     identity: s => `${s.brand} identity · ${s.story?.meaning || ''} · display font ${s.fonts?.display || '—'}`,
     fullscreen: '⛶ Full screen — website only', exitFull: '✕ Exit full screen',
-    hot: 'Studio plan', perMonth: '/month', subscribe: 'Subscribe',
+    hot: 'Studio plan', perMonth: '/month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Empire',
     feat1: 'Complete identity for one brand', feat2: 'Website with designed motion and your product photos', feat3: 'Rebuilds from feedback, saved versions',
     feat4: 'Identities and websites for several brands', feat5: 'Full Arabic/English font library', feat6: 'Saved projects, download & publish',
     feat7: 'Highest brand capacity', feat8: 'Custom creative directions', feat9: 'Direct WhatsApp contact',
     footer: 'LUMEN — write your brand name, answer in one sentence, receive an identity and website only for you.',
     appProfile: 'Profile picture', appSocial: 'Social post', appBiz: 'Business card',
     appTag: 'An identity made only for you', version: n => `Version ${n}`,
-    proof1: 'Complete identity A–Z', proof2: 'Website with designed motion', proof3: 'Edit by talking',
+    proof1: 'Complete identity A–Z', proof2: 'Website with designed motion', proof3: 'Edit by talking', proof4: 'Your photos, premium grade',
     proofH: 'What LUMEN actually builds — proof, not promises',
     proofSub: 'No invented clients, no borrowed numbers. This is exactly what the tool produces for your brand, and you judge it with your own eye before you pay for a plan.',
     pf1h: 'A complete identity, A to Z', pf1p: 'Logo in three variants, profile picture, banner, social post, story and business card — drawn from your brand name\u2019s story, each downloadable as an image.',
@@ -2590,11 +2639,6 @@ function loadImg(src) {
     i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
   __imgCache.set(src, p); return p;
 }
-function drawCover(ctx, img, w, h, focusY = 0.68) {
-  const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-  const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
-  ctx.drawImage(img, (w - dw) / 2, (h - dh) * focusY, dw, dh);
-}
 function wrapLines(ctx, text, maxW) {
   const words = String(text).split(/\s+/); const lines = []; let line = '';
   for (const word of words) {
@@ -2620,8 +2664,29 @@ function fitText(ctx, text, x, bottomY, maxW, baseSize, family, weight, maxLines
     ctx.fillText(l, x, bottomY - size * 0.38 - (lines.length - 1 - i) * lineH));
   return lines.length * lineH;
 }
+/* Measure a text block at the largest size that fits its box. The identity
+   panels are sized FROM this measurement (content + padding), which is
+   what kills both the huge empty panel and text riding over the product. */
+function measureFit(ctx, text, maxW, baseSize, family, weight, maxLines) {
+  let size = baseSize, lines = [];
+  while (size > 11) {
+    ctx.font = `${weight} ${size}px ${family}`;
+    lines = wrapLines(ctx, text, maxW);
+    if (lines.length <= maxLines && lines.every(l => ctx.measureText(l).width <= maxW)) break;
+    size -= 4;
+  }
+  lines = lines.slice(0, maxLines);
+  const lineH = size * 1.28;
+  return { text, size, lines, lineH, height: lines.length * lineH, family, weight };
+}
+function drawBlock(ctx, block, x, topY, align) {
+  ctx.font = `${block.weight} ${block.size}px ${block.family}`;
+  ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+  block.lines.forEach((l, i) => ctx.fillText(l, x, topY + block.size * 0.95 + i * block.lineH));
+  return topY + block.height;
+}
 async function markImage(spec, fg, accent) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 200 200">${markSvg(spec, fg, accent)}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="-16 -16 232 232">${markSvg(spec, fg, accent)}</svg>`;
   return loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
 }
 const __fontReady = new Map();
@@ -2659,21 +2724,23 @@ async function drawIdentityAsset(spec, asset) {
     const fgP = readableOn(p.deep, p.ink);
     /* No sector photo here: a dark garment ghost behind the mark read as
        clutter live. Clean deep ground, arch line, mark alone. */
-    const g = ctx.createRadialGradient(540, 400, 60, 540, 540, 820);
+    const g = ctx.createRadialGradient(540, 420, 60, 540, 540, 860);
     g.addColorStop(0, p.deep + 'a6'); g.addColorStop(1, p.deep + 'e0');
     ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1080);
     ctx.strokeStyle = p.accent; ctx.globalAlpha = .5; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(540, 520, 360, Math.PI, 0); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(180, 520); ctx.lineTo(180, 880);
-    ctx.moveTo(900, 520); ctx.lineTo(900, 880); ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.arc(540, 560, 430, Math.PI, 0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(110, 560); ctx.lineTo(110, 920);
+    ctx.moveTo(970, 560); ctx.lineTo(970, 920); ctx.stroke(); ctx.globalAlpha = 1;
     ctx.strokeStyle = p.accent; ctx.lineWidth = 5;
-    ctx.strokeRect(36, 36, 1008, 1008);
+    ctx.strokeRect(32, 32, 1016, 1016);
+    /* Mark box 720 wide (the expanded viewBox keeps its strokes unclipped),
+       name and meaning stacked tight under it — no void top or bottom. */
     const mark = await markImage(spec, fgP, p.accent);
-    if (mark) ctx.drawImage(mark, 266, 92, 548, 548);
+    if (mark) ctx.drawImage(mark, 180, 48, 720, 720);
     ctx.fillStyle = fgP;
-    fitText(ctx, spec.brand.toUpperCase(), 540, 812, 780, 92, serif, 700, 1, 'center');
+    fitText(ctx, spec.brand.toUpperCase(), 540, 912, 860, 100, serif, 700, 1, 'center');
     ctx.fillStyle = p.accent;
-    fitText(ctx, spec.story?.meaning || kit.handle, 540, 908, 740, 38, sans, 600, 1, 'center');
+    fitText(ctx, spec.story?.meaning || kit.handle, 540, 1006, 800, 42, sans, 600, 1, 'center');
   } else if (asset.id === 'card') {
     /* Designed card: deep panel with the mark fully contained on one side,
        filled text column on the other — no clipped watermark, no half void. */
@@ -2684,26 +2751,26 @@ async function drawIdentityAsset(spec, asset) {
     ctx.fillStyle = pg; ctx.fillRect(panelX, 0, panelW, asset.h);
     ctx.fillStyle = p.accent; ctx.fillRect(rtl ? panelX : panelW - 10, 0, 10, asset.h);
     const mark = await markImage(spec, readableOn(p.deep, p.ink), p.accent);
-    if (mark) ctx.drawImage(mark, panelX + 82, 76, 196, 196);
+    if (mark) ctx.drawImage(mark, panelX + 54, 56, 252, 252); /* 54px safe margin both sides */
     [p.accent, p.ink, p.muted, p.bg].forEach((c, i) => {
       ctx.fillStyle = c; ctx.beginPath();
       ctx.arc(panelX + 126 + i * 38, 392, 13, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2; ctx.stroke(); });
     ctx.fillStyle = readableOn(p.deep, p.ink);
-    fitText(ctx, spec.story?.meaning || '', panelX + panelW / 2, 486, panelW - 104, 29, sans, 700, 2, 'center');
+    fitText(ctx, spec.story?.meaning || '', panelX + panelW / 2, 524, panelW - 104, 30, sans, 700, 2, 'center');
     const x = rtl ? asset.w - panelW - 76 : panelW + 76;
     const align = rtl ? 'right' : 'left';
     const colW = asset.w - panelW - 164;
     ctx.fillStyle = readableOn(p.surface, p.ink);
-    fitText(ctx, spec.brand, x, 150, colW, 76, serif, 700, 1, align);
+    fitText(ctx, spec.brand, x, 164, colW, 76, serif, 700, 1, align);
     ctx.fillStyle = readableOn(p.surface, p.muted);
-    fitText(ctx, spec.story?.meaning || spec.headline, x, 238, colW, 37, sans, 600, 2, align);
-    ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 262, 96, 6);
+    fitText(ctx, spec.story?.meaning || spec.headline, x, 262, colW, 37, sans, 600, 2, align);
+    ctx.fillStyle = p.accent; ctx.fillRect(rtl ? x - 96 : x, 292, 96, 6);
     ctx.fillStyle = readableOn(p.surface, p.ink);
-    fitText(ctx, kit.email, x, 356, colW, 38, sans, 600, 1, align);
+    fitText(ctx, kit.email, x, 392, colW, 38, sans, 600, 1, align);
     ctx.fillStyle = readableOn(p.surface, p.muted);
-    fitText(ctx, kit.domain, x, 420, colW, 37, sans, 600, 1, align);
-    fitText(ctx, kit.handle, x, 482, colW, 37, sans, 600, 1, align);
+    fitText(ctx, kit.domain, x, 458, colW, 37, sans, 600, 1, align);
+    fitText(ctx, kit.handle, x, 524, colW, 37, sans, 600, 1, align);
     ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 18, asset.w, 18);
   } else if (asset.id === 'banner' && img) {
     /* Full-bleed banner scene: the bottle is the hero, standing at full
@@ -2751,92 +2818,89 @@ async function drawIdentityAsset(spec, asset) {
       Math.round(asset.w * 0.030), sans, 600, 2, align);
     /* no floating icon over the photograph — type lockup carries the brand */
   } else {
-    if (!img) {
-      /* No sector photo (fashion and most sectors): paint a designed scene
-         — deep gradient, arch, oversized mark, thread curve — never an
-         empty gradient with white-on-cream invisible type. */
-      const g2 = ctx.createLinearGradient(0, 0, asset.w, asset.h);
-      g2.addColorStop(0, p.deep); g2.addColorStop(1, p.bg);
-      ctx.fillStyle = g2; ctx.fillRect(0, 0, asset.w, asset.h);
-      ctx.strokeStyle = p.accent; ctx.globalAlpha = .5; ctx.lineWidth = 3;
-      const ax = asset.w * .5, ay = asset.h * .42, ar = Math.min(asset.w, asset.h) * .30;
-      ctx.beginPath(); ctx.arc(ax, ay, ar, Math.PI, 0); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(ax - ar, ay); ctx.lineTo(ax - ar, asset.h); ctx.moveTo(ax + ar, ay); ctx.lineTo(ax + ar, asset.h); ctx.stroke();
-      ctx.globalAlpha = 1;
-      const bigMark = await markImage(spec, readableOn(p.deep, p.ink), p.accent);
-      if (bigMark) { const ms2 = Math.min(asset.w, asset.h) * .56;
-        ctx.drawImage(bigMark, ax - ms2 / 2, ay - ms2 * .58, ms2, ms2); }
+    /* Social / story / banner-without-photo share one honest geometry:
+       1. the text block is measured first and the panel is exactly
+          content + padding (no giant empty panel, text never stranded);
+       2. the product sits CONTAINED — whole, undistorted, uncropped —
+          in the zone strictly above that panel, framed on a designed
+          ground so the negative space reads as design, not void;
+       3. with no photo, the mark is contained the same way. */
+    const pad = Math.round(asset.w * 0.075);
+    const x = rtl ? asset.w - pad : pad;
+    const align = rtl ? 'right' : 'left';
+    const maxW = asset.w - pad * 2;
+    const fgPanel = readableOn(p.deep, '#ffffff');
+    const blocks = [];
+    if (asset.id === 'social') {
+      blocks.push({ ...measureFit(ctx, spec.headline, maxW, Math.round(asset.w * 0.085), serif, 700, 3), color: fgPanel });
+    } else {
+      blocks.push({ ...measureFit(ctx, spec.brand.toUpperCase(), maxW,
+        Math.round(asset.w * (asset.id === 'story' ? 0.072 : 0.058)), serif, 700, 2), color: fgPanel });
+      if (spec.story?.meaning) blocks.push({ ...measureFit(ctx, spec.story.meaning, maxW,
+        Math.round(asset.w * (asset.id === 'story' ? 0.036 : 0.032)), sans, 600, 2), color: fgPanel, alpha: 0.92 });
     }
+    const ruleH = 30, gapH = 20;
+    const contentH = ruleH + blocks.reduce((sum, b) => sum + b.height, 0) + gapH * (blocks.length - 1);
+    const panelPadY = Math.max(44, Math.min(72, Math.round(asset.h * 0.045)));
+    const panelH = Math.round(contentH + panelPadY * 2);
+    const panelTop = asset.h - panelH;
+    const m = Math.round(asset.w * 0.05);
+    const zone = { x: m, y: m, w: asset.w - m * 2, h: panelTop - m - Math.round(asset.h * 0.028) };
+    /* Designed ground for the whole asset; the panel caps it below. */
+    const g2 = ctx.createRadialGradient(asset.w / 2, zone.y + zone.h * 0.42, 60,
+      asset.w / 2, asset.h * 0.5, Math.max(asset.w, asset.h) * 0.85);
+    g2.addColorStop(0, p.deep); g2.addColorStop(1, p.bg);
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, asset.w, asset.h);
+    ctx.strokeStyle = p.accent; ctx.globalAlpha = .45; ctx.lineWidth = 3;
+    const ar = Math.min(zone.w, zone.h) * 0.46, ax = asset.w / 2, ay = zone.y + zone.h * 0.52;
+    ctx.beginPath(); ctx.arc(ax, ay, ar, Math.PI, 0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ax - ar, ay); ctx.lineTo(ax - ar, panelTop);
+    ctx.moveTo(ax + ar, ay); ctx.lineTo(ax + ar, panelTop); ctx.stroke();
+    ctx.globalAlpha = 1;
     if (img) {
-      ctx.save();
-      try { ctx.filter = 'blur(30px) brightness(.5)'; } catch { /* older canvas */ }
-      drawCover(ctx, img, asset.w, asset.h, 0.72);
-      ctx.restore();
       const focus = spec.archetype === 'perfume-atelier' && !state.photos[0];
       const sx = focus ? img.naturalWidth * 0.30 : 0, sy = focus ? img.naturalHeight * 0.405 : 0;
       const sw = focus ? img.naturalWidth * 0.60 : img.naturalWidth;
       const sh = focus ? img.naturalHeight * 0.545 : img.naturalHeight;
-      /* Portrait assets (story/social) fill their frame: scale to cover the
-         height, cropping only scene sides — the bottle (centred in the focus
-         crop) stays complete, cap to base, with no black void above it.
-         Width is capped so a user photo is never butchered. */
-      /* Each asset gets its own scene: different crop window + grade. */
-      const crop = { social: [0.08, 0.02, 0.84, 0.72], story: [0.18, 0, 0.64, 0.86],
-        banner: [0, 0.3, 1, 0.7] }[asset.id];
-      let csx = sx, csy = sy, csw = sw, csh = sh;
-      if (crop && !focus) { csx = sx + sw * crop[0]; csy = sy + sh * crop[1]; csw = sw * crop[2]; csh = sh * crop[3]; }
-      const fill = asset.h > asset.w;
-      /* Portrait assets reserve a solid type zone at the bottom: the
-         product lives above it, type never rides over the product. */
-      const zoneH = fill ? asset.h * 0.66 : asset.h;
-      let scale = fill ? Math.max((asset.w * 1.02) / csw, (zoneH * 0.98) / csh)
-                       : Math.min((asset.w * 1.04) / csw, (asset.h * 0.94) / csh);
-      if (csw * scale > asset.w * 1.55) scale = (asset.w * 1.55) / csw;
-      const dw = csw * scale, dh = Math.min(csh * scale, zoneH);
-      try { ctx.filter = asset.id === 'story' ? 'sepia(.18) contrast(1.1)' : asset.id === 'social' ? 'saturate(1.12) contrast(1.06)' : 'none'; } catch { /* noop */ }
-      ctx.drawImage(img, csx, csy, csw, csh, (asset.w - dw) / 2, (fill ? zoneH - dh : asset.h - dh), dw, dh);
+      /* Contained: one uniform scale, the smaller of the two fits — the
+         whole product (bottle cap to base, both sleeves) stays in frame. */
+      const scale = Math.min(zone.w / sw, zone.h / sh);
+      const dw = sw * scale, dh = sh * scale;
+      const dx = zone.x + (zone.w - dw) / 2, dy = zone.y + (zone.h - dh) / 2;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 48; ctx.shadowOffsetY = 18;
+      ctx.fillStyle = p.deep;
+      ctx.beginPath(); ctx.roundRect(dx, dy, dw, dh, 34); ctx.fill();
+      ctx.restore();
+      ctx.save();
+      ctx.beginPath(); ctx.roundRect(dx, dy, dw, dh, 34); ctx.clip();
+      try { ctx.filter = asset.id === 'story' ? 'sepia(.18) contrast(1.1)'
+        : asset.id === 'social' ? 'saturate(1.12) contrast(1.06)' : 'none'; } catch { /* noop */ }
+      ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
       try { ctx.filter = 'none'; } catch { /* noop */ }
-    }
-    const grad = ctx.createLinearGradient(0, asset.h * 0.30, 0, asset.h);
-    grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(0,0,0,.86)');
-    ctx.fillStyle = grad; ctx.fillRect(0, 0, asset.w, asset.h);
-    ctx.strokeStyle = p.accent; ctx.lineWidth = Math.max(4, asset.w * 0.004);
-    ctx.strokeRect(28, 28, asset.w - 56, asset.h - 56);
-    const pad = Math.round(asset.w * 0.085);
-    const x = rtl ? asset.w - pad : pad;
-    const align = rtl ? 'right' : 'left';
-    const maxW = asset.w - pad * 2;
-    /* Each asset speaks once, in its own words — never the same
-       headline+subtitle pasted on banner, social and card:
-       social = the headline alone; story = meaning + brand;
-       banner (no photo) = brand + meaning. Type sits on a scrim
-       panel, clear of the product, inside safe margins. */
-    const panelH = asset.h * (asset.id === 'story' ? 0.30 : 0.34);
-    ctx.fillStyle = p.deep;
-    ctx.fillRect(0, asset.h - panelH - pad * 0.4, asset.w, panelH + pad * 0.4);
-    ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - panelH - pad * 0.4, asset.w, 5);
-    ctx.fillStyle = p.accent;
-    ctx.fillRect(rtl ? x - 84 : x, asset.h - pad - panelH + 48, 84, 6);
-    if (asset.id === 'social') {
-      ctx.fillStyle = '#ffffff';
-      fitText(ctx, spec.headline, x, asset.h - pad - 56, maxW,
-        Math.round(asset.w * 0.082), serif, 700, 3, align);
-    } else if (asset.id === 'story') {
-      ctx.fillStyle = '#ffffff';
-      fitText(ctx, spec.brand.toUpperCase(), x, asset.h - pad - panelH + 158, maxW,
-        Math.round(asset.w * 0.070), serif, 700, 2, align);
-      ctx.fillStyle = 'rgba(255,255,255,.92)';
-      fitText(ctx, spec.story?.meaning || '', x, asset.h - pad - 52, maxW,
-        Math.round(asset.w * 0.034), sans, 600, 2, align);
+      ctx.restore();
+      ctx.strokeStyle = p.accent; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(dx, dy, dw, dh, 34); ctx.stroke();
     } else {
-      ctx.fillStyle = '#ffffff';
-      fitText(ctx, spec.brand.toUpperCase(), x, asset.h - pad - panelH + 150, maxW * 0.8,
-        Math.round(asset.w * 0.060), serif, 700, 2, align);
-      ctx.fillStyle = 'rgba(255,255,255,.92)';
-      fitText(ctx, spec.story?.meaning || '', x, asset.h - pad - 48, maxW * 0.8,
-        Math.round(asset.w * 0.030), sans, 600, 2, align);
+      const bigMark = await markImage(spec, readableOn(p.deep, p.ink), p.accent);
+      if (bigMark) {
+        const ms = Math.min(zone.w, zone.h) * 0.98;
+        ctx.drawImage(bigMark, zone.x + (zone.w - ms) / 2, zone.y + (zone.h - ms) / 2, ms, ms);
+      }
     }
-    /* no floating icon over story/social photography */
+    /* Text panel: exactly as tall as its measured content, hard against
+       the bottom edge — no bottom void, nothing over the product. */
+    ctx.fillStyle = p.deep; ctx.fillRect(0, panelTop, asset.w, panelH);
+    ctx.fillStyle = p.accent; ctx.fillRect(0, panelTop, asset.w, 6);
+    ctx.fillRect(rtl ? x - 84 : x, panelTop + panelPadY, 84, 6);
+    let cursor = panelTop + panelPadY + ruleH;
+    for (const b of blocks) {
+      ctx.fillStyle = b.color; ctx.globalAlpha = b.alpha ?? 1;
+      cursor = drawBlock(ctx, b, x, cursor, align) + gapH;
+    }
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = p.accent; ctx.lineWidth = Math.max(4, asset.w * 0.004);
+    ctx.strokeRect(24, 24, asset.w - 48, asset.h - 48);
   }
   return canvas;
 }
@@ -2905,7 +2969,18 @@ async function renderIdentityKit(spec) {
      instead of a wide empty mono cell. */
   const info = document.createElement('div'); info.className = 'kit-card'; info.dataset.asset = 'palette';
   const ip = spec.palette;
-  info.style.background = `linear-gradient(155deg, ${ip.deep}, ${ip.bg} 82%)`;
+  /* Fixed dark ground, chosen by measured luminance: the old deep->bg
+     gradient lightened under near-white text until it vanished. The brand
+     shows in the accent glow and the swatches; the ground stays dark. */
+  const lumOf = hex => { const c = String(hex || '#000').replace('#', '');
+    const v = [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const darkest = [ip.deep, ip.ink, ip.bg].filter(Boolean)
+    .sort((a, b) => lumOf(a) - lumOf(b))[0];
+  const ground = lumOf(darkest) > 0.22 ? '#241a10' : darkest;
+  info.style.background =
+    `radial-gradient(85% 90% at 50% 0%, ${ip.accent}40, transparent 62%),` +
+    `linear-gradient(160deg, ${ground}, #14100a 88%)`;
   const sw = [ip.bg, ip.deep, ip.accent, ip.ink, ip.muted].filter(Boolean);
   info.innerHTML = `<div class="kit-info">
     <b>${spec.brand}</b><span>${spec.story?.meaning || ''}</span>
@@ -3076,7 +3151,9 @@ $('#downloadBtn').onclick = () => {
 };
 $('#langBtn').onclick = async () => {
   state.lang = state.lang === 'ar' ? 'en' : 'ar';
-  state.langChoice = state.lang; applyLang();
+  state.langChoice = state.lang;
+  try { localStorage.setItem(LANG_KEY, state.lang); } catch { /* private mode */ }
+  applyLang();
   if (state.spec) {
     clearIdentityKit();
     state.spec = buildSpec({ brand: state.brand, sentence: state.sentence, taps: [...state.taps],
