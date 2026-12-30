@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night15">
+<meta name="lumen-build" content="2026-12-30-lumen-night16">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>/* Language before first paint: the visitor's saved choice wins;
    otherwise an Arabic browser opens in Arabic RTL, anything else English. */
@@ -99,7 +99,7 @@ h1 em{color:var(--accent);font-style:normal}
 @keyframes spin{to{transform:rotate(360deg)}}
 .building p{font-size:19px;line-height:1.9}.building small{color:var(--muted)}
 .result{display:none;padding:1vh 0 4vh}
-.result>*{margin-inline:4vw;max-width:92vw}
+.result>*{margin-inline:4vw;max-width:calc(100% - 8vw);box-sizing:border-box}
 .result>.frame-wrap{margin-inline:0;border:none;border-radius:0;overflow:hidden;background:#000;margin-block:8px 0}
 .result.show{display:block}
 .result-head{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin-bottom:18px}
@@ -131,10 +131,10 @@ iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}
 /* Identity board: masonry columns; every media area carries the asset's
    exact aspect ratio, so the artwork fills its card edge to edge —
    no side voids, no contained-in-a-wider-card look, ever. */
-.kit{columns:4;column-gap:14px;margin:0 0 22px;max-width:100%}
-@media(max-width:1100px){.kit{columns:3}}
-@media(max-width:760px){.kit{columns:2}}
-@media(max-width:460px){.kit{columns:1}}
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start;margin:0 0 22px;max-width:100%}.kit-card[data-asset=banner]{grid-column:span 2}.kit-card[data-asset=story]{grid-row:span 2}.kit-card[data-asset=card]{grid-column:span 2}
+@media(max-width:1100px){.kit{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.kit{grid-template-columns:minmax(0,1fr)}.kit-card[data-asset=banner],.kit-card[data-asset=card]{grid-column:auto}}
 .kit-card{break-inside:avoid;margin:0 0 14px}
 .kit-media{aspect-ratio:1}
 .kit-card[data-asset=banner] .kit-media{aspect-ratio:16/9}
@@ -159,7 +159,7 @@ iframe#output{width:100%;height:90svh;border:0;display:block;background:#faf6ef}
 .kit-foot button{flex:none;background:var(--accent);border:none;color:#fffaf0;border-radius:999px;
   padding:10px 18px;font-weight:700;cursor:pointer;font-family:var(--font);min-height:44px}
 .kit-foot button:hover{filter:brightness(1.08)}
-.kit-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 16px}
+.kit-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:6px 0 16px;padding-inline:2px;box-sizing:border-box;max-width:100%}
 .kit-head>div{min-width:0;max-width:100%}.kit-head h3{font-size:22px;overflow-wrap:anywhere;max-width:100%}.kit-head p{color:var(--ink);font-size:15px;line-height:1.8}
 .gate{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700}
 .feedback{margin:26px 4vw 0;background:var(--panel);border:1px solid var(--line);
@@ -2167,8 +2167,15 @@ function deepSections(spec, L, en, b, ICONS, p) {
         `background:${p.surface};border:1px solid ${p.accent}66;border-top:6px solid ${p.accent};border-radius:8px;padding:30px;transform:translateY(18px)`,
         `background:transparent;border:1.5px dashed ${p.accent}99;border-radius:28px;padding:30px`];
       const fg = i === 0 ? contrastText(p.deep, p.ink) : contrastText(p.surface, p.muted);
-      return `<article style="position:relative;overflow:hidden;${styles[i % 3]}"><svg viewBox="0 0 200 200" aria-hidden="true" style="position:absolute;inset-inline-end:-26px;top:-26px;width:118px;height:118px;opacity:.16">${markSvg(spec, p.accent, p.accent)}</svg>${ICONS[i % ICONS.length]}<p style="font-size:20px;line-height:1.85;position:relative">${esc(q)}</p><p style="position:relative;color:${fg};margin-top:14px;font-size:15.5px;font-weight:700">${esc(who)}</p></article>`;
+      return `<article style="position:relative;overflow:hidden;${styles[i % 3]}">${ICONS[i % ICONS.length]}<p style="font-size:20px;line-height:1.85;position:relative">${esc(q)}</p><p style="position:relative;color:${fg};margin-top:14px;font-size:15.5px;font-weight:700">${esc(who)}</p></article>`;
     }).join('')}
+    </div></section>
+    <section class="reveal" data-lumen-proof="ask-answer-decide"><div class="sec-eyebrow">${en ? 'How it works here' : 'كيف تسير الأمور هنا'}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+    ${[[en?'1 · Ask':'١ · اسأل', en?('Ask about '+(secs[0]||'the details')+' — price, options and timing, in writing.') : ('اسأل عن '+(secs[0]||'التفاصيل')+' — السعر والخيارات والمواعيد بوضوح.')],
+       [en?'2 · See the answer':'٢ · شاهد الإجابة', en?'You receive a clear answer about what is actually available, before any commitment.':'تصلك إجابة واضحة عما هو متاح فعلًا، قبل أي التزام.'],
+       [en?'3 · Decide':'٣ · قرّر', en?('Decide with the full picture, then start with '+(secs[1]||secs[0]||'the first step')+'.') : ('قرّر والصورة كاملة أمامك، ثم ابدأ بـ'+(secs[1]||secs[0]||'الخطوة الأولى')+'.')]]
+      .map(([h,t])=>`<article style="background:${p.surface};border:1px solid ${p.accent}55;border-radius:22px;padding:28px"><h3 style="font-size:21px;margin-bottom:10px">${esc(h)}</h3><p style="color:${contrastText(p.surface,p.muted)};font-size:18px;line-height:1.9">${esc(t)}</p></article>`).join('')}
     </div></section>
     <section class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start">
     <div><div class="sec-eyebrow">${esc(secs[1] || T.faq)}</div><h2 style="font-size:clamp(32px,4.6vw,56px);line-height:1.25">${T.craft}</h2>
@@ -2677,7 +2684,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
       <p class="menu-intro">${esc(spec.sub)}</p><div class="menu-grid">
       ${menu.map(([n, pr]) => `<div class="row"><span>${n}</span><b>${pr}</b></div>`).join('')}</div></div></section>
     <section class="story reveal"><p>${L.storyP}</p>
-      <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : `<div class="designed-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span><span class="scene-word">${b}</span></div></div>`}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
+      <div class="arch" style="margin:0" data-tilt>${storyImg ? `<img class="lumen-photo" data-parallax="0.26" src="${esc(storyImg)}" alt="${b}">` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r2"></span><span class="scene-word" style="position:relative;font-size:clamp(44px,7vw,84px)">${b}</span><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span><span class="scene-word">${b}</span></div></div>`}<div class="steam" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cap">${L.since}</div></div></section>
     ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><div class="hero-mark" style="margin:0 auto 16px" aria-hidden="true"><svg viewBox="0 0 200 200">${markSvg(spec, p.ink, p.accent)}</svg></div><h1>${en ? 'Your table is waiting' : 'طاولتك في انتظارك'}</h1>
       <p class="sub" style="margin:18px auto 28px">${L.hours}</p><a class="cta" href="#ask">${en ? 'Ask us' : 'اسألنا'}</a></section>
     ${foot}${revealJs}</body></html>`;
@@ -2849,7 +2856,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
         <div class="row"><span>${esc(name)}</span><b>${esc(price)}</b></div></article>`).join('')}
     </div></section>
     <section class="ritual reveal">
-      <div class="photo-frame">${detailImg ? `<img class="lumen-photo" data-parallax="0.08" src="${esc(detailImg)}" alt="${b}">` : `<div class="designed-scene" aria-hidden="true"><div class="scene-art"><span class="scene-ring"></span><span class="scene-ring r2"></span><span class="scene-ring r3"></span><svg viewBox="0 0 200 200">${markSvg(spec, '#fffaf0', p.accent)}</svg><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span><span class="scene-word">${b}</span></div></div>`}</div>
+      <div class="photo-frame">${detailImg ? `<img class="lumen-photo" data-parallax="0.08" src="${esc(detailImg)}" alt="${b}">` : `<div class="designed-scene scene-word-led" aria-hidden="true"><div class="scene-art"><span class="scene-ring r3"></span><span class="scene-word" style="position:relative;font-size:clamp(40px,6vw,72px)">${b}</span><span class="scene-chip c1">${esc(spec.sections[0] || '')}</span><span class="scene-chip c2">${esc(spec.sections[1] || spec.cta)}</span><span class="scene-word">${b}</span></div></div>`}</div>
       <div><div class="eyebrow">${T.ritualH}</div><p>${T.ritualP}</p><div class="sizes">${T.sizes}</div></div>
     </section>
     ${deepSections(spec, L, en, b, ICONS, p)}<section id="go" class="reveal" style="text-align:center"><h1 style="margin:auto">${esc(spec.cta)}</h1>
@@ -2966,7 +2973,8 @@ function buildOutputHtml(spec, assets = {}) {
       <button class="cta" type="submit" style="border:none;cursor:pointer;font:inherit;font-weight:800">${askEn ? 'Prepare my message' : 'جهّز رسالتي'}</button>
       <output id="askOut" style="white-space:pre-wrap;font-size:17px;line-height:1.8"></output>
     </form></section>
-    <script>document.getElementById('askForm').addEventListener('submit',function(e){e.preventDefault();
+    <script>document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);var t=id&&document.getElementById(id);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});if(id==='ask'){var f=document.getElementById('askName');if(f)setTimeout(function(){f.focus({preventScroll:true})},650);}}});});
+    document.getElementById('askForm').addEventListener('submit',function(e){e.preventDefault();
       var n=document.getElementById('askName').value.trim(),m=document.getElementById('askMsg').value.trim();
       var text=(n?(${askEn ? "'Hello, I am '" : "'مرحبًا، أنا '"}+n+'.\n'):'')+m;
       var out=document.getElementById('askOut');out.textContent=text;
@@ -2998,12 +3006,17 @@ function parseNewBrandRequest(message = '') {
   const msg = String(message || '').trim();
   if (!msg) return null;
   const clean = w => w.replace(/^[«"“”'‘’]+|[»"“”'‘’،,.:؛!?؟]+$/g, '');
-  const SECTOR_START = new Set(['مطعم','مقهي','مقهى','قهوه','قهوة','عبايات','عبايه','عباية','ازياء','أزياء','ملابس','ساعات','ساعه','ساعة','عطور','عطر','عياده','عيادة','متجر','محل','شركه','شركة','تطبيق','منصه','منصة','مخبز','حلويات','مجوهرات','صالون','فندق','مدرسه','مدرسة','restaurant','cafe','coffee','abaya','fashion','watch','watches','perfume','fragrance','clinic','store','shop','app','bakery','jewelry','salon','hotel','school']);
+  const SECTOR_START = new Set(['مطعم','مقهي','مقهى','قهوه','قهوة','عبايات','عبايه','عباية','ازياء','أزياء','ملابس','ساعات','ساعه','ساعة','عطور','عطر','عياده','عيادة','متجر','محل','شركه','شركة','تطبيق','منصه','منصة','مخبز','حلويات','مجوهرات','صالون','فندق','مدرسه','مدرسة','ورد','زهور','بوكيه','وردا','وردًا','طبيعي','restaurant','cafe','coffee','abaya','fashion','watch','watches','perfume','fragrance','clinic','store','shop','app','bakery','jewelry','salon','hotel','school','flowers','florist','bouquet']);
   const normW = w => normalizeText(clean(w));
   const isSectorStart = w => SECTOR_START.has(clean(w)) || SECTOR_START.has(normW(w)) || SECTOR_START.has(clean(w).replace(/^ال/, ''));
   const stripLa = phrase => phrase.replace(/^لل(?=[\u0600-\u06FF])/, 'ال').replace(/^ل(?=[\u0600-\u06FF])/, '');
   /* split «قمر لعطور فاخرة» / «نور الدين لمقهى» / «Qamar for luxury perfume» */
+  const CLAUSE_VERB = new Set(['ابيع','نبيع','اقدم','نقدم','اصنع','نصنع','اصمم','نصمم','اعرض','نعرض','sell','selling','offer','make','design']);
   const splitNameSector = rest => {
+    /* «ورد، أبيع وردًا طبيعيًا»: comma ends the name, clause is the sentence */
+    const comma = rest.match(/^([^،,؛;]+)[،,؛;]\s*(.+)$/);
+    if (comma && comma[1].trim().split(/\s+/).length <= 3)
+      return { brand: comma[1].trim().split(/\s+/).map(clean).join(' '), sentence: comma[2].trim() };
     const tokens = rest.split(/\s+/).filter(Boolean);
     for (let i = 0; i < tokens.length; i++) {
       const t = clean(tokens[i]), nt = normW(tokens[i]);
@@ -3013,6 +3026,8 @@ function parseNewBrandRequest(message = '') {
         return { brand: tokens.slice(0, i).map(clean).join(' '),
                  sentence: [stripLa(t), ...tokens.slice(i + 1)].join(' ') };
       if (i > 0 && isSectorStart(t))
+        return { brand: tokens.slice(0, i).map(clean).join(' '), sentence: tokens.slice(i).join(' ') };
+      if (i > 0 && CLAUSE_VERB.has(nt))
         return { brand: tokens.slice(0, i).map(clean).join(' '), sentence: tokens.slice(i).join(' ') };
     }
     return tokens.length ? { brand: tokens.map(clean).join(' '), sentence: '' } : null;
@@ -3613,15 +3628,15 @@ function logoLockupSvg(spec, variant, measureCtx) {
     /* Horizontal lockup: mark on the reading-start side over an accent
        disc, name/tag stacked in the other column, divider between. */
     const rtl = spec.lang === 'ar';
-    const markCx = rtl ? 146 : 54, colCx = rtl ? 58 : 142, divX = rtl ? 104 : 96;
-    const nameFit = measuredSvgText(measureCtx, name, 92, 26, display, 700, 3, spacing);
-    const tagFit = measuredSvgText(measureCtx, tag, 88, 11.5, body, 600, 4, 0);
+    const markCx = rtl ? 150 : 50, colCx = rtl ? 54 : 146, divX = 100; /* divider clears disc edge (108/92) by 8px */
+    const nameFit = measuredSvgText(measureCtx, name, 84, 26, display, 700, 3, spacing);
+    const tagFit = measuredSvgText(measureCtx, tag, 84, 11.5, body, 600, 4, 0);
     const nameH = nameFit.lines.length * nameFit.size * 1.38;
     const tagH = tagFit.lines.length * tagFit.size * 1.38;
     const blockH = nameH + 14 + tagH;
     const top = (200 - blockH) / 2;
-    inner = `<circle cx="${markCx}" cy="100" r="50" fill="${accent}" opacity=".16"/>`
-      + `<circle cx="${markCx}" cy="100" r="50" fill="none" stroke="${accent}" stroke-width="1.6" opacity=".55"/>`
+    inner = `<circle cx="${markCx}" cy="100" r="42" fill="${accent}" opacity=".16"/>`
+      + `<circle cx="${markCx}" cy="100" r="42" fill="none" stroke="${accent}" stroke-width="1.6" opacity=".55"/>`
       + `<g transform="translate(${markCx} 100) scale(0.38) translate(-100 -100)">${markSvg(spec, fg, accent)}</g>`
       + `<rect x="${divX}" y="34" width="2" height="132" rx="1" fill="${trim}" opacity=".7"/>`
       + text(nameFit.lines, colCx, top + nameFit.size * 1.08, nameFit.size, display, 700, spacing)
@@ -3745,7 +3760,6 @@ async function drawIdentityAsset(spec, asset) {
     ctx.fillStyle = pg; ctx.fillRect(panelX, 0, panelW, asset.h);
     ctx.fillStyle = p.accent; ctx.fillRect(rtl ? panelX : panelW - 10, 0, 10, asset.h);
     ctx.save(); ctx.beginPath(); ctx.rect(panelX, 0, panelW, asset.h); ctx.clip();
-    await markPattern(ctx, spec, textOn(p.deep, p.ink), p.accent, asset.w, asset.h, 190, 0.08, panelX);
     ctx.fillStyle = p.accent; ctx.globalAlpha = .2;
     ctx.beginPath(); ctx.moveTo(panelX, asset.h); ctx.lineTo(panelX + panelW, asset.h - 150);
     ctx.lineTo(panelX + panelW, asset.h); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
@@ -3787,7 +3801,6 @@ async function drawIdentityAsset(spec, asset) {
     const bgG = ctx.createRadialGradient(asset.w * (rtl ? 0.18 : 0.82), asset.h * 0.42, 60, asset.w * 0.5, asset.h * 0.5, asset.w * 0.85);
     bgG.addColorStop(0, p.deep); bgG.addColorStop(1, p.bg);
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
-    await markPattern(ctx, spec, textOn(p.deep, p.ink), p.accent, asset.w, asset.h, 300, 0.06, 120);
     const focus = spec.archetype === 'perfume-atelier' && !state.photos[0];
     const sx = focus ? img.naturalWidth * 0.30 : 0, sy = focus ? img.naturalHeight * 0.405 : 0;
     const sw = focus ? img.naturalWidth * 0.60 : img.naturalWidth;
@@ -3840,7 +3853,6 @@ async function drawIdentityAsset(spec, asset) {
     bgG.addColorStop(0, p.deep); bgG.addColorStop(0.68, p.deep);
     bgG.addColorStop(1, mixHex(p.deep, p.bg, 0.35)); /* type zone stays on deep */
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
-    await markPattern(ctx, spec, fgB, p.accent, asset.w, asset.h, 300, 0.07, 40);
     const endCx = rtl ? asset.w * 0.24 : asset.w * 0.76;
     ctx.fillStyle = p.accent; ctx.globalAlpha = .16;
     ctx.beginPath(); ctx.arc(endCx, asset.h * 0.5, asset.h * 0.46, 0, Math.PI * 2); ctx.fill();
@@ -3879,15 +3891,11 @@ async function drawIdentityAsset(spec, asset) {
     bgG.addColorStop(0, p.deep); bgG.addColorStop(0.72, p.deep);
     bgG.addColorStop(1, mixHex(p.deep, p.bg, 0.35));
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
-    await markPattern(ctx, spec, fgS, p.accent, asset.w, asset.h, 340, 0.06, 0);
     ctx.strokeStyle = p.accent; ctx.globalAlpha = .5; ctx.lineWidth = 4;
     [400, 330].forEach(r => { ctx.beginPath(); ctx.arc(540, 490, r, 0, Math.PI * 2); ctx.stroke(); });
     ctx.globalAlpha = 1;
     const bigMark = await markImage(spec, fgS, textOn(p.deep, p.accent));
     if (bigMark) ctx.drawImage(bigMark, 220, 170, 640, 640); /* proportionate mark, wordmark stack below */
-    const wm = await markImage(spec, fgS, p.accent);
-    if (wm) { ctx.save(); ctx.globalAlpha = .1;
-      ctx.drawImage(wm, rtl ? 72 : 708, 1540, 300, 300); ctx.restore(); } /* fully inside the card: no cropped mark */
     /* Top-down measured stack under the mark: a 3-line meaning used to
        stack upward through the rule and into the title. */
     const brandBlkS = measureFit(ctx, spec.brand.toUpperCase(), 880, 106, serif, 700, 2);
@@ -3913,15 +3921,11 @@ async function drawIdentityAsset(spec, asset) {
     bgG.addColorStop(0, mixHex(p.deep, p.bg, 0.30)); bgG.addColorStop(0.45, p.deep);
     bgG.addColorStop(1, p.deep); /* headline zone is deep, so fgS is measured */
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, asset.w, asset.h);
-    await markPattern(ctx, spec, fgS, p.accent, asset.w, asset.h, 320, 0.06, 90);
     ctx.fillStyle = p.accent; ctx.globalAlpha = .18;
     ctx.beginPath(); ctx.arc(rtl ? 60 : asset.w - 60, 40, 330, 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = 1;
     const bigMark = await markImage(spec, fgS, textOn(p.deep, p.accent));
     if (bigMark) ctx.drawImage(bigMark, rtl ? asset.w - 96 - 340 : 96, 72, 340, 340);
-    const wm = await markImage(spec, fgS, p.accent);
-    if (wm) { ctx.save(); ctx.globalAlpha = .1;
-      ctx.drawImage(wm, rtl ? 72 : 748, 1018, 260, 260); ctx.restore(); } /* fully inside the card */
     const pad = 96, x = rtl ? asset.w - pad : pad, align = rtl ? 'right' : 'left';
     /* Measured stack filling to the bottom edge (old fixed y ended at
        1160 of 1350 — a dead band under the dots). */
@@ -3973,8 +3977,6 @@ async function drawIdentityAsset(spec, asset) {
       asset.w / 2, asset.h * 0.5, Math.max(asset.w, asset.h) * 0.85);
     g2.addColorStop(0, p.deep); g2.addColorStop(1, p.bg);
     ctx.fillStyle = g2; ctx.fillRect(0, 0, asset.w, asset.h);
-    await markPattern(ctx, spec, textOn(p.deep, p.ink), p.accent,
-      asset.w, asset.h, Math.round(asset.w * 0.3), 0.06, 30);
     ctx.strokeStyle = p.accent; ctx.globalAlpha = .45; ctx.lineWidth = 3;
     const ar = Math.min(zone.w, zone.h) * 0.46, ax = asset.w / 2, ay = zone.y + zone.h * 0.52;
     ctx.beginPath(); ctx.arc(ax, ay, ar, Math.PI, 0); ctx.stroke();
@@ -4349,7 +4351,7 @@ renderThumbs();
     const a = r.action || {};
     if (a.type === 'build' && a.brand) {
       $('#brand').value = a.brand;
-      if (a.sentence) $('#sentence').value = a.sentence;
+      $('#sentence').value = a.sentence || ''; /* new brand never inherits old sector sentence */
       state.round = 0; state.currentProjectId = null;
       panel.classList.remove('open');
       await build();
