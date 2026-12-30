@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night107">
+<meta name="lumen-build" content="2026-12-30-lumen-night108">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 (function(){try{var saved=localStorage.getItem('lumen.lang');
@@ -1483,6 +1483,32 @@ iframe#output{height:min(86svh,920px)}
 .kit-swatches figcaption small{font-size:13px!important}
 @media(min-width:981px){.plan.hot{transform:translateY(-12px) scale(1.03)!important;border:3px solid #b98a3e!important;box-shadow:0 48px 96px rgba(185,138,62,.4)!important;z-index:2}.plan:not(.hot){opacity:.94}.plan:not(.hot):hover{opacity:1}}
 </style>
+<style>
+header{width:min(1480px,calc(100% - 36px));margin:10px auto 0;padding-block:2px;background:rgba(16,11,5,.88);box-shadow:0 10px 30px rgba(16,11,5,.28)}
+main>.proof{order:3}main>.journey{order:4}
+@media(min-width:981px){.hero{grid-template-columns:1.22fr .78fr;column-gap:3vw}.hero-showcase{min-height:min(60svh,640px)}}
+.hero-showcase img{filter:saturate(.86) contrast(1.04) brightness(.94)}
+.hero-showcase figcaption{padding:16px 18px}
+.hero-showcase figcaption span{display:none}
+.builder{gap:6px}
+.builder input[type=text]{padding:10px 14px}
+.builder .upload{padding:10px 14px!important}
+.build-btn{min-height:52px}
+.activate-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:980px;margin:18px auto 30px}
+.activate-steps li{border:1px solid rgba(185,138,62,.5);border-radius:16px;padding:14px 16px;background:#fffaf0;color:#3f3220;text-align:start;font-size:15.5px;line-height:1.8}
+.plans{gap:18px}
+.plan{padding:56px 24px 24px}
+.plan li{font-size:15.5px;line-height:1.8}
+.faq{max-width:980px;padding-block:26px 34px}
+.faq h2{margin-bottom:16px}
+.faq details{padding:16px 4px}
+.ai-panel{width:min(432px,calc(100vw - 32px));max-height:min(640px,82svh)}
+.ai-msgs{font-size:16px;line-height:1.8}
+.ai-sugs button{font-size:15px;padding:10px 16px;min-height:44px}
+.ai-fab{height:40px!important;opacity:.88!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;inset-inline-end:14px!important}
+.ai-fab:hover,.ai-fab:focus-visible{opacity:1!important}
+@media(max-width:760px){header{width:calc(100% - 20px)}.activate-steps{grid-template-columns:1fr}.hero-showcase{min-height:clamp(260px,44svh,380px)}}
+</style>
 </head>
 <body>
 <header>
@@ -1627,9 +1653,9 @@ iframe#output{height:min(86svh,920px)}
       <div class="plan hot"><span class="rec" data-i18n="recPlan">More than one brand</span><h3 data-i18n="plan2">Studio</h3><div class="price"><bdi dir="ltr">$349</bdi><small data-i18n="perMonth">/month</small></div>
         <p class="per-brand" data-i18n="per2">Using all 5 brands: ≈ $70 per brand</p><ul><li data-i18n="feat4">Up to 5 brands with complete identities and websites</li><li data-i18n="feat5">8 identity assets and 1 website file per brand</li><li data-i18n="feat6">Up to 12 saved versions per project</li><li data-i18n="feat11">Rebuilds by talking for every brand</li><li data-i18n="feat12">Your product photos inside your site, as you upload them</li></ul>
         <a href="https://wa.me/201042249255?text=LUMEN%20Studio%20%24349" target="_blank" rel="noopener"><span data-i18n="subscribe">Subscribe</span><bdi data-i18n="plan2">Studio</bdi></a></div>
-      <div class="plan"><h3 data-i18n="plan3">Empire</h3><div class="price"><bdi dir="ltr">$899</bdi><small data-i18n="perMonth">/month</small></div>
+      <div class="plan"><h3 data-i18n="plan3">Scale</h3><div class="price"><bdi dir="ltr">$899</bdi><small data-i18n="perMonth">/month</small></div>
         <p class="per-brand" data-i18n="per3">Using all 20 brands: ≈ $45 per brand</p><ul><li data-i18n="feat7">Up to 20 brands with complete identities and websites</li><li data-i18n="feat8">8 identity assets and 1 website file per brand</li><li data-i18n="feat9">Direct WhatsApp contact</li><li data-i18n="feat13">Rebuilds by talking for all your brands</li></ul>
-        <a href="https://wa.me/201042249255?text=LUMEN%20Empire%20%24899" target="_blank" rel="noopener"><span data-i18n="subscribe">Subscribe</span><bdi data-i18n="plan3">Empire</bdi></a></div>
+        <a href="https://wa.me/201042249255?text=LUMEN%20Scale%20%24899" target="_blank" rel="noopener"><span data-i18n="subscribe">Subscribe</span><bdi data-i18n="plan3">Scale</bdi></a></div>
     </div>
   </section>
   <section class="faq" id="faq">
@@ -1638,7 +1664,7 @@ iframe#output{height:min(86svh,920px)}
     <details><summary data-i18n="fq2">How is my brand built?</summary><p data-i18n="fa2">LUMEN reads the meaning and story of your name, your sector and your answers, then builds the identity and website around them. A restaurant, an abaya atelier and a watch each come out with a different story, shape and sections, with calm motion — and if you dislike the result, you say what to change and it rebuilds from scratch.</p></details>
     <details><summary data-i18n="fq3">How do I edit and publish my website?</summary><p data-i18n="fa3">Edit by talking to the assistant inside this page or the feedback box — up to 12 saved versions per project. To publish, download the single HTML file, upload it to any static host as index.html, connect your domain and enable HTTPS. The step-by-step path is shown in the tool after you build.</p></details>
     <details><summary data-i18n="fq4">Does LUMEN invent my prices, clients or contact details?</summary><p data-i18n="fa4">Never. Where your real data belongs — menu, products, prices, email, handle — LUMEN leaves a clear place for you to add it. We do not invent testimonials, client counts or claims for your brand, and we show no invented proof for LUMEN either.</p></details>
-    <details><summary data-i18n="fq5">How does the subscription work?</summary><p data-i18n="fa5">Choose Starter ($149/month: 1 brand, 8 identity assets, 1 website file, up to 12 saved versions per project), Studio ($349/month: up to 5 brands) or Empire ($899/month: up to 20 brands), and subscription is arranged with us directly on WhatsApp. The assistant inside this page is local — it runs in your browser with no external model — and it can build, edit, write captions and help you price and sell.</p></details>
+    <details><summary data-i18n="fq5">How does the subscription work?</summary><p data-i18n="fa5">Choose Starter ($149/month: 1 brand, 8 identity assets, 1 website file, up to 12 saved versions per project), Studio ($349/month: up to 5 brands) or Scale ($899/month: up to 20 brands), and subscription is arranged with us directly on WhatsApp. The assistant inside this page is local — it runs in your browser with no external model — and it can build, edit, write captions and help you price and sell.</p></details>
   </section>
 </main>
 <button type="button" class="ai-fab" id="aiFab" aria-label="LUMEN assistant"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2 L14.2 9.8 L22 12 L14.2 14.2 L12 22 L9.8 14.2 L2 12 L9.8 9.8Z" fill="currentColor"/></svg><span class="ai-fab-label" data-i18n="aiFabLabel">Assistant</span></button>
@@ -1652,7 +1678,7 @@ iframe#output{height:min(86svh,920px)}
 </section>
 <div class="legal-grid"><section class="legal" id="privacy"><h2 data-i18n="privacyH">Privacy</h2><p data-i18n="privacyP">Your build, photos and saved projects stay in your browser on your device; this page does not send them to a server.</p></section>
 <section class="legal" id="terms"><h2 data-i18n="termsH">Subscription terms</h2><p data-i18n="termsP">Subscription is arranged on WhatsApp before any payment, and no payment is taken on this page.</p></section></div>
-<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night107</small></footer>
+<footer><div class="foot-word">LUMEN</div><p class="foot-tag" data-i18n="footer">LUMEN — write your brand name, answer in one sentence, receive an identity and website around your name and sector.</p><small class="foot-honest" data-i18n="footerHonest">No invented clients or testimonials — judge the output with your own eye.</small><small class="foot-terms foot-operator" data-i18n="footOperator">LUMEN is an independent project run directly over WhatsApp — no registered company or office address yet; your written agreement before any payment is your reference.</small><small class="foot-terms" data-i18n="footTerms">Subscription is arranged on WhatsApp before any payment. No payment is taken on this page.</small><small class="foot-terms" data-i18n="footPrivacy">Privacy: your build and photos stay in your browser on your device; nothing is sent unless you message us on WhatsApp.</small><nav class="foot-nav"><a href="#pricing" data-i18n="footPricing">Pricing</a><a href="#privacy" data-i18n="footPrivacyLink">Privacy</a><a href="#terms" data-i18n="footTermsLink">Subscription terms</a><a href="https://wa.me/201042249255" target="_blank" rel="noopener" data-i18n="footContact">WhatsApp contact</a></nav><small class="build-stamp">night108</small></footer>
 <script type="module">
 /* ===== Three.js r160 + addons (embedded, MIT) ===== */
 
@@ -3642,7 +3668,7 @@ function buildOutputHtmlInner(spec, assets = {}) {
     .sec-eyebrow{color:${contrastText(p.bg, p.accent)};letter-spacing:.3em;font-size:13.5px;font-weight:800;margin-bottom:14px;text-transform:uppercase}
     .icon{display:block;width:30px;height:30px;color:${p.accent};margin-bottom:14px;flex:none}
     .cta{display:inline-block;background:${p.accent};color:${p.bg};padding:15px 34px;border-radius:999px;font-weight:800;text-decoration:none;transition:transform .35s cubic-bezier(.16,1,.3,1),filter .35s}.cta:hover{transform:translateY(-3px);filter:brightness(1.07)}
-    nav{position:absolute;top:0;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:20px 6vw;background:linear-gradient(180deg,${p.bg}d9,transparent)}.nav-links{display:flex;gap:26px;flex-wrap:wrap;align-items:center}.nav-links a{color:${contrastText(p.bg, p.ink)};text-decoration:none;font-weight:800;font-size:16.5px;opacity:1;text-shadow:0 1px 10px ${p.bg}}.brand svg{overflow:hidden;flex:none}.nav-links a:hover{opacity:1}.nav-links .nav-cta{border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;opacity:1}.brand{font-weight:800;font-size:23px;letter-spacing:.04em}
+    nav{position:absolute;top:0;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:20px 6vw;background:linear-gradient(180deg,${p.bg}f2,transparent 82%)}.nav-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.nav-links a{color:${contrastText(p.bg, p.ink)};background:${p.bg}d9;border:1px solid ${p.accent}66;border-radius:999px;padding:7px 15px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;font-weight:800;font-size:16.5px;opacity:1}.brand svg{overflow:hidden;flex:none}.nav-links a:hover{opacity:1}.nav-links .nav-cta{border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;opacity:1}.brand{font-weight:800;font-size:23px;letter-spacing:.04em;color:${contrastText(p.bg, p.ink)};background:${p.bg}d9;border:1px solid ${p.accent}66;border-radius:999px;padding:5px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
     .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:none}
     .reveal.in>*:nth-child(2){transition-delay:.08s}.reveal.in>*:nth-child(3){transition-delay:.16s}.reveal.in>*:nth-child(4){transition-delay:.24s}
     @keyframes heroIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
@@ -4766,13 +4792,13 @@ function assistantReply(input = {}) {
   if (/محتوي|content|خطه نشر|افكار بوستات|reels|ريلز/.test(n)) return reply(en
     ? `7-day content for ${who}: Day1 your story (why you started), Day2 behind the scenes, Day3 one product close-up, Day4 answer a real customer question, Day5 before/after or process, Day6 a tip your audience saves, Day7 an offer with a clear DM call. Film vertical, hook in 2 seconds, one idea per video.`
     : `محتوى 7 أيام لـ${who}: يوم1 قصتك (لماذا بدأت)، يوم2 كواليس، يوم3 منتج واحد عن قرب، يوم4 رد على سؤال عميل حقيقي، يوم5 قبل/بعد أو خطوات الشغل، يوم6 نصيحة يحفظها جمهورك، يوم7 عرض بدعوة واضحة للرسائل. صوّر عمودي، خطاف في ثانيتين، فكرة واحدة لكل فيديو.`);
-  if (/(بعد الاشتراك|بعد ما اشترك|بعد ان اشترك|الخطوه التاليه|ماذا يحدث|ماذا بعد|كيف اشترك|طريقه الاشتراك|after subscri|next step|what happens|how do i subscribe|how to subscribe)/.test(n)) return reply((/(سعر|اسعار|بكام|price|pricing|cost)/.test(n) ? (en ? 'Plans: Starter $149/month, Studio $349/month, Empire $899/month. ' : 'الخطط: البداية 149 دولارًا شهريًا، الاستوديو 349، الإمبراطورية 899. ') : '') + (en
+  if (/(بعد الاشتراك|بعد ما اشترك|بعد ان اشترك|الخطوه التاليه|ماذا يحدث|ماذا بعد|كيف اشترك|طريقه الاشتراك|after subscri|next step|what happens|how do i subscribe|how to subscribe)/.test(n)) return reply((/(سعر|اسعار|بكام|price|pricing|cost)/.test(n) ? (en ? 'Plans: Starter $149/month, Studio $349/month, Scale $899/month. ' : 'الخطط: البداية 149 دولارًا شهريًا، الاستوديو 349، التوسع 899. ') : '') + (en
     ? 'Exactly this: (1) build your brand here and judge the identity and website with your own eye — free, before anything. (2) Tap a subscribe button below; it opens WhatsApp with your plan ready. (3) We agree in writing on WhatsApp: plan, price, term and refund terms — before any payment. There is no payment on this page and no auto-renewal. (4) After payment per that agreement, your plan opens: rebuilds by talking and new brands inside LUMEN, up to your plan limit. Your downloaded files are yours from day one and stay yours after the subscription ends.'
     : 'بالضبط هكذا: (1) ابنِ براندك هنا واحكم على الهوية والموقع بعينك — مجانًا وقبل أي شيء. (2) اضغط زر اشتراك أسفل الصفحة؛ يفتح واتساب وخطتك جاهزة في الرسالة. (3) نتفق كتابةً على واتساب: الخطة والسعر والمدة وشروط الاسترداد — قبل أي دفع. لا دفع داخل هذه الصفحة ولا تجديد تلقائي. (4) بعد الدفع حسب الاتفاق تُفتح خطتك: إعادة بناء بالكلام وبراندات جديدة داخل LUMEN حتى حد خطتك. وملفاتك المنزّلة ملكك من أول يوم وتبقى معك بعد انتهاء الاشتراك.'));
-  if (/(ملكي|ملكيه|املك|تملك|حقوق الملكيه|ownership|\bown\b|belong|rights)/.test(n)) return reply((/(سعر|اسعار|بكام|price|pricing|cost)/.test(n) ? (en ? 'Plans: Starter $149/month, Studio $349/month, Empire $899/month. ' : 'الخطط: البداية 149 دولارًا شهريًا، الاستوديو 349، الإمبراطورية 899. ') : '') + (en
+  if (/(ملكي|ملكيه|املك|تملك|حقوق الملكيه|ownership|\bown\b|belong|rights)/.test(n)) return reply((/(سعر|اسعار|بكام|price|pricing|cost)/.test(n) ? (en ? 'Plans: Starter $149/month, Studio $349/month, Scale $899/month. ' : 'الخطط: البداية 149 دولارًا شهريًا، الاستوديو 349، التوسع 899. ') : '') + (en
     ? 'Yes — what you download is yours: the identity files and the one-file website belong to your brand, you publish them anywhere, and they stay yours even after the subscription ends. The subscription buys rebuilds and new brands inside LUMEN, never rent on your own files.'
     : 'نعم — ما تنزّله ملكك: ملفات الهوية وموقع الملف الواحد لبراندك أنت، تنشرها حيث تشاء، وتبقى معك حتى بعد انتهاء الاشتراك. الاشتراك يشتري إعادة البناء وبراندات جديدة داخل LUMEN، لا إيجارًا على ملفاتك.'));
-  if (/(عملاء سابق|عملاء قبل|تقييم|شهادات|اراء العملاء|ضمان|استرداد|تضمنون|تضمنوا|previous customers|past clients|reviews|testimonials|guarantee|refund)/.test(n)) return reply((/(سعر|اسعار|بكام|price|pricing|cost)/.test(n) ? (en ? 'Plans: Starter $149/month, Studio $349/month, Empire $899/month. ' : 'الخطط: البداية 149 دولارًا شهريًا، الاستوديو 349، الإمبراطورية 899. ') : '') + (en
+  if (/(عملاء سابق|عملاء قبل|تقييم|شهادات|اراء العملاء|ضمان|استرداد|تضمنون|تضمنوا|previous customers|past clients|reviews|testimonials|guarantee|refund)/.test(n)) return reply((/(سعر|اسعار|بكام|price|pricing|cost)/.test(n) ? (en ? 'Plans: Starter $149/month, Studio $349/month, Scale $899/month. ' : 'الخطط: البداية 149 دولارًا شهريًا، الاستوديو 349، التوسع 899. ') : '') + (en
     ? 'Straight answer: LUMEN displays no client testimonials or ratings, and invents none — the examples on this page are built by the tool itself, not client work. And no, we do not guarantee sales or income; nobody honest can. What you can verify is the output itself: build your brand here, judge the identity and website with your own eye, and only then arrange a subscription in a written WhatsApp agreement stating price, term and refund terms before any payment.'
     : 'إجابة صريحة: LUMEN لا تعرض شهادات عملاء ولا تقييمات، ولا تخترعها — الأمثلة في هذه الصفحة بنتها الأداة نفسها، ليست أعمال عملاء. ولا، لا نضمن مبيعات أو دخلًا؛ لا أحد صادق يستطيع ذلك. ما تستطيع التحقق منه هو الناتج نفسه: ابنِ براندك هنا، واحكم على الهوية والموقع بعينك، وبعدها فقط رتّب الاشتراك باتفاق مكتوب على واتساب يشمل السعر والمدة وشروط الاسترداد قبل أي دفع.'));
   if (/عملاء|تسويق|marketing|customers|clients|مبيعات|بيع اكتر/.test(n)) return reply(en
@@ -4788,8 +4814,8 @@ function assistantReply(input = {}) {
       : `بايو لـ${who}: سطر1 ماذا تفعل ولمن. سطر2 ${story.meaning}. سطر3 فعل واحد: «للطلب DM». وأضف حسابك ورابطك الحقيقيين — لا أخترعهما أبدًا.`);
   }
   if (/سعر|اسعار|اشتراك|بكام|price|pricing|cost|plan/.test(n)) return reply(en
-    ? 'Plans: Starter $149/month (1 brand, 8 identity assets, 1 website file, up to 12 saved versions per project), Studio $349/month (up to 5 brands), Empire $899/month (up to 20 brands). Subscription is arranged with us directly on WhatsApp using the subscribe buttons below — build and judge here first.'
-    : 'الخطط: البداية بـ149 دولارًا شهريًا (براند واحد، 8 أصول هوية، ملف موقع واحد، حتى 12 إصدارًا محفوظًا لكل مشروع)، الاستوديو بـ349 (حتى 5 براندات)، الإمبراطورية بـ899 (حتى 20 براندًا). الاشتراك يُتفق عليه معنا مباشرة على واتساب من أزرار الاشتراك أسفل الصفحة — ابنِ واحكم هنا أولًا.');
+    ? 'Plans: Starter $149/month (1 brand, 8 identity assets, 1 website file, up to 12 saved versions per project), Studio $349/month (up to 5 brands), Scale $899/month (up to 20 brands). Subscription is arranged with us directly on WhatsApp using the subscribe buttons below — build and judge here first.'
+    : 'الخطط: البداية بـ149 دولارًا شهريًا (براند واحد، 8 أصول هوية، ملف موقع واحد، حتى 12 إصدارًا محفوظًا لكل مشروع)، الاستوديو بـ349 (حتى 5 براندات)، التوسع بـ899 (حتى 20 براندًا). الاشتراك يُتفق عليه معنا مباشرة على واتساب من أزرار الاشتراك أسفل الصفحة — ابنِ واحكم هنا أولًا.');
   if (/نشر|انشر|publish|host|domain|دومين|استضاف/.test(n)) return reply(publishGuide(lang).join(' '));
 
   const editIntent = /(اغمق|افتح|افخم|ابسط|اجرا|darker|lighter|luxur|simpler|bolder|new direction|اتجاه جديد)/.test(n)
@@ -4948,7 +4974,7 @@ const I18N = {
     steps: ['بنفهم قصدك…', 'بنختار ألوانك وخطوطك…', 'بنرسم شعارك…', 'بنحط صورك وبنبني موقعك وحرّكته…', 'بنظبط اللمسات الأخيرة…'],
     identity: s => `هوية ${s.brand} · ${s.story?.meaning || ''}`,
     fullscreen: 'ملء الشاشة — الموقع بس', exitFull: 'اخرج من ملء الشاشة',
-    valueLine: 'ابنِ واحكم بعينك قبل أي دفع — الاشتراك للتنزيل وإعادة البناء فقط.', heroTry: 'جرّب حيًا الآن: ابنِ «ورد» أمامك', heroPrice: 'البداية 149 دولارًا شهريًا · الأسعار', showH: 'رمان — عطور من معنى الاسم', showP: 'مثال بناه LUMEN هنا، ليس عميلًا — الهوية والموقع من معنى الاسم نفسه.', showBtn: 'ابنِ «رمان» أمامي', hot: 'خطة الاستوديو', perMonth: 'شهريًا', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'الإمبراطورية',
+    valueLine: 'ابنِ واحكم بعينك قبل أي دفع — الاشتراك للتنزيل وإعادة البناء فقط.', heroTry: 'جرّب حيًا الآن: ابنِ «ورد» أمامك', heroPrice: 'البداية 149 دولارًا شهريًا · الأسعار', showH: 'رمان — عطور من معنى الاسم', showP: 'مثال بناه LUMEN هنا، ليس عميلًا — الهوية والموقع من معنى الاسم نفسه.', showBtn: 'ابنِ «رمان» أمامي', hot: 'خطة الاستوديو', perMonth: 'شهريًا', subscribe: 'اشترك عبر واتساب', plan1: 'البداية', plan2: 'الاستوديو', plan3: 'التوسع',
     feat1: 'براند واحد: 8 أصول هوية قابلة للتنزيل', feat2: 'ملف موقع واحد بحركة هادئة وصور منتجك', feat3: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat4: 'حتى 5 براندات، لكلٍّ هويته وموقعه', feat5: '8 أصول هوية وملف موقع لكل براند', feat6: 'حتى 12 إصدارًا محفوظًا لكل مشروع',
     feat7: 'حتى 20 براندًا، لكلٍّ هويته وموقعه', feat8: '8 أصول هوية وملف موقع لكل براند', feat9: 'تواصل واتساب مباشر',
@@ -4969,7 +4995,7 @@ const I18N = {
     fq2: 'كيف يُبنى براندي؟', fa2: 'LUMEN تقرأ معنى اسمك وقصته وقطاعك وإجاباتك، ثم تبني الهوية والموقع حولها: الألوان والخط والعلامة والأقسام والحركة تُختار لبراندك أنت. المطعم ومشغل العبايات والساعة يخرج كلٌّ منها بقصة وشكل وأقسام مختلفة وحركة هادئة — ولو لم يعجبك، تقول ما نغيّره فتعيد البناء من الأول.',
     fq3: 'كيف أعدّل موقعي وأنشره؟', fa3: 'عدّل بالكلام مع المساعد داخل هذه الصفحة أو من صندوق التعديل — وحتى 12 إصدارًا محفوظًا لكل مشروع. وللنشر، نزّل ملف HTML الواحد وارفعه على أي استضافة ثابتة باسم index.html، واربط دومينك وفعّل HTTPS. الطريق خطوة بخطوة يظهر داخل الأداة بعد البناء.',
     fq4: 'هل تخترع LUMEN أسعاري أو عملائي أو بياناتي؟', fa4: 'أبدًا. حيث تخص بياناتك الحقيقية — قائمتك ومنتجاتك وأسعارك وبريدك وحسابك — تترك LUMEN مكانًا واضحًا تضيفها فيه. لا نخترع شهادات ولا أعداد عملاء ولا ادعاءات لبراندك، ولا نعرض إثباتًا مخترعًا لـLUMEN نفسها.',
-    fq5: 'كيف يعمل الاشتراك؟', fa5: 'اختر خطة البداية بـ149 دولارًا شهريًا (براند واحد، 8 أصول هوية، ملف موقع واحد، حتى 12 إصدارًا محفوظًا لكل مشروع)، أو الاستوديو بـ349 (حتى 5 براندات)، أو الإمبراطورية بـ899 (حتى 20 براندًا)، ويُرتب الاشتراك والتفعيل باتفاق مكتوب على واتساب قبل أي دفع، تُتفق فيه طريقة الدفع أيضًا. والمساعد داخل هذه الصفحة محلي — يعمل في متصفحك بلا نموذج خارجي — ويبني ويعدّل ويكتب الكابشن ويساعدك في التسعير والبيع.',
+    fq5: 'كيف يعمل الاشتراك؟', fa5: 'اختر خطة البداية بـ149 دولارًا شهريًا (براند واحد، 8 أصول هوية، ملف موقع واحد، حتى 12 إصدارًا محفوظًا لكل مشروع)، أو الاستوديو بـ349 (حتى 5 براندات)، أو التوسع بـ899 (حتى 20 براندًا)، ويُرتب الاشتراك والتفعيل باتفاق مكتوب على واتساب قبل أي دفع، تُتفق فيه طريقة الدفع أيضًا. والمساعد داخل هذه الصفحة محلي — يعمل في متصفحك بلا نموذج خارجي — ويبني ويعدّل ويكتب الكابشن ويساعدك في التسعير والبيع.',
     aiTitle: 'مساعد LUMEN المحلي', aiFabLabel: 'المساعد', aiSub: 'داخل هذه الصفحة — بلا إنترنت', aiPh: 'اسألني…', aiSend: 'أرسل',
     fc1: 'الهوية', fc1s: 'شعار · ألوان · خطوط', fc2: 'الموقع', fc2s: 'حركة · قصة · أقسام', fc3: 'حول اسمك', fc3s: 'من اسمك وقطاعك',
     kitH: 'هوية بصرية للمراجعة والتنزيل',
@@ -5008,7 +5034,7 @@ const I18N = {
     steps: ['Understanding what you mean…', 'Choosing your colors and fonts…', 'Drawing your logo…', 'Placing your photos, building your website and motion…', 'Final touches…'],
     identity: s => `${s.brand} identity · ${s.story?.meaning || ''}`,
     fullscreen: 'Full screen — website only', exitFull: 'Exit full screen',
-    valueLine: 'Build and judge with your own eye before any payment — subscribing is only for downloads and rebuilds.', heroTry: 'Try it live now: build “Ward” in front of you', heroPrice: 'Starter $149/month · Pricing', showH: 'Rumman — perfume from the meaning of the name', showP: 'An example LUMEN built here, not a client — identity and website from the meaning of the name.', showBtn: 'Build “Rumman” in front of me', hot: 'Studio plan', perMonth: ' / month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Empire',
+    valueLine: 'Build and judge with your own eye before any payment — subscribing is only for downloads and rebuilds.', heroTry: 'Try it live now: build “Ward” in front of you', heroPrice: 'Starter $149/month · Pricing', showH: 'Rumman — perfume from the meaning of the name', showP: 'An example LUMEN built here, not a client — identity and website from the meaning of the name.', showBtn: 'Build “Rumman” in front of me', hot: 'Studio plan', perMonth: ' / month', subscribe: 'Subscribe on WhatsApp', plan1: 'Starter', plan2: 'Studio', plan3: 'Scale',
     feat1: '1 brand: 8 downloadable identity assets', feat2: '1 website file with calm motion and your photos', feat3: 'Up to 12 saved versions per project',
     feat4: 'Up to 5 brands, each with its identity and website', feat5: '8 identity assets and 1 website file per brand', feat6: 'Up to 12 saved versions per project',
     feat7: 'Up to 20 brands, each with its identity and website', feat8: '8 identity assets and 1 website file per brand', feat9: 'Direct WhatsApp contact',
@@ -5029,7 +5055,7 @@ const I18N = {
     fq2: 'How is my brand built?', fa2: 'LUMEN reads the meaning and story of your name, your sector and your answers, then builds the identity and website around them: colours, type, mark, sections and motion are chosen for your brand. A restaurant, an abaya atelier and a watch each come out with a different story, shape and sections, with calm motion — and if you dislike the result, you say what to change and it rebuilds from scratch.',
     fq3: 'How do I edit and publish my website?', fa3: 'Edit by talking to the assistant inside this page or the feedback box — up to 12 saved versions per project. To publish, download the single HTML file, upload it to any static host as index.html, connect your domain and enable HTTPS. The step-by-step path is shown in the tool after you build.',
     fq4: 'Does LUMEN invent my prices, clients or contact details?', fa4: 'Never. Where your real data belongs — menu, products, prices, email, handle — LUMEN leaves a clear place for you to add it. We do not invent testimonials, client counts or claims for your brand, and we show no invented proof for LUMEN either.',
-    fq5: 'How does the subscription work?', fa5: 'Choose Starter ($149/month: 1 brand, 8 identity assets, 1 website file, up to 12 saved versions per project), Studio ($349/month: up to 5 brands) or Empire ($899/month: up to 20 brands), and subscription is arranged in a written WhatsApp agreement before any payment, where the payment method is agreed too. The assistant inside this page is local — it runs in your browser with no external model — and it can build, edit, write captions and help you price and sell.',
+    fq5: 'How does the subscription work?', fa5: 'Choose Starter ($149/month: 1 brand, 8 identity assets, 1 website file, up to 12 saved versions per project), Studio ($349/month: up to 5 brands) or Scale ($899/month: up to 20 brands), and subscription is arranged in a written WhatsApp agreement before any payment, where the payment method is agreed too. The assistant inside this page is local — it runs in your browser with no external model — and it can build, edit, write captions and help you price and sell.',
     aiTitle: 'LUMEN local assistant', aiFabLabel: 'Assistant', aiSub: 'Inside this page — no internet', aiPh: 'Ask me…', aiSend: 'Send',
     fc1: 'Identity', fc1s: 'LOGO · COLORS · TYPE', fc2: 'Website', fc2s: 'MOTION · STORY · SECTIONS', fc3: 'Only for you', fc3s: 'NO READY TEMPLATE',
     kitH: 'Visual identity to review and download',
