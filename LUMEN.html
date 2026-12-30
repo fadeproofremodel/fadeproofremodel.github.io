@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="lumen-build" content="2026-12-30-lumen-night31">
+<meta name="lumen-build" content="2026-12-30-lumen-night32">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>/* Language before first paint: the visitor's saved choice wins;
    otherwise an Arabic browser opens in Arabic RTL, anything else English. */
@@ -39,6 +39,10 @@ html[dir=rtl] .logo{text-align:right}
   background:repeating-linear-gradient(90deg,rgba(33,28,20,.035) 0 1px,transparent 1px 72px),
              repeating-linear-gradient(0deg,rgba(33,28,20,.025) 0 1px,transparent 1px 72px);
   -webkit-mask-image:radial-gradient(90% 90% at 50% 40%,#000,transparent 92%);mask-image:radial-gradient(90% 90% at 50% 40%,#000,transparent 92%)}
+.hero::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none; /* night32: photographic hero backdrop */
+  background-image:linear-gradient(90deg,rgba(250,246,239,.96) 0%,rgba(250,246,239,.88) 42%,rgba(250,246,239,.38) 72%,rgba(250,246,239,.18) 100%),var(--hero-photo,none);
+  background-size:cover;background-position:center 38%}
+html[dir=rtl] .hero::after{background-image:linear-gradient(270deg,rgba(250,246,239,.96) 0%,rgba(250,246,239,.88) 42%,rgba(250,246,239,.38) 72%,rgba(250,246,239,.18) 100%),var(--hero-photo,none)}
 .hero-copy{position:relative;z-index:1;max-width:730px}
 .hero-word{position:absolute;bottom:64px;inset-inline-start:3vw;z-index:0;font-family:var(--serif);
   font-size:clamp(52px,6vw,104px);line-height:.9;letter-spacing:.08em;color:transparent;opacity:.2;
@@ -51,7 +55,7 @@ html[dir=rtl] h1{font-size:clamp(38px,4.6vw,68px);line-height:1.38;text-wrap:bal
 /* LUMEN's own hero: a living 3D light scene — the tool that builds
    motion websites must itself move like one. Pure CSS 3D, GPU-cheap,
    paused for reduced-motion. */
-.hero-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;perspective:1200px}
+.hero-scene{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;perspective:1200px} /* night32: scene above photo veil */
 .orb{position:absolute;width:min(7vw,104px);aspect-ratio:1;border-radius:50%;opacity:.6;
   inset-inline-start:42.5%;top:1.5vh;
   background:radial-gradient(circle at 34% 30%,#fff8e6,#f3d894 38%,#c8a24a 62%,#8a6420 100%);
@@ -66,7 +70,7 @@ html[dir=rtl] h1{font-size:clamp(38px,4.6vw,68px);line-height:1.38;text-wrap:bal
   transform-style:preserve-3d;animation:ringSpin 15s linear infinite}
 .ring3d.r2{inset-inline-start:43.5%;top:6vh;width:min(8vw,116px);border-color:rgba(185,138,62,.35);animation-duration:22s;animation-direction:reverse}
 @keyframes ringSpin{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(68deg) rotateZ(360deg)}}
-.hero-marquee{position:absolute;left:0;right:0;bottom:0;overflow:hidden;border-top:1px solid rgba(185,138,62,.35);
+.hero-marquee{position:absolute;z-index:1;left:0;right:0;bottom:0;overflow:hidden;border-top:1px solid rgba(185,138,62,.35);
   padding:13px 0;white-space:nowrap;background:rgba(250,246,239,.7);backdrop-filter:blur(8px)}
 .hero-marquee div{display:inline-block;animation:heroMarq 36s linear infinite;
   font-family:var(--serif);letter-spacing:.22em;font-size:14px;color:var(--muted)}
@@ -134,7 +138,7 @@ iframe#output{width:100%;height:min(82svh,880px);border:0;display:block;backgrou
 /* Identity board: masonry columns; every media area carries the asset's
    exact aspect ratio, so the artwork fills its card edge to edge —
    no side voids, no contained-in-a-wider-card look, ever. */
-.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:14px;align-items:stretch; /* night31: rows stretch — no short palette card over a cream void */margin:0 0 22px;max-width:100%}.kit-card[data-asset=banner]{grid-column:span 2}.kit-card[data-asset=story]{grid-row:span 2}.kit-card[data-asset=palette]{grid-column:span 2} /* night31: palette card spans wide and fills its row */
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:14px;align-items:start; /* night32: media aspect-ratio governs — stretched media left a dark void under the story */margin:0 0 22px;max-width:100%}.kit-card[data-asset=banner]{grid-column:span 2}.kit-card[data-asset=story]{grid-row:span 2}.kit-card[data-asset=palette]{grid-column:span 2} /* night31: palette card spans wide and fills its row */
 @media(max-width:1100px){.kit{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.kit{grid-template-columns:minmax(0,1fr)}.kit-card[data-asset=banner]{grid-column:auto}}
@@ -144,15 +148,15 @@ iframe#output{width:100%;height:min(82svh,880px);border:0;display:block;backgrou
 .kit-card[data-asset=card] .kit-media{aspect-ratio:7/4}
 .kit-card[data-asset=social] .kit-media{aspect-ratio:4/5}
 .kit-card[data-asset=story] .kit-media{aspect-ratio:9/16}
-.kit-info{flex:1;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px;color:#fffaf0;text-align:start;background:#1d160d}
+.kit-info{min-height:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:28px;color:#fffaf0;text-align:start;background:#1d160d}
 .kit-info b{font-family:var(--serif);font-size:clamp(24px,2.4vw,38px);line-height:1.3;overflow-wrap:anywhere}
 .kit-info span{opacity:.94;line-height:1.8;font-size:15px}
-.kit-swatches{display:flex;gap:8px;flex-wrap:wrap}.kit-swatches figure{margin:0;text-align:center}.kit-swatches i{width:44px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.4);display:block}.kit-swatches figcaption{font-size:10.5px;margin-top:4px;letter-spacing:.03em;opacity:.92}
+.kit-swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:10px;width:100%} /* night32: swatches fill the card width */.kit-swatches figure{margin:0;text-align:center}.kit-swatches i{width:100%;height:56px;border-radius:8px;border:1px solid rgba(255,255,255,.4);display:block}.kit-swatches figcaption{font-size:10.5px;margin-top:4px;letter-spacing:.03em;opacity:.92}
 .kit-info small{opacity:.88;letter-spacing:.04em}
-.kit-card{min-height:0;height:100%;position:relative; /* night31: every card fills its grid row */border:1px solid var(--line);border-radius:22px;overflow:hidden;
+.kit-card{min-height:0;position:relative; /* night32: card height from its artwork ratio */border:1px solid var(--line);border-radius:22px;overflow:hidden;
   display:flex;flex-direction:column;min-width:0;
   background:radial-gradient(90% 120% at 50% 0%,#f3e9d2,#e9dfc9 70%)}
-.kit-media{position:relative;min-height:0;min-width:0;padding:0;overflow:hidden;flex:1} /* night31: media fills the stretched card */
+.kit-media{position:relative;min-height:0;min-width:0;padding:0;overflow:hidden} /* night32: no flex stretch — canvas ratio = media ratio, no void strip */
 .kit-card canvas{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;display:block}
 .kit-card .logo-prev{width:100%;height:100%;min-width:0;min-height:0;display:grid;place-items:center}
 .kit-card .logo-prev svg{width:100%;height:100%;display:block}
@@ -557,7 +561,7 @@ iframe#output{height:min(88svh,940px)}
 </head>
 <body>
 <header>
-  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night31</sup><small data-i18n="tagline">An identity and website around your name</small></span></div>
+  <div class="logo"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#b98a3e" stroke-width="10"/><path d="M100 28 a72 72 0 0 1 0 144 Z" fill="#b98a3e"/><g stroke="#b98a3e" stroke-width="9" stroke-linecap="round"><path d="M100 6 v18"/><path d="M34 40 l13 13"/><path d="M166 40 l-13 13"/></g></svg><span>LUMEN <sup class="build-stamp">night32</sup><small data-i18n="tagline">An identity and website around your name</small></span></div>
   <nav class="topnav" aria-label="LUMEN">
     <a href="#journey" data-i18n="navJourney">How it works</a>
     <a href="#proof" data-i18n="navProof">Proof</a>
@@ -1650,6 +1654,8 @@ function nameMarkSvg(root, fg, accent) {
       <path d="M100 22 C126 30 142 52 140 80 C139 96 132 112 120 122 C128 92 122 52 100 22Z" fill="${accent}" fill-opacity=".5"/>
       <path d="M88 48 C102 58 108 78 102 98 C98 110 88 116 78 112 C72 90 76 64 88 48Z" fill="none" stroke="${accent}" stroke-width="5.5" stroke-linejoin="round"/>
       <path d="M94 70 C103 76 106 88 101 98 C96 104 88 103 84 96 C84 85 88 75 94 70Z" fill="${fg}"/>
+      <path d="M62 84 C46 92 38 110 42 128 C56 124 66 108 66 92Z" fill="${accent}" fill-opacity=".65"/><!-- night32: side petals open outward, reads as a rose not an eye -->
+      <path d="M138 84 C154 92 162 110 158 128 C144 124 134 108 134 92Z" fill="${accent}" fill-opacity=".65"/>
       <path d="M64 122 C78 140 122 140 136 122 C130 146 116 156 100 156 C84 156 70 146 64 122Z" fill="${fg}"/>
       <path d="M100 156 C99 168 100 180 101 192" fill="none" stroke="${fg}" stroke-width="7" stroke-linecap="round"/>
       <path d="M100 178 C84 180 70 172 62 156 C79 153 94 162 100 178Z" fill="${accent}"/>
@@ -1803,8 +1809,17 @@ function buildSpec(input = {}) {
      it made every luxury brand gold-on-cream regardless of sector. */
   if (story.known) palette.nameAccent = story.accent;
   const isGoldenWater = /ماء الذهب|al dhahab|maa althahab|golden water/i.test(`${brand} ${input.sentence || ''}`);
+  /* night32: sector leads when name and sector disagree — قمر selling
+     coffee headlines coffee, never only the moon. A congruent root
+     (خيط fashion, دار restaurant, قمر perfume) still leads with its
+     story; generic brands always do. */
+  const ROOT_SECTORS = { 'خيط': ['fashion'], 'دار': ['restaurant', 'hospitality'],
+    'قمر': ['perfume', 'jewelry', 'watch'], 'نور': ['perfume', 'coffee', 'candles'],
+    'سدر': ['fashion', 'hospitality'], 'عود': ['perfume'] };
+  const sectorLed = !['brand', 'store'].includes(intent.sector)
+    && !(ROOT_SECTORS[story.root] || []).includes(intent.sector);
   let headline = isGoldenWater && intent.sector === 'perfume' ? copyAdj.headline[0]
-    : (story.known && story.headline && round === 0) ? story.headline
+    : (story.known && story.headline && round === 0 && !sectorLed) ? story.headline
     : copyAdj.headline[(seed + round) % copyAdj.headline.length];
   if (intent.sector === 'perfume' && !isGoldenWater && headline === copyAdj.headline[0]) headline = copyAdj.headline[1];
   if (isGoldenWater && intent.sector === 'perfume' && !intent.adjust.lighter) {
@@ -1837,9 +1852,9 @@ function buildSpec(input = {}) {
        : intent.goal === 'sales' && intent.sector === 'brand' ? (lang === 'en' ? 'Order now' : 'اطلب الآن')
        : intent.goal === 'subscription' ? (lang === 'en' ? 'Subscribe' : 'اشترك الآن')
        : copyAdj.cta,
-    sections: rootIdentity
+    sections: (rootIdentity && !sectorLed)
       ? [(lang === 'en' ? rootIdentity.labelEn : rootIdentity.labelAr), ...copyAdj.sections.slice(1)]
-      : copyAdj.sections,
+      : copyAdj.sections, /* night32: coffee sections stay coffee */
     /* night27: rebuild redesigns the scene, not just the colour — flow,
        hero shape and card language each rotate one step per round, so
        round N+1 can never be round N recoloured. */
@@ -2007,7 +2022,14 @@ function markSvg(spec, fg, accent, variant = 'primary') {
   };
   const generic = `<g transform="rotate(${rot} 100 100)">${genericByMotif[motif] || genericByMotif.arch}</g>`;
   const byName = spec.story?.known ? nameMarkSvg(spec.story.root, fg, accent) : null;
-  const base = (sector === 'candles' ? marks.candles : null) || byName || marks[sector] || generic; /* night30: a candle brand shows a candle, whatever the name */
+  /* night32: sector-led marks — a candle brand shows a candle and a
+     coffee brand shows the bean, whatever the name; قمر coffee keeps a
+     small crescent-star accent over the bean, never a ghost flame. */
+  const coffeeMark = sector === 'coffee'
+    ? marks.coffee + (spec.story?.root === 'قمر'
+        ? `<path d="M158 30 a26 26 0 1 0 12 44 a20 20 0 0 1 -12 -44Z" fill="${fg}"/>` : '')
+    : null;
+  const base = (sector === 'candles' ? marks.candles : null) || coffeeMark || byName || marks[sector] || generic;
   /* night19: assets must not repeat one generic mark everywhere. The rose
      gets a real composition per asset; every other brand gets a distinct
      ornament per asset so profile/banner/story/social/card differ. */
@@ -3969,15 +3991,17 @@ function logoLockupSvg(spec, variant, measureCtx) {
     /* Horizontal lockup: mark on the reading-start side over an accent
        disc, name/tag stacked in the other column, divider between. */
     const rtl = spec.lang === 'ar';
-    const markCx = rtl ? 150 : 50, colCx = rtl ? 54 : 146, divX = 100; /* divider clears disc edge (108/92) by 8px */
-    const nameFit = measuredSvgText(measureCtx, name, 84, 26, display, 700, 3, spacing);
-    const tagFit = measuredSvgText(measureCtx, tag, 84, 11.5, body, 600, 4, 0);
+    const markCx = rtl ? 154 : 46, colCx = rtl ? 50 : 150, divX = 100;
+    /* night32: wider type column — the 84-wide tag broke «الورد رقيق /
+       الملمس، قوي / الحضور» over three ragged lines live. */
+    const nameFit = measuredSvgText(measureCtx, name, 92, 26, display, 700, 3, spacing);
+    const tagFit = measuredSvgText(measureCtx, tag, 92, 11.5, body, 600, 3, 0);
     const nameH = nameFit.lines.length * nameFit.size * 1.38;
     const tagH = tagFit.lines.length * tagFit.size * 1.38;
     const blockH = nameH + 14 + tagH;
     const top = (200 - blockH) / 2;
     inner = `` /* night28: no disc behind the mark — the mark itself is the logo */
-      + `<g transform="translate(${markCx} 100) scale(0.38) translate(-100 -100)">${markSvg(spec, fg, accent, variant)}</g>`
+      + `<g transform="translate(${markCx} 100) scale(0.34) translate(-100 -100)">${markSvg(spec, fg, accent, variant)}</g>`
       + `<rect x="${divX}" y="34" width="2" height="132" rx="1" fill="${trim}" opacity=".7"/>`
       + text(nameFit.lines, colCx, top + nameFit.size * 1.08, nameFit.size, display, 700, spacing)
       + `<rect x="${colCx - 16}" y="${Math.round((top + nameH + 4) * 10) / 10}" width="32" height="2.6" rx="1.2" fill="${trim}"/>`
@@ -4137,24 +4161,27 @@ async function drawIdentityAsset(spec, asset) {
     const fillRows = spec.lang === 'en'
       ? [['Email', '✉'], ['Website', 'www'], ['Handle', '@']]
       : [['البريد', '✉'], ['الموقع', 'www'], ['الحساب', '@']];
+    /* night32: «add yours» is ONE caption above the rows — per-row it
+       overlapped the solid line and clipped at the pill edge live. */
+    ctx.fillStyle = textOn(p.surface, p.muted);
+    fitText(ctx, spec.lang === 'en' ? 'Your details go here' : 'بياناتك تُضاف هنا',
+      x, 344, colW, 25, sans, 600, 1, align);
     fillRows.forEach(([label, glyph], i) => {
-      const ry = 368 + i * 78, pw = colW;
+      const ry = 360 + i * 72, pw = colW;
       const px = rtl ? x - pw : x;
       ctx.strokeStyle = p.accent; ctx.globalAlpha = .8; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(px, ry, pw, 62, 31); ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.roundRect(px, ry, pw, 58, 29); ctx.stroke(); ctx.globalAlpha = 1;
       ctx.fillStyle = p.accent; ctx.globalAlpha = .16;
-      ctx.beginPath(); ctx.roundRect(px, ry, pw, 62, 31); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.roundRect(px, ry, pw, 58, 29); ctx.fill(); ctx.globalAlpha = 1;
       ctx.fillStyle = textOn(p.surface, p.accent);
-      fitText(ctx, glyph, rtl ? x - 34 : x + 34, ry + 42, 90, 32, sans, 800, 1, align);
+      fitText(ctx, glyph, rtl ? x - 34 : x + 34, ry + 40, 90, 32, sans, 800, 1, align);
       ctx.fillStyle = textOn(p.surface, p.ink);
-      fitText(ctx, label, rtl ? x - 132 : x + 132, ry + 42, 220, 32, sans, 700, 1, align);
+      fitText(ctx, label, rtl ? x - 132 : x + 132, ry + 40, 220, 32, sans, 700, 1, align);
       ctx.strokeStyle = p.accent; ctx.globalAlpha = .38; ctx.lineWidth = 3; ctx.setLineDash([]); /* night30: solid designed line, no dotted unfinished look */
       ctx.beginPath();
-      if (rtl) { ctx.moveTo(x - 372, ry + 34); ctx.lineTo(px + 36, ry + 34); }
-      else { ctx.moveTo(x + 372, ry + 34); ctx.lineTo(px + pw - 36, ry + 34); }
-      ctx.stroke(); ctx.globalAlpha = 1;
-      ctx.fillStyle = textOn(p.surface, p.muted);
-      fitText(ctx, spec.lang === 'en' ? 'add yours' : 'أضف بياناتك', rtl ? px + 92 : px + pw - 92, ry + 24, 150, 24, sans, 600, 1, 'center');
+      if (rtl) { ctx.moveTo(x - 330, ry + 30); ctx.lineTo(px + 36, ry + 30); }
+      else { ctx.moveTo(x + 330, ry + 30); ctx.lineTo(px + pw - 36, ry + 30); }
+      ctx.stroke(); ctx.globalAlpha = 1; /* night32: nothing else inside the pill */
     });
     ctx.fillStyle = p.accent; ctx.fillRect(0, asset.h - 18, asset.w, 18);
   } else if (asset.id === 'banner' && img) {
@@ -4314,7 +4341,7 @@ async function drawIdentityAsset(spec, asset) {
     else { ctx.moveTo(asset.w, 0); ctx.lineTo(asset.w - 420, 0); ctx.lineTo(asset.w, 420); }
     ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
     const bigMark = await markImage(spec, fgS, textOn(p.deep, p.accent), 'social');
-    if (bigMark) { ctx.save(); ctx.globalAlpha = .14; ctx.drawImage(bigMark, rtl ? -160 : asset.w - 560, asset.h - 640, 720, 720); ctx.restore(); } /* night31: social poster has a composed ground, never dark-empty */
+    if (bigMark) { ctx.save(); ctx.globalAlpha = .10; ctx.drawImage(bigMark, rtl ? 64 : asset.w - 624, asset.h - 624, 560, 560); ctx.restore(); } /* night32: watermark fully inside the frame, never clipped ghost icons at the edges */
     if (bigMark) ctx.drawImage(bigMark, rtl ? asset.w - 96 - 420 : 96, 64, 420, 420);
     const pad = 96, x = rtl ? asset.w - pad : pad, align = rtl ? 'right' : 'left';
     /* Measured stack filling to the bottom edge (old fixed y ended at
@@ -4492,7 +4519,11 @@ async function renderIdentityKit(spec) {
       btn.onclick = () => downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), asset.file);
     } else {
       const canvas = await drawIdentityAsset(spec, asset);
-      media.style.background = asset.id === 'card' ? p.surface : p.deep;
+      /* night32: preview ground matches the asset's own ground — the
+         light story never sits over a dark void strip. */
+      media.style.background = asset.id === 'card' ? p.surface
+        : asset.id === 'story' ? mixHex(mixHex(p.surface, '#fff3e0', 0.62), p.accent, 0.16)
+        : p.deep;
       media.appendChild(canvas);
       btn.onclick = () => canvas.toBlob(b => downloadBlob(b, asset.file), 'image/png');
     }
@@ -4513,16 +4544,19 @@ async function renderIdentityKit(spec) {
   /* Ground must clear 4.5:1 under the kit-info cream text (#fff6e3),
      measured — not a raw-luminance guess. */
   const ground = contrastRatio('#fff6e3', darkest) >= 4.5 ? darkest : '#241a10';
+  /* night32: ground is tinted by the brand accent itself — a fixed
+     brown read as a colour outside ورد's rose palette live. */
   info.style.background =
-    `radial-gradient(85% 90% at 50% 0%, ${ip.accent}40, transparent 62%),` +
-    `linear-gradient(160deg, ${ground}, #14100a 88%)`;
+    `radial-gradient(85% 90% at 50% 0%, ${ip.accent}59, transparent 62%),` +
+    `linear-gradient(160deg, ${ground}, ${mixHex(ground, ip.accent, 0.38)} 88%)`;
   const swRoles = state.lang === 'ar' ? ['الخلفية','العميق','الأكسنت','الحبر','الهادئ'] : ['Ground','Deep','Accent','Ink','Muted'];
   const swAll = [ip.bg, ip.deep, ip.accent, ip.ink, ip.muted].map((c, i) => ({ c, role: swRoles[i] })).filter(x => x.c);
   const sw = swAll.filter((x, i) => swAll.findIndex(y => y.c.toLowerCase() === x.c.toLowerCase()) === i); /* night31: every swatch is a labelled palette role, no stray colour */
   info.innerHTML = `<div class="kit-info">
     <b>${spec.brand}</b><span>${spec.story?.meaning || ''}</span>
     <div class="kit-swatches">${sw.map(x => `<figure><i style="background:${x.c}"></i><figcaption>${x.role}<br><span dir="ltr">${String(x.c).toUpperCase()}</span></figcaption></figure>`).join('')}</div>
-    <small style="font-family:'${spec.fonts.display}',serif;font-size:19px;opacity:1">${spec.brand} — ${state.lang === 'ar' ? 'خط العناوين' : 'display type'}</small></div> <!-- night31: type shown as a specimen, not a raw font name -->
+    <small style="font-family:'${spec.fonts.display}',serif;font-size:26px;opacity:1">${spec.brand} — ${state.lang === 'ar' ? 'خط العناوين' : 'display type'}</small>
+    <small style="font-family:'${spec.fonts.body}',sans-serif;font-size:17px;opacity:.92">${spec.headline || ''} · 0123456789</small></div> <!-- night32: palette card filled with type specimens, no empty half -->
     <div class="kit-foot"><small>${state.lang === 'ar' ? 'الألوان والخطوط' : 'Palette & type'}</small><button type="button" id="paletteDl">${t().downloadImg}</button></div>`;
   info.querySelector('#paletteDl').onclick = () => downloadBlob(new Blob([
     spec.brand + '\n' + (spec.story?.meaning || '') + '\n' +
@@ -4752,6 +4786,12 @@ applyLang();
 /* night22: hero specimen carries real sector photography behind the marks */
 (function specimenPhotos(){ const photos = window.__LUMEN_SECTOR_PHOTOS__ || {};
   const order = ['__sidra','__noor','__khait','__dar','__qamar']; /* night26: sidra tree, light, spool, open door, crescent — photo = meaning */
+  /* night32: photographic hero backdrop — the page opens on a real
+     scene (sidra light), not text on flat cream. Cream veil keeps the
+     copy side readable; the photo leads on the builder side. */
+  const heroEl = document.querySelector('.hero');
+  if (heroEl && (photos.__sidra || photos.__qamar))
+    heroEl.style.setProperty('--hero-photo', `url(${photos.__sidra || photos.__qamar})`);
   document.querySelectorAll('.specimen figure').forEach((fig, i) => {
     const src = photos[order[i]]; if (!src) return;
     fig.style.backgroundImage = `url(${src})`;
